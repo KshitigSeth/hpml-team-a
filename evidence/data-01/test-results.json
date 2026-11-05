@@ -1,0 +1,16 @@
+{
+  "command": "python3 -m unittest discover -s tests -v",
+  "tests": 17,
+  "wall_seconds_reported_by_unittest": 0.023,
+  "result": "OK",
+  "python": "3.13.7 (main, Aug 14 2025, 11:12:11) [GCC 11.4.0]",
+  "additional_checks": [
+    "python3 -m py_compile scripts/*.py",
+    "git diff --check",
+    "five transition evidence invariants",
+    "capture source fingerprints",
+    "exact independent-run canonical comparisons",
+    "independent raw artifact/pair/group/transition audit",
+    "reproduction Bash syntax and local document links"
+  ]
+}

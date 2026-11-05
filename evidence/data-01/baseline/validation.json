@@ -1,0 +1,149 @@
+{
+  "valid": true,
+  "errors": [],
+  "expected_first_frame": 0,
+  "expected_last_frame": 1800,
+  "endpoint_source": "explicit short-capture endpoint",
+  "decoded_gameover_messages": [
+    {
+      "frame": 21642,
+      "sim_seconds": 721.4,
+      "raw_hex": "1e040100"
+    },
+    {
+      "frame": 21644,
+      "sim_seconds": 721.4666666666667,
+      "raw_hex": "1e040000"
+    }
+  ],
+  "decoded_last_replay_frame": 21788,
+  "time_seconds_validation": "Frames authoritative; float32 relative rounding bound 2^-23, absolute floor 1e-12 for Lua serialization. Capture comparison still exact.",
+  "player_to_team": {
+    "1": 1,
+    "0": 0
+  },
+  "teams": {
+    "0.0": {
+      "human_players": [
+        0
+      ],
+      "expected_frames": 1801,
+      "observed_rows": 1801,
+      "unique_frames": 1801,
+      "first_frame": 0.0,
+      "last_frame": 1800.0,
+      "missing_frames": 0,
+      "missing_ranges": [],
+      "duplicate_frames": [],
+      "out_of_order_rows": 0,
+      "extra_ranges": []
+    },
+    "1.0": {
+      "human_players": [
+        1
+      ],
+      "expected_frames": 1801,
+      "observed_rows": 1801,
+      "unique_frames": 1801,
+      "first_frame": 0.0,
+      "last_frame": 1800.0,
+      "missing_frames": 0,
+      "missing_ranges": [],
+      "duplicate_frames": [],
+      "out_of_order_rows": 0,
+      "extra_ranges": []
+    },
+    "2.0": {
+      "human_players": [],
+      "expected_frames": 1801,
+      "observed_rows": 1801,
+      "unique_frames": 1801,
+      "first_frame": 0.0,
+      "last_frame": 1800.0,
+      "missing_frames": 0,
+      "missing_ranges": [],
+      "duplicate_frames": [],
+      "out_of_order_rows": 0,
+      "extra_ranges": []
+    }
+  },
+  "malformed_rows": [],
+  "completion": {
+    "complete": false,
+    "diagnosticEvents": 40.0,
+    "diagnosticEventsDropped": 0.0,
+    "firstFrame": 0.0,
+    "fullMatch": false,
+    "gapCount": 0.0,
+    "kind": "completion",
+    "lastFrame": 1800.0,
+    "maxEvents": 100000.0,
+    "reason": "frame_limit",
+    "sampledFrames": 1801.0,
+    "skippedVisibilityFrames": 0.0
+  },
+  "pairing": {
+    "player_to_team": {
+      "1": 1,
+      "0": 0
+    },
+    "state_rows_all_teams": 5403,
+    "state_rows_human_teams": 3602,
+    "state_cadence_by_team": {
+      "0.0": {
+        "count": 1801,
+        "first_frame": 0.0,
+        "last_frame": 1800.0,
+        "nonconsecutive_gaps": 0,
+        "unique_frame_steps": [
+          1.0
+        ],
+        "out_of_order_rows": 0
+      },
+      "1.0": {
+        "count": 1801,
+        "first_frame": 0.0,
+        "last_frame": 1800.0,
+        "nonconsecutive_gaps": 0,
+        "unique_frame_steps": [
+          1.0
+        ],
+        "out_of_order_rows": 0
+      },
+      "2.0": {
+        "count": 1801,
+        "first_frame": 0.0,
+        "last_frame": 1800.0,
+        "nonconsecutive_gaps": 0,
+        "unique_frame_steps": [
+          1.0
+        ],
+        "out_of_order_rows": 0
+      }
+    },
+    "paired_command_records": 36,
+    "paired_original_order_packets": 36,
+    "distinct_player_frame_action_groups": 19,
+    "paired_records_by_player": {
+      "0": 19,
+      "1": 17
+    },
+    "unmatched_commands_in_exported_frame_range": 0,
+    "pair_action_first_frame": 5,
+    "pair_action_last_frame": 1732,
+    "all_states_strictly_before_actions": true,
+    "command_outcomes": {
+      "paired": 36,
+      "after_match_endpoint": 2766
+    },
+    "command_records_accounted_for": 2802,
+    "intended_end_frame": 1800,
+    "visibility": "Current LOS plus allied units; radar-only contacts and last-seen memory omitted.",
+    "limits": [
+      "State schema is a feature subset; enemy-property visibility is not fully audited.",
+      "F-1 GameFrame observations precede that frame's main simulation update.",
+      "Original orders are requests, not proof of acceptance or execution.",
+      "Unsupported packet families are not idle labels; same-frame commands remain ordered."
+    ]
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "frozen_count_comparison": {
+    "state_rows_all_teams": {
+      "expected": 5403,
+      "observed": 5403,
+      "match": true
+    },
+    "state_rows_human_teams": {
+      "expected": 3602,
+      "observed": 3602,
+      "match": true
+    },
+    "paired_command_records": {
+      "expected": 36,
+      "observed": 36,
+      "match": true
+    },
+    "paired_original_order_packets": {
+      "expected": 36,
+      "observed": 36,
+      "match": true
+    },
+    "distinct_player_frame_action_groups": {
+      "expected": 19,
+      "observed": 19,
+      "match": true
+    },
+    "paired_records_by_player": {
+      "expected": {
+        "0": 19,
+        "1": 17
+      },
+      "observed": {
+        "0": 19,
+        "1": 17
+      },
+      "match": true
+    },
+    "unmatched_commands_in_exported_frame_range": {
+      "expected": 0,
+      "observed": 0,
+      "match": true
+    }
+  },
+  "frozen_example_pairs": [
+    {
+      "packet_index": 885,
+      "command_index": 0,
+      "exact_canonical_match": true
+    },
+    {
+      "packet_index": 1133,
+      "command_index": 0,
+      "exact_canonical_match": true
+    },
+    {
+      "packet_index": 2993,
+      "command_index": 0,
+      "exact_canonical_match": true
+    }
+  ]
+}

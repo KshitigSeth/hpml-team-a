@@ -1,0 +1,17 @@
+{
+  "five_transition_invariants_pass": true,
+  "exact_repeat_comparisons_pass": true,
+  "reviewed_kinds": [
+    "construction",
+    "group_movement",
+    "combat",
+    "death",
+    "visibility"
+  ],
+  "death_callback_frame": 5901,
+  "death_removal_frame": 5941,
+  "capture_source_fingerprints_match": true,
+  "independent_raw_deliverable_audit_pass": true,
+  "transition_source_snapshots_verified": 44,
+  "all_examples_have_source_order_and_issuing_player_predecessor": true
+}

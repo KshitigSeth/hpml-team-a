@@ -12,13 +12,22 @@ def main():
         "engine", type=Path, help="Extracted Recoil 2026.07.04 directory"
     )
     parser.add_argument("data", type=Path, help="Isolated engine write directory")
+    parser.add_argument("--max-frame", type=int, default=1800)
+    parser.add_argument("--max-events", type=int, default=2000)
+    parser.add_argument("--speed", type=int, default=1)
+    parser.add_argument("--full-match", action="store_true")
+    parser.add_argument("--auto-quit", action="store_true")
     args = parser.parse_args()
+    if args.max_frame < 0 or args.max_events < 0 or args.speed < 1:
+        parser.error("frame/event limits must be nonnegative and speed positive")
     engine, data = args.engine.resolve(), args.data.resolve()
     if not (engine / "spring-headless").is_file():
         parser.error(f"spring-headless not found in {engine}")
     config = data / "LuaUI/Config/BYAR.lua"
     if config.exists():
         parser.error(f"Existing configuration would be overwritten: {config}")
+    if (data / "springsettings.cfg").exists():
+        parser.error(f"Existing settings would be overwritten: {data / 'springsettings.cfg'}")
     for name in ("base", "fonts"):
         if not (engine / name).is_dir():
             parser.error(f"Engine directory is missing {name}")
@@ -31,6 +40,17 @@ def main():
     source = Path(__file__).resolve().parents[1] / "lua"
     shutil.copy2(source / "bar_proof_common.lua", data)
     shutil.copy2(source / "bar_state_command_proof_widget.lua", data / "LuaUI/Widgets")
+    settings = data / "springsettings.cfg"
+    if settings.exists():
+        parser.error(f"Existing settings would be overwritten: {settings}")
+    settings.write_text(
+        f"BarProofMaxFrame = {args.max_frame}\n"
+        f"BarProofMaxEvents = {args.max_events}\n"
+        f"BarProofPlaybackSpeed = {args.speed}\n"
+        f"BarProofFullMatch = {int(args.full_match)}\n"
+        f"BarProofAutoQuit = {int(args.auto_quit)}\n"
+        "HangTimeout = 120\n", encoding="utf-8"
+    )
     config.write_text(
         "return {allowUserWidgets=true, "
         "order={['BAR State Command Proof Widget']=1}, data={}}\n",

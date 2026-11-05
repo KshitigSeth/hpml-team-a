@@ -1,0 +1,1022 @@
+{
+  "team": 1,
+  "frame": 6886,
+  "unit_ids": [
+    6272,
+    29754,
+    26694
+  ],
+  "command": {
+    "packet_index": 12185,
+    "frame": 6856,
+    "sim_seconds": 228.53333333333333,
+    "replay_clock_seconds": 295.0065612792969,
+    "player_id": 1,
+    "network_type": "COMMAND",
+    "command_index": 0,
+    "command_id": 10,
+    "command_name": "MOVE",
+    "unit_ids": [
+      6272,
+      29754,
+      26694
+    ],
+    "options": 16,
+    "params": [
+      1695.1226806640625,
+      245.1904296875,
+      1635.2569580078125
+    ],
+    "pairwise": false,
+    "timeout": 2147483647
+  },
+  "observation": "At least two requested recipients change position over the next 30 simulation frames.",
+  "limitation": "Position changes are observed outcomes; formation rewriting and complete path semantics are outside this check.",
+  "kind": "group_movement",
+  "records": [
+    {
+      "kind": "state_excerpt",
+      "frame": 6855,
+      "phase": "GameFrame",
+      "viewTeam": 1,
+      "auditOnly": false,
+      "selectedUnitIDs": [
+        6272,
+        26694,
+        29754
+      ],
+      "resources": {
+        "energy": {
+          "current": 1173.2705078125,
+          "excess": 70.2694091796875,
+          "expense": 138.7179718017578,
+          "income": 208.9868927001953,
+          "pull": 138.7179718017578,
+          "received": 0.0,
+          "sent": 0.0,
+          "share": 0.949999988079071,
+          "storage": 1204.0
+        },
+        "metal": {
+          "current": 927.5812377929688,
+          "excess": 0.0,
+          "expense": 13.392706871032715,
+          "income": 12.897200584411621,
+          "pull": 13.392706871032715,
+          "received": 0.0,
+          "sent": 0.0,
+          "share": 0.990000009536743,
+          "storage": 1350.0
+        }
+      },
+      "units": [
+        {
+          "buildProgress": 1.0,
+          "capture": 0.0,
+          "defID": 348.0,
+          "health": 90.0,
+          "id": 26694.0,
+          "los": {
+            "los": true,
+            "radar": true,
+            "typed": true
+          },
+          "maxHealth": 90.0,
+          "paralyze": 0.0,
+          "position": [
+            1972.74267578125,
+            247.65463256835938,
+            2437.5263671875
+          ],
+          "queue": [
+            {
+              "id": 10.0,
+              "options": {
+                "alt": false,
+                "coded": 16.0,
+                "ctrl": false,
+                "internal": false,
+                "meta": false,
+                "right": true,
+                "shift": false
+              },
+              "params": [
+                1395.4326171875,
+                246.98609924316406,
+                1380.8677978515625
+              ],
+              "tag": 4.0
+            }
+          ],
+          "teamID": 1.0
+        },
+        {
+          "buildProgress": 1.0,
+          "capture": 0.0,
+          "defID": 348.0,
+          "health": 90.0,
+          "id": 29754.0,
+          "los": {
+            "los": true,
+            "radar": true,
+            "typed": true
+          },
+          "maxHealth": 90.0,
+          "paralyze": 0.0,
+          "position": [
+            2005.7093505859375,
+            247.4564666748047,
+            2493.61767578125
+          ],
+          "queue": [
+            {
+              "id": 10.0,
+              "options": {
+                "alt": false,
+                "coded": 16.0,
+                "ctrl": false,
+                "internal": false,
+                "meta": false,
+                "right": true,
+                "shift": false
+              },
+              "params": [
+                1474.604248046875,
+                246.70376586914062,
+                1295.99560546875
+              ],
+              "tag": 4.0
+            }
+          ],
+          "teamID": 1.0
+        },
+        {
+          "buildProgress": 1.0,
+          "capture": 0.0,
+          "defID": 348.0,
+          "health": 90.0,
+          "id": 6272.0,
+          "los": {
+            "los": true,
+            "radar": true,
+            "typed": true
+          },
+          "maxHealth": 90.0,
+          "paralyze": 0.0,
+          "position": [
+            1767.1871337890625,
+            245.21871948242188,
+            2438.37353515625
+          ],
+          "queue": [
+            {
+              "id": 10.0,
+              "options": {
+                "alt": false,
+                "coded": 16.0,
+                "ctrl": false,
+                "internal": false,
+                "meta": false,
+                "right": true,
+                "shift": false
+              },
+              "params": [
+                1296.796142578125,
+                247.03248596191406,
+                1443.6507568359375
+              ],
+              "tag": 4.0
+            }
+          ],
+          "teamID": 1.0
+        }
+      ],
+      "omitted_units": 28
+    },
+    {
+      "kind": "state_excerpt",
+      "frame": 6856,
+      "phase": "GameFrame",
+      "viewTeam": 1,
+      "auditOnly": false,
+      "selectedUnitIDs": [
+        6272,
+        26694,
+        29754
+      ],
+      "resources": {
+        "energy": {
+          "current": 1178.567626953125,
+          "excess": 70.2694091796875,
+          "expense": 138.7179718017578,
+          "income": 208.9868927001953,
+          "pull": 138.7179718017578,
+          "received": 0.0,
+          "sent": 0.0,
+          "share": 0.949999988079071,
+          "storage": 1204.0
+        },
+        "metal": {
+          "current": 930.056396484375,
+          "excess": 0.0,
+          "expense": 13.392706871032715,
+          "income": 12.897200584411621,
+          "pull": 13.392706871032715,
+          "received": 0.0,
+          "sent": 0.0,
+          "share": 0.990000009536743,
+          "storage": 1350.0
+        }
+      },
+      "units": [
+        {
+          "buildProgress": 1.0,
+          "capture": 0.0,
+          "defID": 348.0,
+          "health": 90.0,
+          "id": 26694.0,
+          "los": {
+            "los": true,
+            "radar": true,
+            "typed": true
+          },
+          "maxHealth": 90.0,
+          "paralyze": 0.0,
+          "position": [
+            1970.2508544921875,
+            247.6020965576172,
+            2433.07666015625
+          ],
+          "queue": [
+            {
+              "id": 10.0,
+              "options": {
+                "alt": false,
+                "coded": 16.0,
+                "ctrl": false,
+                "internal": false,
+                "meta": false,
+                "right": true,
+                "shift": false
+              },
+              "params": [
+                1395.4326171875,
+                246.98609924316406,
+                1380.8677978515625
+              ],
+              "tag": 4.0
+            }
+          ],
+          "teamID": 1.0
+        },
+        {
+          "buildProgress": 1.0,
+          "capture": 0.0,
+          "defID": 348.0,
+          "health": 90.0,
+          "id": 29754.0,
+          "los": {
+            "los": true,
+            "radar": true,
+            "typed": true
+          },
+          "maxHealth": 90.0,
+          "paralyze": 0.0,
+          "position": [
+            2003.188720703125,
+            247.4438018798828,
+            2489.18408203125
+          ],
+          "queue": [
+            {
+              "id": 10.0,
+              "options": {
+                "alt": false,
+                "coded": 16.0,
+                "ctrl": false,
+                "internal": false,
+                "meta": false,
+                "right": true,
+                "shift": false
+              },
+              "params": [
+                1474.604248046875,
+                246.70376586914062,
+                1295.99560546875
+              ],
+              "tag": 4.0
+            }
+          ],
+          "teamID": 1.0
+        },
+        {
+          "buildProgress": 1.0,
+          "capture": 0.0,
+          "defID": 348.0,
+          "health": 90.0,
+          "id": 6272.0,
+          "los": {
+            "los": true,
+            "radar": true,
+            "typed": true
+          },
+          "maxHealth": 90.0,
+          "paralyze": 0.0,
+          "position": [
+            1763.012939453125,
+            245.22567749023438,
+            2435.443359375
+          ],
+          "queue": [
+            {
+              "id": 10.0,
+              "options": {
+                "alt": false,
+                "coded": 16.0,
+                "ctrl": false,
+                "internal": false,
+                "meta": false,
+                "right": true,
+                "shift": false
+              },
+              "params": [
+                1296.796142578125,
+                247.03248596191406,
+                1443.6507568359375
+              ],
+              "tag": 4.0
+            }
+          ],
+          "teamID": 1.0
+        }
+      ],
+      "omitted_units": 28
+    },
+    {
+      "kind": "state_excerpt",
+      "frame": 6857,
+      "phase": "GameFrame",
+      "viewTeam": 1,
+      "auditOnly": false,
+      "selectedUnitIDs": [
+        6272,
+        26694,
+        29754
+      ],
+      "resources": {
+        "energy": {
+          "current": 1180.22705078125,
+          "excess": 70.2694091796875,
+          "expense": 138.7179718017578,
+          "income": 208.9868927001953,
+          "pull": 138.7179718017578,
+          "received": 0.0,
+          "sent": 0.0,
+          "share": 0.949999988079071,
+          "storage": 1204.0
+        },
+        "metal": {
+          "current": 930.4635620117188,
+          "excess": 0.0,
+          "expense": 13.392706871032715,
+          "income": 12.897200584411621,
+          "pull": 13.392706871032715,
+          "received": 0.0,
+          "sent": 0.0,
+          "share": 0.990000009536743,
+          "storage": 1350.0
+        }
+      },
+      "units": [
+        {
+          "buildProgress": 1.0,
+          "capture": 0.0,
+          "defID": 348.0,
+          "health": 90.0,
+          "id": 26694.0,
+          "los": {
+            "los": true,
+            "radar": true,
+            "typed": true
+          },
+          "maxHealth": 90.0,
+          "paralyze": 0.0,
+          "position": [
+            1967.7667236328125,
+            247.51785278320312,
+            2428.623046875
+          ],
+          "queue": [
+            {
+              "id": 10.0,
+              "options": {
+                "alt": false,
+                "coded": 16.0,
+                "ctrl": false,
+                "internal": false,
+                "meta": false,
+                "right": true,
+                "shift": false
+              },
+              "params": [
+                1695.1226806640625,
+                245.1904296875,
+                1635.2569580078125
+              ],
+              "tag": 5.0
+            }
+          ],
+          "teamID": 1.0
+        },
+        {
+          "buildProgress": 1.0,
+          "capture": 0.0,
+          "defID": 348.0,
+          "health": 90.0,
+          "id": 29754.0,
+          "los": {
+            "los": true,
+            "radar": true,
+            "typed": true
+          },
+          "maxHealth": 90.0,
+          "paralyze": 0.0,
+          "position": [
+            2000.6680908203125,
+            247.48011779785156,
+            2484.75048828125
+          ],
+          "queue": [
+            {
+              "id": 10.0,
+              "options": {
+                "alt": false,
+                "coded": 16.0,
+                "ctrl": false,
+                "internal": false,
+                "meta": false,
+                "right": true,
+                "shift": false
+              },
+              "params": [
+                1695.1226806640625,
+                245.1904296875,
+                1635.2569580078125
+              ],
+              "tag": 5.0
+            }
+          ],
+          "teamID": 1.0
+        },
+        {
+          "buildProgress": 1.0,
+          "capture": 0.0,
+          "defID": 348.0,
+          "health": 90.0,
+          "id": 6272.0,
+          "los": {
+            "los": true,
+            "radar": true,
+            "typed": true
+          },
+          "maxHealth": 90.0,
+          "paralyze": 0.0,
+          "position": [
+            1758.8387451171875,
+            245.21054077148438,
+            2432.51318359375
+          ],
+          "queue": [
+            {
+              "id": 10.0,
+              "options": {
+                "alt": false,
+                "coded": 16.0,
+                "ctrl": false,
+                "internal": false,
+                "meta": false,
+                "right": true,
+                "shift": false
+              },
+              "params": [
+                1695.1226806640625,
+                245.1904296875,
+                1635.2569580078125
+              ],
+              "tag": 5.0
+            }
+          ],
+          "teamID": 1.0
+        }
+      ],
+      "omitted_units": 28
+    },
+    {
+      "kind": "state_excerpt",
+      "frame": 6885,
+      "phase": "GameFrame",
+      "viewTeam": 1,
+      "auditOnly": false,
+      "selectedUnitIDs": [
+        6272,
+        26694,
+        29754
+      ],
+      "resources": {
+        "energy": {
+          "current": 1172.8896484375,
+          "excess": 0.0,
+          "expense": 216.08642578125,
+          "income": 207.9020538330078,
+          "pull": 216.08642578125,
+          "received": 0.0,
+          "sent": 0.0,
+          "share": 0.949999988079071,
+          "storage": 1204.0
+        },
+        "metal": {
+          "current": 919.7178344726562,
+          "excess": 0.0,
+          "expense": 20.76112937927246,
+          "income": 12.897200584411621,
+          "pull": 20.76112937927246,
+          "received": 0.0,
+          "sent": 0.0,
+          "share": 0.990000009536743,
+          "storage": 1350.0
+        }
+      },
+      "units": [
+        {
+          "buildProgress": 1.0,
+          "capture": 0.0,
+          "defID": 348.0,
+          "health": 90.0,
+          "id": 26694.0,
+          "los": {
+            "los": true,
+            "radar": true,
+            "typed": true
+          },
+          "maxHealth": 90.0,
+          "paralyze": 0.0,
+          "position": [
+            1919.390380859375,
+            245.4348602294922,
+            2294.5126953125
+          ],
+          "queue": [
+            {
+              "id": 10.0,
+              "options": {
+                "alt": false,
+                "coded": 16.0,
+                "ctrl": false,
+                "internal": false,
+                "meta": false,
+                "right": true,
+                "shift": false
+              },
+              "params": [
+                1873.375,
+                245.2840118408203,
+                1592.244140625
+              ],
+              "tag": 6.0
+            }
+          ],
+          "teamID": 1.0
+        },
+        {
+          "buildProgress": 1.0,
+          "capture": 0.0,
+          "defID": 348.0,
+          "health": 90.0,
+          "id": 29754.0,
+          "los": {
+            "los": true,
+            "radar": true,
+            "typed": true
+          },
+          "maxHealth": 90.0,
+          "paralyze": 0.0,
+          "position": [
+            1949.8287353515625,
+            247.14149475097656,
+            2352.06591796875
+          ],
+          "queue": [
+            {
+              "id": 10.0,
+              "options": {
+                "alt": false,
+                "coded": 16.0,
+                "ctrl": false,
+                "internal": false,
+                "meta": false,
+                "right": true,
+                "shift": false
+              },
+              "params": [
+                1961.600830078125,
+                245.4503631591797,
+                1341.79638671875
+              ],
+              "tag": 6.0
+            }
+          ],
+          "teamID": 1.0
+        },
+        {
+          "buildProgress": 1.0,
+          "capture": 0.0,
+          "defID": 348.0,
+          "health": 90.0,
+          "id": 6272.0,
+          "los": {
+            "los": true,
+            "radar": true,
+            "typed": true
+          },
+          "maxHealth": 90.0,
+          "paralyze": 0.0,
+          "position": [
+            1707.8223876953125,
+            245.77085876464844,
+            2321.568115234375
+          ],
+          "queue": [
+            {
+              "id": 10.0,
+              "options": {
+                "alt": false,
+                "coded": 16.0,
+                "ctrl": false,
+                "internal": false,
+                "meta": false,
+                "right": true,
+                "shift": false
+              },
+              "params": [
+                1758.4569091796875,
+                246.439697265625,
+                1831.2994384765625
+              ],
+              "tag": 6.0
+            }
+          ],
+          "teamID": 1.0
+        }
+      ],
+      "omitted_units": 31
+    },
+    {
+      "kind": "state_excerpt",
+      "frame": 6886,
+      "phase": "GameFrame",
+      "viewTeam": 1,
+      "auditOnly": false,
+      "selectedUnitIDs": [
+        6272,
+        26694,
+        29754
+      ],
+      "resources": {
+        "energy": {
+          "current": 1178.186767578125,
+          "excess": 0.0,
+          "expense": 216.08642578125,
+          "income": 207.9020538330078,
+          "pull": 216.08642578125,
+          "received": 0.0,
+          "sent": 0.0,
+          "share": 0.949999988079071,
+          "storage": 1204.0
+        },
+        "metal": {
+          "current": 922.1929931640625,
+          "excess": 0.0,
+          "expense": 20.76112937927246,
+          "income": 12.897200584411621,
+          "pull": 20.76112937927246,
+          "received": 0.0,
+          "sent": 0.0,
+          "share": 0.990000009536743,
+          "storage": 1350.0
+        }
+      },
+      "units": [
+        {
+          "buildProgress": 1.0,
+          "capture": 0.0,
+          "defID": 348.0,
+          "health": 90.0,
+          "id": 26694.0,
+          "los": {
+            "los": true,
+            "radar": true,
+            "typed": true
+          },
+          "maxHealth": 90.0,
+          "paralyze": 0.0,
+          "position": [
+            1917.740478515625,
+            245.48394775390625,
+            2289.6923828125
+          ],
+          "queue": [
+            {
+              "id": 10.0,
+              "options": {
+                "alt": false,
+                "coded": 16.0,
+                "ctrl": false,
+                "internal": false,
+                "meta": false,
+                "right": true,
+                "shift": false
+              },
+              "params": [
+                1873.375,
+                245.2840118408203,
+                1592.244140625
+              ],
+              "tag": 6.0
+            }
+          ],
+          "teamID": 1.0
+        },
+        {
+          "buildProgress": 1.0,
+          "capture": 0.0,
+          "defID": 348.0,
+          "health": 90.0,
+          "id": 29754.0,
+          "los": {
+            "los": true,
+            "radar": true,
+            "typed": true
+          },
+          "maxHealth": 90.0,
+          "paralyze": 0.0,
+          "position": [
+            1948.162841796875,
+            247.01954650878906,
+            2347.246826171875
+          ],
+          "queue": [
+            {
+              "id": 10.0,
+              "options": {
+                "alt": false,
+                "coded": 16.0,
+                "ctrl": false,
+                "internal": false,
+                "meta": false,
+                "right": true,
+                "shift": false
+              },
+              "params": [
+                1961.600830078125,
+                245.4503631591797,
+                1341.79638671875
+              ],
+              "tag": 6.0
+            }
+          ],
+          "teamID": 1.0
+        },
+        {
+          "buildProgress": 1.0,
+          "capture": 0.0,
+          "defID": 348.0,
+          "health": 90.0,
+          "id": 6272.0,
+          "los": {
+            "los": true,
+            "radar": true,
+            "typed": true
+          },
+          "maxHealth": 90.0,
+          "paralyze": 0.0,
+          "position": [
+            1707.939697265625,
+            245.80433654785156,
+            2316.472412109375
+          ],
+          "queue": [
+            {
+              "id": 10.0,
+              "options": {
+                "alt": false,
+                "coded": 16.0,
+                "ctrl": false,
+                "internal": false,
+                "meta": false,
+                "right": true,
+                "shift": false
+              },
+              "params": [
+                1758.4569091796875,
+                246.439697265625,
+                1831.2994384765625
+              ],
+              "tag": 6.0
+            }
+          ],
+          "teamID": 1.0
+        }
+      ],
+      "omitted_units": 31
+    },
+    {
+      "kind": "state_excerpt",
+      "frame": 6887,
+      "phase": "GameFrame",
+      "viewTeam": 1,
+      "auditOnly": false,
+      "selectedUnitIDs": [
+        6272,
+        26694,
+        29754
+      ],
+      "resources": {
+        "energy": {
+          "current": 1179.7694091796875,
+          "excess": 0.0,
+          "expense": 216.08642578125,
+          "income": 207.9020538330078,
+          "pull": 216.08642578125,
+          "received": 0.0,
+          "sent": 0.0,
+          "share": 0.949999988079071,
+          "storage": 1204.0
+        },
+        "metal": {
+          "current": 922.6001586914062,
+          "excess": 0.0,
+          "expense": 20.76112937927246,
+          "income": 12.897200584411621,
+          "pull": 20.76112937927246,
+          "received": 0.0,
+          "sent": 0.0,
+          "share": 0.990000009536743,
+          "storage": 1350.0
+        }
+      },
+      "units": [
+        {
+          "buildProgress": 1.0,
+          "capture": 0.0,
+          "defID": 348.0,
+          "health": 90.0,
+          "id": 26694.0,
+          "los": {
+            "los": true,
+            "radar": true,
+            "typed": true
+          },
+          "maxHealth": 90.0,
+          "paralyze": 0.0,
+          "position": [
+            1916.0906982421875,
+            245.53302001953125,
+            2284.8720703125
+          ],
+          "queue": [
+            {
+              "id": 10.0,
+              "options": {
+                "alt": false,
+                "coded": 16.0,
+                "ctrl": false,
+                "internal": false,
+                "meta": false,
+                "right": true,
+                "shift": false
+              },
+              "params": [
+                1873.375,
+                245.2840118408203,
+                1592.244140625
+              ],
+              "tag": 6.0
+            }
+          ],
+          "teamID": 1.0
+        },
+        {
+          "buildProgress": 1.0,
+          "capture": 0.0,
+          "defID": 348.0,
+          "health": 90.0,
+          "id": 29754.0,
+          "los": {
+            "los": true,
+            "radar": true,
+            "typed": true
+          },
+          "maxHealth": 90.0,
+          "paralyze": 0.0,
+          "position": [
+            1946.49755859375,
+            246.8466796875,
+            2342.427734375
+          ],
+          "queue": [
+            {
+              "id": 10.0,
+              "options": {
+                "alt": false,
+                "coded": 16.0,
+                "ctrl": false,
+                "internal": false,
+                "meta": false,
+                "right": true,
+                "shift": false
+              },
+              "params": [
+                1961.600830078125,
+                245.4503631591797,
+                1341.79638671875
+              ],
+              "tag": 6.0
+            }
+          ],
+          "teamID": 1.0
+        },
+        {
+          "buildProgress": 1.0,
+          "capture": 0.0,
+          "defID": 348.0,
+          "health": 90.0,
+          "id": 6272.0,
+          "los": {
+            "los": true,
+            "radar": true,
+            "typed": true
+          },
+          "maxHealth": 90.0,
+          "paralyze": 0.0,
+          "position": [
+            1707.7442626953125,
+            245.82994079589844,
+            2311.378173828125
+          ],
+          "queue": [
+            {
+              "id": 10.0,
+              "options": {
+                "alt": false,
+                "coded": 16.0,
+                "ctrl": false,
+                "internal": false,
+                "meta": false,
+                "right": true,
+                "shift": false
+              },
+              "params": [
+                1758.4569091796875,
+                246.439697265625,
+                1831.2994384765625
+              ],
+              "tag": 6.0
+            }
+          ],
+          "teamID": 1.0
+        }
+      ],
+      "omitted_units": 31
+    }
+  ],
+  "original_packet": {
+    "packet_index": 12185,
+    "frame": 6856,
+    "sim_seconds": 228.53333333333333,
+    "replay_clock_seconds": 295.0065612792969,
+    "player_id": 1,
+    "network_type": "COMMAND",
+    "pairwise": false,
+    "unit_ids": [
+      6272,
+      29754,
+      26694
+    ],
+    "command_count": 1,
+    "commands": [
+      {
+        "command_id": 10,
+        "timeout": 2147483647,
+        "options": 16,
+        "params": [
+          1695.1226806640625,
+          245.1904296875,
+          1635.2569580078125
+        ]
+      }
+    ]
+  },
+  "source": "data/bar_state_frames.jsonl; decoded/commands.jsonl; data/bar_state_command_widget.jsonl",
+  "paired_state_frame": 6855,
+  "paired_view_team": 1
+}

@@ -1,0 +1,54 @@
+{
+  "passed": true,
+  "method": "Rehash artifacts, recompute raw frame sets, compare every pair/group to original commands and source observations, and reconcile original measurements.",
+  "runs": {
+    "baseline": {
+      "artifact_files_verified": 14,
+      "frames_by_team": {
+        "0.0": 1801,
+        "1.0": 1801,
+        "2.0": 1801
+      },
+      "source_commands": 2802,
+      "pairs_checked_against_originals": 36,
+      "groups_checked": 19,
+      "distinct_predecessor_snapshots_checked": 19,
+      "transition_examples_checked_against_raw_files": 0,
+      "transition_source_snapshots_checked": 0,
+      "stage_measurements_match_original_files": true,
+      "output_byte_counts_recomputed": true
+    },
+    "full-a": {
+      "artifact_files_verified": 14,
+      "frames_by_team": {
+        "0.0": 21643,
+        "1.0": 21643,
+        "2.0": 21643
+      },
+      "source_commands": 2802,
+      "pairs_checked_against_originals": 2802,
+      "groups_checked": 534,
+      "distinct_predecessor_snapshots_checked": 534,
+      "transition_examples_checked_against_raw_files": 5,
+      "transition_source_snapshots_checked": 44,
+      "stage_measurements_match_original_files": true,
+      "output_byte_counts_recomputed": true
+    },
+    "full-b": {
+      "artifact_files_verified": 14,
+      "frames_by_team": {
+        "0.0": 21643,
+        "1.0": 21643,
+        "2.0": 21643
+      },
+      "source_commands": 2802,
+      "pairs_checked_against_originals": 2802,
+      "groups_checked": 534,
+      "distinct_predecessor_snapshots_checked": 534,
+      "transition_examples_checked_against_raw_files": 0,
+      "transition_source_snapshots_checked": 0,
+      "stage_measurements_match_original_files": true,
+      "output_byte_counts_recomputed": true
+    }
+  }
+}

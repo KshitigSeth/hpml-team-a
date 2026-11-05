@@ -1,0 +1,335 @@
+{
+  "selected": {
+    "construction": {
+      "team": 1,
+      "frame": 292,
+      "unit_ids": [
+        25562.0
+      ],
+      "command": {
+        "packet_index": 897,
+        "frame": 5,
+        "sim_seconds": 0.16666666666666666,
+        "replay_clock_seconds": 66.639892578125,
+        "player_id": 1,
+        "network_type": "AICOMMAND",
+        "ai_instance_id": 255,
+        "ai_team_id": 255,
+        "command_index": 0,
+        "command_id": -405,
+        "command_name": "BUILD_UNITDEF_405",
+        "unit_ids": [
+          24502
+        ],
+        "options": 32,
+        "params": [
+          2592.0,
+          244.6579132080078,
+          3664.0,
+          0.0
+        ],
+        "pairwise": false,
+        "timeout": 2147483647
+      },
+      "first_seen_frame": 106,
+      "observation": "Own-unit buildProgress reaches 1 after an earlier matching build request at this location.",
+      "limitation": "Location/type association is evidence of the construction sequence, not a general command execution proof.",
+      "kind": "construction",
+      "original_packet": {
+        "packet_index": 897,
+        "frame": 5,
+        "sim_seconds": 0.16666666666666666,
+        "replay_clock_seconds": 66.639892578125,
+        "player_id": 1,
+        "network_type": "AICOMMAND",
+        "ai_instance_id": 255,
+        "ai_team_id": 255,
+        "pairwise": false,
+        "unit_ids": [
+          24502
+        ],
+        "command_count": 1,
+        "commands": [
+          {
+            "command_id": -405,
+            "timeout": 2147483647,
+            "options": 32,
+            "params": [
+              2592.0,
+              244.6579132080078,
+              3664.0,
+              0.0
+            ]
+          }
+        ]
+      },
+      "source": "data/bar_state_frames.jsonl; decoded/commands.jsonl; data/bar_state_command_widget.jsonl",
+      "paired_state_frame": 4,
+      "paired_view_team": 1
+    },
+    "visibility": {
+      "team": 0,
+      "frame": 5668,
+      "exit_frame": 5762,
+      "unit_ids": [
+        24502.0
+      ],
+      "command": {
+        "packet_index": 9862,
+        "frame": 5576,
+        "sim_seconds": 185.86666666666667,
+        "replay_clock_seconds": 252.33990478515625,
+        "player_id": 1,
+        "network_type": "COMMAND",
+        "command_index": 0,
+        "command_id": -398,
+        "command_name": "BUILD_UNITDEF_398",
+        "unit_ids": [
+          24502
+        ],
+        "options": 32,
+        "params": [
+          1504.0,
+          245.5186767578125,
+          2384.0,
+          2.0
+        ],
+        "pairwise": false,
+        "timeout": 2147483647
+      },
+      "command_role": "Owner request and owner F-1 input are privileged context, not a claim that this order caused visibility change.",
+      "owner_team": 1.0,
+      "observation": "Enemy enters the exported LOS view, then leaves it while still present in its owner view.",
+      "limitation": "Owner-view corroboration is privileged audit evidence. Disappearance from this LOS-only schema does not establish what radar or human memory retained.",
+      "kind": "visibility",
+      "original_packet": {
+        "packet_index": 9862,
+        "frame": 5576,
+        "sim_seconds": 185.86666666666667,
+        "replay_clock_seconds": 252.33990478515625,
+        "player_id": 1,
+        "network_type": "COMMAND",
+        "pairwise": false,
+        "unit_ids": [
+          24502
+        ],
+        "command_count": 1,
+        "commands": [
+          {
+            "command_id": -398,
+            "timeout": 2147483647,
+            "options": 32,
+            "params": [
+              1504.0,
+              245.5186767578125,
+              2384.0,
+              2.0
+            ]
+          }
+        ]
+      },
+      "source": "data/bar_state_frames.jsonl; decoded/commands.jsonl; data/bar_state_command_widget.jsonl",
+      "paired_state_frame": 5575,
+      "paired_view_team": 1
+    },
+    "combat": {
+      "team": 0,
+      "frame": 5844,
+      "unit_ids": [
+        1568.0
+      ],
+      "command": {
+        "packet_index": 10253,
+        "frame": 5788,
+        "sim_seconds": 192.93333333333334,
+        "replay_clock_seconds": 259.4065856933594,
+        "player_id": 0,
+        "network_type": "COMMAND",
+        "command_index": 0,
+        "command_id": 20,
+        "command_name": "ATTACK",
+        "unit_ids": [
+          1568,
+          14264,
+          12056
+        ],
+        "options": 16,
+        "params": [
+          8025.0
+        ],
+        "pairwise": false,
+        "timeout": 2147483647
+      },
+      "observation": "A completed own unit loses health; its preceding FIGHT/ATTACK request is included for context.",
+      "limitation": "Health loss corroborates damage; these records alone do not identify the attacker or prove which order caused the encounter.",
+      "kind": "combat",
+      "original_packet": {
+        "packet_index": 10253,
+        "frame": 5788,
+        "sim_seconds": 192.93333333333334,
+        "replay_clock_seconds": 259.4065856933594,
+        "player_id": 0,
+        "network_type": "COMMAND",
+        "pairwise": false,
+        "unit_ids": [
+          1568,
+          14264,
+          12056
+        ],
+        "command_count": 1,
+        "commands": [
+          {
+            "command_id": 20,
+            "timeout": 2147483647,
+            "options": 16,
+            "params": [
+              8025.0
+            ]
+          }
+        ]
+      },
+      "source": "data/bar_state_frames.jsonl; decoded/commands.jsonl; data/bar_state_command_widget.jsonl",
+      "paired_state_frame": 5787,
+      "paired_view_team": 0
+    },
+    "death": {
+      "team": 0,
+      "frame": 5902,
+      "unit_ids": [
+        1568.0
+      ],
+      "audit_death_frame": 5901.0,
+      "removal_frame": 5941,
+      "command": {
+        "packet_index": 10253,
+        "frame": 5788,
+        "sim_seconds": 192.93333333333334,
+        "replay_clock_seconds": 259.4065856933594,
+        "player_id": 0,
+        "network_type": "COMMAND",
+        "command_index": 0,
+        "command_id": 20,
+        "command_name": "ATTACK",
+        "unit_ids": [
+          1568,
+          14264,
+          12056
+        ],
+        "options": 16,
+        "params": [
+          8025.0
+        ],
+        "pairwise": false,
+        "timeout": 2147483647
+      },
+      "observation": "Own-unit health crosses below zero after UnitDestroyed; removal from the unit list occurs later.",
+      "limitation": "Dying units can persist during their death animation. The preceding order is context, not necessarily the cause of death.",
+      "audit_events": [
+        {
+          "auditOnly": true,
+          "frame": 5901.0,
+          "kind": "unit_destroyed",
+          "unitDefID": 274.0,
+          "unitID": 1568.0,
+          "unitTeam": 0.0
+        }
+      ],
+      "kind": "death",
+      "original_packet": {
+        "packet_index": 10253,
+        "frame": 5788,
+        "sim_seconds": 192.93333333333334,
+        "replay_clock_seconds": 259.4065856933594,
+        "player_id": 0,
+        "network_type": "COMMAND",
+        "pairwise": false,
+        "unit_ids": [
+          1568,
+          14264,
+          12056
+        ],
+        "command_count": 1,
+        "commands": [
+          {
+            "command_id": 20,
+            "timeout": 2147483647,
+            "options": 16,
+            "params": [
+              8025.0
+            ]
+          }
+        ]
+      },
+      "source": "data/bar_state_frames.jsonl; decoded/commands.jsonl; data/bar_state_command_widget.jsonl",
+      "paired_state_frame": 5787,
+      "paired_view_team": 0
+    },
+    "group_movement": {
+      "team": 1,
+      "frame": 6886,
+      "unit_ids": [
+        6272,
+        29754,
+        26694
+      ],
+      "command": {
+        "packet_index": 12185,
+        "frame": 6856,
+        "sim_seconds": 228.53333333333333,
+        "replay_clock_seconds": 295.0065612792969,
+        "player_id": 1,
+        "network_type": "COMMAND",
+        "command_index": 0,
+        "command_id": 10,
+        "command_name": "MOVE",
+        "unit_ids": [
+          6272,
+          29754,
+          26694
+        ],
+        "options": 16,
+        "params": [
+          1695.1226806640625,
+          245.1904296875,
+          1635.2569580078125
+        ],
+        "pairwise": false,
+        "timeout": 2147483647
+      },
+      "observation": "At least two requested recipients change position over the next 30 simulation frames.",
+      "limitation": "Position changes are observed outcomes; formation rewriting and complete path semantics are outside this check.",
+      "kind": "group_movement",
+      "original_packet": {
+        "packet_index": 12185,
+        "frame": 6856,
+        "sim_seconds": 228.53333333333333,
+        "replay_clock_seconds": 295.0065612792969,
+        "player_id": 1,
+        "network_type": "COMMAND",
+        "pairwise": false,
+        "unit_ids": [
+          6272,
+          29754,
+          26694
+        ],
+        "command_count": 1,
+        "commands": [
+          {
+            "command_id": 10,
+            "timeout": 2147483647,
+            "options": 16,
+            "params": [
+              1695.1226806640625,
+              245.1904296875,
+              1635.2569580078125
+            ]
+          }
+        ]
+      },
+      "source": "data/bar_state_frames.jsonl; decoded/commands.jsonl; data/bar_state_command_widget.jsonl",
+      "paired_state_frame": 6855,
+      "paired_view_team": 1
+    }
+  },
+  "missing": []
+}

@@ -1,0 +1,38 @@
+{
+  "states": {
+    "equivalent": true,
+    "rows_compared": 64929,
+    "differing_rows": 0,
+    "first_mismatches": [],
+    "left_canonical_sha256": "acc327b301f01b1c5fd31111ce1612d40ec41abdc0c4e27acd98434058e3d1f7",
+    "right_canonical_sha256": "acc327b301f01b1c5fd31111ce1612d40ec41abdc0c4e27acd98434058e3d1f7",
+    "normalization": "JSON object key ordering and state.units ordering by id only; no numeric tolerance or excluded fields"
+  },
+  "pairs": {
+    "equivalent": true,
+    "rows_compared": 2802,
+    "differing_rows": 0,
+    "first_mismatches": [],
+    "left_canonical_sha256": "3478ba96d341e84f874baa1ccf4f16540172d969c815142b18a2fe0004cb0714",
+    "right_canonical_sha256": "3478ba96d341e84f874baa1ccf4f16540172d969c815142b18a2fe0004cb0714",
+    "normalization": "JSON object key ordering and state.units ordering by id only; no numeric tolerance or excluded fields"
+  },
+  "groups": {
+    "equivalent": true,
+    "rows_compared": 534,
+    "differing_rows": 0,
+    "first_mismatches": [],
+    "left_canonical_sha256": "704658709e7ca85479fc24da3a8098bbe80397a8c837cb368e8b2721dbbe403e",
+    "right_canonical_sha256": "704658709e7ca85479fc24da3a8098bbe80397a8c837cb368e8b2721dbbe403e",
+    "normalization": "JSON object key ordering and state.units ordering by id only; no numeric tolerance or excluded fields"
+  },
+  "commands": {
+    "equivalent": true,
+    "rows_compared": 2802,
+    "differing_rows": 0,
+    "first_mismatches": [],
+    "left_canonical_sha256": "f9fe365663e90764bcec2410fddf13658fdba9016d8dbd8a96f80b2fa70de959",
+    "right_canonical_sha256": "f9fe365663e90764bcec2410fddf13658fdba9016d8dbd8a96f80b2fa70de959",
+    "normalization": "JSON object key ordering and state.units ordering by id only; no numeric tolerance or excluded fields"
+  }
+}

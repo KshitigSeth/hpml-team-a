@@ -45,6 +45,10 @@ Begin with a short compatibility study for the chosen architecture. State featur
 
 If that path is sound and the implementation effort fits the course, include vLLM in the cache, graph, batching and concurrency studies. Measure the full decision latency and valid orders arriving within the deadline. Record startup cost, memory, the actual prefix reuse, and any representation changes. A precise explanation of an incompatible operation is also a useful result of the feasibility study.
 
+## Complete-match extraction evidence
+
+DATA-01 extends the original one-minute proof to the complete pinned Great Divide match. See the [validation report](docs/data-01/results.md), [reproduction commands](docs/data-01/reproduce.md), [running work log](docs/data-01/work-log.md), and [numeric evidence](evidence/data-01). The original prototype results remain historical evidence; complete-match validation does not establish exhaustive observation coverage or archive-wide compatibility.
+
 ## Working on an issue
 
 Pick one accountable owner and name the teammate reviewing the result. The issue should tell you what question to answer, how to start, which comparisons matter and what evidence to bring back. Large tickets can be split into student-sized subtasks once the first implementation is understood.
@@ -57,7 +61,7 @@ At the weekly meeting, show one result or inspectable example, explain what it c
 
 Record code commit, data and split versions, architecture, action vocabulary, seed, hardware, precision, batch, context, cadence, schedule and checkpoint. Keep large data, checkpoints and traces in agreed storage and link their manifests. Keep privileged engine audit state separate from player observations. Check that every training input precedes its target.
 
-The repository starts from bar-replay-tools at e8b43083e90ba978c1ae11e62f1183451eb506dd. Its current measured proof covers a short paired extraction, with full replay command decoding documented separately. Treat full-match validation, model training and evaluation as work requiring new evidence.
+The repository starts from bar-replay-tools at e8b43083e90ba978c1ae11e62f1183451eb506dd. Its current measured proof covers a short paired extraction, with full replay command decoding documented separately. The DATA-01 report adds measured complete-match validation for one replay; broader corpus validation, model training and evaluation still require their own evidence.
 
 ## Scope and schedule
 
