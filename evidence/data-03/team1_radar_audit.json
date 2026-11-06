@@ -1,0 +1,139 @@
+{
+  "evidence_class": "privileged paired radar audit; never policy inputs",
+  "restricted_source_sha256": "22d4c79ef0d566134b2ab9318a50ee3309e03121920fbb12486ac73ad8f69d91",
+  "spectator_source_sha256": "37c6346d9d020e1d6e66875c8069278e92438cb440ffee931d7c33f1144d72a6",
+  "view_team": 1.0,
+  "owner_team": 0,
+  "radar_counts": {
+    "radar_occurrences": 1154,
+    "defID_absent": 733,
+    "health_absent": 1154,
+    "maxHealth_absent": 1154,
+    "paralyze_absent": 1154,
+    "capture_absent": 1154,
+    "buildProgress_absent": 1154,
+    "queue_absent": 1154,
+    "defID_present": 421
+  },
+  "unique_radar_unit_ids": 6,
+  "paired_position_count": 1154,
+  "transitions": [
+    {
+      "frame": 5566.0,
+      "unit_id": 1568.0,
+      "from": "absent",
+      "to": "radar"
+    },
+    {
+      "frame": 5618.0,
+      "unit_id": 12056.0,
+      "from": "absent",
+      "to": "radar"
+    },
+    {
+      "frame": 5771.0,
+      "unit_id": 1568.0,
+      "from": "radar",
+      "to": "los"
+    },
+    {
+      "frame": 5776.0,
+      "unit_id": 14264.0,
+      "from": "absent",
+      "to": "radar"
+    },
+    {
+      "frame": 5789.0,
+      "unit_id": 12056.0,
+      "from": "radar",
+      "to": "los"
+    },
+    {
+      "frame": 5859.0,
+      "unit_id": 14264.0,
+      "from": "radar",
+      "to": "los"
+    },
+    {
+      "frame": 6080.0,
+      "unit_id": 14264.0,
+      "from": "los",
+      "to": "radar"
+    },
+    {
+      "frame": 6298.0,
+      "unit_id": 6455.0,
+      "from": "absent",
+      "to": "radar"
+    },
+    {
+      "frame": 6439.0,
+      "unit_id": 6459.0,
+      "from": "absent",
+      "to": "radar"
+    },
+    {
+      "frame": 6492.0,
+      "unit_id": 14483.0,
+      "from": "absent",
+      "to": "radar"
+    }
+  ],
+  "horizontal_position_offset_world_units": {
+    "min": 16.870848753065065,
+    "median": 55.69178998674299,
+    "max": 86.14260040765537,
+    "nonzero_count": 1154
+  },
+  "examples": [
+    {
+      "frame": 5566.0,
+      "unit_id": 1568.0,
+      "restricted_position": [
+        1315.385009765625,
+        235.54554748535156,
+        1908.1563720703125
+      ],
+      "owner_position": [
+        1356.3778076171875,
+        246.2196502685547,
+        1874.5916748046875
+      ],
+      "horizontal_offset_world_units": 52.98111341064966,
+      "audit_only": true
+    },
+    {
+      "frame": 5567.0,
+      "unit_id": 1568.0,
+      "restricted_position": [
+        1315.240966796875,
+        235.52671813964844,
+        1907.85986328125
+      ],
+      "owner_position": [
+        1356.3778076171875,
+        246.2196502685547,
+        1874.5916748046875
+      ],
+      "horizontal_offset_world_units": 52.9056900265729,
+      "audit_only": true
+    },
+    {
+      "frame": 5568.0,
+      "unit_id": 1568.0,
+      "restricted_position": [
+        1315.0970458984375,
+        235.50787353515625,
+        1907.5633544921875
+      ],
+      "owner_position": [
+        1356.3778076171875,
+        246.2196502685547,
+        1874.5916748046875
+      ],
+      "horizontal_offset_world_units": 52.832120433457106,
+      "audit_only": true
+    }
+  ],
+  "limits": "Offsets are measured against privileged owner truth for this trace, not an engine-provided radius, a confidence bound or a feature to feed the policy. Engine/API nil reasons and identity association need separate validation. No controlled scenario was created."
+}

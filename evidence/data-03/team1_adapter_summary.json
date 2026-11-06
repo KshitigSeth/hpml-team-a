@@ -1,0 +1,1300 @@
+{
+  "schema_version": "data03-candidate-0.2",
+  "source_sha256": "22d4c79ef0d566134b2ab9318a50ee3309e03121920fbb12486ac73ad8f69d91",
+  "source_view_team": 1.0,
+  "match_id": "d2b6b16a453a0b1db4c263d5aa0bc683",
+  "allied_teams": [
+    1
+  ],
+  "memory_max_age_frames": null,
+  "derivative_sha256": "73237af8e183d407622ae1dff72132e6c7e28f3587c23fdc88cf0ac1777d4641",
+  "derivative_bytes": 83822826,
+  "wall_seconds": 3.321311166975647,
+  "counts": {
+    "frames": 6501,
+    "current_contacts": 84859,
+    "memory_contacts": 1477,
+    "los_contacts": 83705,
+    "defID.observed": 83705,
+    "teamID.observed": 83705,
+    "position.observed": 84859,
+    "position_uncertainty.not_applicable": 83705,
+    "health.observed": 83705,
+    "maxHealth.observed": 83705,
+    "paralyze.observed": 83705,
+    "capture.observed": 83705,
+    "buildProgress.observed": 83705,
+    "queue.observed": 83098,
+    "alive.unsupported": 83705,
+    "radar_contacts": 1154,
+    "defID.hidden": 1154,
+    "teamID.hidden": 1154,
+    "position_uncertainty.unavailable": 1154,
+    "health.hidden": 1154,
+    "maxHealth.hidden": 1154,
+    "paralyze.hidden": 1154,
+    "capture.hidden": 1154,
+    "buildProgress.hidden": 1154,
+    "queue.hidden": 1154,
+    "alive.hidden": 1154,
+    "queue.not_applicable": 607
+  },
+  "examples": {
+    "0": {
+      "frame": 0,
+      "enemy_contacts": [],
+      "memory": []
+    },
+    "5566": {
+      "frame": 5566,
+      "enemy_contacts": [
+        {
+          "contact_id": "contact-000024",
+          "relation": "enemy",
+          "visibility": "radar",
+          "features": {
+            "defID": {
+              "status": "hidden"
+            },
+            "teamID": {
+              "status": "hidden"
+            },
+            "position": {
+              "status": "observed",
+              "value": [
+                1315.385009765625,
+                235.54554748535156,
+                1908.1563720703125
+              ],
+              "observed_frame": 5566
+            },
+            "position_uncertainty": {
+              "status": "unavailable"
+            },
+            "health": {
+              "status": "hidden"
+            },
+            "maxHealth": {
+              "status": "hidden"
+            },
+            "paralyze": {
+              "status": "hidden"
+            },
+            "capture": {
+              "status": "hidden"
+            },
+            "buildProgress": {
+              "status": "hidden"
+            },
+            "queue": {
+              "status": "hidden"
+            },
+            "alive": {
+              "status": "hidden"
+            }
+          },
+          "position_source": "player_engine"
+        }
+      ],
+      "memory": []
+    },
+    "5668": {
+      "frame": 5668,
+      "enemy_contacts": [
+        {
+          "contact_id": "contact-000024",
+          "relation": "enemy",
+          "visibility": "radar",
+          "features": {
+            "defID": {
+              "status": "hidden"
+            },
+            "teamID": {
+              "status": "hidden"
+            },
+            "position": {
+              "status": "observed",
+              "value": [
+                1300.703125,
+                233.624755859375,
+                1877.91259765625
+              ],
+              "observed_frame": 5668
+            },
+            "position_uncertainty": {
+              "status": "unavailable"
+            },
+            "health": {
+              "status": "hidden"
+            },
+            "maxHealth": {
+              "status": "hidden"
+            },
+            "paralyze": {
+              "status": "hidden"
+            },
+            "capture": {
+              "status": "hidden"
+            },
+            "buildProgress": {
+              "status": "hidden"
+            },
+            "queue": {
+              "status": "hidden"
+            },
+            "alive": {
+              "status": "hidden"
+            }
+          },
+          "position_source": "player_engine"
+        },
+        {
+          "contact_id": "contact-000025",
+          "relation": "enemy",
+          "visibility": "radar",
+          "features": {
+            "defID": {
+              "status": "hidden"
+            },
+            "teamID": {
+              "status": "hidden"
+            },
+            "position": {
+              "status": "observed",
+              "value": [
+                1643.2232666015625,
+                242.12435913085938,
+                1772.2760009765625
+              ],
+              "observed_frame": 5668
+            },
+            "position_uncertainty": {
+              "status": "unavailable"
+            },
+            "health": {
+              "status": "hidden"
+            },
+            "maxHealth": {
+              "status": "hidden"
+            },
+            "paralyze": {
+              "status": "hidden"
+            },
+            "capture": {
+              "status": "hidden"
+            },
+            "buildProgress": {
+              "status": "hidden"
+            },
+            "queue": {
+              "status": "hidden"
+            },
+            "alive": {
+              "status": "hidden"
+            }
+          },
+          "position_source": "player_engine"
+        }
+      ],
+      "memory": []
+    },
+    "5771": {
+      "frame": 5771,
+      "enemy_contacts": [
+        {
+          "contact_id": "contact-000024",
+          "relation": "enemy",
+          "visibility": "los",
+          "features": {
+            "defID": {
+              "status": "observed",
+              "value": 274,
+              "observed_frame": 5771
+            },
+            "teamID": {
+              "status": "observed",
+              "value": 0,
+              "observed_frame": 5771
+            },
+            "position": {
+              "status": "observed",
+              "value": [
+                1346.997314453125,
+                246.76373291015625,
+                1917.451904296875
+              ],
+              "observed_frame": 5771
+            },
+            "position_uncertainty": {
+              "status": "not_applicable"
+            },
+            "health": {
+              "status": "observed",
+              "value": 280.0,
+              "observed_frame": 5771
+            },
+            "maxHealth": {
+              "status": "observed",
+              "value": 280.0,
+              "observed_frame": 5771
+            },
+            "paralyze": {
+              "status": "observed",
+              "value": 0.0,
+              "observed_frame": 5771
+            },
+            "capture": {
+              "status": "observed",
+              "value": 0.0,
+              "observed_frame": 5771
+            },
+            "buildProgress": {
+              "status": "observed",
+              "value": 1.0,
+              "observed_frame": 5771
+            },
+            "queue": {
+              "status": "not_applicable"
+            },
+            "alive": {
+              "status": "unsupported"
+            }
+          },
+          "position_source": "player_engine"
+        },
+        {
+          "contact_id": "contact-000025",
+          "relation": "enemy",
+          "visibility": "radar",
+          "features": {
+            "defID": {
+              "status": "hidden"
+            },
+            "teamID": {
+              "status": "hidden"
+            },
+            "position": {
+              "status": "observed",
+              "value": [
+                1641.7943115234375,
+                245.30262756347656,
+                1865.171630859375
+              ],
+              "observed_frame": 5771
+            },
+            "position_uncertainty": {
+              "status": "unavailable"
+            },
+            "health": {
+              "status": "hidden"
+            },
+            "maxHealth": {
+              "status": "hidden"
+            },
+            "paralyze": {
+              "status": "hidden"
+            },
+            "capture": {
+              "status": "hidden"
+            },
+            "buildProgress": {
+              "status": "hidden"
+            },
+            "queue": {
+              "status": "hidden"
+            },
+            "alive": {
+              "status": "hidden"
+            }
+          },
+          "position_source": "player_engine"
+        }
+      ],
+      "memory": []
+    },
+    "5789": {
+      "frame": 5789,
+      "enemy_contacts": [
+        {
+          "contact_id": "contact-000024",
+          "relation": "enemy",
+          "visibility": "los",
+          "features": {
+            "defID": {
+              "status": "observed",
+              "value": 274,
+              "observed_frame": 5789
+            },
+            "teamID": {
+              "status": "observed",
+              "value": 0,
+              "observed_frame": 5789
+            },
+            "position": {
+              "status": "observed",
+              "value": [
+                1358.779541015625,
+                247.92633056640625,
+                1964.4896240234375
+              ],
+              "observed_frame": 5789
+            },
+            "position_uncertainty": {
+              "status": "not_applicable"
+            },
+            "health": {
+              "status": "observed",
+              "value": 280.0,
+              "observed_frame": 5789
+            },
+            "maxHealth": {
+              "status": "observed",
+              "value": 280.0,
+              "observed_frame": 5789
+            },
+            "paralyze": {
+              "status": "observed",
+              "value": 0.0,
+              "observed_frame": 5789
+            },
+            "capture": {
+              "status": "observed",
+              "value": 0.0,
+              "observed_frame": 5789
+            },
+            "buildProgress": {
+              "status": "observed",
+              "value": 1.0,
+              "observed_frame": 5789
+            },
+            "queue": {
+              "status": "not_applicable"
+            },
+            "alive": {
+              "status": "unsupported"
+            }
+          },
+          "position_source": "player_engine"
+        },
+        {
+          "contact_id": "contact-000025",
+          "relation": "enemy",
+          "visibility": "los",
+          "features": {
+            "defID": {
+              "status": "observed",
+              "value": 274,
+              "observed_frame": 5789
+            },
+            "teamID": {
+              "status": "observed",
+              "value": 0,
+              "observed_frame": 5789
+            },
+            "position": {
+              "status": "observed",
+              "value": [
+                1585.47119140625,
+                245.13015747070312,
+                1919.43994140625
+              ],
+              "observed_frame": 5789
+            },
+            "position_uncertainty": {
+              "status": "not_applicable"
+            },
+            "health": {
+              "status": "observed",
+              "value": 280.0,
+              "observed_frame": 5789
+            },
+            "maxHealth": {
+              "status": "observed",
+              "value": 280.0,
+              "observed_frame": 5789
+            },
+            "paralyze": {
+              "status": "observed",
+              "value": 0.0,
+              "observed_frame": 5789
+            },
+            "capture": {
+              "status": "observed",
+              "value": 0.0,
+              "observed_frame": 5789
+            },
+            "buildProgress": {
+              "status": "observed",
+              "value": 1.0,
+              "observed_frame": 5789
+            },
+            "queue": {
+              "status": "not_applicable"
+            },
+            "alive": {
+              "status": "unsupported"
+            }
+          },
+          "position_source": "player_engine"
+        },
+        {
+          "contact_id": "contact-000028",
+          "relation": "enemy",
+          "visibility": "radar",
+          "features": {
+            "defID": {
+              "status": "hidden"
+            },
+            "teamID": {
+              "status": "hidden"
+            },
+            "position": {
+              "status": "observed",
+              "value": [
+                1843.5621337890625,
+                236.19247436523438,
+                1842.54052734375
+              ],
+              "observed_frame": 5789
+            },
+            "position_uncertainty": {
+              "status": "unavailable"
+            },
+            "health": {
+              "status": "hidden"
+            },
+            "maxHealth": {
+              "status": "hidden"
+            },
+            "paralyze": {
+              "status": "hidden"
+            },
+            "capture": {
+              "status": "hidden"
+            },
+            "buildProgress": {
+              "status": "hidden"
+            },
+            "queue": {
+              "status": "hidden"
+            },
+            "alive": {
+              "status": "hidden"
+            }
+          },
+          "position_source": "player_engine"
+        }
+      ],
+      "memory": []
+    },
+    "5859": {
+      "frame": 5859,
+      "enemy_contacts": [
+        {
+          "contact_id": "contact-000024",
+          "relation": "enemy",
+          "visibility": "los",
+          "features": {
+            "defID": {
+              "status": "observed",
+              "value": 274,
+              "observed_frame": 5859
+            },
+            "teamID": {
+              "status": "observed",
+              "value": 0,
+              "observed_frame": 5859
+            },
+            "position": {
+              "status": "observed",
+              "value": [
+                1381.114990234375,
+                249.05335998535156,
+                2151.806640625
+              ],
+              "observed_frame": 5859
+            },
+            "position_uncertainty": {
+              "status": "not_applicable"
+            },
+            "health": {
+              "status": "observed",
+              "value": 192.34567260742188,
+              "observed_frame": 5859
+            },
+            "maxHealth": {
+              "status": "observed",
+              "value": 280.0,
+              "observed_frame": 5859
+            },
+            "paralyze": {
+              "status": "observed",
+              "value": 0.0,
+              "observed_frame": 5859
+            },
+            "capture": {
+              "status": "observed",
+              "value": 0.0,
+              "observed_frame": 5859
+            },
+            "buildProgress": {
+              "status": "observed",
+              "value": 1.0,
+              "observed_frame": 5859
+            },
+            "queue": {
+              "status": "not_applicable"
+            },
+            "alive": {
+              "status": "unsupported"
+            }
+          },
+          "position_source": "player_engine"
+        },
+        {
+          "contact_id": "contact-000025",
+          "relation": "enemy",
+          "visibility": "los",
+          "features": {
+            "defID": {
+              "status": "observed",
+              "value": 274,
+              "observed_frame": 5859
+            },
+            "teamID": {
+              "status": "observed",
+              "value": 0,
+              "observed_frame": 5859
+            },
+            "position": {
+              "status": "observed",
+              "value": [
+                1520.425048828125,
+                245.7041015625,
+                2096.15087890625
+              ],
+              "observed_frame": 5859
+            },
+            "position_uncertainty": {
+              "status": "not_applicable"
+            },
+            "health": {
+              "status": "observed",
+              "value": 280.0,
+              "observed_frame": 5859
+            },
+            "maxHealth": {
+              "status": "observed",
+              "value": 280.0,
+              "observed_frame": 5859
+            },
+            "paralyze": {
+              "status": "observed",
+              "value": 0.0,
+              "observed_frame": 5859
+            },
+            "capture": {
+              "status": "observed",
+              "value": 0.0,
+              "observed_frame": 5859
+            },
+            "buildProgress": {
+              "status": "observed",
+              "value": 1.0,
+              "observed_frame": 5859
+            },
+            "queue": {
+              "status": "not_applicable"
+            },
+            "alive": {
+              "status": "unsupported"
+            }
+          },
+          "position_source": "player_engine"
+        },
+        {
+          "contact_id": "contact-000028",
+          "relation": "enemy",
+          "visibility": "los",
+          "features": {
+            "defID": {
+              "status": "observed",
+              "value": 274,
+              "observed_frame": 5859
+            },
+            "teamID": {
+              "status": "observed",
+              "value": 0,
+              "observed_frame": 5859
+            },
+            "position": {
+              "status": "observed",
+              "value": [
+                1694.9278564453125,
+                245.60838317871094,
+                1983.3782958984375
+              ],
+              "observed_frame": 5859
+            },
+            "position_uncertainty": {
+              "status": "not_applicable"
+            },
+            "health": {
+              "status": "observed",
+              "value": 280.0,
+              "observed_frame": 5859
+            },
+            "maxHealth": {
+              "status": "observed",
+              "value": 280.0,
+              "observed_frame": 5859
+            },
+            "paralyze": {
+              "status": "observed",
+              "value": 0.0,
+              "observed_frame": 5859
+            },
+            "capture": {
+              "status": "observed",
+              "value": 0.0,
+              "observed_frame": 5859
+            },
+            "buildProgress": {
+              "status": "observed",
+              "value": 1.0,
+              "observed_frame": 5859
+            },
+            "queue": {
+              "status": "not_applicable"
+            },
+            "alive": {
+              "status": "unsupported"
+            }
+          },
+          "position_source": "player_engine"
+        }
+      ],
+      "memory": []
+    },
+    "6080": {
+      "frame": 6080,
+      "enemy_contacts": [
+        {
+          "contact_id": "contact-000028",
+          "relation": "enemy",
+          "visibility": "radar",
+          "features": {
+            "defID": {
+              "status": "hidden"
+            },
+            "teamID": {
+              "status": "hidden"
+            },
+            "position": {
+              "status": "observed",
+              "value": [
+                1625.536376953125,
+                233.23150634765625,
+                1886.440673828125
+              ],
+              "observed_frame": 6080
+            },
+            "position_uncertainty": {
+              "status": "unavailable"
+            },
+            "health": {
+              "status": "hidden"
+            },
+            "maxHealth": {
+              "status": "hidden"
+            },
+            "paralyze": {
+              "status": "hidden"
+            },
+            "capture": {
+              "status": "hidden"
+            },
+            "buildProgress": {
+              "status": "hidden"
+            },
+            "queue": {
+              "status": "hidden"
+            },
+            "alive": {
+              "status": "hidden"
+            }
+          },
+          "position_source": "player_engine"
+        }
+      ],
+      "memory": [
+        {
+          "contact_id": "contact-000024",
+          "status": "last_seen",
+          "last_seen_frame": 5940,
+          "age_frames": 140,
+          "features": {
+            "defID": {
+              "status": "observed",
+              "value": 274,
+              "observed_frame": 5940,
+              "age_frames": 140
+            },
+            "teamID": {
+              "status": "observed",
+              "value": 0,
+              "observed_frame": 5940,
+              "age_frames": 140
+            },
+            "position": {
+              "status": "observed",
+              "value": [
+                1385.2735595703125,
+                248.59976196289062,
+                2187.8671875
+              ],
+              "observed_frame": 5940,
+              "age_frames": 140
+            },
+            "health": {
+              "status": "observed",
+              "value": -5.679508209228516,
+              "observed_frame": 5940,
+              "age_frames": 140
+            },
+            "maxHealth": {
+              "status": "observed",
+              "value": 284.03546142578125,
+              "observed_frame": 5940,
+              "age_frames": 140
+            },
+            "paralyze": {
+              "status": "observed",
+              "value": 0.0,
+              "observed_frame": 5940,
+              "age_frames": 140
+            },
+            "capture": {
+              "status": "observed",
+              "value": 0.0,
+              "observed_frame": 5940,
+              "age_frames": 140
+            },
+            "buildProgress": {
+              "status": "observed",
+              "value": 1.0,
+              "observed_frame": 5940,
+              "age_frames": 140
+            }
+          }
+        },
+        {
+          "contact_id": "contact-000025",
+          "status": "last_seen",
+          "last_seen_frame": 6004,
+          "age_frames": 76,
+          "features": {
+            "defID": {
+              "status": "observed",
+              "value": 274,
+              "observed_frame": 6004,
+              "age_frames": 76
+            },
+            "teamID": {
+              "status": "observed",
+              "value": 0,
+              "observed_frame": 6004,
+              "age_frames": 76
+            },
+            "position": {
+              "status": "observed",
+              "value": [
+                1498.615966796875,
+                245.8136749267578,
+                2203.695068359375
+              ],
+              "observed_frame": 6004,
+              "age_frames": 76
+            },
+            "health": {
+              "status": "observed",
+              "value": -19.752561569213867,
+              "observed_frame": 6004,
+              "age_frames": 76
+            },
+            "maxHealth": {
+              "status": "observed",
+              "value": 308.17486572265625,
+              "observed_frame": 6004,
+              "age_frames": 76
+            },
+            "paralyze": {
+              "status": "observed",
+              "value": 0.0,
+              "observed_frame": 6004,
+              "age_frames": 76
+            },
+            "capture": {
+              "status": "observed",
+              "value": 0.0,
+              "observed_frame": 6004,
+              "age_frames": 76
+            },
+            "buildProgress": {
+              "status": "observed",
+              "value": 1.0,
+              "observed_frame": 6004,
+              "age_frames": 76
+            }
+          }
+        },
+        {
+          "contact_id": "contact-000028",
+          "status": "last_seen",
+          "last_seen_frame": 6079,
+          "age_frames": 1,
+          "features": {
+            "defID": {
+              "status": "observed",
+              "value": 274,
+              "observed_frame": 6079,
+              "age_frames": 1
+            },
+            "teamID": {
+              "status": "observed",
+              "value": 0,
+              "observed_frame": 6079,
+              "age_frames": 1
+            },
+            "position": {
+              "status": "observed",
+              "value": [
+                1612.3221435546875,
+                245.17034912109375,
+                1857.9722900390625
+              ],
+              "observed_frame": 6079,
+              "age_frames": 1
+            },
+            "health": {
+              "status": "observed",
+              "value": 113.40851593017578,
+              "observed_frame": 6079,
+              "age_frames": 1
+            },
+            "maxHealth": {
+              "status": "observed",
+              "value": 287.8815612792969,
+              "observed_frame": 6079,
+              "age_frames": 1
+            },
+            "paralyze": {
+              "status": "observed",
+              "value": 0.0,
+              "observed_frame": 6079,
+              "age_frames": 1
+            },
+            "capture": {
+              "status": "observed",
+              "value": 0.0,
+              "observed_frame": 6079,
+              "age_frames": 1
+            },
+            "buildProgress": {
+              "status": "observed",
+              "value": 1.0,
+              "observed_frame": 6079,
+              "age_frames": 1
+            }
+          }
+        }
+      ]
+    },
+    "6500": {
+      "frame": 6500,
+      "enemy_contacts": [
+        {
+          "contact_id": "contact-000028",
+          "relation": "enemy",
+          "visibility": "radar",
+          "features": {
+            "defID": {
+              "status": "hidden"
+            },
+            "teamID": {
+              "status": "hidden"
+            },
+            "position": {
+              "status": "observed",
+              "value": [
+                1526.5968017578125,
+                250.50010681152344,
+                1716.0443115234375
+              ],
+              "observed_frame": 6500
+            },
+            "position_uncertainty": {
+              "status": "unavailable"
+            },
+            "health": {
+              "status": "hidden"
+            },
+            "maxHealth": {
+              "status": "hidden"
+            },
+            "paralyze": {
+              "status": "hidden"
+            },
+            "capture": {
+              "status": "hidden"
+            },
+            "buildProgress": {
+              "status": "hidden"
+            },
+            "queue": {
+              "status": "hidden"
+            },
+            "alive": {
+              "status": "hidden"
+            }
+          },
+          "position_source": "player_engine"
+        },
+        {
+          "contact_id": "contact-000031",
+          "relation": "enemy",
+          "visibility": "radar",
+          "features": {
+            "defID": {
+              "status": "hidden"
+            },
+            "teamID": {
+              "status": "hidden"
+            },
+            "position": {
+              "status": "observed",
+              "value": [
+                1333.077880859375,
+                240.39979553222656,
+                1767.4461669921875
+              ],
+              "observed_frame": 6500
+            },
+            "position_uncertainty": {
+              "status": "unavailable"
+            },
+            "health": {
+              "status": "hidden"
+            },
+            "maxHealth": {
+              "status": "hidden"
+            },
+            "paralyze": {
+              "status": "hidden"
+            },
+            "capture": {
+              "status": "hidden"
+            },
+            "buildProgress": {
+              "status": "hidden"
+            },
+            "queue": {
+              "status": "hidden"
+            },
+            "alive": {
+              "status": "hidden"
+            }
+          },
+          "position_source": "player_engine"
+        },
+        {
+          "contact_id": "contact-000033",
+          "relation": "enemy",
+          "visibility": "radar",
+          "features": {
+            "defID": {
+              "status": "hidden"
+            },
+            "teamID": {
+              "status": "hidden"
+            },
+            "position": {
+              "status": "observed",
+              "value": [
+                1625.4444580078125,
+                240.0987548828125,
+                1613.64697265625
+              ],
+              "observed_frame": 6500
+            },
+            "position_uncertainty": {
+              "status": "unavailable"
+            },
+            "health": {
+              "status": "hidden"
+            },
+            "maxHealth": {
+              "status": "hidden"
+            },
+            "paralyze": {
+              "status": "hidden"
+            },
+            "capture": {
+              "status": "hidden"
+            },
+            "buildProgress": {
+              "status": "hidden"
+            },
+            "queue": {
+              "status": "hidden"
+            },
+            "alive": {
+              "status": "hidden"
+            }
+          },
+          "position_source": "player_engine"
+        },
+        {
+          "contact_id": "contact-000034",
+          "relation": "enemy",
+          "visibility": "radar",
+          "features": {
+            "defID": {
+              "status": "hidden"
+            },
+            "teamID": {
+              "status": "hidden"
+            },
+            "position": {
+              "status": "observed",
+              "value": [
+                1740.0504150390625,
+                238.34185791015625,
+                1655.088623046875
+              ],
+              "observed_frame": 6500
+            },
+            "position_uncertainty": {
+              "status": "unavailable"
+            },
+            "health": {
+              "status": "hidden"
+            },
+            "maxHealth": {
+              "status": "hidden"
+            },
+            "paralyze": {
+              "status": "hidden"
+            },
+            "capture": {
+              "status": "hidden"
+            },
+            "buildProgress": {
+              "status": "hidden"
+            },
+            "queue": {
+              "status": "hidden"
+            },
+            "alive": {
+              "status": "hidden"
+            }
+          },
+          "position_source": "player_engine"
+        }
+      ],
+      "memory": [
+        {
+          "contact_id": "contact-000024",
+          "status": "last_seen",
+          "last_seen_frame": 5940,
+          "age_frames": 560,
+          "features": {
+            "defID": {
+              "status": "observed",
+              "value": 274,
+              "observed_frame": 5940,
+              "age_frames": 560
+            },
+            "teamID": {
+              "status": "observed",
+              "value": 0,
+              "observed_frame": 5940,
+              "age_frames": 560
+            },
+            "position": {
+              "status": "observed",
+              "value": [
+                1385.2735595703125,
+                248.59976196289062,
+                2187.8671875
+              ],
+              "observed_frame": 5940,
+              "age_frames": 560
+            },
+            "health": {
+              "status": "observed",
+              "value": -5.679508209228516,
+              "observed_frame": 5940,
+              "age_frames": 560
+            },
+            "maxHealth": {
+              "status": "observed",
+              "value": 284.03546142578125,
+              "observed_frame": 5940,
+              "age_frames": 560
+            },
+            "paralyze": {
+              "status": "observed",
+              "value": 0.0,
+              "observed_frame": 5940,
+              "age_frames": 560
+            },
+            "capture": {
+              "status": "observed",
+              "value": 0.0,
+              "observed_frame": 5940,
+              "age_frames": 560
+            },
+            "buildProgress": {
+              "status": "observed",
+              "value": 1.0,
+              "observed_frame": 5940,
+              "age_frames": 560
+            }
+          }
+        },
+        {
+          "contact_id": "contact-000025",
+          "status": "last_seen",
+          "last_seen_frame": 6004,
+          "age_frames": 496,
+          "features": {
+            "defID": {
+              "status": "observed",
+              "value": 274,
+              "observed_frame": 6004,
+              "age_frames": 496
+            },
+            "teamID": {
+              "status": "observed",
+              "value": 0,
+              "observed_frame": 6004,
+              "age_frames": 496
+            },
+            "position": {
+              "status": "observed",
+              "value": [
+                1498.615966796875,
+                245.8136749267578,
+                2203.695068359375
+              ],
+              "observed_frame": 6004,
+              "age_frames": 496
+            },
+            "health": {
+              "status": "observed",
+              "value": -19.752561569213867,
+              "observed_frame": 6004,
+              "age_frames": 496
+            },
+            "maxHealth": {
+              "status": "observed",
+              "value": 308.17486572265625,
+              "observed_frame": 6004,
+              "age_frames": 496
+            },
+            "paralyze": {
+              "status": "observed",
+              "value": 0.0,
+              "observed_frame": 6004,
+              "age_frames": 496
+            },
+            "capture": {
+              "status": "observed",
+              "value": 0.0,
+              "observed_frame": 6004,
+              "age_frames": 496
+            },
+            "buildProgress": {
+              "status": "observed",
+              "value": 1.0,
+              "observed_frame": 6004,
+              "age_frames": 496
+            }
+          }
+        },
+        {
+          "contact_id": "contact-000028",
+          "status": "last_seen",
+          "last_seen_frame": 6079,
+          "age_frames": 421,
+          "features": {
+            "defID": {
+              "status": "observed",
+              "value": 274,
+              "observed_frame": 6079,
+              "age_frames": 421
+            },
+            "teamID": {
+              "status": "observed",
+              "value": 0,
+              "observed_frame": 6079,
+              "age_frames": 421
+            },
+            "position": {
+              "status": "observed",
+              "value": [
+                1612.3221435546875,
+                245.17034912109375,
+                1857.9722900390625
+              ],
+              "observed_frame": 6079,
+              "age_frames": 421
+            },
+            "health": {
+              "status": "observed",
+              "value": 113.40851593017578,
+              "observed_frame": 6079,
+              "age_frames": 421
+            },
+            "maxHealth": {
+              "status": "observed",
+              "value": 287.8815612792969,
+              "observed_frame": 6079,
+              "age_frames": 421
+            },
+            "paralyze": {
+              "status": "observed",
+              "value": 0.0,
+              "observed_frame": 6079,
+              "age_frames": 421
+            },
+            "capture": {
+              "status": "observed",
+              "value": 0.0,
+              "observed_frame": 6079,
+              "age_frames": 421
+            },
+            "buildProgress": {
+              "status": "observed",
+              "value": 1.0,
+              "observed_frame": 6079,
+              "age_frames": 421
+            }
+          }
+        }
+      ]
+    }
+  },
+  "adapter_source_sha256": "aee8a56371debd1885fbb9a668ad6a5d2aee969896a4df12fa8e40b52403e256",
+  "builder_source_sha256": "3b37d827c078e805530ac649cbf224dbba334ca288de2450389e3fb3ca9389e1",
+  "limits": [
+    "Restricted-spectator data, not certified active-player equivalence.",
+    "Radar positions preserved; error bounds are unavailable, not measured from truth.",
+    "Typed-radar properties suppressed conservatively.",
+    "No observed death events in source; disappearance never asserts death.",
+    "Contact identities reset after detection gaps; memory can retain stale unmatched contacts.",
+    "Memory has no TTL unless explicitly configured.",
+    "Schema v1 and controlled multi-ally/death fixtures remain pending."
+  ]
+}

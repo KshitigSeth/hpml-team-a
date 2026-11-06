@@ -51,6 +51,8 @@ DATA-01 extends the original one-minute proof to the complete pinned Great Divid
 
 DATA-02 inventories the active observation fields and measures their coverage on the hash-verified full-match export. See the [field inventory and findings](docs/data-02-field-inventory.md), [machine-readable catalog](schemas/observation_field_inventory.json), and [coverage evidence](evidence/data-02). Presence checks do not establish player visibility; the report identifies omissions and DATA-03 follow-up work.
 
+DATA-03 adds a [local visibility audit and candidate contract](docs/data-03-visibility-audit.md), plus an isolated restricted-spectator engine probe. Local tests, both restricted replay diagnostics and the [candidate adapter derivatives](docs/data-03-adapter.md) pass their checks. The paired audit identifies enemy property mismatches and omitted radar contacts; controlled scenarios and schema-v1 approval remain pending.
+
 ## Working on an issue
 
 Pick one accountable owner and name the teammate reviewing the result. The issue should tell you what question to answer, how to start, which comparisons matter and what evidence to bring back. Large tickets can be split into student-sized subtasks once the first implementation is understood.

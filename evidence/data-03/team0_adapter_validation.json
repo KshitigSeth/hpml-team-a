@@ -1,0 +1,23 @@
+{
+  "valid": true,
+  "source_sha256": "1371379b560e4fa9eb730ef6fe4930d796fcd2b9b0e757d1e01eed4a3099794a",
+  "derivative_sha256": "36b4537f0233ff3a2b7e07face696a0ee45cc9a8f81130c3f6a9b8c85d825773",
+  "counts": {
+    "frames": 6501,
+    "contacts": 101786,
+    "radar_positions_preserved": 0,
+    "memory_records": 2039
+  },
+  "checks": [
+    "same frames/perspective",
+    "exact restricted radar positions",
+    "no invented radar radius",
+    "restricted observed-health values only",
+    "no non-own queues",
+    "no payload behind missing-value masks",
+    "causal current and memory timestamps",
+    "own resources only",
+    "no invented death events"
+  ],
+  "limits": "This validates this derivative against this restricted capture; it does not certify active-player equivalence or controlled engine coverage."
+}

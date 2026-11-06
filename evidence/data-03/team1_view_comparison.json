@@ -1,0 +1,849 @@
+{
+  "evidence_class": "paired engine replay diagnostic; privileged audit only",
+  "spectator_source_sha256": "37c6346d9d020e1d6e66875c8069278e92438cb440ffee931d7c33f1144d72a6",
+  "restricted_source_sha256": "22d4c79ef0d566134b2ab9318a50ee3309e03121920fbb12486ac73ad8f69d91",
+  "view_team": 1.0,
+  "frames": [
+    0,
+    6500.0
+  ],
+  "restricted_diagnostics": {
+    "unit_occurrences": 84859,
+    "radar_only_occurrences": 1154,
+    "health_api_nil": 1154
+  },
+  "counts": {
+    "matched_frames": 6501,
+    "spectator_only_unit_occurrences": 0,
+    "restricted_only_unit_occurrences": 1154,
+    "own_unit_occurrences": 83098,
+    "own_resources_equal": 6501,
+    "non_own_unit_occurrences": 607
+  },
+  "fields": {
+    "own": {
+      "defID": {
+        "equal": 83098
+      },
+      "teamID": {
+        "equal": 83098
+      },
+      "position": {
+        "equal": 83098
+      },
+      "health": {
+        "equal": 83098
+      },
+      "maxHealth": {
+        "equal": 83098
+      },
+      "paralyze": {
+        "equal": 83098
+      },
+      "capture": {
+        "equal": 83098
+      },
+      "buildProgress": {
+        "equal": 83098
+      },
+      "queue": {
+        "equal": 83098
+      },
+      "los": {
+        "equal": 83098
+      }
+    },
+    "non_own": {
+      "defID": {
+        "equal": 607
+      },
+      "teamID": {
+        "equal": 607
+      },
+      "position": {
+        "equal": 607
+      },
+      "health": {
+        "equal": 607
+      },
+      "maxHealth": {
+        "equal": 607
+      },
+      "paralyze": {
+        "equal": 607
+      },
+      "capture": {
+        "equal": 607
+      },
+      "buildProgress": {
+        "equal": 607
+      },
+      "queue": {
+        "both_absent": 607
+      },
+      "los": {
+        "equal": 607
+      }
+    },
+    "unknown": {
+      "defID": {},
+      "teamID": {},
+      "position": {},
+      "health": {},
+      "maxHealth": {},
+      "paralyze": {},
+      "capture": {},
+      "buildProgress": {},
+      "queue": {},
+      "los": {}
+    }
+  },
+  "examples": {},
+  "visibility_scene": {
+    "5667": {
+      "unit_24502_spectator": {
+        "buildProgress": 1.0,
+        "capture": 0.0,
+        "defID": 303.0,
+        "health": 3700.0,
+        "id": 24502.0,
+        "los": {
+          "los": true,
+          "radar": true,
+          "typed": true
+        },
+        "maxHealth": 3700.0,
+        "paralyze": 0.0,
+        "position": [
+          1491.3585205078125,
+          245.4985809326172,
+          2433.937255859375
+        ],
+        "queue": [
+          {
+            "id": 10.0,
+            "options": {
+              "alt": false,
+              "coded": 16.0,
+              "ctrl": false,
+              "internal": false,
+              "meta": false,
+              "right": true,
+              "shift": false
+            },
+            "params": [
+              1494.941162109375,
+              245.5843505859375,
+              2365.64990234375,
+              1432.4031982421875,
+              0.0,
+              2210.94677734375
+            ],
+            "tag": 20.0
+          },
+          {
+            "id": -398.0,
+            "options": {
+              "alt": false,
+              "coded": 32.0,
+              "ctrl": false,
+              "internal": false,
+              "meta": false,
+              "right": false,
+              "shift": true
+            },
+            "params": [
+              1408.0,
+              246.30911254882812,
+              2384.0,
+              2.0
+            ],
+            "tag": 21.0
+          },
+          {
+            "id": -398.0,
+            "options": {
+              "alt": false,
+              "coded": 32.0,
+              "ctrl": false,
+              "internal": false,
+              "meta": false,
+              "right": false,
+              "shift": true
+            },
+            "params": [
+              1584.0,
+              245.2708282470703,
+              2384.0,
+              2.0
+            ],
+            "tag": 22.0
+          },
+          {
+            "id": -398.0,
+            "options": {
+              "alt": false,
+              "coded": 32.0,
+              "ctrl": false,
+              "internal": false,
+              "meta": false,
+              "right": false,
+              "shift": true
+            },
+            "params": [
+              1504.0,
+              245.5186767578125,
+              2384.0,
+              2.0
+            ],
+            "tag": 23.0
+          }
+        ],
+        "teamID": 1.0
+      },
+      "unit_24502_restricted": {
+        "buildProgress": 1.0,
+        "capture": 0.0,
+        "defID": 303.0,
+        "health": 3700.0,
+        "healthAvailable": true,
+        "id": 24502.0,
+        "los": {
+          "los": true,
+          "radar": true,
+          "typed": true
+        },
+        "maxHealth": 3700.0,
+        "paralyze": 0.0,
+        "position": [
+          1491.3585205078125,
+          245.4985809326172,
+          2433.937255859375
+        ],
+        "positionAvailable": true,
+        "positionSource": "restricted_spectator_GetUnitPosition",
+        "queue": [
+          {
+            "id": 10.0,
+            "options": {
+              "alt": false,
+              "coded": 16.0,
+              "ctrl": false,
+              "internal": false,
+              "meta": false,
+              "right": true,
+              "shift": false
+            },
+            "params": [
+              1494.941162109375,
+              245.5843505859375,
+              2365.64990234375,
+              1432.4031982421875,
+              0.0,
+              2210.94677734375
+            ],
+            "tag": 20.0
+          },
+          {
+            "id": -398.0,
+            "options": {
+              "alt": false,
+              "coded": 32.0,
+              "ctrl": false,
+              "internal": false,
+              "meta": false,
+              "right": false,
+              "shift": true
+            },
+            "params": [
+              1408.0,
+              246.30911254882812,
+              2384.0,
+              2.0
+            ],
+            "tag": 21.0
+          },
+          {
+            "id": -398.0,
+            "options": {
+              "alt": false,
+              "coded": 32.0,
+              "ctrl": false,
+              "internal": false,
+              "meta": false,
+              "right": false,
+              "shift": true
+            },
+            "params": [
+              1584.0,
+              245.2708282470703,
+              2384.0,
+              2.0
+            ],
+            "tag": 22.0
+          },
+          {
+            "id": -398.0,
+            "options": {
+              "alt": false,
+              "coded": 32.0,
+              "ctrl": false,
+              "internal": false,
+              "meta": false,
+              "right": false,
+              "shift": true
+            },
+            "params": [
+              1504.0,
+              245.5186767578125,
+              2384.0,
+              2.0
+            ],
+            "tag": 23.0
+          }
+        ],
+        "teamAvailable": true,
+        "teamID": 1.0
+      },
+      "audit_only": true
+    },
+    "5668": {
+      "unit_24502_spectator": {
+        "buildProgress": 1.0,
+        "capture": 0.0,
+        "defID": 303.0,
+        "health": 3700.0,
+        "id": 24502.0,
+        "los": {
+          "los": true,
+          "radar": true,
+          "typed": true
+        },
+        "maxHealth": 3700.0,
+        "paralyze": 0.0,
+        "position": [
+          1491.425537109375,
+          245.4985809326172,
+          2432.689208984375
+        ],
+        "queue": [
+          {
+            "id": 10.0,
+            "options": {
+              "alt": false,
+              "coded": 16.0,
+              "ctrl": false,
+              "internal": false,
+              "meta": false,
+              "right": true,
+              "shift": false
+            },
+            "params": [
+              1494.941162109375,
+              245.5843505859375,
+              2365.64990234375,
+              1432.4031982421875,
+              0.0,
+              2210.94677734375
+            ],
+            "tag": 20.0
+          },
+          {
+            "id": -398.0,
+            "options": {
+              "alt": false,
+              "coded": 32.0,
+              "ctrl": false,
+              "internal": false,
+              "meta": false,
+              "right": false,
+              "shift": true
+            },
+            "params": [
+              1408.0,
+              246.30911254882812,
+              2384.0,
+              2.0
+            ],
+            "tag": 21.0
+          },
+          {
+            "id": -398.0,
+            "options": {
+              "alt": false,
+              "coded": 32.0,
+              "ctrl": false,
+              "internal": false,
+              "meta": false,
+              "right": false,
+              "shift": true
+            },
+            "params": [
+              1584.0,
+              245.2708282470703,
+              2384.0,
+              2.0
+            ],
+            "tag": 22.0
+          },
+          {
+            "id": -398.0,
+            "options": {
+              "alt": false,
+              "coded": 32.0,
+              "ctrl": false,
+              "internal": false,
+              "meta": false,
+              "right": false,
+              "shift": true
+            },
+            "params": [
+              1504.0,
+              245.5186767578125,
+              2384.0,
+              2.0
+            ],
+            "tag": 23.0
+          }
+        ],
+        "teamID": 1.0
+      },
+      "unit_24502_restricted": {
+        "buildProgress": 1.0,
+        "capture": 0.0,
+        "defID": 303.0,
+        "health": 3700.0,
+        "healthAvailable": true,
+        "id": 24502.0,
+        "los": {
+          "los": true,
+          "radar": true,
+          "typed": true
+        },
+        "maxHealth": 3700.0,
+        "paralyze": 0.0,
+        "position": [
+          1491.425537109375,
+          245.4985809326172,
+          2432.689208984375
+        ],
+        "positionAvailable": true,
+        "positionSource": "restricted_spectator_GetUnitPosition",
+        "queue": [
+          {
+            "id": 10.0,
+            "options": {
+              "alt": false,
+              "coded": 16.0,
+              "ctrl": false,
+              "internal": false,
+              "meta": false,
+              "right": true,
+              "shift": false
+            },
+            "params": [
+              1494.941162109375,
+              245.5843505859375,
+              2365.64990234375,
+              1432.4031982421875,
+              0.0,
+              2210.94677734375
+            ],
+            "tag": 20.0
+          },
+          {
+            "id": -398.0,
+            "options": {
+              "alt": false,
+              "coded": 32.0,
+              "ctrl": false,
+              "internal": false,
+              "meta": false,
+              "right": false,
+              "shift": true
+            },
+            "params": [
+              1408.0,
+              246.30911254882812,
+              2384.0,
+              2.0
+            ],
+            "tag": 21.0
+          },
+          {
+            "id": -398.0,
+            "options": {
+              "alt": false,
+              "coded": 32.0,
+              "ctrl": false,
+              "internal": false,
+              "meta": false,
+              "right": false,
+              "shift": true
+            },
+            "params": [
+              1584.0,
+              245.2708282470703,
+              2384.0,
+              2.0
+            ],
+            "tag": 22.0
+          },
+          {
+            "id": -398.0,
+            "options": {
+              "alt": false,
+              "coded": 32.0,
+              "ctrl": false,
+              "internal": false,
+              "meta": false,
+              "right": false,
+              "shift": true
+            },
+            "params": [
+              1504.0,
+              245.5186767578125,
+              2384.0,
+              2.0
+            ],
+            "tag": 23.0
+          }
+        ],
+        "teamAvailable": true,
+        "teamID": 1.0
+      },
+      "audit_only": true
+    },
+    "5761": {
+      "unit_24502_spectator": {
+        "buildProgress": 1.0,
+        "capture": 0.0,
+        "defID": 303.0,
+        "health": 3700.0,
+        "id": 24502.0,
+        "los": {
+          "los": true,
+          "radar": true,
+          "typed": true
+        },
+        "maxHealth": 3700.0,
+        "paralyze": 0.0,
+        "position": [
+          1493.6025390625,
+          245.55081176757812,
+          2391.37109375
+        ],
+        "queue": [
+          {
+            "id": -398.0,
+            "options": {
+              "alt": false,
+              "coded": 32.0,
+              "ctrl": false,
+              "internal": false,
+              "meta": false,
+              "right": false,
+              "shift": true
+            },
+            "params": [
+              1408.0,
+              246.30911254882812,
+              2384.0,
+              2.0
+            ],
+            "tag": 21.0
+          },
+          {
+            "id": -398.0,
+            "options": {
+              "alt": false,
+              "coded": 32.0,
+              "ctrl": false,
+              "internal": false,
+              "meta": false,
+              "right": false,
+              "shift": true
+            },
+            "params": [
+              1584.0,
+              245.2708282470703,
+              2384.0,
+              2.0
+            ],
+            "tag": 22.0
+          },
+          {
+            "id": -398.0,
+            "options": {
+              "alt": false,
+              "coded": 32.0,
+              "ctrl": false,
+              "internal": false,
+              "meta": false,
+              "right": false,
+              "shift": true
+            },
+            "params": [
+              1504.0,
+              245.5186767578125,
+              2384.0,
+              2.0
+            ],
+            "tag": 23.0
+          }
+        ],
+        "teamID": 1.0
+      },
+      "unit_24502_restricted": {
+        "buildProgress": 1.0,
+        "capture": 0.0,
+        "defID": 303.0,
+        "health": 3700.0,
+        "healthAvailable": true,
+        "id": 24502.0,
+        "los": {
+          "los": true,
+          "radar": true,
+          "typed": true
+        },
+        "maxHealth": 3700.0,
+        "paralyze": 0.0,
+        "position": [
+          1493.6025390625,
+          245.55081176757812,
+          2391.37109375
+        ],
+        "positionAvailable": true,
+        "positionSource": "restricted_spectator_GetUnitPosition",
+        "queue": [
+          {
+            "id": -398.0,
+            "options": {
+              "alt": false,
+              "coded": 32.0,
+              "ctrl": false,
+              "internal": false,
+              "meta": false,
+              "right": false,
+              "shift": true
+            },
+            "params": [
+              1408.0,
+              246.30911254882812,
+              2384.0,
+              2.0
+            ],
+            "tag": 21.0
+          },
+          {
+            "id": -398.0,
+            "options": {
+              "alt": false,
+              "coded": 32.0,
+              "ctrl": false,
+              "internal": false,
+              "meta": false,
+              "right": false,
+              "shift": true
+            },
+            "params": [
+              1584.0,
+              245.2708282470703,
+              2384.0,
+              2.0
+            ],
+            "tag": 22.0
+          },
+          {
+            "id": -398.0,
+            "options": {
+              "alt": false,
+              "coded": 32.0,
+              "ctrl": false,
+              "internal": false,
+              "meta": false,
+              "right": false,
+              "shift": true
+            },
+            "params": [
+              1504.0,
+              245.5186767578125,
+              2384.0,
+              2.0
+            ],
+            "tag": 23.0
+          }
+        ],
+        "teamAvailable": true,
+        "teamID": 1.0
+      },
+      "audit_only": true
+    },
+    "5762": {
+      "unit_24502_spectator": {
+        "buildProgress": 1.0,
+        "capture": 0.0,
+        "defID": 303.0,
+        "health": 3700.0,
+        "id": 24502.0,
+        "los": {
+          "los": true,
+          "radar": true,
+          "typed": true
+        },
+        "maxHealth": 3700.0,
+        "paralyze": 0.0,
+        "position": [
+          1493.6025390625,
+          245.55081176757812,
+          2391.37109375
+        ],
+        "queue": [
+          {
+            "id": -398.0,
+            "options": {
+              "alt": false,
+              "coded": 32.0,
+              "ctrl": false,
+              "internal": false,
+              "meta": false,
+              "right": false,
+              "shift": true
+            },
+            "params": [
+              1408.0,
+              246.30911254882812,
+              2384.0,
+              2.0
+            ],
+            "tag": 21.0
+          },
+          {
+            "id": -398.0,
+            "options": {
+              "alt": false,
+              "coded": 32.0,
+              "ctrl": false,
+              "internal": false,
+              "meta": false,
+              "right": false,
+              "shift": true
+            },
+            "params": [
+              1584.0,
+              245.2708282470703,
+              2384.0,
+              2.0
+            ],
+            "tag": 22.0
+          },
+          {
+            "id": -398.0,
+            "options": {
+              "alt": false,
+              "coded": 32.0,
+              "ctrl": false,
+              "internal": false,
+              "meta": false,
+              "right": false,
+              "shift": true
+            },
+            "params": [
+              1504.0,
+              245.5186767578125,
+              2384.0,
+              2.0
+            ],
+            "tag": 23.0
+          }
+        ],
+        "teamID": 1.0
+      },
+      "unit_24502_restricted": {
+        "buildProgress": 1.0,
+        "capture": 0.0,
+        "defID": 303.0,
+        "health": 3700.0,
+        "healthAvailable": true,
+        "id": 24502.0,
+        "los": {
+          "los": true,
+          "radar": true,
+          "typed": true
+        },
+        "maxHealth": 3700.0,
+        "paralyze": 0.0,
+        "position": [
+          1493.6025390625,
+          245.55081176757812,
+          2391.37109375
+        ],
+        "positionAvailable": true,
+        "positionSource": "restricted_spectator_GetUnitPosition",
+        "queue": [
+          {
+            "id": -398.0,
+            "options": {
+              "alt": false,
+              "coded": 32.0,
+              "ctrl": false,
+              "internal": false,
+              "meta": false,
+              "right": false,
+              "shift": true
+            },
+            "params": [
+              1408.0,
+              246.30911254882812,
+              2384.0,
+              2.0
+            ],
+            "tag": 21.0
+          },
+          {
+            "id": -398.0,
+            "options": {
+              "alt": false,
+              "coded": 32.0,
+              "ctrl": false,
+              "internal": false,
+              "meta": false,
+              "right": false,
+              "shift": true
+            },
+            "params": [
+              1584.0,
+              245.2708282470703,
+              2384.0,
+              2.0
+            ],
+            "tag": 22.0
+          },
+          {
+            "id": -398.0,
+            "options": {
+              "alt": false,
+              "coded": 32.0,
+              "ctrl": false,
+              "internal": false,
+              "meta": false,
+              "right": false,
+              "shift": true
+            },
+            "params": [
+              1504.0,
+              245.5186767578125,
+              2384.0,
+              2.0
+            ],
+            "tag": 23.0
+          }
+        ],
+        "teamAvailable": true,
+        "teamID": 1.0
+      },
+      "audit_only": true
+    }
+  },
+  "limits": "Restricted spectator is not certified equivalent to a controlled active player. API nil causes require pinned engine/game audit. Radar-only enumeration counts are in restricted_diagnostics; radar uncertainty and identity remain unvalidated. Hidden differences are not automatically assigned reason codes."
+}

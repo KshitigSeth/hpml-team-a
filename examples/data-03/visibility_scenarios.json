@@ -1,0 +1,37 @@
+{
+  "evidence_level": "synthetic player-scoped contract fixtures, not engine recordings",
+  "identity_rule": "contact IDs supplied by a future player-scoped adapter; stable radar-to-LOS association is unverified",
+  "scenarios": [
+    {
+      "name": "los_radar_hidden_death_reacquire",
+      "steps": [
+        {"frame": 0, "contacts": [], "audit": {"enemy_true_position": [800, 0, 800]}, "expect": {"contact_ids": [], "memory_ids": []}},
+        {"frame": 1, "contacts": [{"contact_id": "contact-a", "relation": "enemy", "visibility": "los", "features": {"position": {"status": "observed", "value": [10, 0, 10], "observed_frame": 1}, "health": {"status": "observed", "value": 100, "observed_frame": 1}}}], "expect": {"contact_ids": ["contact-a"], "memory_ids": [], "position": [10, 0, 10]}},
+        {"frame": 2, "contacts": [{"contact_id": "contact-a", "relation": "enemy", "visibility": "radar", "position_source": "player_engine", "features": {"position": {"status": "observed", "value": [14, 0, 13], "observed_frame": 2}, "position_uncertainty": {"status": "observed", "value": {"kind": "fixture_engine_error", "radius": 8}, "observed_frame": 2}, "health": {"status": "observed", "value": 777, "observed_frame": 2}}}], "audit": {"enemy_true_position": [12, 0, 11]}, "expect": {"contact_ids": ["contact-a"], "memory_ids": ["contact-a"], "position": [14, 0, 13], "health_status": "hidden", "memory_age": 1, "remembered_position": [10, 0, 10]}},
+        {"frame": 3, "contacts": [], "audit": {"unit_destroyed": true, "enemy_true_position": [500, 0, 500]}, "expect": {"contact_ids": [], "memory_ids": ["contact-a"], "memory_age": 2, "remembered_position": [10, 0, 10]}},
+        {"frame": 4, "contacts": [{"contact_id": "contact-a", "relation": "enemy", "visibility": "los", "features": {"position": {"status": "observed", "value": [30, 0, 30], "observed_frame": 4}, "health": {"status": "hidden", "value": 888}}}], "expect": {"contact_ids": ["contact-a"], "memory_ids": [], "position": [30, 0, 30], "health_status": "hidden"}},
+        {"frame": 5, "contacts": [], "expect": {"contact_ids": [], "memory_ids": ["contact-a"], "memory_age": 1, "remembered_position": [30, 0, 30], "remembered_health_frame": 1}},
+        {"frame": 6, "contacts": [], "observed_destroyed_contacts": ["contact-a"], "expect": {"contact_ids": [], "memory_ids": []}}
+      ]
+    },
+    {
+      "name": "allied_vision_and_own_queue",
+      "steps": [
+        {"frame": 0, "contacts": [{"contact_id": "ally-a", "relation": "allied", "visibility": "los", "features": {"position": {"status": "observed", "value": [5, 0, 5], "observed_frame": 0}, "queue": {"status": "observed", "value": [{"id": 20}], "observed_frame": 0}}}, {"contact_id": "own-a", "relation": "own", "visibility": "los", "features": {"queue": {"status": "observed", "value": [{"id": 10}], "observed_frame": 0}}}, {"contact_id": "shared-vision-enemy", "relation": "enemy", "visibility": "los", "features": {"position": {"status": "observed", "value": [8, 0, 8], "observed_frame": 0}}}], "expect": {"contact_ids": ["ally-a", "own-a", "shared-vision-enemy"], "memory_ids": [], "non_own_queue_status": "not_applicable", "own_queue": [{"id": 10}]}}
+      ]
+    },
+    {
+      "name": "radar_only_unknown_identity",
+      "steps": [
+        {"frame": 0, "contacts": [{"contact_id": "opaque-radar-a", "relation": "enemy", "visibility": "radar", "position_source": "player_engine", "features": {"position": {"status": "observed", "value": [90, 0, 90], "observed_frame": 0}, "position_uncertainty": {"status": "observed", "value": {"kind": "fixture_engine_error", "radius": 12}, "observed_frame": 0}, "defID": {"status": "observed", "value": 123, "observed_frame": 0}}}], "expect": {"contact_ids": ["opaque-radar-a"], "memory_ids": [], "position": [90, 0, 90], "health_status": "hidden", "definition_status": "hidden"}},
+        {"frame": 1, "contacts": [], "expect": {"contact_ids": [], "memory_ids": []}}
+      ]
+    },
+    {
+      "name": "availability_reasons",
+      "steps": [
+        {"frame": 0, "contacts": [{"contact_id": "own-a", "relation": "own", "visibility": "los", "features": {"position": {"status": "extraction_failed", "value": [999, 999, 999]}, "health": {"status": "unavailable"}, "capture": {"status": "not_applicable"}, "queue": {"status": "hidden", "value": [{"audit_secret": true}]}}}], "expect": {"contact_ids": ["own-a"], "memory_ids": [], "availability": {"position": "extraction_failed", "health": "unavailable", "capture": "not_applicable", "queue": "hidden", "defID": "unsupported"}}}
+      ]
+    }
+  ]
+}
