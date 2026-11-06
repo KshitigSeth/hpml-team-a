@@ -1,0 +1,582 @@
+{
+  "source_sha256": "37c6346d9d020e1d6e66875c8069278e92438cb440ffee931d7c33f1144d72a6",
+  "method": "Exact equality of selected unit fields, resources, phase and omitted-unit counts; original DATA-01 audit flags preserved.",
+  "checked_excerpts": 47,
+  "checks": [
+    {
+      "scene": "construction",
+      "frame": 4.0,
+      "view_team": 1.0,
+      "audit_only": false,
+      "selected_ids": [
+        24502,
+        25562.0
+      ]
+    },
+    {
+      "scene": "construction",
+      "frame": 5.0,
+      "view_team": 1.0,
+      "audit_only": false,
+      "selected_ids": [
+        24502,
+        25562.0
+      ]
+    },
+    {
+      "scene": "construction",
+      "frame": 6.0,
+      "view_team": 1.0,
+      "audit_only": false,
+      "selected_ids": [
+        24502,
+        25562.0
+      ]
+    },
+    {
+      "scene": "construction",
+      "frame": 105.0,
+      "view_team": 1.0,
+      "audit_only": false,
+      "selected_ids": [
+        24502,
+        25562.0
+      ]
+    },
+    {
+      "scene": "construction",
+      "frame": 106.0,
+      "view_team": 1.0,
+      "audit_only": false,
+      "selected_ids": [
+        24502,
+        25562.0
+      ]
+    },
+    {
+      "scene": "construction",
+      "frame": 291.0,
+      "view_team": 1.0,
+      "audit_only": false,
+      "selected_ids": [
+        24502,
+        25562.0
+      ]
+    },
+    {
+      "scene": "construction",
+      "frame": 292.0,
+      "view_team": 1.0,
+      "audit_only": false,
+      "selected_ids": [
+        24502,
+        25562.0
+      ]
+    },
+    {
+      "scene": "construction",
+      "frame": 293.0,
+      "view_team": 1.0,
+      "audit_only": false,
+      "selected_ids": [
+        24502,
+        25562.0
+      ]
+    },
+    {
+      "scene": "visibility",
+      "frame": 5575.0,
+      "view_team": 0.0,
+      "audit_only": false,
+      "selected_ids": [
+        24502.0
+      ]
+    },
+    {
+      "scene": "visibility",
+      "frame": 5575.0,
+      "view_team": 1.0,
+      "audit_only": true,
+      "selected_ids": [
+        24502.0
+      ]
+    },
+    {
+      "scene": "visibility",
+      "frame": 5576.0,
+      "view_team": 0.0,
+      "audit_only": false,
+      "selected_ids": [
+        24502.0
+      ]
+    },
+    {
+      "scene": "visibility",
+      "frame": 5576.0,
+      "view_team": 1.0,
+      "audit_only": true,
+      "selected_ids": [
+        24502.0
+      ]
+    },
+    {
+      "scene": "visibility",
+      "frame": 5577.0,
+      "view_team": 0.0,
+      "audit_only": false,
+      "selected_ids": [
+        24502.0
+      ]
+    },
+    {
+      "scene": "visibility",
+      "frame": 5577.0,
+      "view_team": 1.0,
+      "audit_only": true,
+      "selected_ids": [
+        24502.0
+      ]
+    },
+    {
+      "scene": "visibility",
+      "frame": 5667.0,
+      "view_team": 0.0,
+      "audit_only": false,
+      "selected_ids": [
+        24502.0
+      ]
+    },
+    {
+      "scene": "visibility",
+      "frame": 5667.0,
+      "view_team": 1.0,
+      "audit_only": true,
+      "selected_ids": [
+        24502.0
+      ]
+    },
+    {
+      "scene": "visibility",
+      "frame": 5668.0,
+      "view_team": 0.0,
+      "audit_only": false,
+      "selected_ids": [
+        24502.0
+      ]
+    },
+    {
+      "scene": "visibility",
+      "frame": 5668.0,
+      "view_team": 1.0,
+      "audit_only": true,
+      "selected_ids": [
+        24502.0
+      ]
+    },
+    {
+      "scene": "visibility",
+      "frame": 5669.0,
+      "view_team": 0.0,
+      "audit_only": false,
+      "selected_ids": [
+        24502.0
+      ]
+    },
+    {
+      "scene": "visibility",
+      "frame": 5669.0,
+      "view_team": 1.0,
+      "audit_only": true,
+      "selected_ids": [
+        24502.0
+      ]
+    },
+    {
+      "scene": "visibility",
+      "frame": 5761.0,
+      "view_team": 0.0,
+      "audit_only": false,
+      "selected_ids": [
+        24502.0
+      ]
+    },
+    {
+      "scene": "visibility",
+      "frame": 5761.0,
+      "view_team": 1.0,
+      "audit_only": true,
+      "selected_ids": [
+        24502.0
+      ]
+    },
+    {
+      "scene": "visibility",
+      "frame": 5762.0,
+      "view_team": 0.0,
+      "audit_only": false,
+      "selected_ids": [
+        24502.0
+      ]
+    },
+    {
+      "scene": "visibility",
+      "frame": 5762.0,
+      "view_team": 1.0,
+      "audit_only": true,
+      "selected_ids": [
+        24502.0
+      ]
+    },
+    {
+      "scene": "visibility",
+      "frame": 5763.0,
+      "view_team": 0.0,
+      "audit_only": false,
+      "selected_ids": [
+        24502.0
+      ]
+    },
+    {
+      "scene": "visibility",
+      "frame": 5763.0,
+      "view_team": 1.0,
+      "audit_only": true,
+      "selected_ids": [
+        24502.0
+      ]
+    },
+    {
+      "scene": "combat",
+      "frame": 5787.0,
+      "view_team": 0.0,
+      "audit_only": false,
+      "selected_ids": [
+        1568.0,
+        8025,
+        12056,
+        14264
+      ]
+    },
+    {
+      "scene": "death",
+      "frame": 5787.0,
+      "view_team": 0.0,
+      "audit_only": false,
+      "selected_ids": [
+        1568.0,
+        8025,
+        12056,
+        14264
+      ]
+    },
+    {
+      "scene": "combat",
+      "frame": 5788.0,
+      "view_team": 0.0,
+      "audit_only": false,
+      "selected_ids": [
+        1568.0,
+        8025,
+        12056,
+        14264
+      ]
+    },
+    {
+      "scene": "death",
+      "frame": 5788.0,
+      "view_team": 0.0,
+      "audit_only": false,
+      "selected_ids": [
+        1568.0,
+        8025,
+        12056,
+        14264
+      ]
+    },
+    {
+      "scene": "combat",
+      "frame": 5789.0,
+      "view_team": 0.0,
+      "audit_only": false,
+      "selected_ids": [
+        1568.0,
+        8025,
+        12056,
+        14264
+      ]
+    },
+    {
+      "scene": "death",
+      "frame": 5789.0,
+      "view_team": 0.0,
+      "audit_only": false,
+      "selected_ids": [
+        1568.0,
+        8025,
+        12056,
+        14264
+      ]
+    },
+    {
+      "scene": "combat",
+      "frame": 5843.0,
+      "view_team": 0.0,
+      "audit_only": false,
+      "selected_ids": [
+        1568.0,
+        8025,
+        12056,
+        14264
+      ]
+    },
+    {
+      "scene": "combat",
+      "frame": 5844.0,
+      "view_team": 0.0,
+      "audit_only": false,
+      "selected_ids": [
+        1568.0,
+        8025,
+        12056,
+        14264
+      ]
+    },
+    {
+      "scene": "combat",
+      "frame": 5845.0,
+      "view_team": 0.0,
+      "audit_only": false,
+      "selected_ids": [
+        1568.0,
+        8025,
+        12056,
+        14264
+      ]
+    },
+    {
+      "scene": "death",
+      "frame": 5900.0,
+      "view_team": 0.0,
+      "audit_only": false,
+      "selected_ids": [
+        1568.0,
+        8025,
+        12056,
+        14264
+      ]
+    },
+    {
+      "scene": "death",
+      "frame": 5901.0,
+      "view_team": 0.0,
+      "audit_only": false,
+      "selected_ids": [
+        1568.0,
+        8025,
+        12056,
+        14264
+      ]
+    },
+    {
+      "scene": "death",
+      "frame": 5902.0,
+      "view_team": 0.0,
+      "audit_only": false,
+      "selected_ids": [
+        1568.0,
+        8025,
+        12056,
+        14264
+      ]
+    },
+    {
+      "scene": "death",
+      "frame": 5903.0,
+      "view_team": 0.0,
+      "audit_only": false,
+      "selected_ids": [
+        1568.0,
+        8025,
+        12056,
+        14264
+      ]
+    },
+    {
+      "scene": "death",
+      "frame": 5940.0,
+      "view_team": 0.0,
+      "audit_only": false,
+      "selected_ids": [
+        1568.0,
+        8025,
+        12056,
+        14264
+      ]
+    },
+    {
+      "scene": "death",
+      "frame": 5941.0,
+      "view_team": 0.0,
+      "audit_only": false,
+      "selected_ids": [
+        1568.0,
+        8025,
+        12056,
+        14264
+      ]
+    },
+    {
+      "scene": "group_movement",
+      "frame": 6855.0,
+      "view_team": 1.0,
+      "audit_only": false,
+      "selected_ids": [
+        6272,
+        26694,
+        29754
+      ]
+    },
+    {
+      "scene": "group_movement",
+      "frame": 6856.0,
+      "view_team": 1.0,
+      "audit_only": false,
+      "selected_ids": [
+        6272,
+        26694,
+        29754
+      ]
+    },
+    {
+      "scene": "group_movement",
+      "frame": 6857.0,
+      "view_team": 1.0,
+      "audit_only": false,
+      "selected_ids": [
+        6272,
+        26694,
+        29754
+      ]
+    },
+    {
+      "scene": "group_movement",
+      "frame": 6885.0,
+      "view_team": 1.0,
+      "audit_only": false,
+      "selected_ids": [
+        6272,
+        26694,
+        29754
+      ]
+    },
+    {
+      "scene": "group_movement",
+      "frame": 6886.0,
+      "view_team": 1.0,
+      "audit_only": false,
+      "selected_ids": [
+        6272,
+        26694,
+        29754
+      ]
+    },
+    {
+      "scene": "group_movement",
+      "frame": 6887.0,
+      "view_team": 1.0,
+      "audit_only": false,
+      "selected_ids": [
+        6272,
+        26694,
+        29754
+      ]
+    }
+  ],
+  "opening": {
+    "frame": 4.0,
+    "kind": "state",
+    "phase": "GameFrame",
+    "state": {
+      "allyTeamID": 1.0,
+      "resources": {
+        "energy": {
+          "current": 1000.0,
+          "excess": 0.0,
+          "expense": 0.0,
+          "income": 0.0,
+          "pull": 0.0,
+          "received": 0.0,
+          "sent": 0.0,
+          "share": 0.949999988079071,
+          "storage": 1000.0
+        },
+        "metal": {
+          "current": 1000.0,
+          "excess": 0.0,
+          "expense": 0.0,
+          "income": 0.0,
+          "pull": 0.0,
+          "received": 0.0,
+          "sent": 0.0,
+          "share": 0.990000009536743,
+          "storage": 1000.0
+        }
+      },
+      "teamID": 1.0,
+      "units": [
+        {
+          "buildProgress": 1.0,
+          "capture": 0.0,
+          "defID": 303.0,
+          "health": 3700.0,
+          "id": 24502.0,
+          "los": {
+            "los": true,
+            "radar": true,
+            "typed": true
+          },
+          "maxHealth": 3700.0,
+          "paralyze": 3931.25,
+          "position": [
+            2655.0,
+            245.0899658203125,
+            3750.0
+          ],
+          "queue": {},
+          "teamID": 1.0
+        }
+      ],
+      "visibility": "allied plus current LOS only; radar-only and last-seen contacts omitted"
+    },
+    "timeSeconds": 0.133333340287209,
+    "viewTeam": 1.0
+  },
+  "scenes": {
+    "combat": {
+      "evidence": "evidence/data-01/transitions/combat.json",
+      "observation": "A completed own unit loses health; its preceding FIGHT/ATTACK request is included for context.",
+      "limitation": "Health loss corroborates damage; these records alone do not identify the attacker or prove which order caused the encounter."
+    },
+    "construction": {
+      "evidence": "evidence/data-01/transitions/construction.json",
+      "observation": "Own-unit buildProgress reaches 1 after an earlier matching build request at this location.",
+      "limitation": "Location/type association is evidence of the construction sequence, not a general command execution proof."
+    },
+    "death": {
+      "evidence": "evidence/data-01/transitions/death.json",
+      "observation": "Own-unit health crosses below zero after UnitDestroyed; removal from the unit list occurs later.",
+      "limitation": "Dying units can persist during their death animation. The preceding order is context, not necessarily the cause of death."
+    },
+    "group_movement": {
+      "evidence": "evidence/data-01/transitions/group_movement.json",
+      "observation": "At least two requested recipients change position over the next 30 simulation frames.",
+      "limitation": "Position changes are observed outcomes; formation rewriting and complete path semantics are outside this check."
+    },
+    "visibility": {
+      "evidence": "evidence/data-01/transitions/visibility.json",
+      "observation": "Enemy enters the exported LOS view, then leaves it while still present in its owner view.",
+      "limitation": "Owner-view corroboration is privileged audit evidence. Disappearance from this LOS-only schema does not establish what radar or human memory retained."
+    }
+  },
+  "limits": "Checks exported state against saved excerpts, not screenshots or independent player-side API access. Privileged owner views and death callbacks are corroboration only; no inference of action causality."
+}

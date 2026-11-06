@@ -49,6 +49,8 @@ If that path is sound and the implementation effort fits the course, include vLL
 
 DATA-01 extends the original one-minute proof to the complete pinned Great Divide match. See the [validation report](docs/data-01/results.md), [reproduction commands](docs/data-01/reproduce.md), [running work log](docs/data-01/work-log.md), and [numeric evidence](evidence/data-01). The original prototype results remain historical evidence; complete-match validation does not establish exhaustive observation coverage or archive-wide compatibility.
 
+DATA-02 inventories the active observation fields and measures their coverage on the hash-verified full-match export. See the [field inventory and findings](docs/data-02-field-inventory.md), [machine-readable catalog](schemas/observation_field_inventory.json), and [coverage evidence](evidence/data-02). Presence checks do not establish player visibility; the report identifies omissions and DATA-03 follow-up work.
+
 ## Working on an issue
 
 Pick one accountable owner and name the teammate reviewing the result. The issue should tell you what question to answer, how to start, which comparisons matter and what evidence to bring back. Large tickets can be split into student-sized subtasks once the first implementation is understood.
