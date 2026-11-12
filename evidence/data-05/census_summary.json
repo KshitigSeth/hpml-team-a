@@ -1,0 +1,173 @@
+{
+  "generated_utc": "2026-11-12T23:56:38+00:00",
+  "first_day_utc": "2026-09-20",
+  "last_day_utc": "2026-09-22",
+  "required_engine": "2026.07.04",
+  "required_game": "Beyond All Reason test-31368-8379d65",
+  "minimum_seconds": 300.0,
+  "archive_replays_of_every_kind": 6809,
+  "listing_filter": {
+    "preset": "duel",
+    "hasBots": "false",
+    "endedNormally": "true"
+  },
+  "listed_replays": 841,
+  "listing_rows_repeated_across_days": 0,
+  "metadata_candidates": 361,
+  "funnel_in_check_order": [
+    {
+      "check": "not_duel_preset",
+      "removed": 0,
+      "remaining": 841
+    },
+    {
+      "check": "has_bots",
+      "removed": 0,
+      "remaining": 841
+    },
+    {
+      "check": "not_ended_normally",
+      "removed": 0,
+      "remaining": 841
+    },
+    {
+      "check": "reported",
+      "removed": 0,
+      "remaining": 841
+    },
+    {
+      "check": "not_two_single_player_teams",
+      "removed": 0,
+      "remaining": 841
+    },
+    {
+      "check": "no_single_winner",
+      "removed": 0,
+      "remaining": 841
+    },
+    {
+      "check": "engine_version_mismatch",
+      "removed": 3,
+      "remaining": 838
+    },
+    {
+      "check": "game_version_mismatch",
+      "removed": 452,
+      "remaining": 386
+    },
+    {
+      "check": "shorter_than_minimum",
+      "removed": 25,
+      "remaining": 361
+    }
+  ],
+  "listed_per_day": {
+    "2026-09-20": 316,
+    "2026-09-21": 271,
+    "2026-09-22": 254
+  },
+  "archive_replays_of_every_kind_per_day": {
+    "2026-09-20": 2632,
+    "2026-09-21": 2088,
+    "2026-09-22": 2089
+  },
+  "listed_by_preset": {
+    "duel": 841
+  },
+  "listed_by_engine": {
+    "2026.07.04": 838,
+    "2026.09.01": 3
+  },
+  "listed_by_game": {
+    "Beyond All Reason test-31368-8379d65": 389,
+    "Beyond All Reason test-31362-baea311": 203,
+    "Beyond All Reason test-31357-b06bb1a": 189,
+    "Beyond All Reason test-31383-33cc827": 60
+  },
+  "candidate_match_hours": 119.59,
+  "candidate_maps": {
+    "Isidis crack 1.1": 39,
+    "Feast of Hades 1.0.1": 28,
+    "Comet Catcher Remake 1.8": 27,
+    "Aurelia v4.1": 23,
+    "Red Comet Remake 1.8": 22,
+    "SpeedMetal BAR V2": 20,
+    "Full Metal Plate 1.7": 15,
+    "Altair_Crossing_V4.1": 14,
+    "Onyx Cauldron 2.2.2": 11,
+    "Theta Crystals 1.3": 9,
+    "Pools of Ilys 1.1.2": 8,
+    "Mithril Mountain v2.0.1": 8,
+    "Avalanche 3.4": 8,
+    "Argent Strata 1.1": 7,
+    "Quicksilver Remake 1.24": 6,
+    "Archsimkats_Valley_V1": 5,
+    "Pinewood_Derby_V1": 4,
+    "Center Command BAR v1.0": 4,
+    "Gecko Isle Remake v1.2.1": 4,
+    "Cape_Violet_V1": 4,
+    "Timna Island 1.0.1": 4,
+    "The Rock 3.0.1": 3,
+    "Prismatic Anomaly v1.02": 3,
+    "Hades Ponds 1.1": 3,
+    "Supreme Isthmus v2.1": 3,
+    "Ravaged Remake v1.2": 3,
+    "Eye Of Horus 1.7.1": 3,
+    "All That Glitters v2.2.3": 3,
+    "Great Divide V1": 3,
+    "High Noon Remake 1.0": 3,
+    "Aethermoor Creek 1.0": 3,
+    "Koom Valley 3 3.1": 2,
+    "Faster Than Light 1.1": 2,
+    "Zed Remake 3.3.1": 2,
+    "Tangerine_Remake 1.0": 2,
+    "Flats and Forests v2.2": 2,
+    "Vittra 3.0.1": 2,
+    "Gasbag Grabens 1.1.1": 2,
+    "Shore_to_Shore_V3": 2,
+    "Geyser Plains BAR v1.2.1": 2,
+    "Sertaleina_v9.2": 2,
+    "Heartbreak Hill v4.0.1": 2,
+    "Eternal Consequences 1.2": 1,
+    "Boreal Falls 1.0.2": 1,
+    "Death Valley v1.0.1": 1,
+    "Colorado_V2 1.1": 1,
+    "Trefoil Remake 2.20": 1,
+    "Tundra_V2": 1,
+    "Sunderance V1.3": 1,
+    "BarR 1.1": 1,
+    "Otago 1.43": 1,
+    "Digsite 2.0": 1,
+    "Fallendell_V4": 1,
+    "Seths Ravine Remake 1.3.1": 1,
+    "SailAway 2": 1,
+    "Shallow Straits v1.0.1": 1,
+    "Altored Divide Bar Remake 1.6.2": 1,
+    "TitanDuel_V3": 1,
+    "Entrenched_Plains_V2": 1,
+    "Frozen_Ford_V2": 1,
+    "Glacier Pass 1.2": 1,
+    "Eclipsed 0.9.8": 1,
+    "Callisto v3.1": 1,
+    "All That Simmers v1.1.1": 1,
+    "DWorld_V4": 1,
+    "Crimson Bay v1.1a": 1,
+    "Asteroid_Mines_V3": 1,
+    "Wanderlust 2.1": 1,
+    "Pinch Point 1.03": 1,
+    "Coast To Coast BAR v1.0": 1,
+    "Ring Atoll Remake v2.0": 1,
+    "Hellas Basin v1.4": 1,
+    "Crystallized Plains 1.1": 1,
+    "Hooked 1.1.1": 1,
+    "Bismuth Valley v2.4.1": 1,
+    "Titan v3.1": 1,
+    "Devil's Postpiles 1.1.1": 1,
+    "Tropical Assault v3.0": 1,
+    "Into Battle Redux v3.0.1": 1,
+    "Flooded_Valley_V5": 1,
+    "Desolation v1.0.1": 1
+  },
+  "manifest_sha256": "894a1b00e287f9f14824a2f607574e867040e6574f08fbb770b49867ad3a1cb4",
+  "not_measured_here": "download success, file-content duplicates, playback, extraction, validation"
+}
