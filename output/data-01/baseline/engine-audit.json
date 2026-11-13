@@ -1,0 +1,67 @@
+{
+  "compatible": true,
+  "errors": [],
+  "checksum_records": [
+    {
+      "kind": "map",
+      "server": "8484c235ed15f67ec343f18dc922320e330e3cfccd51895df51db9df8dd9fa9b10f53c3a17b3096020657d67775decd435cefd95a1d85da501c922703bd4bcce",
+      "client": "8484c235ed15f67ec343f18dc922320e330e3cfccd51895df51db9df8dd9fa9b10f53c3a17b3096020657d67775decd435cefd95a1d85da501c922703bd4bcce",
+      "match": true
+    },
+    {
+      "kind": "mod",
+      "server": "ad48ba48d49cee0007651e40334d838407c79c00dc6f76f909a4dafb18d4f64e44e6faf19938b0b290b86d46cb0e969e97eab97fa44fa7d86dbc3a97c1592c90",
+      "client": "ad48ba48d49cee0007651e40334d838407c79c00dc6f76f909a4dafb18d4f64e44e6faf19938b0b290b86d46cb0e969e97eab97fa44fa7d86dbc3a97c1592c90",
+      "match": true
+    },
+    {
+      "kind": "map",
+      "server": "8484c235ed15f67ec343f18dc922320e330e3cfccd51895df51db9df8dd9fa9b10f53c3a17b3096020657d67775decd435cefd95a1d85da501c922703bd4bcce",
+      "client": "8484c235ed15f67ec343f18dc922320e330e3cfccd51895df51db9df8dd9fa9b10f53c3a17b3096020657d67775decd435cefd95a1d85da501c922703bd4bcce",
+      "match": true
+    },
+    {
+      "kind": "mod",
+      "server": "ad48ba48d49cee0007651e40334d838407c79c00dc6f76f909a4dafb18d4f64e44e6faf19938b0b290b86d46cb0e969e97eab97fa44fa7d86dbc3a97c1592c90",
+      "client": "ad48ba48d49cee0007651e40334d838407c79c00dc6f76f909a4dafb18d4f64e44e6faf19938b0b290b86d46cb0e969e97eab97fa44fa7d86dbc3a97c1592c90",
+      "match": true
+    },
+    {
+      "kind": "map",
+      "server": "8484c235ed15f67ec343f18dc922320e330e3cfccd51895df51db9df8dd9fa9b10f53c3a17b3096020657d67775decd435cefd95a1d85da501c922703bd4bcce",
+      "client": "8484c235ed15f67ec343f18dc922320e330e3cfccd51895df51db9df8dd9fa9b10f53c3a17b3096020657d67775decd435cefd95a1d85da501c922703bd4bcce",
+      "match": true
+    },
+    {
+      "kind": "mod",
+      "server": "ad48ba48d49cee0007651e40334d838407c79c00dc6f76f909a4dafb18d4f64e44e6faf19938b0b290b86d46cb0e969e97eab97fa44fa7d86dbc3a97c1592c90",
+      "client": "ad48ba48d49cee0007651e40334d838407c79c00dc6f76f909a4dafb18d4f64e44e6faf19938b0b290b86d46cb0e969e97eab97fa44fa7d86dbc3a97c1592c90",
+      "match": true
+    }
+  ],
+  "desync_warning_count": 0,
+  "desync_frames": [],
+  "direct_warning_error_messages": {
+    "Warning: [ArchiveData] version \"1\" included in name \"Great Divide V1\"": 1,
+    "Error: [SetConfigInt] key \"AdvSky\" is deprecated": 1,
+    "Warning: [CSMFReadMap::CreateSplatDetailTextures] Invalid SMF splatDetailTex maps/iwantDNTS.tga. Creating fallback texture": 1,
+    "Warning: WeaponDefs: Unknown tag \"shield.energyupkeep\" in \"armcomcon_repulsor1\"": 1,
+    "Warning: WeaponDefs: Unknown tag \"shield.energyupkeep\" in \"armfgate_sea_repulsor\"": 1,
+    "Warning: WeaponDefs: Unknown tag \"shield.energyupkeep\" in \"armgate_repulsor\"": 1,
+    "Warning: WeaponDefs: Unknown tag \"shield.energyupkeep\" in \"corcomcon_repulsor1\"": 1,
+    "Warning: WeaponDefs: Unknown tag \"shield.energyupkeep\" in \"corfgate_sea_repulsor\"": 1,
+    "Warning: WeaponDefs: Unknown tag \"shield.energyupkeep\" in \"corgate_repulsor\"": 1,
+    "Warning: WeaponDefs: Unknown tag \"comment\" in \"corjuno_juno_pulse_ghost\"": 1,
+    "Warning: [CreateYardMap] armanavaldefturret: given yardmap requires 13 extra char(s)!": 1,
+    "Warning: [CreateYardMap] armhaap: given yardmap requires 81 extra char(s)!": 1,
+    "Warning: [CreateYardMap] coranavaldefturret: given yardmap requires 13 extra char(s)!": 1,
+    "Warning: [CreateYardMap] corhasy: given yardmap requires 48 extra char(s)!": 1,
+    "Warning: [CreateYardMap] leghaap: given yardmap requires 36 extra char(s)!": 1,
+    "Error: [GetFeatureDef] could not find FeatureDef \"corfast_dead\"": 1,
+    "Error: [GetFeatureDef] could not find FeatureDef \"corhack_dead\"": 1,
+    "Error: Could not finalize groundFX texture atlas. Use fewer/smaller textures.": 1,
+    "Warning: [CCEG::Load] genericshellexplosion-small-bomb: unknown class \"groundflash_anim\"": 1,
+    "Warning: Shadows are disabled; change your configuration and restart to use them": 2
+  },
+  "interpretation": "Matching content checksums plus no reported desync are compatibility evidence, not a proof of exhaustive state/visibility semantics."
+}

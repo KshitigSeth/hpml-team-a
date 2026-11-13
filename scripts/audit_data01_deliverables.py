@@ -31,6 +31,9 @@ def identity(command):
 
 def audit_run(run, transitions=None):
     artifacts = json.loads((run/'artifacts.json').read_text())
+    # Publication adds gzip copies beside the original measured outputs.
+    # Only those named distribution copies are outside the historical stage size.
+    publication_copies = {run/(name+'.gz') for name in artifacts if name.endswith('.jsonl')}
     for name, record in artifacts.items():
         path = run/name
         require(path.stat().st_size == record['bytes'], f'{run}: wrong size {name}')
@@ -125,7 +128,8 @@ def audit_run(run, transitions=None):
         for field in ('wall_seconds', 'user_seconds', 'system_seconds', 'peak_rss_kib', 'exit_status', 'process_returncode'):
             require(metrics[stage][field] == measured[field], f'{run}: changed original measurement {stage}/{field}')
         require(measured['exit_status'] == measured['process_returncode'] == 0, f'{run}: failed stage')
-        size = sum(p.stat().st_size for p in (run/folder).rglob('*') if p.is_file() and not p.is_symlink())
+        size = sum(p.stat().st_size for p in (run/folder).rglob('*')
+                   if p.is_file() and not p.is_symlink() and p not in publication_copies)
         require(size == metrics[stage]['output_bytes'], f'{run}: output byte count differs for {stage}')
     return {'artifact_files_verified': len(artifacts), 'frames_by_team': dict(rows),
             'source_commands': len(commands), 'pairs_checked_against_originals': len(pairs),

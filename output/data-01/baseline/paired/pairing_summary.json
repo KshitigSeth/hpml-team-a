@@ -1,0 +1,64 @@
+{
+  "player_to_team": {
+    "1": 1,
+    "0": 0
+  },
+  "state_rows_all_teams": 5403,
+  "state_rows_human_teams": 3602,
+  "state_cadence_by_team": {
+    "0.0": {
+      "count": 1801,
+      "first_frame": 0.0,
+      "last_frame": 1800.0,
+      "nonconsecutive_gaps": 0,
+      "unique_frame_steps": [
+        1.0
+      ],
+      "out_of_order_rows": 0
+    },
+    "1.0": {
+      "count": 1801,
+      "first_frame": 0.0,
+      "last_frame": 1800.0,
+      "nonconsecutive_gaps": 0,
+      "unique_frame_steps": [
+        1.0
+      ],
+      "out_of_order_rows": 0
+    },
+    "2.0": {
+      "count": 1801,
+      "first_frame": 0.0,
+      "last_frame": 1800.0,
+      "nonconsecutive_gaps": 0,
+      "unique_frame_steps": [
+        1.0
+      ],
+      "out_of_order_rows": 0
+    }
+  },
+  "paired_command_records": 36,
+  "paired_original_order_packets": 36,
+  "distinct_player_frame_action_groups": 19,
+  "paired_records_by_player": {
+    "0": 19,
+    "1": 17
+  },
+  "unmatched_commands_in_exported_frame_range": 0,
+  "pair_action_first_frame": 5,
+  "pair_action_last_frame": 1732,
+  "all_states_strictly_before_actions": true,
+  "command_outcomes": {
+    "paired": 36,
+    "after_match_endpoint": 2766
+  },
+  "command_records_accounted_for": 2802,
+  "intended_end_frame": 1800,
+  "visibility": "Current LOS plus allied units; radar-only contacts and last-seen memory omitted.",
+  "limits": [
+    "State schema is a feature subset; enemy-property visibility is not fully audited.",
+    "F-1 GameFrame observations precede that frame's main simulation update.",
+    "Original orders are requests, not proof of acceptance or execution.",
+    "Unsupported packet families are not idle labels; same-frame commands remain ordered."
+  ]
+}

@@ -1,6 +1,6 @@
 # Final audit against GitHub issue #1
 
-Audit date: November 5, 2026. Reread the live [DATA-01 issue](https://github.com/Na00s/hpml/issues/1), which remains open. All requested technical deliverables are present locally and verified. Three handoff/documentation gaps were corrected during this audit; the measured captures and performance values did not change.
+Audit date: November 5, 2026. The live [DATA-01 issue](https://github.com/Na00s/hpml/issues/1) was open during this audit and was subsequently closed with user approval. All requested technical deliverables were present locally and verified. Three handoff/documentation gaps were corrected during this audit; the measured captures and performance values did not change. On November 13, the saved data deliverables were prepared for publication as lossless gzip files in Git; see the [download guide](../../output/data-01/README.md).
 
 ## Requirement-to-evidence check
 

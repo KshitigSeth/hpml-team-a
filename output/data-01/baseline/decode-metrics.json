@@ -1,0 +1,16 @@
+{
+  "wall_seconds": 0.1,
+  "user_seconds": 0.07,
+  "system_seconds": 0.02,
+  "peak_rss_kib": 22756,
+  "exit_status": 0,
+  "command": [
+    "/home/linuxbrew/.linuxbrew/opt/python@3.13/bin/python3.13",
+    "/home/david/hpml/bar/scripts/parse_bar_demo.py",
+    "/home/david/hpml/bar/runtime/assets/bar_sample.sdfz",
+    "--out",
+    "/home/david/hpml/bar/output/data-01/baseline/decoded"
+  ],
+  "started_unix": 1793918906.5418806,
+  "process_returncode": 0
+}

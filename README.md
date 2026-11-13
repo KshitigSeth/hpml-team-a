@@ -47,7 +47,7 @@ If that path is sound and the implementation effort fits the course, include vLL
 
 ## Complete-match extraction evidence
 
-DATA-01 extends the original one-minute proof to the complete pinned Great Divide match. See the [validation report](docs/data-01/results.md), [reproduction commands](docs/data-01/reproduce.md), [running work log](docs/data-01/work-log.md), and [numeric evidence](evidence/data-01). The original prototype results remain historical evidence; complete-match validation does not establish exhaustive observation coverage or archive-wide compatibility.
+DATA-01 extends the original one-minute proof to the complete pinned Great Divide match. The [full observations, commands and paired records](output/data-01/README.md) are versioned as lossless gzip files in Git and include download, restore and checksum instructions. See the [validation report](docs/data-01/results.md), [reproduction commands](docs/data-01/reproduce.md), [running work log](docs/data-01/work-log.md), and [numeric evidence](evidence/data-01). The original prototype results remain historical evidence; complete-match validation does not establish exhaustive observation coverage or archive-wide compatibility.
 
 ## Working on an issue
 

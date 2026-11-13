@@ -1,5 +1,7 @@
 # Reproduce DATA-01
 
+To download the existing validated captures without running the engine, follow [the download, restore and checksum instructions](../../output/data-01/README.md). The commands below recreate the historical measurements and require fresh output paths; the saved run directories are now versioned deliverables.
+
 Use Linux x86-64 with Python 3.10+, Bash, curl, GNU time, `timeout` and a BCJ2-capable 7-Zip. Run from the repository root. Asset setup is separate from measured decoding, playback and joining.
 
 ## Obtain and verify the pinned inputs
@@ -111,7 +113,7 @@ The transition selector emits focused state excerpts for construction, group mov
 
 Each run contains `manifest.json`, `metrics.json`, `artifacts.json`, `validation.json`, stage stdout/stderr logs, decoded originals, raw capture/audit files, `paired/pairing_summary.json`, pairs/groups and `paired/command_outcomes.jsonl`. The manifest records source-file hashes to identify and verify the implementation used; retain the reviewed source alongside those fingerprints when sharing a run; the artifact index records byte sizes and SHA-256 for large outputs.
 
-Raw replay startscript and engine logs can contain account/server metadata. Keep raw runs in ignored `output/`; commit only reviewed numeric excerpts and compact evidence under `evidence/data-01`. This repository does not bundle external engine/game assets.
+Observations, original decoded commands, joined records, diagnostic JSONL and stage measurements are versioned under `output/data-01`; JSONL files use lossless gzip compression in ordinary Git. Original player-identifying startscripts, engine logs, settings, caches and external assets remain ignored. Use `examples/player_teams.txt` for this match's player/team mapping without the original identifying startscript. The committed sanitized engine audits retain compatibility findings. This repository does not bundle external engine/game assets.
 
 A second automated run is a repeatability check on this machine. A teammate reproduction is a separate review activity and must not be claimed unless it actually happened.
 
@@ -133,3 +135,5 @@ python3 scripts/audit_data01_deliverables.py --runs output/data-01 \
 ```
 
 This rehashes saved artifacts, checks raw frame sets, compares every pair and group with source commands and exact F-1 observations, and reconciles metrics with original measurement files. It does not substitute a new engine run or new performance measurement.
+
+This historical audit requires the complete local run, including original engine logs and startscripts. For a fresh checkout, use the published checksums, restore script and capture-validation commands in the download guide instead. The immutable original artifact manifests include both published data and those local-only audit inputs.

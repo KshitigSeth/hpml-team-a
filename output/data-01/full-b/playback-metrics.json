@@ -1,0 +1,16 @@
+{
+  "wall_seconds": 255.44,
+  "user_seconds": 315.5,
+  "system_seconds": 189.96,
+  "peak_rss_kib": 5921224,
+  "exit_status": 0,
+  "command": [
+    "bash",
+    "/home/david/hpml/bar/scripts/run_replay.sh",
+    "/home/david/hpml/bar/runtime/engine",
+    "/home/david/hpml/bar/output/data-01/full-b/data",
+    "/home/david/hpml/bar/runtime/assets/bar_sample.sdfz"
+  ],
+  "started_unix": 1793919314.911982,
+  "process_returncode": 0
+}

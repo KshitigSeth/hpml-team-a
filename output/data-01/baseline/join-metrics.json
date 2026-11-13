@@ -1,0 +1,23 @@
+{
+  "wall_seconds": 0.17,
+  "user_seconds": 0.14,
+  "system_seconds": 0.02,
+  "peak_rss_kib": 13824,
+  "exit_status": 0,
+  "command": [
+    "/home/linuxbrew/.linuxbrew/opt/python@3.13/bin/python3.13",
+    "/home/david/hpml/bar/scripts/join_state_commands.py",
+    "--states",
+    "/home/david/hpml/bar/output/data-01/baseline/data/bar_state_frames.jsonl",
+    "--commands",
+    "/home/david/hpml/bar/output/data-01/baseline/decoded/commands.jsonl",
+    "--startscript",
+    "/home/david/hpml/bar/output/data-01/baseline/decoded/startscript.txt",
+    "--end-frame",
+    "1800",
+    "--out",
+    "/home/david/hpml/bar/output/data-01/baseline/paired"
+  ],
+  "started_unix": 1793918995.3974187,
+  "process_returncode": 0
+}

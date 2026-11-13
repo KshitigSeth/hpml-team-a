@@ -9,4 +9,4 @@ Issue: [#1 — reconstruct one complete match](https://github.com/Na00s/hpml/iss
 - [Five annotated transitions](transitions.md): original requests, earlier inputs, outcomes and interpretation limits.
 - [Running work log](work-log.md): methods, source findings, failures, corrections and measured observations.
 
-Compact numeric evidence belongs under `evidence/data-01`. Full observations, original decoded packets, joined records and diagnostic logs remain under ignored `output/data-01` to preserve data provenance without committing engine assets or player metadata.
+Full observations, original decoded packets, joined records, diagnostic JSONL and stage measurements are versioned under [output/data-01](../../output/data-01/README.md). JSONL files are stored losslessly compressed in ordinary Git; the restore command recreates their exact original paths and checksums. Follow the linked download instructions to retrieve the deliverables without replaying the game. Compact numeric evidence remains under `evidence/data-01`; engine assets, original player-identifying startscripts and engine logs remain local.

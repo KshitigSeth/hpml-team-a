@@ -1,0 +1,60 @@
+{
+  "decode": {
+    "wall_seconds": 0.09,
+    "user_seconds": 0.08,
+    "system_seconds": 0.0,
+    "peak_rss_kib": 23068,
+    "exit_status": 0,
+    "command": [
+      "/home/linuxbrew/.linuxbrew/opt/python@3.13/bin/python3.13",
+      "/home/david/hpml/bar/scripts/parse_bar_demo.py",
+      "/home/david/hpml/bar/runtime/assets/bar_sample.sdfz",
+      "--out",
+      "/home/david/hpml/bar/output/data-01/full-b/decoded"
+    ],
+    "started_unix": 1793919314.7344592,
+    "process_returncode": 0,
+    "output_bytes": 1492868
+  },
+  "playback": {
+    "wall_seconds": 255.44,
+    "user_seconds": 315.5,
+    "system_seconds": 189.96,
+    "peak_rss_kib": 5921224,
+    "exit_status": 0,
+    "command": [
+      "bash",
+      "/home/david/hpml/bar/scripts/run_replay.sh",
+      "/home/david/hpml/bar/runtime/engine",
+      "/home/david/hpml/bar/output/data-01/full-b/data",
+      "/home/david/hpml/bar/runtime/assets/bar_sample.sdfz"
+    ],
+    "started_unix": 1793919314.911982,
+    "process_returncode": 0,
+    "output_bytes": 1103518201
+  },
+  "join": {
+    "wall_seconds": 9.6,
+    "user_seconds": 8.7,
+    "system_seconds": 0.53,
+    "peak_rss_kib": 28068,
+    "exit_status": 0,
+    "command": [
+      "/home/linuxbrew/.linuxbrew/opt/python@3.13/bin/python3.13",
+      "/home/david/hpml/bar/scripts/join_state_commands.py",
+      "--states",
+      "/home/david/hpml/bar/output/data-01/full-b/data/bar_state_frames.jsonl",
+      "--commands",
+      "/home/david/hpml/bar/output/data-01/full-b/decoded/commands.jsonl",
+      "--startscript",
+      "/home/david/hpml/bar/output/data-01/full-b/decoded/startscript.txt",
+      "--end-frame",
+      "21642",
+      "--out",
+      "/home/david/hpml/bar/output/data-01/full-b/paired"
+    ],
+    "started_unix": 1793919570.3849783,
+    "process_returncode": 0,
+    "output_bytes": 92410393
+  }
+}

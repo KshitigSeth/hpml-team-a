@@ -57,7 +57,7 @@ Joining uses an index of state-file byte offsets and reads payloads on demand. I
 
 Both independent captures use the same pinned engine/game/map/replay, settings and capture/validation source hashes. Raw SHA-256 is identical for observations, decoded commands, pairs and groups. The canonical comparison additionally normalizes JSON object keys and unit-set enumeration by ID, preserving exact numeric values, queue order and command order. There is no numeric tolerance or removed data field. See [comparison evidence](../../evidence/data-01/repeat-comparison.json) and [capture source verification](../../evidence/data-01/capture-source-check.json).
 
-Full observations, orders and joined files are retained locally in `output/data-01/full-a` and `output/data-01/full-b`; [artifact manifests](../../evidence/data-01/full-a/artifacts.json) record byte sizes and hashes. Compact run manifests, coverage reports, metrics and sanitized engine audits are included with this deliverable. Raw player metadata and external game assets are not bundled.
+Full observations, orders and joined files are now versioned in `output/data-01/full-a` and `output/data-01/full-b`, together with the short baseline. See the [download and verification instructions](../../output/data-01/README.md); JSONL files use lossless gzip compression in ordinary Git. The restore command recreates the exact original bytes, sizes and paths recorded in the [artifact manifests](../../evidence/data-01/full-a/artifacts.json). Compact run manifests, coverage reports, metrics and sanitized engine audits are included. Raw player-identifying startscripts, engine logs and external game assets are not bundled.
 
 ## Gameplay evidence
 
