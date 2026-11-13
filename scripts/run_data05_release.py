@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Run exactly the frozen first 20, with bounded workers and explicit DATA-01 reuse."""
 import argparse
-import concurrent.futures
 import csv
+import fcntl
 import json
 import os
 from pathlib import Path
@@ -14,6 +14,7 @@ from run_data01 import sha256
 from run_data05_match import ROOT, audit_capture, require, save
 from join_state_commands import player_teams_from_script
 from validate_match import validate
+from data05_resource_guard import require_capture_budget
 
 DATA01 = 'd2b6b16a453a0b1db4c263d5aa0bc683'
 
@@ -61,10 +62,19 @@ def reuse_data01(row, destination):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--workers', type=int, default=2)
+    parser.add_argument('--workers', type=int, default=1, help='Exactly one worker: foreground WSL/VSCode responsiveness takes priority.')
     parser.add_argument('--runs', type=Path, default=ROOT / 'output/data-05/runs')
+    parser.add_argument('--order', choices=('shortest-first', 'longest-first'), default='longest-first',
+                        help='After the successful pilot, longest-first reduces the final long-job tail.')
     args = parser.parse_args()
-    require(1 <= args.workers <= 2, 'this host protocol allows one or two isolated workers')
+    require(args.workers == 1, 'parallel captures are disabled after WSL/VSCode instability; use --workers 1')
+    resource_profile = require_capture_budget()
+    lock = (ROOT / 'output/data-05/capture.lock').open('w')
+    try:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError as error:
+        raise RuntimeError('Another DATA-05 pipeline already holds the single-capture lock') from error
+    save(ROOT / 'evidence/data-05/completion/resource-profile.json', resource_profile)
     rows = list(csv.DictReader((ROOT / 'evidence/data-05/v0_matches.csv').open()))
     require(len(rows) == len({r['replay_id'] for r in rows}) == 20, 'frozen selection must contain exactly 20 distinct matches')
     args.runs.mkdir(parents=True, exist_ok=True)
@@ -82,21 +92,34 @@ def main():
             with (args.runs / (row['replay_id'] + '.driver.log')).open('w') as log:
                 subprocess.run(command, stdout=log, stderr=subprocess.STDOUT, check=True)
         return {'replay_id': row['replay_id'], 'status': 'validated'}
-    # Shorter runs first for an early mix of maps/splits; the frozen selection is unchanged.
-    ordered = sorted(rows, key=lambda r: float(r['duration_s']))
+    # Scheduling changes neither the frozen selection nor any split assignment.
+    ordered = sorted(rows, key=lambda r: float(r['duration_s']), reverse=args.order == 'longest-first')
     outcomes = []
-    with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers) as pool:
-        futures = {pool.submit(process, row): row for row in ordered}
-        for future in concurrent.futures.as_completed(futures):
-            row = futures[future]
-            try:
-                result = future.result()
-            except Exception as error:
-                result = {'replay_id': row['replay_id'], 'status': 'failed', 'error': f'{type(error).__name__}: {error}'}
-            outcomes.append(result)
-            save(args.runs / 'batch-status.json', {'workers': args.workers, 'completed_tasks': len(outcomes), 'matches': outcomes})
-            print(json.dumps(result), flush=True)
+    for row in ordered:
+        require_capture_budget()
+        try:
+            result = process(row)
+            # Never overlap a live engine with parsing or compression.
+            rid = row['replay_id']
+            analysis = ROOT / 'evidence/data-05/completion/matches' / (rid + '.analysis.json')
+            publication = ROOT / 'output/data-05/release/manifests' / (rid + '.json')
+            report = ROOT / 'evidence/data-05/completion/matches' / (rid + '.run.json')
+            if not analysis.exists():
+                subprocess.run([sys.executable, str(ROOT / 'scripts/analyse_data05.py'), '--match', rid], check=True)
+            if not publication.exists() or not report.exists():
+                subprocess.run([sys.executable, str(ROOT / 'scripts/package_data05.py'), '--match', rid], check=True)
+        except Exception as error:
+            result = {'replay_id': row['replay_id'], 'status': 'failed', 'error': f'{type(error).__name__}: {error}'}
+        outcomes.append(result)
+        save(args.runs / 'batch-status.json', {'workers': 1, 'processing': 'serial engine, validation, analysis, archive', 'completed_tasks': len(outcomes), 'matches': outcomes})
+        save(ROOT / 'evidence/data-05/completion/resource-profile.json', require_capture_budget())
+        print(json.dumps(result), flush=True)
+        # A resource or capture failure needs investigation, not an automatic
+        # series of new heavy jobs on the user's workstation.
+        require(result['status'] != 'failed', 'stopped after failed match; retained diagnostics require review')
     require(all(row['status'] != 'failed' for row in outcomes), 'some selected matches failed; inspect retained diagnostics')
+    for script, flags in [('analyse_data05.py', ['--aggregate']), ('package_data05.py', ['--finalize']), ('report_data05.py', [])]:
+        subprocess.run([sys.executable, str(ROOT / 'scripts' / script), *flags], check=True)
 
 
 if __name__ == '__main__':

@@ -34,6 +34,16 @@ output/data-01/*/paired/*
 !output/data-01/*/paired/state_action_groups.jsonl.gz
 !output/data-01/*/paired/command_outcomes.jsonl.gz
 !output/data-01/*/paired/pairing_summary.json
+!output/data-05/
+output/data-05/*
+!output/data-05/release/
+output/data-05/release/*
+!output/data-05/release/README.md
+!output/data-05/release/index.json
+!output/data-05/release/manifests/
+!output/data-05/release/parts/
+output/data-05/release/manifests/*.tmp
+output/data-05/release/parts/*.tmp
 *.sdf
 *.sdfz
 *.sd7

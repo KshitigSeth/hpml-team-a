@@ -2,17 +2,18 @@
 """Extract one frozen DATA-05 match with independent runtime and raw-data checks."""
 import argparse
 from collections import Counter
-import hashlib
+from itertools import zip_longest
 import json
 from pathlib import Path
 import subprocess
 import sys
 import time
 
-from join_state_commands import player_teams_from_script, read_jsonl
+from join_state_commands import index_states, player_teams_from_script, read_jsonl
 from run_data01 import measure, sha256
 from validate_match import validate
 from audit_engine_log import audit as audit_engine
+from data05_resource_guard import require_capture_budget
 
 ROOT = Path(__file__).resolve().parents[1]
 STAGES = ('download', 'engine', 'game', 'map', 'decode', 'playback', 'extraction', 'validation')
@@ -29,67 +30,92 @@ def require(condition, message):
         raise ValueError(message)
 
 
-def audit_capture(run):
+def audit_capture(run, mapping_path=None):
     """Check actual saved commands, pairs, groups, diagnostics and earlier states."""
     decoded = json.loads((run / 'decoded/summary.json').read_text())
-    mapping = player_teams_from_script(run / 'decoded/startscript.txt')
+    mapping = player_teams_from_script(mapping_path or run / 'decoded/startscript.txt')
     end = decoded['gameover_messages'][0]['frame']
     commands = list(read_jsonl(run / 'decoded/commands.jsonl'))
     expected = [c for c in commands if 0 < c['frame'] <= end and c['player_id'] in mapping]
     needed = {(mapping[c['player_id']], c['frame'] - 1) for c in expected}
-    states = {}
-    # Read the raw export independently from the joiner's offset index.
-    for row in read_jsonl(run / 'data/bar_state_frames.jsonl'):
-        key = row['viewTeam'], row['frame']
-        if key in needed:
-            require(key not in states, f'duplicate predecessor {key}')
-            states[key] = row
-    require(len(states) == len(needed), 'absent source predecessor')
-    pairs = iter(read_jsonl(run / 'paired/state_command_pairs.jsonl'))
-    for command in expected:
-        pair = next(pairs, None)
-        require(pair is not None, 'missing pair')
-        team = mapping[command['player_id']]
-        earlier = states[(team, command['frame'] - 1)]
-        require(pair['action'] == command, 'changed or reordered original command')
-        require(pair['state_frame'] == command['frame'] - 1 and pair['action_frame'] == command['frame'], 'noncausal pair')
-        require(pair['player_id'] == command['player_id'] and pair['view_team'] == team, 'wrong pair perspective')
-        require(pair['state_phase'] == earlier['phase'] and pair['state'] == earlier['state'], 'changed pair observation')
-    require(next(pairs, None) is None, 'extra pair')
+    offsets, by_team = index_states(run / 'data/bar_state_frames.jsonl')
+    del by_team
+    require(needed.issubset(offsets), 'absent source predecessor')
     identity = lambda c: (c['packet_index'], c['command_index'])
-    grouped, group_keys = [], set()
-    for group in read_jsonl(run / 'paired/state_action_groups.jsonl'):
-        key = group['player_id'], group['action_frame']
-        require(key not in group_keys, 'duplicate action group')
-        group_keys.add(key)
-        require(group['state_frame'] == key[1] - 1, 'wrong group predecessor')
-        earlier = states[(mapping[key[0]], key[1] - 1)]
-        require(group['state'] == earlier['state'], 'changed group observation')
-        require([identity(c) for c in group['actions']] == sorted(identity(c) for c in group['actions']), 'reordered group')
-        require(all((c['player_id'], c['frame']) == key for c in group['actions']), 'wrong grouped action')
-        grouped.extend(group['actions'])
-    require(sorted(grouped, key=identity) == expected, 'group conservation failed')
-    outcomes = list(read_jsonl(run / 'paired/command_outcomes.jsonl'))
-    require([o['action'] for o in outcomes] == commands, 'outcome conservation failed')
-    require([o['action'] for o in outcomes if o['outcome'] == 'paired'] == expected, 'incorrect pair classifications')
-    events = list(read_jsonl(run / 'data/bar_state_command_widget.jsonl'))
-    complete = [e for e in events if e['kind'] == 'completion']
-    gameovers = [e for e in events if e['kind'] == 'game_over']
-    require(len(complete) == len(gameovers) == 1, 'missing/duplicate completion or actual GameOver')
-    complete = complete[0]
+    originals = {identity(command): command for command in expected}
+    group_keys, grouped_ids = set(), set()
+    # Retain byte offsets and at most one decoded snapshot, never the full
+    # predecessor payload corpus. Long matches otherwise consume many GiB.
+    with (run / 'data/bar_state_frames.jsonl').open('rb') as source:
+        cached_key, cached_row = None, None
+        def snapshot(key):
+            nonlocal cached_key, cached_row
+            if key != cached_key:
+                require(key in offsets, f'absent source predecessor {key}')
+                source.seek(offsets[key])
+                cached_row = json.loads(source.readline())
+                cached_key = key
+            return cached_row
+        pairs = iter(read_jsonl(run / 'paired/state_command_pairs.jsonl'))
+        for command in expected:
+            pair = next(pairs, None)
+            require(pair is not None, 'missing pair')
+            team = mapping[command['player_id']]
+            earlier = snapshot((team, command['frame'] - 1))
+            require(pair['action'] == command, 'changed or reordered original command')
+            require(pair['state_frame'] == command['frame'] - 1 and pair['action_frame'] == command['frame'], 'noncausal pair')
+            require(pair['player_id'] == command['player_id'] and pair['view_team'] == team, 'wrong pair perspective')
+            require(pair['state_phase'] == earlier['phase'] and pair['state'] == earlier['state'], 'changed pair observation')
+        require(next(pairs, None) is None, 'extra pair')
+        for group in read_jsonl(run / 'paired/state_action_groups.jsonl'):
+            key = group['player_id'], group['action_frame']
+            require(key not in group_keys, 'duplicate action group')
+            group_keys.add(key)
+            require(group['state_frame'] == key[1] - 1, 'wrong group predecessor')
+            earlier = snapshot((mapping[key[0]], key[1] - 1))
+            require(group['state'] == earlier['state'], 'changed group observation')
+            require(group['view_team'] == mapping[key[0]] and group['state_phase'] == earlier['phase'], 'wrong group perspective/phase')
+            require([identity(c) for c in group['actions']] == sorted(identity(c) for c in group['actions']), 'reordered group')
+            for command in group['actions']:
+                command_id = identity(command)
+                require((command['player_id'], command['frame']) == key, 'wrong grouped action')
+                require(command_id not in grouped_ids and originals.get(command_id) == command, 'group conservation failed')
+                grouped_ids.add(command_id)
+    require(grouped_ids == set(originals), 'group conservation failed')
+    paired_outcomes = iter(expected)
+    outcome_counts = Counter()
+    for outcome, command in zip_longest(read_jsonl(run / 'paired/command_outcomes.jsonl'), commands):
+        require(outcome is not None and command is not None and outcome['action'] == command, 'outcome conservation failed')
+        outcome_counts[outcome['outcome']] += 1
+        if outcome['outcome'] == 'paired':
+            require(next(paired_outcomes, None) == command, 'incorrect pair classifications')
+    require(next(paired_outcomes, None) is None, 'incorrect pair classifications')
+    completions, gameovers, callback_count = [], [], 0
+    for event in read_jsonl(run / 'data/bar_state_command_widget.jsonl'):
+        if event['kind'] == 'completion':
+            completions.append(event)
+            require(len(completions) == 1, 'duplicate completion')
+        elif event['kind'] == 'game_over':
+            gameovers.append(event)
+            require(len(gameovers) == 1, 'duplicate GameOver')
+        elif event['kind'] == 'command':
+            callback_count += 1
+    require(len(completions) == len(gameovers) == 1, 'missing/duplicate completion or actual GameOver')
+    complete = completions[0]
     require(complete['complete'] and complete['reason'] == 'game_over', 'incomplete game')
     require(complete['gameOverFrame'] == gameovers[0]['frame'], 'GameOver evidence mismatch')
     require(complete['sampledFrames'] == end + 1 and complete['lastFrame'] == end, 'wrong capture endpoint/count')
     require(complete['diagnosticEventsDropped'] == 0, 'dropped diagnostic callbacks')
-    require(complete['diagnosticEvents'] == sum(e['kind'] == 'command' for e in events), 'callback accounting mismatch')
+    require(complete['diagnosticEvents'] == callback_count, 'callback accounting mismatch')
     return {'passed': True, 'source_commands': len(commands), 'pairs_verified': len(expected),
-            'groups_verified': len(group_keys), 'predecessors_verified': len(states),
+            'groups_verified': len(group_keys), 'predecessors_verified': len(needed),
             'original_packet_order_preserved': True, 'player_to_team': mapping,
             'actual_gameover_frame': gameovers[0]['frame'], 'recorded_endpoint_frame': end,
-            'outcomes': dict(Counter(o['outcome'] for o in outcomes))}
+            'outcomes': dict(outcome_counts)}
 
 
 def run_match(row, engine, assets, demos, run, timeout=7200, speed=20):
+    resource_profile = require_capture_budget()
     run.mkdir(parents=True, exist_ok=False)
     status = {'replay_id': row['replay_id'], 'split': row['split'], 'started_unix': time.time(),
               'stages': {stage: 'not_attempted' for stage in STAGES}, 'complete': False}
@@ -133,14 +159,15 @@ def run_match(row, engine, assets, demos, run, timeout=7200, speed=20):
             if target.exists():
                 target.rmdir()
             target.symlink_to(assets / name, target_is_directory=True)
-        files = ['scripts/run_data05_match.py', 'scripts/run_data01.py', 'scripts/run_replay.sh', 'scripts/prepare_runtime.py', 'scripts/join_state_commands.py', 'scripts/validate_match.py', 'scripts/audit_engine_log.py', 'lua/bar_proof_common.lua', 'lua/bar_state_command_proof_widget.lua']
+        files = ['scripts/run_data05_match.py', 'scripts/run_data01.py', 'scripts/run_replay.sh', 'scripts/prepare_runtime.py', 'scripts/join_state_commands.py', 'scripts/validate_match.py', 'scripts/audit_engine_log.py', 'scripts/data05_resource_guard.py', 'lua/bar_proof_common.lua', 'lua/bar_state_command_proof_widget.lua']
         manifest = {'replay_id': row['replay_id'], 'split': row['split'], 'replay_sha256': row['compressed_sha256'],
                     'engine': version, 'engine_executable_sha256': engine_hash, 'game_version': row['game_version'],
                     'game_package_sha256': sha256(package), 'map_name': row['map_name'], 'map_file': map_path.name,
                     'map_sha256': sha256(map_path), 'expected_end_frame': end, 'player_to_team': mapping,
                     'observation_hz': 30, 'alignment': 'GameFrame F-1 for command F', 'requested_speed': speed,
                     'base_commit': subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip(),
-                    'source_sha256': {name: sha256(ROOT / name) for name in files}, 'reuse': False}
+                    'source_sha256': {name: sha256(ROOT / name) for name in files}, 'reuse': False,
+                    'resource_profile': resource_profile}
         save(run / 'manifest.json', manifest)
         stage = 'playback'
         status['stages']['playback'] = 'running'

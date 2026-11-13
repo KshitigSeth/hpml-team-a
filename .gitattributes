@@ -1,1 +1,2 @@
 output/data-01/**/*.jsonl.gz binary
+output/data-05/release/parts/*.xz binary

@@ -30,3 +30,4 @@ Source: [issue #5](https://github.com/Na00s/hpml/issues/5), read November 13, 20
 ## Progress record
 
 - Plan recorded; no additional match is claimed extracted or validated at this stage.
+- Resource protocol amended after the user reported WSL/VSCode disconnections: one capture worker only; engine, validation, analysis and compression run serially. The raw audit uses a byte-offset index and one decoded snapshot rather than retaining all predecessor payloads. Remaining work runs in a temporary user service with an 8 GiB memory cap, zero swap, 150% CPU quota, niceness 10 and idle I/O priority. These limits were checked against the actual kernel cgroup files. No global WSL settings are changed. Preserve interrupted attempts, and stop on failure rather than launching more heavy work automatically.

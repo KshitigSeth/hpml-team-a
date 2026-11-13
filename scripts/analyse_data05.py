@@ -104,6 +104,9 @@ def analyse_states(rows, teams, terminal, training):
                 definitions.add(int(unit['defID']))
             if own and isinstance(unit.get('health'), (int, float)) and unit['health'] <= 0:
                 counts['nonpositive_own_health_occurrences'] += 1
+            queue = unit.get('queue')
+            if own and isinstance(queue, list) and len(queue) == 16:
+                counts['own_queues_at_cap_possible_truncation'] += 1
             if not training:
                 continue
             position = unit.get('position')
@@ -115,8 +118,6 @@ def analyse_states(rows, teams, terminal, training):
                     add('unit.own.' + name, unit.get(name))
                 queue = unit.get('queue')
                 add('unit.own.queue_length', 0 if queue == {} else len(queue) if isinstance(queue, list) else None)
-                if isinstance(queue, list) and len(queue) == 16:
-                    counts['own_queues_at_cap_possible_truncation'] += 1
     return {'counts': dict(counts), 'phases': {name: dict(value) for name, value in phases.items()},
             'observed_definition_ids': sorted(definitions),
             'training_moments': {name: value.record() for name, value in sorted(moments.items())}}

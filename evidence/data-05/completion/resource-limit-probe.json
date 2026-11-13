@@ -1,0 +1,8 @@
+{
+  "group": "/user.slice/user-1000.slice/user@1000.service/app.slice/hpml-data05-limit-probe.scope",
+  "memory_max": "8589934592",
+  "swap_max": "0",
+  "cpu_max": "150000 100000",
+  "nice": 10,
+  "io_priority": "idle"
+}

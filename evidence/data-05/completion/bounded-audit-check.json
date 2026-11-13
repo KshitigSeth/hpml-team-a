@@ -1,0 +1,25 @@
+{
+  "passed": true,
+  "run": "output/data-05/runs/b2b2b16ae0eaaba8b65de4a93a044d40",
+  "result": {
+    "passed": true,
+    "source_commands": 7078,
+    "pairs_verified": 6938,
+    "groups_verified": 3775,
+    "predecessors_verified": 3775,
+    "original_packet_order_preserved": true,
+    "player_to_team": {
+      "1": 1,
+      "0": 0
+    },
+    "actual_gameover_frame": 13598.0,
+    "recorded_endpoint_frame": 13604,
+    "outcomes": {
+      "paired": 6938,
+      "after_match_endpoint": 140
+    }
+  },
+  "results_unchanged": true,
+  "comparison": "JSON report round-trip; Python integer mapping keys become JSON object string keys.",
+  "comparison_differences": {}
+}

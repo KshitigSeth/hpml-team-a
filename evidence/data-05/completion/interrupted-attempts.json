@@ -1,0 +1,123 @@
+{
+  "attempts": [
+    {
+      "replay_id": "f4e1b16a2896f1b927a228e3fefdefd3",
+      "observed_status": "interrupted_incomplete_capture",
+      "source_status": {
+        "replay_id": "f4e1b16a2896f1b927a228e3fefdefd3",
+        "split": "test",
+        "started_unix": 1794594940.4524858,
+        "stages": {
+          "download": "passed",
+          "engine": "passed",
+          "game": "asset_verified",
+          "map": "asset_present",
+          "decode": "passed",
+          "playback": "running",
+          "extraction": "not_attempted",
+          "validation": "not_attempted"
+        },
+        "complete": false
+      },
+      "retained_path": "output/data-05/interrupted/f4e1b16a2896f1b927a228e3fefdefd3-attempt-1",
+      "completion_events": 0,
+      "source_bytes": {
+        "data/bar_state_frames.jsonl": 3090554880,
+        "data/bar_state_command_widget.jsonl": 6799360,
+        "playback-metrics.json": 0
+      },
+      "partial_states_sha256": "68fdc6f1b6344127525d4525afced4e071f21b1e77272ae8ffa1faea8105ca76",
+      "execution_handles_checked": [
+        76428,
+        46666
+      ],
+      "handle_observation": "Both handles are missing; no complete engine capture or metrics record exists. The upstream cause of execution loss is not established."
+    },
+    {
+      "replay_id": "b9acb26a19d2ec97de921635eb02ae8d",
+      "observed_status": "interrupted_incomplete_capture",
+      "source_status": {
+        "replay_id": "b9acb26a19d2ec97de921635eb02ae8d",
+        "split": "test",
+        "started_unix": 1794595177.5142918,
+        "stages": {
+          "download": "passed",
+          "engine": "passed",
+          "game": "asset_verified",
+          "map": "asset_present",
+          "decode": "passed",
+          "playback": "running",
+          "extraction": "not_attempted",
+          "validation": "not_attempted"
+        },
+        "complete": false
+      },
+      "retained_path": "output/data-05/interrupted/b9acb26a19d2ec97de921635eb02ae8d-attempt-1",
+      "completion_events": 0,
+      "source_bytes": {
+        "data/bar_state_frames.jsonl": 1050836992,
+        "data/bar_state_command_widget.jsonl": 1384448,
+        "playback-metrics.json": 0
+      },
+      "partial_states_sha256": "2c15f7b75fdfd01772ff71b4add9e92f34d11da2f62bf0eaf0196ee7709c91ac",
+      "execution_handles_checked": [
+        76428,
+        46666
+      ],
+      "handle_observation": "Both handles are missing; no complete engine capture or metrics record exists. The upstream cause of execution loss is not established."
+    },
+    {
+      "replay_id": "e2b6b16a5a79953532075f269ade4ab5",
+      "observed_status": "interrupted_incomplete_capture",
+      "source_status": {
+        "replay_id": "e2b6b16a5a79953532075f269ade4ab5",
+        "split": "train",
+        "started_unix": 1794595787.009097,
+        "stages": {
+          "download": "passed",
+          "engine": "passed",
+          "game": "asset_verified",
+          "map": "asset_present",
+          "decode": "passed",
+          "playback": "running",
+          "extraction": "not_attempted",
+          "validation": "not_attempted"
+        },
+        "complete": false
+      },
+      "retained_path": "output/data-05/interrupted/e2b6b16a5a79953532075f269ade4ab5-attempt-1",
+      "completion_events": 0,
+      "partial_states_bytes": 2155704320,
+      "partial_states_sha256": "6784cae1c40637632e16736c39b00248bf62f0ab609c00f9e9ea268e8bfe0f0f",
+      "handle_observation": "Old execution handles confirmed missing; no completion evidence. Upstream interruption cause is not established.",
+      "observed_boot_id": "ed1961b3-954e-4f9a-a749-644c2a53f27f"
+    },
+    {
+      "replay_id": "e28fb16a778090a7dc7fa6dbe4949483",
+      "observed_status": "interrupted_incomplete_capture",
+      "source_status": {
+        "replay_id": "e28fb16a778090a7dc7fa6dbe4949483",
+        "split": "train",
+        "started_unix": 1794595787.0084186,
+        "stages": {
+          "download": "passed",
+          "engine": "passed",
+          "game": "asset_verified",
+          "map": "asset_present",
+          "decode": "passed",
+          "playback": "running",
+          "extraction": "not_attempted",
+          "validation": "not_attempted"
+        },
+        "complete": false
+      },
+      "retained_path": "output/data-05/interrupted/e28fb16a778090a7dc7fa6dbe4949483-attempt-1",
+      "completion_events": 0,
+      "partial_states_bytes": 2443001856,
+      "partial_states_sha256": "b693c9de603af8fd0053da567352b2be8fa72dc17c351aab259f4be94468a5e5",
+      "handle_observation": "Old execution handles confirmed missing; no completion evidence. Upstream interruption cause is not established.",
+      "observed_boot_id": "ed1961b3-954e-4f9a-a749-644c2a53f27f"
+    }
+  ],
+  "selection_unchanged": true
+}
