@@ -53,6 +53,8 @@ DATA-02 inventories the active observation fields and measures their coverage on
 
 DATA-03 adds a [local visibility audit and candidate contract](docs/data-03-visibility-audit.md), plus an isolated restricted-spectator engine probe. Local tests, both restricted replay diagnostics and the [candidate adapter derivatives](docs/data-03-adapter.md) pass their checks. The paired audit identifies enemy property mismatches and omitted radar contacts; controlled scenarios and schema-v1 approval remain pending.
 
+DATA-05 adds the [replay census, duplicate checks and frozen whole-match splits](docs/data-05/README.md), with [manifests and evidence](evidence/data-05). Its first 20 selected matches decode successfully; complete state extraction and validation remain pending for 19 of them. The DATA-01, DATA-02/03 and DATA-05 work is consolidated on `team-a`.
+
 ## Working on an issue
 
 Pick one accountable owner and name the teammate reviewing the result. The issue should tell you what question to answer, how to start, which comparisons matter and what evidence to bring back. Large tickets can be split into student-sized subtasks once the first implementation is understood.
@@ -63,7 +65,7 @@ At the weekly meeting, show one result or inspectable example, explain what it c
 
 ## Experiment records and data
 
-Record code commit, data and split versions, architecture, action vocabulary, seed, hardware, precision, batch, context, cadence, schedule and checkpoint. Keep large data, checkpoints and traces in agreed storage and link their manifests. Keep privileged engine audit state separate from player observations. Check that every training input precedes its target.
+Record code commit, data and split versions, architecture, action vocabulary, seed, hardware, precision, batch, context, cadence, schedule and checkpoint. Commit and push specified deliverables to GitHub, using lossless compression and restoration/checksum instructions for large files as described in [AGENTS.md](AGENTS.md). Keep privileged engine audit state separate from player observations. Check that every training input precedes its target.
 
 The repository starts from bar-replay-tools at e8b43083e90ba978c1ae11e62f1183451eb506dd. Its current measured proof covers a short paired extraction, with full replay command decoding documented separately. The DATA-01 report adds measured complete-match validation for one replay; broader corpus validation, model training and evaluation still require their own evidence.
 

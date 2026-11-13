@@ -1,0 +1,273 @@
+[
+ {
+  "engine": "2026.07.04",
+  "game": "test-31357-b06bb1a",
+  "id": "0012b06a",
+  "bytes": 580378,
+  "rc": 0,
+  "cmds": 6783,
+  "pkts": 3900,
+  "frames": 40477,
+  "keyframes": 2530,
+  "lua": 38101,
+  "gameover_s": 1344.6,
+  "meta_dur": 1344.933,
+  "builds": 929,
+  "custom": [
+   "CUSTOM_13921",
+   "CUSTOM_13923",
+   "CUSTOM_23000",
+   "CUSTOM_34571",
+   "CUSTOM_34923",
+   "CUSTOM_37382"
+  ]
+ },
+ {
+  "engine": "2026.07.04",
+  "game": "test-31357-b06bb1a",
+  "id": "00faaf6a",
+  "bytes": 566895,
+  "rc": 0,
+  "cmds": 4755,
+  "pkts": 3506,
+  "frames": 63125,
+  "keyframes": 3946,
+  "lua": 35229,
+  "gameover_s": 2099.4,
+  "meta_dur": 2099.533,
+  "builds": 1000,
+  "custom": [
+   "CUSTOM_13921",
+   "CUSTOM_34571",
+   "CUSTOM_37382"
+  ]
+ },
+ {
+  "engine": "2026.07.04",
+  "game": "test-31357-b06bb1a",
+  "id": "018daf6a",
+  "bytes": 489681,
+  "rc": 0,
+  "cmds": 51172,
+  "pkts": 50788,
+  "frames": 23345,
+  "keyframes": 1460,
+  "lua": 13758,
+  "gameover_s": 772.7,
+  "meta_dur": 773.2,
+  "builds": 2328,
+  "custom": [
+   "CUSTOM_13921",
+   "CUSTOM_34571"
+  ]
+ },
+ {
+  "engine": "2026.07.04",
+  "game": "test-31362-baea311",
+  "id": "0107b06a",
+  "bytes": 224303,
+  "rc": 0,
+  "cmds": 3357,
+  "pkts": 1143,
+  "frames": 17815,
+  "keyframes": 1114,
+  "lua": 11499,
+  "gameover_s": 589.6,
+  "meta_dur": 589.733,
+  "builds": 202,
+  "custom": [
+   "CUSTOM_13921",
+   "CUSTOM_34571",
+   "CUSTOM_34923"
+  ]
+ },
+ {
+  "engine": "2026.07.04",
+  "game": "test-31362-baea311",
+  "id": "0118b06a",
+  "bytes": 123317,
+  "rc": 0,
+  "cmds": 607,
+  "pkts": 438,
+  "frames": 19259,
+  "keyframes": 1204,
+  "lua": 5712,
+  "gameover_s": 636.6,
+  "meta_dur": 636.667,
+  "builds": 156,
+  "custom": [
+   "CUSTOM_13921",
+   "CUSTOM_34571"
+  ]
+ },
+ {
+  "engine": "2026.07.04",
+  "game": "test-31362-baea311",
+  "id": "0364b06a",
+  "bytes": 342670,
+  "rc": 0,
+  "cmds": 5996,
+  "pkts": 1897,
+  "frames": 20623,
+  "keyframes": 1289,
+  "lua": 18641,
+  "gameover_s": 682.7,
+  "meta_dur": 682.9,
+  "builds": 402,
+  "custom": [
+   "CUSTOM_13921",
+   "CUSTOM_34571",
+   "CUSTOM_34923"
+  ]
+ },
+ {
+  "engine": "2026.07.04",
+  "game": "test-31368-8379d65",
+  "id": "0069b26a",
+  "bytes": 163020,
+  "rc": 0,
+  "cmds": 1034,
+  "pkts": 782,
+  "frames": 15990,
+  "keyframes": 1000,
+  "lua": 9710,
+  "gameover_s": 528.1,
+  "meta_dur": 528.167,
+  "builds": 199,
+  "custom": [
+   "CUSTOM_13921",
+   "CUSTOM_34571",
+   "CUSTOM_34923"
+  ]
+ },
+ {
+  "engine": "2026.07.04",
+  "game": "test-31368-8379d65",
+  "id": "008fb26a",
+  "bytes": 549049,
+  "rc": 0,
+  "cmds": 6197,
+  "pkts": 3391,
+  "frames": 49815,
+  "keyframes": 3114,
+  "lua": 36094,
+  "gameover_s": 1656.1,
+  "meta_dur": 1656.167,
+  "builds": 738,
+  "custom": [
+   "CUSTOM_13921",
+   "CUSTOM_34571"
+  ]
+ },
+ {
+  "engine": "2026.07.04",
+  "game": "test-31368-8379d65",
+  "id": "014eb26a",
+  "bytes": 300947,
+  "rc": 0,
+  "cmds": 2028,
+  "pkts": 1574,
+  "frames": 23638,
+  "keyframes": 1478,
+  "lua": 20655,
+  "gameover_s": 782.8,
+  "meta_dur": 782.967,
+  "builds": 366,
+  "custom": [
+   "CUSTOM_13921",
+   "CUSTOM_34571",
+   "CUSTOM_34923"
+  ]
+ },
+ {
+  "engine": "2026.07.04",
+  "game": "test-31383-33cc827",
+  "id": "01d8b26a",
+  "bytes": 917356,
+  "rc": 0,
+  "cmds": 26265,
+  "pkts": 9656,
+  "frames": 47567,
+  "keyframes": 2973,
+  "lua": 46096,
+  "gameover_s": 1580.7,
+  "meta_dur": 1580.767,
+  "builds": 1285,
+  "custom": [
+   "CUSTOM_13921",
+   "CUSTOM_34571",
+   "CUSTOM_34922",
+   "CUSTOM_34923",
+   "CUSTOM_34924",
+   "CUSTOM_37382"
+  ]
+ },
+ {
+  "engine": "2026.07.04",
+  "game": "test-31383-33cc827",
+  "id": "040db36a",
+  "bytes": 187877,
+  "rc": 0,
+  "cmds": 2600,
+  "pkts": 1370,
+  "frames": 13357,
+  "keyframes": 835,
+  "lua": 11067,
+  "gameover_s": 439.9,
+  "meta_dur": 440.0,
+  "builds": 237,
+  "custom": [
+   "CUSTOM_13921",
+   "CUSTOM_34571",
+   "CUSTOM_34923",
+   "CUSTOM_34924"
+  ]
+ },
+ {
+  "engine": "2026.07.04",
+  "game": "test-31383-33cc827",
+  "id": "1207b36a",
+  "bytes": 1820822,
+  "rc": 0,
+  "cmds": 78368,
+  "pkts": 14732,
+  "frames": 76684,
+  "keyframes": 4793,
+  "lua": 62230,
+  "gameover_s": 2550.8,
+  "meta_dur": 2550.9,
+  "builds": 2620,
+  "custom": [
+   "CUSTOM_13921",
+   "CUSTOM_13923",
+   "CUSTOM_32102",
+   "CUSTOM_34571",
+   "CUSTOM_34923",
+   "CUSTOM_37382"
+  ]
+ },
+ {
+  "engine": "2026.09.01",
+  "game": "test-31368-8379d65",
+  "id": "4ebdb26a",
+  "bytes": 381070,
+  "rc": 1,
+  "err": "AssertionError: Unvalidated engine version 2026.09.01; audit protocol before reuse"
+ },
+ {
+  "engine": "2026.09.01",
+  "game": "test-31368-8379d65",
+  "id": "83cdb26a",
+  "bytes": 221844,
+  "rc": 1,
+  "err": "AssertionError: Unvalidated engine version 2026.09.01; audit protocol before reuse"
+ },
+ {
+  "engine": "2026.09.01",
+  "game": "test-31368-8379d65",
+  "id": "acc4b26a",
+  "bytes": 568018,
+  "rc": 1,
+  "err": "AssertionError: Unvalidated engine version 2026.09.01; audit protocol before reuse"
+ }
+]

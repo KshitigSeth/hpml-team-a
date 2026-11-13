@@ -1,0 +1,236 @@
+{
+  "split_rule": "SHA-256(\"data05-split-v1:\" + replay_id), first 8 bytes as a fraction; <0.1 test, <0.2 validation, else train",
+  "development_matches_forced_to_train": [
+    "d2b6b16a453a0b1db4c263d5aa0bc683"
+  ],
+  "eligible_matches": 361,
+  "excluded_before_split": {
+    "metadata:game_version_mismatch": 452,
+    "metadata:shorter_than_minimum": 25,
+    "metadata:engine_version_mismatch": 3
+  },
+  "duration_tercile_cuts_s": [
+    718.867,
+    1215.933
+  ],
+  "mean_skill_tercile_cuts": [
+    19.46,
+    32.89
+  ],
+  "all": {
+    "matches": 361,
+    "match_hours": 119.59,
+    "player_hours": 239.18,
+    "frames": 12916120,
+    "median_minutes": 15.0,
+    "distinct_maps": 81,
+    "duration_band": {
+      "short": 121,
+      "medium": 120,
+      "long": 120
+    },
+    "skill_band": {
+      "mid": 121,
+      "high": 119,
+      "low": 121
+    },
+    "faction_slots": {
+      "Cortex": 396,
+      "Armada": 268,
+      "Legion": 34,
+      "Random": 17,
+      "Unknown": 7
+    },
+    "top_maps": {
+      "Isidis crack 1.1": 39,
+      "Feast of Hades 1.0.1": 28,
+      "Comet Catcher Remake 1.8": 27,
+      "Aurelia v4.1": 23,
+      "Red Comet Remake 1.8": 22,
+      "SpeedMetal BAR V2": 20,
+      "Full Metal Plate 1.7": 15,
+      "Altair_Crossing_V4.1": 14
+    }
+  },
+  "by_split": {
+    "train": {
+      "matches": 297,
+      "match_hours": 97.62,
+      "player_hours": 195.24,
+      "frames": 10543174,
+      "median_minutes": 14.9,
+      "distinct_maps": 78,
+      "duration_band": {
+        "short": 100,
+        "medium": 100,
+        "long": 97
+      },
+      "skill_band": {
+        "mid": 94,
+        "high": 101,
+        "low": 102
+      },
+      "faction_slots": {
+        "Cortex": 326,
+        "Armada": 218,
+        "Legion": 28,
+        "Random": 15,
+        "Unknown": 7
+      },
+      "top_maps": {
+        "Isidis crack 1.1": 35,
+        "Feast of Hades 1.0.1": 25,
+        "Comet Catcher Remake 1.8": 18,
+        "Red Comet Remake 1.8": 18,
+        "SpeedMetal BAR V2": 15,
+        "Aurelia v4.1": 15,
+        "Altair_Crossing_V4.1": 14,
+        "Onyx Cauldron 2.2.2": 10
+      }
+    },
+    "validation": {
+      "matches": 26,
+      "match_hours": 9.45,
+      "player_hours": 18.91,
+      "frames": 1021001,
+      "median_minutes": 17.3,
+      "distinct_maps": 18,
+      "duration_band": {
+        "short": 9,
+        "medium": 7,
+        "long": 10
+      },
+      "skill_band": {
+        "low": 11,
+        "mid": 9,
+        "high": 6
+      },
+      "faction_slots": {
+        "Armada": 25,
+        "Cortex": 24,
+        "Random": 2,
+        "Legion": 1
+      },
+      "top_maps": {
+        "Aurelia v4.1": 4,
+        "Full Metal Plate 1.7": 2,
+        "Red Comet Remake 1.8": 2,
+        "Isidis crack 1.1": 2,
+        "Comet Catcher Remake 1.8": 2,
+        "Aethermoor Creek 1.0": 2,
+        "Mithril Mountain v2.0.1": 1,
+        "Faster Than Light 1.1": 1
+      }
+    },
+    "test": {
+      "matches": 38,
+      "match_hours": 12.52,
+      "player_hours": 25.04,
+      "frames": 1351945,
+      "median_minutes": 15.5,
+      "distinct_maps": 17,
+      "duration_band": {
+        "short": 12,
+        "long": 13,
+        "medium": 13
+      },
+      "skill_band": {
+        "mid": 18,
+        "low": 8,
+        "high": 12
+      },
+      "faction_slots": {
+        "Cortex": 46,
+        "Armada": 25,
+        "Legion": 5
+      },
+      "top_maps": {
+        "Comet Catcher Remake 1.8": 7,
+        "SpeedMetal BAR V2": 4,
+        "Full Metal Plate 1.7": 4,
+        "Aurelia v4.1": 4,
+        "Mithril Mountain v2.0.1": 2,
+        "Red Comet Remake 1.8": 2,
+        "Avalanche 3.4": 2,
+        "Isidis crack 1.1": 2
+      }
+    }
+  },
+  "first_release": {
+    "requested": 20,
+    "chosen": 20,
+    "required_ids": [
+      "d2b6b16a453a0b1db4c263d5aa0bc683"
+    ],
+    "split_quota": {
+      "train": 14,
+      "validation": 3,
+      "test": 3
+    },
+    "by_split": {
+      "train": 14,
+      "test": 3,
+      "validation": 3
+    },
+    "description": {
+      "matches": 20,
+      "match_hours": 6.05,
+      "player_hours": 12.1,
+      "frames": 653589,
+      "median_minutes": 15.7,
+      "distinct_maps": 14,
+      "duration_band": {
+        "long": 7,
+        "short": 5,
+        "medium": 8
+      },
+      "skill_band": {
+        "high": 5,
+        "mid": 7,
+        "low": 8
+      },
+      "faction_slots": {
+        "Cortex": 26,
+        "Armada": 14
+      },
+      "top_maps": {
+        "Feast of Hades 1.0.1": 2,
+        "Red Comet Remake 1.8": 2,
+        "Isidis crack 1.1": 2,
+        "Altair_Crossing_V4.1": 2,
+        "Full Metal Plate 1.7": 2,
+        "Comet Catcher Remake 1.8": 2,
+        "Aurelia v4.1": 1,
+        "Great Divide V1": 1
+      }
+    },
+    "maps_needed": [
+      "Pinewood_Derby_V1",
+      "altair_crossing_v4.1",
+      "aurelia_v4.1",
+      "comet_catcher_remake_1.8",
+      "feast_of_hades_1.0.1",
+      "full_metal_plate_1.7",
+      "great_divide_v1",
+      "high_noon_remake_1.0",
+      "isidis_crack_1.1",
+      "quicksilver_remake_1.24",
+      "red_comet_remake_1.8",
+      "ring_atoll_remake_v2.0",
+      "speedmetal_bar_v2",
+      "supreme_isthmus_v2.1"
+    ]
+  },
+  "repeat_players": {
+    "distinct_players": 287,
+    "median_matches_per_player": 1,
+    "most_matches_by_one_player": 24,
+    "players_in_more_than_one_split": 64,
+    "held_out_players_also_in_train": 61,
+    "held_out_players": 93,
+    "note": "Matches, not players, are the split unit. Repeat players across splits are expected and are reported so a player-held-out test can be added later."
+  },
+  "split_manifest_sha256": "0dc283fac410b8f1fcae8f27ddcd8292e54721050562f24dd5484023becc696f",
+  "v0_matches_sha256": "23102e6cdea7b93c5c2f85bbf8b3c56d921a7f8589f706946db93dc4511193be",
+  "not_done_here": "playback, extraction and validation of these matches; normalization statistics (fit on train only once features exist)"
+}
