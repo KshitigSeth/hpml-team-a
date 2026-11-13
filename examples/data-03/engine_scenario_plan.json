@@ -1,0 +1,62 @@
+{
+  "status": "plan_not_executed",
+  "engine": "Recoil 2026.07.04",
+  "required_records": [
+    "pinned assets and scenario config",
+    "player-scoped API records",
+    "separate privileged audit",
+    "explicit expected knowledge before execution",
+    "checksum audit and frame phase",
+    "per-property verdicts with reasons"
+  ],
+  "scenarios": [
+    {
+      "id": "los_entry_exit",
+      "setup": "Move a live enemy across a known LOS boundary while recording both views.",
+      "expected": "Current contact appears only when available; last observed values age after exit.",
+      "status": "not_executed"
+    },
+    {
+      "id": "radar_only",
+      "setup": "Move an enemy through radar range outside LOS, including terrain/jamming effects.",
+      "expected": "Contact position follows restricted-engine error. Exact identity/properties require explicit availability.",
+      "status": "not_executed"
+    },
+    {
+      "id": "radar_exit",
+      "setup": "Remove a contact from radar without privileged death notification.",
+      "expected": "Do not expose its true location or hidden destruction; apply approved radar-memory policy.",
+      "status": "not_executed"
+    },
+    {
+      "id": "outside_vision_death",
+      "setup": "Observe enemy, hide it from LOS/radar, then destroy it under privileged control.",
+      "expected": "Player memory remains stale until a player-observable event invalidates it.",
+      "status": "not_executed"
+    },
+    {
+      "id": "reacquisition",
+      "setup": "Hide, move, and reveal a previously seen enemy.",
+      "expected": "Update only newly observed fields; reset relevant ages; handle contact-ID binding explicitly.",
+      "status": "not_executed"
+    },
+    {
+      "id": "allied_vision",
+      "setup": "Use two allied teams; enemy visible only to the other ally.",
+      "expected": "Compare shared knowledge and queues field by field; duel fixture cannot establish this.",
+      "status": "not_executed"
+    },
+    {
+      "id": "property_masks",
+      "setup": "Create visible enemy with conditional health/definition/status visibility.",
+      "expected": "Mutating hidden health, queues, rules and enemy economy must not change policy input.",
+      "status": "not_executed"
+    },
+    {
+      "id": "causality_reset",
+      "setup": "Append future events and reset episode/perspective including ID reuse.",
+      "expected": "Identical input prefixes give identical outputs; no cross-match memory or stale ID binding.",
+      "status": "not_executed"
+    }
+  ]
+}

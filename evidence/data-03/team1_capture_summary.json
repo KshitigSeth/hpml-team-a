@@ -1,0 +1,91 @@
+{
+  "date": "2026-11-06",
+  "evidence_class": "live team-1 restricted-spectator replay diagnostic; not controlled scenario suite",
+  "attempt": "team-1-retry1",
+  "local_validation_matches_remote": true,
+  "validation": {
+    "capture_accounting_valid": true,
+    "source_sha256": "22d4c79ef0d566134b2ab9318a50ee3309e03121920fbb12486ac73ad8f69d91",
+    "view_team": 1.0,
+    "frame_rows": 6501,
+    "first_frame": 0,
+    "last_frame": 6500.0,
+    "diagnostics": {
+      "unit_occurrences": 84859,
+      "radar_only_occurrences": 1154,
+      "health_api_nil": 1154
+    },
+    "engine": "2026.07.04",
+    "gameVersion": "test-31368-8379d65",
+    "limits": "Restricted-spectator API evidence only. Engine checksum audit is separate. Nil causes, identity privacy and radar uncertainty are not certified. This does not pass controlled scenario or schema-v1 checks."
+  },
+  "inputs": {
+    "engine": "2026.07.04",
+    "engine_executable_sha256": "651d6dca67ad99fde1a593d57eede0dfee167e200558988f154ad2bac1cfce21",
+    "input_sha256": {
+      "bar_sample.sdfz": "250bb9e3135864c71c0460ba35524a86cca6c7d6b7f757dd1b9adfe4ec360e93",
+      "great_divide_v1.sd7": "49c9dc7e3bd3fdb44288d54930820711c563336de67c7b6a6471b03d41dc2395",
+      "game_package.sdp": "2ecd498a162f288806de753b79009e26581fd91b16db00cca64521394eddd1ac"
+    },
+    "purpose": "restricted-spectator diagnostic; not controlled fixture validation"
+  },
+  "capture_source_sha256": {
+    "lua/bar_proof_common.lua": "85881e49b2a1e9e1242f3193bf74b8a35eef22d38eb0a6f348ca5b288b59e999",
+    "lua/data03_visibility_probe_widget.lua": "a308920e136efc7398009d3c819ea39be3ed8e4633df3a49673b620e4c0217b9",
+    "scripts/prepare_visibility_probe.py": "1954b2b780143f1166e3d82f041958af78675242ee341c760fcfa7c9a5e9245c"
+  },
+  "engine_audit": {
+    "compatible": true,
+    "errors": [],
+    "checksum_records": [
+      {
+        "kind": "map",
+        "server": "8484c235ed15f67ec343f18dc922320e330e3cfccd51895df51db9df8dd9fa9b10f53c3a17b3096020657d67775decd435cefd95a1d85da501c922703bd4bcce",
+        "client": "8484c235ed15f67ec343f18dc922320e330e3cfccd51895df51db9df8dd9fa9b10f53c3a17b3096020657d67775decd435cefd95a1d85da501c922703bd4bcce",
+        "match": true
+      },
+      {
+        "kind": "mod",
+        "server": "ad48ba48d49cee0007651e40334d838407c79c00dc6f76f909a4dafb18d4f64e44e6faf19938b0b290b86d46cb0e969e97eab97fa44fa7d86dbc3a97c1592c90",
+        "client": "ad48ba48d49cee0007651e40334d838407c79c00dc6f76f909a4dafb18d4f64e44e6faf19938b0b290b86d46cb0e969e97eab97fa44fa7d86dbc3a97c1592c90",
+        "match": true
+      },
+      {
+        "kind": "map",
+        "server": "8484c235ed15f67ec343f18dc922320e330e3cfccd51895df51db9df8dd9fa9b10f53c3a17b3096020657d67775decd435cefd95a1d85da501c922703bd4bcce",
+        "client": "8484c235ed15f67ec343f18dc922320e330e3cfccd51895df51db9df8dd9fa9b10f53c3a17b3096020657d67775decd435cefd95a1d85da501c922703bd4bcce",
+        "match": true
+      },
+      {
+        "kind": "mod",
+        "server": "ad48ba48d49cee0007651e40334d838407c79c00dc6f76f909a4dafb18d4f64e44e6faf19938b0b290b86d46cb0e969e97eab97fa44fa7d86dbc3a97c1592c90",
+        "client": "ad48ba48d49cee0007651e40334d838407c79c00dc6f76f909a4dafb18d4f64e44e6faf19938b0b290b86d46cb0e969e97eab97fa44fa7d86dbc3a97c1592c90",
+        "match": true
+      },
+      {
+        "kind": "map",
+        "server": "8484c235ed15f67ec343f18dc922320e330e3cfccd51895df51db9df8dd9fa9b10f53c3a17b3096020657d67775decd435cefd95a1d85da501c922703bd4bcce",
+        "client": "8484c235ed15f67ec343f18dc922320e330e3cfccd51895df51db9df8dd9fa9b10f53c3a17b3096020657d67775decd435cefd95a1d85da501c922703bd4bcce",
+        "match": true
+      },
+      {
+        "kind": "mod",
+        "server": "ad48ba48d49cee0007651e40334d838407c79c00dc6f76f909a4dafb18d4f64e44e6faf19938b0b290b86d46cb0e969e97eab97fa44fa7d86dbc3a97c1592c90",
+        "client": "ad48ba48d49cee0007651e40334d838407c79c00dc6f76f909a4dafb18d4f64e44e6faf19938b0b290b86d46cb0e969e97eab97fa44fa7d86dbc3a97c1592c90",
+        "match": true
+      }
+    ],
+    "desync_warning_count": 0
+  },
+  "metrics": {
+    "wall_seconds": 147.35,
+    "user_seconds": 219.83,
+    "system_seconds": 12.84,
+    "peak_rss_kib": 5306184,
+    "exit_status": 0,
+    "process_returncode": 0
+  },
+  "restricted_file_bytes": 58353448,
+  "analysis_source_sha256": "97e50c11a9b93b8c36958e9ee01370fa7fd37adf3c879de14493ea9d4b13e33d",
+  "schema_v1_approved": false
+}

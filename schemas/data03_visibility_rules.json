@@ -1,0 +1,84 @@
+{
+  "version": "data03-candidate-0.2",
+  "status": "implemented_derivative_contract_not_schema_v1",
+  "engine_validation": "Both pinned restricted replay captures converted and independently checked. Controlled sandbox and active-player equivalence pending.",
+  "input_boundary": "Only validated restricted_probe records from the audited engine/game enter the adapter. Legacy full-view snapshots are rejected. Explicit alliance configuration required.",
+  "availability_statuses": [
+    "observed",
+    "hidden",
+    "unavailable",
+    "not_applicable",
+    "extraction_failed",
+    "unsupported"
+  ],
+  "rules": [
+    {
+      "id": "LOS",
+      "rule": "Current LOS contacts contain only per-property approved values. Unspecified fields are unsupported.",
+      "engine_test": "LOS entry/exit plus exact-health masking"
+    },
+    {
+      "id": "RADAR",
+      "rule": "Preserve exact restricted-engine noisy position. If no engine error bound was exported, mark uncertainty unavailable; never derive a bound from owner truth. Identity/properties suppressed conservatively.",
+      "engine_test": "Radar without LOS; compare with privileged location in separate audit"
+    },
+    {
+      "id": "MEMORY",
+      "rule": "Cache only observed enemy LOS fields with ages. Optional contact-age TTL is explicit and deterministic; expiry never asserts death.",
+      "engine_test": "LOS loss, relocation, outside-vision death, reacquisition"
+    },
+    {
+      "id": "RADAR_LOSS",
+      "rule": "Candidate forgets radar-only contacts upon loss; it retains separate LOS memory if any. This conservative choice needs consumer review.",
+      "engine_test": "Radar-only entry and exit without ever seeing identity"
+    },
+    {
+      "id": "DEATH",
+      "rule": "Only player-observed destruction removes memory. Privileged audit death and absence do not.",
+      "engine_test": "Destroy enemy outside LOS/radar versus visible death"
+    },
+    {
+      "id": "ALLIED",
+      "rule": "Adapter determines shared visibility. Non-own queues are suppressed even for allies until separately approved.",
+      "engine_test": "Two allied teams with enemy visible only to the ally"
+    },
+    {
+      "id": "RESOURCES",
+      "rule": "Only viewing-team metal/energy numeric fields are whitelisted. Enemy resources and unknown nested fields never enter output.",
+      "engine_test": "Change enemy economy while observer knowledge is fixed"
+    },
+    {
+      "id": "TIMING",
+      "rule": "Observed feature frame cannot be in future; builder frames strictly increase.",
+      "engine_test": "Compare GameFrame phase and event callbacks"
+    },
+    {
+      "id": "HISTORY",
+      "rule": "History contains only snapshots strictly earlier than target, one match and perspective, no same-frame fallback.",
+      "engine_test": "Consumer integration pending; helper contract tested"
+    },
+    {
+      "id": "RESET",
+      "rule": "Adapter reset clears memory and opaque-ID state. Detection gaps allocate new tokens; untyped radar cannot reconnect an earlier LOS identity.",
+      "engine_test": "ID reuse and asynchronous resets"
+    }
+  ],
+  "not_implemented": [
+    "production training-loader/model integration",
+    "active-player versus restricted-spectator equivalence certification",
+    "controlled fixture launch/startscript integration and engine execution",
+    "typed-radar identity/property approval",
+    "schema-v1 and consumer approval"
+  ],
+  "implemented": [
+    "restricted-probe adapter",
+    "per-property health masking",
+    "opaque contact lifecycle",
+    "radar coordinates with explicit unknown error bound",
+    "queue/resource payload whitelists",
+    "memory and optional contact-age TTL",
+    "streaming derivative writer",
+    "independent raw-to-derivative validation",
+    "opt-in controlled scenario controller and dependency overlay packaging"
+  ]
+}

@@ -1,0 +1,1526 @@
+{
+  "inventory_version": "0.2.0",
+  "source": "output/data-02/full-a/bar_state_frames.jsonl",
+  "source_sha256": "37c6346d9d020e1d6e66875c8069278e92438cb440ffee931d7c33f1144d72a6",
+  "uncompressed_bytes": 1095904500,
+  "human_teams": [
+    0,
+    1
+  ],
+  "terminal_start_frame": 21637,
+  "scope_rule": "Terminal scope begins at frame >= terminal_start, conservatively excluding the GameOver frame. Human team IDs and terminal boundary are explicit inputs, not inferred.",
+  "limits": "Presence is not player visibility. Unknown hidden/unavailable reasons remain unresolved. Repeated paths count existing entities; empty collections create no child opportunities. Missing ancestors count once per parent opportunity. Cadence checks use row order, not a full duplicate index. Numeric ranges are observed, not API guarantees.",
+  "teams": {
+    "0": {
+      "rows": 21643,
+      "first_frame": 0.0,
+      "last_frame": 21642.0,
+      "adjacent_duplicates": 0,
+      "out_of_order": 0,
+      "forward_missing_frames": 0
+    },
+    "1": {
+      "rows": 21643,
+      "first_frame": 0.0,
+      "last_frame": 21642.0,
+      "adjacent_duplicates": 0,
+      "out_of_order": 0,
+      "forward_missing_frames": 0
+    },
+    "2": {
+      "rows": 21643,
+      "first_frame": 0.0,
+      "last_frame": 21642.0,
+      "adjacent_duplicates": 0,
+      "out_of_order": 0,
+      "forward_missing_frames": 0
+    }
+  },
+  "scopes": {
+    "all_perspectives": {
+      "state_rows": 64929,
+      "fields": {
+        "kind": {
+          "present": 64929
+        },
+        "phase": {
+          "present": 64929
+        },
+        "frame": {
+          "present": 64929
+        },
+        "timeSeconds": {
+          "present": 64929
+        },
+        "viewTeam": {
+          "present": 64929
+        },
+        "state.teamID": {
+          "present": 64929
+        },
+        "state.allyTeamID": {
+          "present": 64929
+        },
+        "state.visibility": {
+          "present": 64929
+        },
+        "state.units": {
+          "present": 43212,
+          "empty": 21717
+        },
+        "state.resources.metal.current": {
+          "present": 64929
+        },
+        "state.resources.metal.storage": {
+          "present": 64929
+        },
+        "state.resources.metal.pull": {
+          "present": 64929
+        },
+        "state.resources.metal.income": {
+          "present": 64929
+        },
+        "state.resources.metal.expense": {
+          "present": 64929
+        },
+        "state.resources.metal.share": {
+          "present": 64929
+        },
+        "state.resources.metal.sent": {
+          "present": 64929
+        },
+        "state.resources.metal.received": {
+          "present": 64929
+        },
+        "state.resources.metal.excess": {
+          "present": 64929
+        },
+        "state.resources.energy.current": {
+          "present": 64929
+        },
+        "state.resources.energy.storage": {
+          "present": 64929
+        },
+        "state.resources.energy.pull": {
+          "present": 64929
+        },
+        "state.resources.energy.income": {
+          "present": 64929
+        },
+        "state.resources.energy.expense": {
+          "present": 64929
+        },
+        "state.resources.energy.share": {
+          "present": 64929
+        },
+        "state.resources.energy.sent": {
+          "present": 64929
+        },
+        "state.resources.energy.received": {
+          "present": 64929
+        },
+        "state.resources.energy.excess": {
+          "present": 64929
+        },
+        "state.units[].id": {
+          "present": 2293753
+        },
+        "state.units[].defID": {
+          "present": 2293753
+        },
+        "state.units[].teamID": {
+          "present": 2293753
+        },
+        "state.units[].position": {
+          "present": 2293753
+        },
+        "state.units[].health": {
+          "present": 2293753
+        },
+        "state.units[].maxHealth": {
+          "present": 2293753
+        },
+        "state.units[].paralyze": {
+          "present": 2293753
+        },
+        "state.units[].capture": {
+          "present": 2293753
+        },
+        "state.units[].buildProgress": {
+          "present": 2293753
+        },
+        "state.units[].los": {
+          "present": 2293753
+        },
+        "state.units[].queue": {
+          "empty": 1750943,
+          "present": 373341,
+          "missing": 169469
+        },
+        "state.units[].queue[].id": {
+          "present": 791916,
+          "missing": 169469
+        },
+        "state.units[].queue[].params": {
+          "present": 791916,
+          "missing": 169469
+        },
+        "state.units[].queue[].tag": {
+          "present": 791916,
+          "missing": 169469
+        },
+        "state.units[].queue[].options": {
+          "present": 791916,
+          "missing": 169469
+        },
+        "state.units[].queue[].options.alt": {
+          "present": 791916,
+          "missing": 169469
+        },
+        "state.units[].queue[].options.coded": {
+          "present": 791916,
+          "missing": 169469
+        },
+        "state.units[].queue[].options.ctrl": {
+          "present": 791916,
+          "missing": 169469
+        },
+        "state.units[].queue[].options.internal": {
+          "present": 791916,
+          "missing": 169469
+        },
+        "state.units[].queue[].options.meta": {
+          "present": 791916,
+          "missing": 169469
+        },
+        "state.units[].queue[].options.right": {
+          "present": 791916,
+          "missing": 169469
+        },
+        "state.units[].queue[].options.shift": {
+          "present": 791916,
+          "missing": 169469
+        },
+        "state.units[].los.los": {
+          "present": 2293753
+        },
+        "state.units[].los.radar": {
+          "present": 2293753
+        },
+        "state.units[].los.typed": {
+          "present": 2293753
+        }
+      },
+      "diagnostics": {
+        "unit_occurrences": 2293753,
+        "own_unit_occurrences": 2124284,
+        "own_queue_empty": 1750943,
+        "own_queue_nonempty": 373341,
+        "queue_entries": 791916,
+        "under_construction_occurrences": 97060,
+        "queues_at_cap_possible_truncation": 10906,
+        "non_own_unit_occurrences": 169469,
+        "non_own_queue_intentionally_omitted": 169469,
+        "nonpositive_health_occurrences": 616
+      },
+      "unit_numeric_ranges": {
+        "health": {
+          "count": 2293753,
+          "min": -52137.04296875,
+          "max": 3714.03466796875
+        },
+        "maxHealth": {
+          "count": 2293753,
+          "min": 90.0,
+          "max": 3828.94775390625
+        },
+        "paralyze": {
+          "count": 2293753,
+          "min": 0.0,
+          "max": 3977.5
+        },
+        "capture": {
+          "count": 2293753,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "buildProgress": {
+          "count": 2293753,
+          "min": 0.0,
+          "max": 1.0
+        },
+        "queue_length": {
+          "count": 373341,
+          "min": 1,
+          "max": 16
+        }
+      },
+      "resource_numeric_ranges": {
+        "energy.current": {
+          "count": 64929,
+          "min": 0.000511169433594,
+          "max": 1411.5
+        },
+        "energy.excess": {
+          "count": 64929,
+          "min": 0.0,
+          "max": 768.3673095703125
+        },
+        "energy.expense": {
+          "count": 64929,
+          "min": 0.0,
+          "max": 765.06201171875
+        },
+        "energy.income": {
+          "count": 64929,
+          "min": 0.0,
+          "max": 905.5565795898438
+        },
+        "energy.pull": {
+          "count": 64929,
+          "min": 0.0,
+          "max": 1265.0634765625
+        },
+        "energy.received": {
+          "count": 64929,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "energy.sent": {
+          "count": 64929,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "energy.share": {
+          "count": 64929,
+          "min": 0.0,
+          "max": 0.949999988079071
+        },
+        "energy.storage": {
+          "count": 64929,
+          "min": 500.0,
+          "max": 1411.5
+        },
+        "metal.current": {
+          "count": 64929,
+          "min": 0.000114850699902,
+          "max": 1600.0
+        },
+        "metal.excess": {
+          "count": 64929,
+          "min": 0.0,
+          "max": 108.4521484375
+        },
+        "metal.expense": {
+          "count": 64929,
+          "min": 0.0,
+          "max": 68.8901596069336
+        },
+        "metal.income": {
+          "count": 64929,
+          "min": 0.0,
+          "max": 493.9407653808594
+        },
+        "metal.pull": {
+          "count": 64929,
+          "min": 0.0,
+          "max": 68.8901596069336
+        },
+        "metal.received": {
+          "count": 64929,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "metal.sent": {
+          "count": 64929,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "metal.share": {
+          "count": 64929,
+          "min": 0.0,
+          "max": 0.990000009536743
+        },
+        "metal.storage": {
+          "count": 64929,
+          "min": 500.0,
+          "max": 1750.0
+        }
+      }
+    },
+    "human": {
+      "state_rows": 43286,
+      "fields": {
+        "kind": {
+          "present": 43286
+        },
+        "phase": {
+          "present": 43286
+        },
+        "frame": {
+          "present": 43286
+        },
+        "timeSeconds": {
+          "present": 43286
+        },
+        "viewTeam": {
+          "present": 43286
+        },
+        "state.teamID": {
+          "present": 43286
+        },
+        "state.allyTeamID": {
+          "present": 43286
+        },
+        "state.visibility": {
+          "present": 43286
+        },
+        "state.units": {
+          "present": 43212,
+          "empty": 74
+        },
+        "state.resources.metal.current": {
+          "present": 43286
+        },
+        "state.resources.metal.storage": {
+          "present": 43286
+        },
+        "state.resources.metal.pull": {
+          "present": 43286
+        },
+        "state.resources.metal.income": {
+          "present": 43286
+        },
+        "state.resources.metal.expense": {
+          "present": 43286
+        },
+        "state.resources.metal.share": {
+          "present": 43286
+        },
+        "state.resources.metal.sent": {
+          "present": 43286
+        },
+        "state.resources.metal.received": {
+          "present": 43286
+        },
+        "state.resources.metal.excess": {
+          "present": 43286
+        },
+        "state.resources.energy.current": {
+          "present": 43286
+        },
+        "state.resources.energy.storage": {
+          "present": 43286
+        },
+        "state.resources.energy.pull": {
+          "present": 43286
+        },
+        "state.resources.energy.income": {
+          "present": 43286
+        },
+        "state.resources.energy.expense": {
+          "present": 43286
+        },
+        "state.resources.energy.share": {
+          "present": 43286
+        },
+        "state.resources.energy.sent": {
+          "present": 43286
+        },
+        "state.resources.energy.received": {
+          "present": 43286
+        },
+        "state.resources.energy.excess": {
+          "present": 43286
+        },
+        "state.units[].id": {
+          "present": 2293753
+        },
+        "state.units[].defID": {
+          "present": 2293753
+        },
+        "state.units[].teamID": {
+          "present": 2293753
+        },
+        "state.units[].position": {
+          "present": 2293753
+        },
+        "state.units[].health": {
+          "present": 2293753
+        },
+        "state.units[].maxHealth": {
+          "present": 2293753
+        },
+        "state.units[].paralyze": {
+          "present": 2293753
+        },
+        "state.units[].capture": {
+          "present": 2293753
+        },
+        "state.units[].buildProgress": {
+          "present": 2293753
+        },
+        "state.units[].los": {
+          "present": 2293753
+        },
+        "state.units[].queue": {
+          "empty": 1750943,
+          "present": 373341,
+          "missing": 169469
+        },
+        "state.units[].queue[].id": {
+          "present": 791916,
+          "missing": 169469
+        },
+        "state.units[].queue[].params": {
+          "present": 791916,
+          "missing": 169469
+        },
+        "state.units[].queue[].tag": {
+          "present": 791916,
+          "missing": 169469
+        },
+        "state.units[].queue[].options": {
+          "present": 791916,
+          "missing": 169469
+        },
+        "state.units[].queue[].options.alt": {
+          "present": 791916,
+          "missing": 169469
+        },
+        "state.units[].queue[].options.coded": {
+          "present": 791916,
+          "missing": 169469
+        },
+        "state.units[].queue[].options.ctrl": {
+          "present": 791916,
+          "missing": 169469
+        },
+        "state.units[].queue[].options.internal": {
+          "present": 791916,
+          "missing": 169469
+        },
+        "state.units[].queue[].options.meta": {
+          "present": 791916,
+          "missing": 169469
+        },
+        "state.units[].queue[].options.right": {
+          "present": 791916,
+          "missing": 169469
+        },
+        "state.units[].queue[].options.shift": {
+          "present": 791916,
+          "missing": 169469
+        },
+        "state.units[].los.los": {
+          "present": 2293753
+        },
+        "state.units[].los.radar": {
+          "present": 2293753
+        },
+        "state.units[].los.typed": {
+          "present": 2293753
+        }
+      },
+      "diagnostics": {
+        "unit_occurrences": 2293753,
+        "own_unit_occurrences": 2124284,
+        "own_queue_empty": 1750943,
+        "own_queue_nonempty": 373341,
+        "queue_entries": 791916,
+        "under_construction_occurrences": 97060,
+        "queues_at_cap_possible_truncation": 10906,
+        "non_own_unit_occurrences": 169469,
+        "non_own_queue_intentionally_omitted": 169469,
+        "nonpositive_health_occurrences": 616
+      },
+      "unit_numeric_ranges": {
+        "health": {
+          "count": 2293753,
+          "min": -52137.04296875,
+          "max": 3714.03466796875
+        },
+        "maxHealth": {
+          "count": 2293753,
+          "min": 90.0,
+          "max": 3828.94775390625
+        },
+        "paralyze": {
+          "count": 2293753,
+          "min": 0.0,
+          "max": 3977.5
+        },
+        "capture": {
+          "count": 2293753,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "buildProgress": {
+          "count": 2293753,
+          "min": 0.0,
+          "max": 1.0
+        },
+        "queue_length": {
+          "count": 373341,
+          "min": 1,
+          "max": 16
+        }
+      },
+      "resource_numeric_ranges": {
+        "energy.current": {
+          "count": 43286,
+          "min": 0.000511169433594,
+          "max": 1411.5
+        },
+        "energy.excess": {
+          "count": 43286,
+          "min": 0.0,
+          "max": 768.3673095703125
+        },
+        "energy.expense": {
+          "count": 43286,
+          "min": 0.0,
+          "max": 765.06201171875
+        },
+        "energy.income": {
+          "count": 43286,
+          "min": 0.0,
+          "max": 905.5565795898438
+        },
+        "energy.pull": {
+          "count": 43286,
+          "min": 0.0,
+          "max": 1265.0634765625
+        },
+        "energy.received": {
+          "count": 43286,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "energy.sent": {
+          "count": 43286,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "energy.share": {
+          "count": 43286,
+          "min": 0.0,
+          "max": 0.949999988079071
+        },
+        "energy.storage": {
+          "count": 43286,
+          "min": 500.0,
+          "max": 1411.5
+        },
+        "metal.current": {
+          "count": 43286,
+          "min": 0.000114850699902,
+          "max": 1600.0
+        },
+        "metal.excess": {
+          "count": 43286,
+          "min": 0.0,
+          "max": 108.4521484375
+        },
+        "metal.expense": {
+          "count": 43286,
+          "min": 0.0,
+          "max": 68.8901596069336
+        },
+        "metal.income": {
+          "count": 43286,
+          "min": 0.0,
+          "max": 493.9407653808594
+        },
+        "metal.pull": {
+          "count": 43286,
+          "min": 0.0,
+          "max": 68.8901596069336
+        },
+        "metal.received": {
+          "count": 43286,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "metal.sent": {
+          "count": 43286,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "metal.share": {
+          "count": 43286,
+          "min": 0.0,
+          "max": 0.990000009536743
+        },
+        "metal.storage": {
+          "count": 43286,
+          "min": 500.0,
+          "max": 1750.0
+        }
+      }
+    },
+    "human_preterminal": {
+      "state_rows": 43274,
+      "fields": {
+        "kind": {
+          "present": 43274
+        },
+        "phase": {
+          "present": 43274
+        },
+        "frame": {
+          "present": 43274
+        },
+        "timeSeconds": {
+          "present": 43274
+        },
+        "viewTeam": {
+          "present": 43274
+        },
+        "state.teamID": {
+          "present": 43274
+        },
+        "state.allyTeamID": {
+          "present": 43274
+        },
+        "state.visibility": {
+          "present": 43274
+        },
+        "state.units": {
+          "present": 43206,
+          "empty": 68
+        },
+        "state.resources.metal.current": {
+          "present": 43274
+        },
+        "state.resources.metal.storage": {
+          "present": 43274
+        },
+        "state.resources.metal.pull": {
+          "present": 43274
+        },
+        "state.resources.metal.income": {
+          "present": 43274
+        },
+        "state.resources.metal.expense": {
+          "present": 43274
+        },
+        "state.resources.metal.share": {
+          "present": 43274
+        },
+        "state.resources.metal.sent": {
+          "present": 43274
+        },
+        "state.resources.metal.received": {
+          "present": 43274
+        },
+        "state.resources.metal.excess": {
+          "present": 43274
+        },
+        "state.resources.energy.current": {
+          "present": 43274
+        },
+        "state.resources.energy.storage": {
+          "present": 43274
+        },
+        "state.resources.energy.pull": {
+          "present": 43274
+        },
+        "state.resources.energy.income": {
+          "present": 43274
+        },
+        "state.resources.energy.expense": {
+          "present": 43274
+        },
+        "state.resources.energy.share": {
+          "present": 43274
+        },
+        "state.resources.energy.sent": {
+          "present": 43274
+        },
+        "state.resources.energy.received": {
+          "present": 43274
+        },
+        "state.resources.energy.excess": {
+          "present": 43274
+        },
+        "state.units[].id": {
+          "present": 2293195
+        },
+        "state.units[].defID": {
+          "present": 2293195
+        },
+        "state.units[].teamID": {
+          "present": 2293195
+        },
+        "state.units[].position": {
+          "present": 2293195
+        },
+        "state.units[].health": {
+          "present": 2293195
+        },
+        "state.units[].maxHealth": {
+          "present": 2293195
+        },
+        "state.units[].paralyze": {
+          "present": 2293195
+        },
+        "state.units[].capture": {
+          "present": 2293195
+        },
+        "state.units[].buildProgress": {
+          "present": 2293195
+        },
+        "state.units[].los": {
+          "present": 2293195
+        },
+        "state.units[].queue": {
+          "empty": 1750427,
+          "present": 373299,
+          "missing": 169469
+        },
+        "state.units[].queue[].id": {
+          "present": 791742,
+          "missing": 169469
+        },
+        "state.units[].queue[].params": {
+          "present": 791742,
+          "missing": 169469
+        },
+        "state.units[].queue[].tag": {
+          "present": 791742,
+          "missing": 169469
+        },
+        "state.units[].queue[].options": {
+          "present": 791742,
+          "missing": 169469
+        },
+        "state.units[].queue[].options.alt": {
+          "present": 791742,
+          "missing": 169469
+        },
+        "state.units[].queue[].options.coded": {
+          "present": 791742,
+          "missing": 169469
+        },
+        "state.units[].queue[].options.ctrl": {
+          "present": 791742,
+          "missing": 169469
+        },
+        "state.units[].queue[].options.internal": {
+          "present": 791742,
+          "missing": 169469
+        },
+        "state.units[].queue[].options.meta": {
+          "present": 791742,
+          "missing": 169469
+        },
+        "state.units[].queue[].options.right": {
+          "present": 791742,
+          "missing": 169469
+        },
+        "state.units[].queue[].options.shift": {
+          "present": 791742,
+          "missing": 169469
+        },
+        "state.units[].los.los": {
+          "present": 2293195
+        },
+        "state.units[].los.radar": {
+          "present": 2293195
+        },
+        "state.units[].los.typed": {
+          "present": 2293195
+        }
+      },
+      "diagnostics": {
+        "unit_occurrences": 2293195,
+        "own_unit_occurrences": 2123726,
+        "own_queue_empty": 1750427,
+        "own_queue_nonempty": 373299,
+        "queue_entries": 791742,
+        "under_construction_occurrences": 97042,
+        "queues_at_cap_possible_truncation": 10900,
+        "non_own_unit_occurrences": 169469,
+        "non_own_queue_intentionally_omitted": 169469,
+        "nonpositive_health_occurrences": 616
+      },
+      "unit_numeric_ranges": {
+        "health": {
+          "count": 2293195,
+          "min": -52137.04296875,
+          "max": 3714.03466796875
+        },
+        "maxHealth": {
+          "count": 2293195,
+          "min": 90.0,
+          "max": 3828.94775390625
+        },
+        "paralyze": {
+          "count": 2293195,
+          "min": 0.0,
+          "max": 3977.5
+        },
+        "capture": {
+          "count": 2293195,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "buildProgress": {
+          "count": 2293195,
+          "min": 0.0,
+          "max": 1.0
+        },
+        "queue_length": {
+          "count": 373299,
+          "min": 1,
+          "max": 16
+        }
+      },
+      "resource_numeric_ranges": {
+        "energy.current": {
+          "count": 43274,
+          "min": 0.000511169433594,
+          "max": 1411.5
+        },
+        "energy.excess": {
+          "count": 43274,
+          "min": 0.0,
+          "max": 768.3673095703125
+        },
+        "energy.expense": {
+          "count": 43274,
+          "min": 0.0,
+          "max": 765.06201171875
+        },
+        "energy.income": {
+          "count": 43274,
+          "min": 0.0,
+          "max": 905.5565795898438
+        },
+        "energy.pull": {
+          "count": 43274,
+          "min": 0.0,
+          "max": 1265.0634765625
+        },
+        "energy.received": {
+          "count": 43274,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "energy.sent": {
+          "count": 43274,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "energy.share": {
+          "count": 43274,
+          "min": 0.0,
+          "max": 0.949999988079071
+        },
+        "energy.storage": {
+          "count": 43274,
+          "min": 500.0,
+          "max": 1411.5
+        },
+        "metal.current": {
+          "count": 43274,
+          "min": 0.000114850699902,
+          "max": 1600.0
+        },
+        "metal.excess": {
+          "count": 43274,
+          "min": 0.0,
+          "max": 108.4521484375
+        },
+        "metal.expense": {
+          "count": 43274,
+          "min": 0.0,
+          "max": 68.8901596069336
+        },
+        "metal.income": {
+          "count": 43274,
+          "min": 0.0,
+          "max": 493.9407653808594
+        },
+        "metal.pull": {
+          "count": 43274,
+          "min": 0.0,
+          "max": 68.8901596069336
+        },
+        "metal.received": {
+          "count": 43274,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "metal.sent": {
+          "count": 43274,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "metal.share": {
+          "count": 43274,
+          "min": 0.0,
+          "max": 0.990000009536743
+        },
+        "metal.storage": {
+          "count": 43274,
+          "min": 500.0,
+          "max": 1750.0
+        }
+      }
+    },
+    "nonhuman": {
+      "state_rows": 21643,
+      "fields": {
+        "kind": {
+          "present": 21643
+        },
+        "phase": {
+          "present": 21643
+        },
+        "frame": {
+          "present": 21643
+        },
+        "timeSeconds": {
+          "present": 21643
+        },
+        "viewTeam": {
+          "present": 21643
+        },
+        "state.teamID": {
+          "present": 21643
+        },
+        "state.allyTeamID": {
+          "present": 21643
+        },
+        "state.visibility": {
+          "present": 21643
+        },
+        "state.units": {
+          "empty": 21643
+        },
+        "state.resources.metal.current": {
+          "present": 21643
+        },
+        "state.resources.metal.storage": {
+          "present": 21643
+        },
+        "state.resources.metal.pull": {
+          "present": 21643
+        },
+        "state.resources.metal.income": {
+          "present": 21643
+        },
+        "state.resources.metal.expense": {
+          "present": 21643
+        },
+        "state.resources.metal.share": {
+          "present": 21643
+        },
+        "state.resources.metal.sent": {
+          "present": 21643
+        },
+        "state.resources.metal.received": {
+          "present": 21643
+        },
+        "state.resources.metal.excess": {
+          "present": 21643
+        },
+        "state.resources.energy.current": {
+          "present": 21643
+        },
+        "state.resources.energy.storage": {
+          "present": 21643
+        },
+        "state.resources.energy.pull": {
+          "present": 21643
+        },
+        "state.resources.energy.income": {
+          "present": 21643
+        },
+        "state.resources.energy.expense": {
+          "present": 21643
+        },
+        "state.resources.energy.share": {
+          "present": 21643
+        },
+        "state.resources.energy.sent": {
+          "present": 21643
+        },
+        "state.resources.energy.received": {
+          "present": 21643
+        },
+        "state.resources.energy.excess": {
+          "present": 21643
+        },
+        "state.units[].id": {},
+        "state.units[].defID": {},
+        "state.units[].teamID": {},
+        "state.units[].position": {},
+        "state.units[].health": {},
+        "state.units[].maxHealth": {},
+        "state.units[].paralyze": {},
+        "state.units[].capture": {},
+        "state.units[].buildProgress": {},
+        "state.units[].los": {},
+        "state.units[].queue": {},
+        "state.units[].queue[].id": {},
+        "state.units[].queue[].params": {},
+        "state.units[].queue[].tag": {},
+        "state.units[].queue[].options": {},
+        "state.units[].queue[].options.alt": {},
+        "state.units[].queue[].options.coded": {},
+        "state.units[].queue[].options.ctrl": {},
+        "state.units[].queue[].options.internal": {},
+        "state.units[].queue[].options.meta": {},
+        "state.units[].queue[].options.right": {},
+        "state.units[].queue[].options.shift": {},
+        "state.units[].los.los": {},
+        "state.units[].los.radar": {},
+        "state.units[].los.typed": {}
+      },
+      "diagnostics": {},
+      "unit_numeric_ranges": {},
+      "resource_numeric_ranges": {
+        "energy.current": {
+          "count": 21643,
+          "min": 1000.0,
+          "max": 1000.0
+        },
+        "energy.excess": {
+          "count": 21643,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "energy.expense": {
+          "count": 21643,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "energy.income": {
+          "count": 21643,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "energy.pull": {
+          "count": 21643,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "energy.received": {
+          "count": 21643,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "energy.sent": {
+          "count": 21643,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "energy.share": {
+          "count": 21643,
+          "min": 0.949999988079071,
+          "max": 0.949999988079071
+        },
+        "energy.storage": {
+          "count": 21643,
+          "min": 1000.0,
+          "max": 1000.0
+        },
+        "metal.current": {
+          "count": 21643,
+          "min": 1000.0,
+          "max": 1000.0
+        },
+        "metal.excess": {
+          "count": 21643,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "metal.expense": {
+          "count": 21643,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "metal.income": {
+          "count": 21643,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "metal.pull": {
+          "count": 21643,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "metal.received": {
+          "count": 21643,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "metal.sent": {
+          "count": 21643,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "metal.share": {
+          "count": 21643,
+          "min": 0.990000009536743,
+          "max": 0.990000009536743
+        },
+        "metal.storage": {
+          "count": 21643,
+          "min": 1000.0,
+          "max": 1000.0
+        }
+      }
+    },
+    "human_terminal_context": {
+      "state_rows": 12,
+      "fields": {
+        "kind": {
+          "present": 12
+        },
+        "phase": {
+          "present": 12
+        },
+        "frame": {
+          "present": 12
+        },
+        "timeSeconds": {
+          "present": 12
+        },
+        "viewTeam": {
+          "present": 12
+        },
+        "state.teamID": {
+          "present": 12
+        },
+        "state.allyTeamID": {
+          "present": 12
+        },
+        "state.visibility": {
+          "present": 12
+        },
+        "state.units": {
+          "present": 6,
+          "empty": 6
+        },
+        "state.resources.metal.current": {
+          "present": 12
+        },
+        "state.resources.metal.storage": {
+          "present": 12
+        },
+        "state.resources.metal.pull": {
+          "present": 12
+        },
+        "state.resources.metal.income": {
+          "present": 12
+        },
+        "state.resources.metal.expense": {
+          "present": 12
+        },
+        "state.resources.metal.share": {
+          "present": 12
+        },
+        "state.resources.metal.sent": {
+          "present": 12
+        },
+        "state.resources.metal.received": {
+          "present": 12
+        },
+        "state.resources.metal.excess": {
+          "present": 12
+        },
+        "state.resources.energy.current": {
+          "present": 12
+        },
+        "state.resources.energy.storage": {
+          "present": 12
+        },
+        "state.resources.energy.pull": {
+          "present": 12
+        },
+        "state.resources.energy.income": {
+          "present": 12
+        },
+        "state.resources.energy.expense": {
+          "present": 12
+        },
+        "state.resources.energy.share": {
+          "present": 12
+        },
+        "state.resources.energy.sent": {
+          "present": 12
+        },
+        "state.resources.energy.received": {
+          "present": 12
+        },
+        "state.resources.energy.excess": {
+          "present": 12
+        },
+        "state.units[].id": {
+          "present": 558
+        },
+        "state.units[].defID": {
+          "present": 558
+        },
+        "state.units[].teamID": {
+          "present": 558
+        },
+        "state.units[].position": {
+          "present": 558
+        },
+        "state.units[].health": {
+          "present": 558
+        },
+        "state.units[].maxHealth": {
+          "present": 558
+        },
+        "state.units[].paralyze": {
+          "present": 558
+        },
+        "state.units[].capture": {
+          "present": 558
+        },
+        "state.units[].buildProgress": {
+          "present": 558
+        },
+        "state.units[].los": {
+          "present": 558
+        },
+        "state.units[].queue": {
+          "empty": 516,
+          "present": 42
+        },
+        "state.units[].queue[].id": {
+          "present": 174
+        },
+        "state.units[].queue[].params": {
+          "present": 174
+        },
+        "state.units[].queue[].tag": {
+          "present": 174
+        },
+        "state.units[].queue[].options": {
+          "present": 174
+        },
+        "state.units[].queue[].options.alt": {
+          "present": 174
+        },
+        "state.units[].queue[].options.coded": {
+          "present": 174
+        },
+        "state.units[].queue[].options.ctrl": {
+          "present": 174
+        },
+        "state.units[].queue[].options.internal": {
+          "present": 174
+        },
+        "state.units[].queue[].options.meta": {
+          "present": 174
+        },
+        "state.units[].queue[].options.right": {
+          "present": 174
+        },
+        "state.units[].queue[].options.shift": {
+          "present": 174
+        },
+        "state.units[].los.los": {
+          "present": 558
+        },
+        "state.units[].los.radar": {
+          "present": 558
+        },
+        "state.units[].los.typed": {
+          "present": 558
+        }
+      },
+      "diagnostics": {
+        "unit_occurrences": 558,
+        "own_unit_occurrences": 558,
+        "own_queue_empty": 516,
+        "own_queue_nonempty": 42,
+        "queue_entries": 174,
+        "queues_at_cap_possible_truncation": 6,
+        "under_construction_occurrences": 18
+      },
+      "unit_numeric_ranges": {
+        "health": {
+          "count": 558,
+          "min": 73.21268463134766,
+          "max": 3700.0
+        },
+        "maxHealth": {
+          "count": 558,
+          "min": 180.0,
+          "max": 3700.0
+        },
+        "paralyze": {
+          "count": 558,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "capture": {
+          "count": 558,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "buildProgress": {
+          "count": 558,
+          "min": 0.289744138717651,
+          "max": 1.0
+        },
+        "queue_length": {
+          "count": 42,
+          "min": 1,
+          "max": 16
+        }
+      },
+      "resource_numeric_ranges": {
+        "energy.current": {
+          "count": 12,
+          "min": 500.0,
+          "max": 1267.3565673828125
+        },
+        "energy.excess": {
+          "count": 12,
+          "min": 0.0,
+          "max": 559.1478271484375
+        },
+        "energy.expense": {
+          "count": 12,
+          "min": 0.0,
+          "max": 255.16043090820312
+        },
+        "energy.income": {
+          "count": 12,
+          "min": 0.0,
+          "max": 814.3096313476562
+        },
+        "energy.pull": {
+          "count": 12,
+          "min": 0.0,
+          "max": 255.16043090820312
+        },
+        "energy.received": {
+          "count": 12,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "energy.sent": {
+          "count": 12,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "energy.share": {
+          "count": 12,
+          "min": 0.0,
+          "max": 0.949999988079071
+        },
+        "energy.storage": {
+          "count": 12,
+          "min": 500.0,
+          "max": 1270.5
+        },
+        "metal.current": {
+          "count": 12,
+          "min": 2.720704555511475,
+          "max": 21.818645477294922
+        },
+        "metal.excess": {
+          "count": 12,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "metal.expense": {
+          "count": 12,
+          "min": 0.0,
+          "max": 27.354751586914062
+        },
+        "metal.income": {
+          "count": 12,
+          "min": 0.0,
+          "max": 26.09960174560547
+        },
+        "metal.pull": {
+          "count": 12,
+          "min": 0.0,
+          "max": 27.354751586914062
+        },
+        "metal.received": {
+          "count": 12,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "metal.sent": {
+          "count": 12,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "metal.share": {
+          "count": 12,
+          "min": 0.0,
+          "max": 0.990000009536743
+        },
+        "metal.storage": {
+          "count": 12,
+          "min": 500.0,
+          "max": 1650.0
+        }
+      }
+    }
+  },
+  "observed_keys": {
+    "row": [
+      "frame",
+      "kind",
+      "phase",
+      "state",
+      "timeSeconds",
+      "viewTeam"
+    ],
+    "state": [
+      "allyTeamID",
+      "resources",
+      "teamID",
+      "units",
+      "visibility"
+    ],
+    "unit": [
+      "buildProgress",
+      "capture",
+      "defID",
+      "health",
+      "id",
+      "los",
+      "maxHealth",
+      "paralyze",
+      "position",
+      "queue",
+      "teamID"
+    ],
+    "los": [
+      "los",
+      "radar",
+      "typed"
+    ],
+    "queue": [
+      "id",
+      "options",
+      "params",
+      "tag"
+    ],
+    "options": [
+      "alt",
+      "coded",
+      "ctrl",
+      "internal",
+      "meta",
+      "right",
+      "shift"
+    ]
+  },
+  "profiling_wall_seconds": 54.312294250004925
+}

@@ -1,0 +1,320 @@
+{
+  "evidence_class": "paired engine replay diagnostic; privileged audit only",
+  "spectator_source_sha256": "37c6346d9d020e1d6e66875c8069278e92438cb440ffee931d7c33f1144d72a6",
+  "restricted_source_sha256": "1371379b560e4fa9eb730ef6fe4930d796fcd2b9b0e757d1e01eed4a3099794a",
+  "view_team": 0.0,
+  "frames": [
+    0,
+    6500.0
+  ],
+  "restricted_diagnostics": {
+    "unit_occurrences": 101786,
+    "health_api_nil": 433
+  },
+  "counts": {
+    "matched_frames": 6501,
+    "spectator_only_unit_occurrences": 0,
+    "restricted_only_unit_occurrences": 0,
+    "own_unit_occurrences": 100789,
+    "own_resources_equal": 6501,
+    "non_own_unit_occurrences": 997
+  },
+  "fields": {
+    "own": {
+      "defID": {
+        "equal": 100789
+      },
+      "teamID": {
+        "equal": 100789
+      },
+      "position": {
+        "equal": 100789
+      },
+      "health": {
+        "equal": 100789
+      },
+      "maxHealth": {
+        "equal": 100789
+      },
+      "paralyze": {
+        "equal": 100789
+      },
+      "capture": {
+        "equal": 100789
+      },
+      "buildProgress": {
+        "equal": 100789
+      },
+      "queue": {
+        "equal": 100789
+      },
+      "los": {
+        "equal": 100789
+      }
+    },
+    "non_own": {
+      "defID": {
+        "equal": 997
+      },
+      "teamID": {
+        "equal": 997
+      },
+      "position": {
+        "equal": 997
+      },
+      "health": {
+        "spectator_only": 433,
+        "equal": 564
+      },
+      "maxHealth": {
+        "spectator_only": 433,
+        "equal": 564
+      },
+      "paralyze": {
+        "spectator_only": 433,
+        "equal": 564
+      },
+      "capture": {
+        "equal": 997
+      },
+      "buildProgress": {
+        "equal": 997
+      },
+      "queue": {
+        "both_absent": 997
+      },
+      "los": {
+        "equal": 997
+      }
+    },
+    "unknown": {
+      "defID": {},
+      "teamID": {},
+      "position": {},
+      "health": {},
+      "maxHealth": {},
+      "paralyze": {},
+      "capture": {},
+      "buildProgress": {},
+      "queue": {},
+      "los": {}
+    }
+  },
+  "examples": {
+    "non_own.health.spectator_only": [
+      {
+        "frame": 5668.0,
+        "unit_id": 24502.0,
+        "los": {
+          "los": true,
+          "radar": true,
+          "typed": true
+        },
+        "spectator_value": 3700.0,
+        "restricted_value": null,
+        "restricted_available": false
+      },
+      {
+        "frame": 5669.0,
+        "unit_id": 24502.0,
+        "los": {
+          "los": true,
+          "radar": true,
+          "typed": true
+        },
+        "spectator_value": 3700.0,
+        "restricted_value": null,
+        "restricted_available": false
+      },
+      {
+        "frame": 5670.0,
+        "unit_id": 24502.0,
+        "los": {
+          "los": true,
+          "radar": true,
+          "typed": true
+        },
+        "spectator_value": 3700.0,
+        "restricted_value": null,
+        "restricted_available": false
+      }
+    ],
+    "non_own.maxHealth.spectator_only": [
+      {
+        "frame": 5668.0,
+        "unit_id": 24502.0,
+        "los": {
+          "los": true,
+          "radar": true,
+          "typed": true
+        },
+        "spectator_value": 3700.0,
+        "restricted_value": null,
+        "restricted_available": false
+      },
+      {
+        "frame": 5669.0,
+        "unit_id": 24502.0,
+        "los": {
+          "los": true,
+          "radar": true,
+          "typed": true
+        },
+        "spectator_value": 3700.0,
+        "restricted_value": null,
+        "restricted_available": false
+      },
+      {
+        "frame": 5670.0,
+        "unit_id": 24502.0,
+        "los": {
+          "los": true,
+          "radar": true,
+          "typed": true
+        },
+        "spectator_value": 3700.0,
+        "restricted_value": null,
+        "restricted_available": false
+      }
+    ],
+    "non_own.paralyze.spectator_only": [
+      {
+        "frame": 5668.0,
+        "unit_id": 24502.0,
+        "los": {
+          "los": true,
+          "radar": true,
+          "typed": true
+        },
+        "spectator_value": 0.0,
+        "restricted_value": null,
+        "restricted_available": false
+      },
+      {
+        "frame": 5669.0,
+        "unit_id": 24502.0,
+        "los": {
+          "los": true,
+          "radar": true,
+          "typed": true
+        },
+        "spectator_value": 0.0,
+        "restricted_value": null,
+        "restricted_available": false
+      },
+      {
+        "frame": 5670.0,
+        "unit_id": 24502.0,
+        "los": {
+          "los": true,
+          "radar": true,
+          "typed": true
+        },
+        "spectator_value": 0.0,
+        "restricted_value": null,
+        "restricted_available": false
+      }
+    ]
+  },
+  "visibility_scene": {
+    "5667": {
+      "unit_24502_spectator": null,
+      "unit_24502_restricted": null,
+      "audit_only": true
+    },
+    "5668": {
+      "unit_24502_spectator": {
+        "buildProgress": 1.0,
+        "capture": 0.0,
+        "defID": 303.0,
+        "health": 3700.0,
+        "id": 24502.0,
+        "los": {
+          "los": true,
+          "radar": true,
+          "typed": true
+        },
+        "maxHealth": 3700.0,
+        "paralyze": 0.0,
+        "position": [
+          1491.425537109375,
+          245.4985809326172,
+          2432.689208984375
+        ],
+        "teamID": 1.0
+      },
+      "unit_24502_restricted": {
+        "buildProgress": 1.0,
+        "capture": 0.0,
+        "defID": 303.0,
+        "healthAvailable": false,
+        "id": 24502.0,
+        "los": {
+          "los": true,
+          "radar": true,
+          "typed": true
+        },
+        "position": [
+          1491.425537109375,
+          245.4985809326172,
+          2432.689208984375
+        ],
+        "positionAvailable": true,
+        "positionSource": "restricted_spectator_GetUnitPosition",
+        "teamAvailable": true,
+        "teamID": 1.0
+      },
+      "audit_only": true
+    },
+    "5761": {
+      "unit_24502_spectator": {
+        "buildProgress": 1.0,
+        "capture": 0.0,
+        "defID": 303.0,
+        "health": 3700.0,
+        "id": 24502.0,
+        "los": {
+          "los": true,
+          "radar": true,
+          "typed": true
+        },
+        "maxHealth": 3700.0,
+        "paralyze": 0.0,
+        "position": [
+          1493.6025390625,
+          245.55081176757812,
+          2391.37109375
+        ],
+        "teamID": 1.0
+      },
+      "unit_24502_restricted": {
+        "buildProgress": 1.0,
+        "capture": 0.0,
+        "defID": 303.0,
+        "healthAvailable": false,
+        "id": 24502.0,
+        "los": {
+          "los": true,
+          "radar": true,
+          "typed": true
+        },
+        "position": [
+          1493.6025390625,
+          245.55081176757812,
+          2391.37109375
+        ],
+        "positionAvailable": true,
+        "positionSource": "restricted_spectator_GetUnitPosition",
+        "teamAvailable": true,
+        "teamID": 1.0
+      },
+      "audit_only": true
+    },
+    "5762": {
+      "unit_24502_spectator": null,
+      "unit_24502_restricted": null,
+      "audit_only": true
+    }
+  },
+  "limits": "Restricted spectator is not certified equivalent to a controlled active player. API nil causes require pinned engine/game audit. Radar-only enumeration counts are in restricted_diagnostics; radar uncertainty and identity remain unvalidated. Hidden differences are not automatically assigned reason codes."
+}

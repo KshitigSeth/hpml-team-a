@@ -1,0 +1,62 @@
+{
+  "date": "2026-11-06",
+  "base_commit": "7a1d269",
+  "evidence_level": "local contracts and both imported restricted-spectator replay diagnostics; controlled scenes and schema approval remain pending",
+  "tests_passed": 68,
+  "schema_v1_approved": false,
+  "source_sha256": {
+    "scripts/player_observation.py": "3b37d827c078e805530ac649cbf224dbba334ca288de2450389e3fb3ca9389e1",
+    "scripts/audit_visibility.py": "663cb586efa003da6ee911feb1ec85855a8050adc3d16c339c47abff4316502f",
+    "scripts/prepare_visibility_probe.py": "1954b2b780143f1166e3d82f041958af78675242ee341c760fcfa7c9a5e9245c",
+    "scripts/run_visibility_probe.py": "412bfd3078947db83f1beea74b84cb75b6e6c4f2200722052f5f3ba77087878d",
+    "scripts/validate_visibility_probe.py": "d84afbe42acc755dbfcd1036566ceacd100d07fa9da4840db2f0c7b50f3704c1",
+    "lua/data03_visibility_probe_widget.lua": "a308920e136efc7398009d3c819ea39be3ed8e4633df3a49673b620e4c0217b9",
+    "tests/lua/visibility_harness.lua": "5929282b4cca7c35f8ed629061d9ffd460f73e7f8fe160c415fec8b1224478e0",
+    "tests/lua/probe_harness.lua": "a4caf9dc1ed4af44d6f779617dcc5a7474f7c90ff5d6beebd6fb10d397f59f83",
+    "tests/test_visibility.py": "3caa856069d69205e0f440cc8b3aaeafa0f9fc52bb37720e3e4dfa241845063f",
+    "examples/data-03/visibility_scenarios.json": "20c4ec951a292c3341b769f9af1b4d4650862c186304c8edf73bd376f5afdbb3",
+    "examples/data-03/engine_scenario_plan.json": "00da41967bb9e3460d0bb7a9fd49637565b4d6c396e654b28a99f4f452cbc4c7",
+    "schemas/data03_visibility_rules.json": "9a8f21fb6cdb621f10f27207eb88a980a48dff6299b81e74e3fc0524d9ec26ff",
+    "docs/data-03-visibility-audit.md": "f18e7f61b9fa0eff18327927fc8f08d3590a84e0a8ef9ecfbb18501aa7f3db45",
+    "scripts/compare_visibility_views.py": "97e50c11a9b93b8c36958e9ee01370fa7fd37adf3c879de14493ea9d4b13e33d",
+    "scripts/audit_radar_contacts.py": "95603c2bcedbdf5f785479fa573338b731fc02797fceac59e014dec3b27a0509",
+    "scripts/restricted_view_adapter.py": "aee8a56371debd1885fbb9a668ad6a5d2aee969896a4df12fa8e40b52403e256",
+    "scripts/build_player_observations.py": "190019d3e89fc7f9fbfd1afbc66a614376beeba13b477bcb8686128184300647",
+    "scripts/validate_player_observations.py": "86a52f7391d5992c70952d55f65c4978e8c0a87a8f7984fb917cdbe3557029f3",
+    "scripts/package_controlled_visibility.py": "1a865d61bad3c6cfe5f143f6db40e1c89522cc95a40779c57870d977d238fd69",
+    "lua/data03/controlled_scenarios.lua": "75f5bbaeff19a5847efb88fcc2fe1d5871d97e130f86b94b87d16d89cddb9d1d",
+    "lua/data03/controlled_visibility_gadget.lua": "2f685f5c52226779e1626c95fa90a46921d1952f2e83cf06bb4eb4ad050e569d",
+    "tests/test_restricted_adapter.py": "bac3bb3fa5f38f6cc35d13786e1cbed57ac1f3c24b05223e1761e024e19b434c",
+    "tests/lua/controlled_scenario_harness.lua": "ed7ca37cb1340d73a07337609c5fe52d291f95061ff3c95cb7d41d8b30a0398c",
+    "docs/data-03-adapter.md": "b94d2c5406e90775943e146602cf1935412b64dd66872b1e262c6e2b9215d75f"
+  },
+  "live_engine_evidence": [
+    "evidence/data-03/team0_capture_summary.json",
+    "evidence/data-03/team0_view_comparison.json",
+    "evidence/data-03/team1_capture_summary.json",
+    "evidence/data-03/team1_view_comparison.json",
+    "evidence/data-03/team1_radar_audit.json"
+  ],
+  "retry_patch": {
+    "status": "team-1 retry passed; original runtime cause unproven",
+    "reason": "team-1 guard failed before any samples; precise runtime condition not recorded by original probe",
+    "source_sha256": {
+      "lua/data03_visibility_probe_widget.lua": "a308920e136efc7398009d3c819ea39be3ed8e4633df3a49673b620e4c0217b9",
+      "scripts/validate_visibility_probe.py": "d84afbe42acc755dbfcd1036566ceacd100d07fa9da4840db2f0c7b50f3704c1"
+    }
+  },
+  "implementation_status": "Restricted-view adapter, property masks, radar preservation, memory and isolated sandbox controller/packager implemented. Both real derivatives validated. Sandbox launch and engine certification remain pending.",
+  "derivative_evidence": [
+    "evidence/data-03/team0_adapter_summary.json",
+    "evidence/data-03/team0_adapter_validation.json",
+    "evidence/data-03/team1_adapter_summary.json",
+    "evidence/data-03/team1_adapter_validation.json"
+  ],
+  "derivative_evidence_sha256": {
+    "evidence/data-03/team0_adapter_summary.json": "e6b85d50da19ad6ab3e26132a03ac4415444210e5c23d641a26f9b431236b06c",
+    "evidence/data-03/team0_adapter_validation.json": "f1699285bba4267f725397699a3e54f340721fce8577dd20d491aa6714581399",
+    "evidence/data-03/team1_adapter_summary.json": "4df1903cec67a08fc6a8e758448005ea3bc37883f02f9017161795513b26522f",
+    "evidence/data-03/team1_adapter_validation.json": "c53c176249d6bb857f7f8432a5afd732599e569904f135265299cb5aed99199b"
+  },
+  "rebuild_check": "Adapter rebuilt after ownership-transition memory fix; both derivative SHA-256 values unchanged and match independently validated files."
+}
