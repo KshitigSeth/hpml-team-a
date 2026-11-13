@@ -18,7 +18,7 @@ This covers the archive census, the duplicate check, a frozen train/validation/t
 
 The 361 matches hold 119.6 match-hours, or 239.2 player-hours, across 81 maps.
 
-The date range is three days because the pinned game version was only live from Sep 21 10:11 UTC to Sep 22 21:21 UTC. Sep 20 and the rest of Sep 22 are margin. The 452 duels rejected for game version are on the versions either side of it.
+The date range is three days because the pinned game version was only live from Sep 21 10:11 UTC to Sep 22 21:21 UTC. Sep 20 and the rest of Sep 22 are margin. The 452 duels rejected for game version are on the versions either side of it. A separate census of Sep 19, Sep 23 and Sep 24 (889 duels) found none on the pinned version.
 
 ## Duplicates
 
@@ -39,9 +39,9 @@ One exception. The DATA-01 match `d2b6b16a…` was already used by the B01 and B
 
 | Split | Matches | Match-hours | Maps |
 |---|---:|---:|---:|
-| Train | 297 | 97.6 | 78 |
-| Validation | 26 | 9.5 | 18 |
-| Test | 38 | 12.5 | 17 |
+| Train | 297 | 97.62 | 78 |
+| Validation | 26 | 9.45 | 18 |
+| Test | 38 | 12.52 | 17 |
 
 The shares are 82 / 7 / 11 percent. The rule targets 80 / 10 / 10 and the gap is sampling noise at this size.
 
@@ -58,6 +58,8 @@ They need 14 map files. DATA-01 has one, `great_divide_v1`. The other 13 are nam
 It can support claims about unseen matches from the same day and a half, the same game version, and largely the same players.
 
 It cannot support claims about new players, other game versions, or other weeks. 287 distinct accounts appear. Of the 93 that appear in validation or test, 61 also appear in train. One account plays 24 matches. Legion fills 34 of 722 player slots, and none of the first 20 has a Legion player.
+
+The `frames` column in the split manifest is estimated from the archive's duration at 30 Hz. For the 20 first matches it is within 10 frames of the decoded game end. The loader must use the real frame range of each extracted match.
 
 The five-minute minimum removed 25 matches. That cut is a setting (`--min-seconds`), not a finding, and it drops early surrenders.
 

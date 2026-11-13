@@ -230,7 +230,7 @@
     "held_out_players": 93,
     "note": "Matches, not players, are the split unit. Repeat players across splits are expected and are reported so a player-held-out test can be added later."
   },
-  "split_manifest_sha256": "28e92a22745aa8bc1f781e20530510cd2cd6831b41f8aae253a1d3673035df35",
-  "v0_matches_sha256": "387d33278bc457987630da0cdfdaf31b0033e05538f398627e8a3a6840cad6ee",
+  "split_manifest_sha256": "0dc283fac410b8f1fcae8f27ddcd8292e54721050562f24dd5484023becc696f",
+  "v0_matches_sha256": "23102e6cdea7b93c5c2f85bbf8b3c56d921a7f8589f706946db93dc4511193be",
   "not_done_here": "playback, extraction and validation of these matches; normalization statistics (fit on train only once features exist)"
 }

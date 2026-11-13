@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-11-12T23:56:38+00:00",
+  "generated_utc": "2026-11-13T01:27:27+00:00",
   "first_day_utc": "2026-09-20",
   "last_day_utc": "2026-09-22",
   "required_engine": "2026.07.04",
@@ -168,6 +168,6 @@
     "Flooded_Valley_V5": 1,
     "Desolation v1.0.1": 1
   },
-  "manifest_sha256": "894a1b00e287f9f14824a2f607574e867040e6574f08fbb770b49867ad3a1cb4",
+  "manifest_sha256": "5048ef3b7055d2b33ae7d7b5a5de9e42d7fb0438f4bdceeb3d8d068e26d734e2",
   "not_measured_here": "download success, file-content duplicates, playback, extraction, validation"
 }

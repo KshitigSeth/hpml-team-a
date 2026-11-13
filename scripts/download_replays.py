@@ -125,7 +125,7 @@ def main():
     records.sort(key=lambda r: r["replay_id"])
 
     with (args.out / "downloads.csv").open("w", newline="") as stream:
-        writer = csv.DictWriter(stream, fieldnames=COLUMNS)
+        writer = csv.DictWriter(stream, fieldnames=COLUMNS, lineterminator="\n")
         writer.writeheader()
         writer.writerows(records)
 

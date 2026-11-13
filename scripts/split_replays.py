@@ -78,7 +78,11 @@ def assign_split(replay_id):
 
 
 def frame_count(duration_s):
-    """Frames 0..N at 30 Hz for a match of the reported duration."""
+    """Frames 0..N at 30 Hz for a match of the reported duration.
+
+    This is an estimate from archive metadata. For the 20 first-release
+    matches it is within 10 frames of the decoded game end. A loader must
+    take the real frame range from the extracted match, not from here."""
     return int(round(float(duration_s) * SIM_HZ)) + 1
 
 
@@ -237,7 +241,7 @@ def main():
     rows.sort(key=lambda r: (r["start_time_utc"], r["replay_id"]))
     for name, subset in (("split_manifest.csv", rows), ("v0_matches.csv", [r for r in rows if r["in_v0"]])):
         with (args.out / name).open("w", newline="") as stream:
-            writer = csv.DictWriter(stream, fieldnames=SPLIT_COLUMNS)
+            writer = csv.DictWriter(stream, fieldnames=SPLIT_COLUMNS, lineterminator="\n")
             writer.writeheader()
             writer.writerows(subset)
 

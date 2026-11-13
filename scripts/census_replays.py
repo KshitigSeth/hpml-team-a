@@ -261,7 +261,7 @@ def main():
     args.out.mkdir(parents=True, exist_ok=True)
     manifest = args.out / "manifest.csv"
     with manifest.open("w", newline="") as stream:
-        writer = csv.DictWriter(stream, fieldnames=COLUMNS)
+        writer = csv.DictWriter(stream, fieldnames=COLUMNS, lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
 
