@@ -11,7 +11,7 @@ python3 -m unittest discover -s tests -v
 
 Python tools use only the standard library. The audit command requires Lua; it fails rather than claiming success when Lua is unavailable. Unit tests skip the Lua-specific cases when missing, so a passing Python-only test suite is not equivalent to completing the audit command. The local audit was executed with Lua 5.4 on the Mac, not with Recoil on the GCP VM.
 
-[Local evidence](../evidence/data-03/local_audit.json) records **13 actual-helper mock records** and **11 candidate fixture steps**. Every expected observation is checked, and privileged fields are mutated while available information is held fixed. The full suite currently has 68 passing tests, including DATA-01/02 checks. Python compilation and the probe's Lua syntax check pass.
+[Local evidence](../evidence/data-03/local_audit.json) records **13 actual-helper mock records** and **11 candidate fixture steps**. Every expected observation is checked, and privileged fields are mutated while available information is held fixed. The full suite currently has 83 passing tests, including DATA-01/02 checks. Python compilation and the probe's Lua syntax check pass.
 
 ## Findings in the current exporter
 
@@ -73,7 +73,7 @@ python3 scripts/audit_radar_contacts.py \
   --owner-team 0 --out evidence/data-03/team1_radar_audit.json
 ```
 
-The restricted engine view supplies useful evidence, but neither replay is a controlled active-player fixture. Schema v1 remains unapproved. Next implement the agreed property masks and radar adapter, preserve exact engine-reported noisy coordinates, and validate memory/visibility under the controlled plan.
+The restricted engine view supplies useful evidence, but neither replay is a controlled active-player fixture. Schema v1 remains unapproved. The adapter and exact radar-coordinate preservation are implemented; controlled engine validation remains pending.
 
 ## Candidate observation contract
 
@@ -147,4 +147,4 @@ still fail. All 48 tests pass. The subsequent `team-1-retry1` engine run complet
 
 ## Implemented derivative handoff
 
-See [the adapter implementation and fixture preparation](data-03-adapter.md). Both captured perspectives now have property-filtered derivatives, exact radar coordinates, memory ages, own-resource/queue whitelists and independent validation. Controlled sandbox launch and final schema approval remain pending.
+See [the adapter implementation and fixture preparation](data-03-adapter.md). Both captured perspectives now have property-filtered derivatives, exact radar coordinates, memory ages, own-resource/queue whitelists and independent validation. The [controlled launch suite](data-03-controlled-suite.md) is implemented; its actual engine execution and final schema approval remain pending.

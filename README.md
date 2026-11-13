@@ -83,3 +83,5 @@ Kickoff was October 19-25. The dates below schedule the work remaining from Octo
 | Dec 23 | Submit the final report, code, experiment manifests and instructions for reproducing the main findings. Use the last days for corrections and packaging. |
 
 Each issue has a planned start, a concrete checkpoint and a due date. Early fixtures and the 20-match release let other teams start before the larger study finishes. Use November 23-27 for consolidation and limited reruns, with the next main review on December 4. The four extension tickets remain Parked until their prerequisites and remaining time justify them.
+
+The [DATA-03 controlled suite](docs/data-03-controlled-suite.md) now includes isolated GCP launch scripts, eleven scenario checkpoints and paired actual-player API comparison. Both live controlled perspectives pass all eleven checkpoints and match across 1111 compared frames, including queues. Schema/consumer approval remains pending.

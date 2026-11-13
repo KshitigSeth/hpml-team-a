@@ -146,7 +146,8 @@ class ControlledFixtureTests(unittest.TestCase):
             out=Path(temp)/'fixture.sdz';manifest=package(out)
             self.assertFalse(manifest['controlled_scenarios_passed'])
             with zipfile.ZipFile(out) as archive:
-                self.assertIn("def=false",archive.read('modoptions.lua').decode())
+                self.assertNotIn('modoptions.lua',archive.namelist())
+                self.assertIn('absent means disabled',manifest['opt_in'])
                 self.assertIn('Beyond All Reason test-31368-8379d65',archive.read('modinfo.lua').decode())
                 self.assertFalse(any(name.endswith(('.sdfz','.sd7','.sdp')) for name in archive.namelist()))
             with self.assertRaises(ValueError):package(out)

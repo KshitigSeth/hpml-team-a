@@ -1,0 +1,14 @@
+{
+  "run": "controlled-suite-20261109-212144",
+  "status": "failed_gadget_initialization",
+  "controlled_scenarios_passed": false,
+  "schema_v1_approved": false,
+  "pool_entries": 18518,
+  "pool_failures": 0,
+  "artifact_hashes_verified": 13,
+  "bundle_sha256": "d50695c9ccc882105f27afeb6b9d8592e25f9ecb5a33ae2e2261ab37e37f5fa5",
+  "cause": "Synced gadget Initialize called unsynced-only Spring.IsReplay, aborting LuaRules loading.",
+  "log_evidence": "[t=00:00:40.194239][f=-000001] Error: [LuaRules::RunCallInTraceback] error=2 (LUA_ERRRUN) callin=LoadCode trace=[Internal Lua error: Call failure] [LuaVFS::Include(synced=true)][pcall] file=LuaRules/gadgets.lua error=2 ([string \"LuaRules/Gadgets/data03_controlled_visibility.lua\"]:11: attempt to call field 'IsReplay' (a nil value)) ptop=3 cenv=false vfsmode=Mmb",
+  "fix": "Remove synced IsReplay call. Replay capture guard stays in unsynced probe; runner launches isolated fresh startscript.",
+  "validation": "83 local tests pass, including enabled-gadget initialization without Spring.IsReplay. New GCP execution required."
+}

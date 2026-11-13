@@ -10,8 +10,16 @@ M.events={
  {frame=570,name='hide_before_death',action='hidden',expected='undetected'},
  {frame=690,name='outside_vision_death',action='destroy',expected='stale_player_memory'},
  {frame=810,name='new_enemy_after_death',action='recreate',expected='new_contact'},
- {frame=930,name='allied_vision_only',action='ally',expected='shared_los'},
+ {frame=900,name='allied_vision_control',action='ally_control',expected='undetected'},
+ {frame=990,name='allied_vision_only',action='ally',expected='shared_los'},
 }
+-- Largest intervention offset is 2600; retain a 128-world-unit boundary margin.
+function M.geometry(width,height)
+ local margin,maxOffset=128,2600
+ assert(type(width)=='number' and type(height)=='number' and width>=maxOffset+2*margin and height>=2*margin,
+  'DATA03 fixture corridor does not fit map: '..tostring(width)..' x '..tostring(height))
+ return margin,height/2
+end
 function M.new(api,config)
  local c={api=api,config=config,started=false,enemy=nil,observer=nil,ally=nil}
  function c:move(id,distance)
@@ -49,10 +57,11 @@ function M.new(api,config)
     elseif event.action=='health' then self.api.SetUnitHealth(self.enemy,{health=1234})
     elseif event.action=='radar' then self:move(self.enemy,700)
     elseif event.action=='hidden' then self:move(self.enemy,1800)
-    elseif event.action=='destroy' then self.api.DestroyUnit(self.enemy,false,true);self.enemy=nil
+    elseif event.action=='destroy' then self.destroyedEnemy=self.enemy;self.api.DestroyUnit(self.enemy,false,true);self.enemy=nil
     elseif event.action=='recreate' then self.enemy=self:spawn('armcom',1,100)
+    elseif event.action=='ally_control' then self:move(self.observer,1800)
     elseif event.action=='ally' then
-     self:move(self.observer,1800);self:move(self.ally,150)
+     self:move(self.ally,150)
      self.api.SetUnitSensorRadius(self.ally,'los',300)
     end
     self.phase=event.name;self.expected=event.expected

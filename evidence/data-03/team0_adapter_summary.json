@@ -9,7 +9,7 @@
   "memory_max_age_frames": null,
   "derivative_sha256": "36b4537f0233ff3a2b7e07face696a0ee45cc9a8f81130c3f6a9b8c85d825773",
   "derivative_bytes": 107802013,
-  "wall_seconds": 4.622065083007328,
+  "wall_seconds": 4.689446167089045,
   "counts": {
     "frames": 6501,
     "current_contacts": 101786,
@@ -1094,7 +1094,7 @@
       ]
     }
   },
-  "adapter_source_sha256": "aee8a56371debd1885fbb9a668ad6a5d2aee969896a4df12fa8e40b52403e256",
+  "adapter_source_sha256": "d700e8e93e759e884791f87b53e2433347d8b1f6d242604ba300c145f7e222b8",
   "builder_source_sha256": "3b37d827c078e805530ac649cbf224dbba334ca288de2450389e3fb3ca9389e1",
   "limits": [
     "Restricted-spectator data, not certified active-player equivalence.",

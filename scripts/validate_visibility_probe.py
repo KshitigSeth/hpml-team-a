@@ -7,17 +7,19 @@ import json
 from pathlib import Path
 
 
-def validate(path):
+def validate(path,expected_mode="restricted_spectator"):
+    if expected_mode not in ("restricted_spectator","active_player"):raise ValueError("unknown perspective mode")
     meta=None;completion=None;previous=None;count=0;diagnostics=Counter();digest=hashlib.sha256();guard_failures=[]
     with path.open('rb') as stream:
         for raw in stream:
             digest.update(raw);row=json.loads(raw)
             if row['kind']=='probe_meta':
                 if meta is not None or count:raise ValueError('duplicate or late metadata')
+                if row.get('perspectiveMode','restricted_spectator')!=expected_mode:raise ValueError('perspective mode mismatch')
                 meta=row
-            elif row['kind']=='restricted_probe':
+            elif row['kind']==('player_probe' if expected_mode=='active_player' else 'restricted_probe'):
                 if meta is None or completion is not None:raise ValueError('state outside capture')
-                if row['spectating'] is not True or row['fullView'] is not False or row['readTeam']!=meta['viewTeam'] or row['viewTeam']!=meta['viewTeam'] or row['readAllyTeam']!=meta['expectedAllyTeam']:
+                if row['spectating'] is not (expected_mode=='restricted_spectator') or row['fullView'] is not False or row['readTeam']!=meta['viewTeam'] or row['viewTeam']!=meta['viewTeam'] or row['readAllyTeam']!=meta['expectedAllyTeam']:
                     raise ValueError('read-team guard failed')
                 if row['frame']!=(0 if previous is None else previous+1):raise ValueError('missing/reordered frame')
                 previous=row['frame'];count+=1

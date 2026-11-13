@@ -1,0 +1,254 @@
+{
+  "run": "matched-startup-v3-20261113",
+  "artifact_hashes_verified": true,
+  "comparison": {
+    "viewer_api_equivalence_passed": true,
+    "matched_frames": 1111,
+    "world_differences": 0,
+    "world_comparison_scope": "Selected scenario checkpoints only; command queues are not audited world state.",
+    "queue_only_difference_frames": [],
+    "other_view_difference_frames": 0,
+    "view_differences": 0,
+    "first_differences": [],
+    "interpretation": "passed_for_this_fixture",
+    "source_probe_sha256": {
+      "restricted_spectator": "272ca8712c424338a80992879da29bed95893f4821bc5e7a28decc3dc9e04246",
+      "active_player": "3d043bbb43aaecec8f0873e56a782e01617ef5a0243334e5540b6fbc0de099c0"
+    },
+    "schema_v1_approved": false,
+    "human_review_required": true,
+    "limits": "Exact API-property comparison after omitting numeric unit IDs and position provenance labels for cross-run alignment. Selected privileged world checkpoints must match. Does not prove all world state identical, identity equivalence, rendered-UI parity, or archive-wide visibility correctness."
+  },
+  "queue_diagnostic": {
+    "diagnostic_complete": true,
+    "schema_v1_approved": false,
+    "viewer_api_equivalence_approved": false,
+    "capture_difference_frames": [],
+    "synced_queue_difference_frames_at_capture_differences": [],
+    "accepted_team0_commands": {
+      "spectator": [
+        {
+          "auditOnly": true,
+          "cmdID": 50.0,
+          "defID": 52.0,
+          "frame": 0.0,
+          "fromLua": false,
+          "fromSynced": true,
+          "kind": "accepted_command",
+          "options": {
+            "alt": false,
+            "coded": 0.0,
+            "ctrl": false,
+            "internal": false,
+            "meta": false,
+            "right": false,
+            "shift": false
+          },
+          "params": [
+            0.0
+          ],
+          "playerID": 0.0,
+          "tag": 0.0,
+          "teamID": 0.0,
+          "unitID": 26968.0
+        },
+        {
+          "auditOnly": true,
+          "cmdID": 45.0,
+          "defID": 52.0,
+          "frame": 0.0,
+          "fromLua": false,
+          "fromSynced": true,
+          "kind": "accepted_command",
+          "options": {
+            "alt": false,
+            "coded": 0.0,
+            "ctrl": false,
+            "internal": false,
+            "meta": false,
+            "right": false,
+            "shift": false
+          },
+          "params": [
+            2.0
+          ],
+          "playerID": 0.0,
+          "tag": 0.0,
+          "teamID": 0.0,
+          "unitID": 26968.0
+        },
+        {
+          "auditOnly": true,
+          "cmdID": 45.0,
+          "defID": 52.0,
+          "frame": 30.0,
+          "fromLua": true,
+          "fromSynced": true,
+          "kind": "accepted_command",
+          "options": {
+            "alt": false,
+            "coded": 0.0,
+            "ctrl": false,
+            "internal": false,
+            "meta": false,
+            "right": false,
+            "shift": false
+          },
+          "params": [
+            0.0
+          ],
+          "playerID": -1.0,
+          "tag": 0.0,
+          "teamID": 0.0,
+          "unitID": 26968.0
+        },
+        {
+          "auditOnly": true,
+          "cmdID": 45.0,
+          "defID": 184.0,
+          "frame": 30.0,
+          "fromLua": true,
+          "fromSynced": true,
+          "kind": "accepted_command",
+          "options": {
+            "alt": false,
+            "coded": 0.0,
+            "ctrl": false,
+            "internal": false,
+            "meta": false,
+            "right": false,
+            "shift": false
+          },
+          "params": [
+            0.0
+          ],
+          "playerID": -1.0,
+          "tag": 0.0,
+          "teamID": 0.0,
+          "unitID": 25033.0
+        }
+      ],
+      "player": [
+        {
+          "auditOnly": true,
+          "cmdID": 50.0,
+          "defID": 52.0,
+          "frame": 0.0,
+          "fromLua": false,
+          "fromSynced": true,
+          "kind": "accepted_command",
+          "options": {
+            "alt": false,
+            "coded": 0.0,
+            "ctrl": false,
+            "internal": false,
+            "meta": false,
+            "right": false,
+            "shift": false
+          },
+          "params": [
+            0.0
+          ],
+          "playerID": 0.0,
+          "tag": 0.0,
+          "teamID": 0.0,
+          "unitID": 26968.0
+        },
+        {
+          "auditOnly": true,
+          "cmdID": 45.0,
+          "defID": 52.0,
+          "frame": 0.0,
+          "fromLua": false,
+          "fromSynced": true,
+          "kind": "accepted_command",
+          "options": {
+            "alt": false,
+            "coded": 0.0,
+            "ctrl": false,
+            "internal": false,
+            "meta": false,
+            "right": false,
+            "shift": false
+          },
+          "params": [
+            2.0
+          ],
+          "playerID": 0.0,
+          "tag": 0.0,
+          "teamID": 0.0,
+          "unitID": 26968.0
+        },
+        {
+          "auditOnly": true,
+          "cmdID": 45.0,
+          "defID": 52.0,
+          "frame": 30.0,
+          "fromLua": true,
+          "fromSynced": true,
+          "kind": "accepted_command",
+          "options": {
+            "alt": false,
+            "coded": 0.0,
+            "ctrl": false,
+            "internal": false,
+            "meta": false,
+            "right": false,
+            "shift": false
+          },
+          "params": [
+            0.0
+          ],
+          "playerID": -1.0,
+          "tag": 0.0,
+          "teamID": 0.0,
+          "unitID": 26968.0
+        },
+        {
+          "auditOnly": true,
+          "cmdID": 45.0,
+          "defID": 184.0,
+          "frame": 30.0,
+          "fromLua": true,
+          "fromSynced": true,
+          "kind": "accepted_command",
+          "options": {
+            "alt": false,
+            "coded": 0.0,
+            "ctrl": false,
+            "internal": false,
+            "meta": false,
+            "right": false,
+            "shift": false
+          },
+          "params": [
+            0.0
+          ],
+          "playerID": -1.0,
+          "tag": 0.0,
+          "teamID": 0.0,
+          "unitID": 25033.0
+        }
+      ]
+    },
+    "examples": [],
+    "interpretation": "no_same_frame_synced_queue_difference_found; inspect capture phase and provenance",
+    "limits": "Diagnostic only. Synced samples bracket our controller, not every game gadget. Cross-run queue comparison uses multisets of defID/team/queue, not certified unit identity; within-run sample matching uses IDs. Queue cap is 16. Nearby-frame matches are timing clues, not proof of causation. Command flags do not identify a specific Lua widget or gadget."
+  },
+  "startup_control_events": [
+    {
+      "mode": "player",
+      "record": {
+        "action": "blocked_insert_stop",
+        "auditOnly": true,
+        "cmdID": 0.0,
+        "defID": 52.0,
+        "frame": 59.0,
+        "params": {},
+        "teamID": 0.0,
+        "unitID": 26968.0
+      }
+    }
+  ],
+  "schema_v1_approved": false
+}
