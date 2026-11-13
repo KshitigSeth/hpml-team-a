@@ -1,0 +1,24 @@
+{
+  "replays_verified": 361,
+  "compared_fields": [
+    "compressed_sha256",
+    "content_sha256",
+    "header_game_id",
+    "structurally_complete"
+  ],
+  "differences": [],
+  "source_manifest": "evidence/data-05/downloads.csv",
+  "current_summary": {
+    "candidates": 361,
+    "downloaded": 361,
+    "failed": [],
+    "structurally_incomplete": [],
+    "header_engine_differs_from_archive": [],
+    "header_game_id_equals_archive_id": 361,
+    "duplicate_compressed_files": [],
+    "duplicate_decompressed_content": [],
+    "duplicate_engine_game_ids": [],
+    "compressed_bytes_total": 169997618,
+    "content_bytes_total": 536873040
+  }
+}

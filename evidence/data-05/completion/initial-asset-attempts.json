@@ -1,0 +1,132 @@
+{
+  "engine": "2026.07.04",
+  "engine_executable_sha256": "651d6dca67ad99fde1a593d57eede0dfee167e200558988f154ad2bac1cfce21",
+  "game_package_sha256": "2ecd498a162f288806de753b79009e26581fd91b16db00cca64521394eddd1ac",
+  "maps": [
+    {
+      "map_file": "Pinewood_Derby_V1",
+      "map_name": "Pinewood_Derby_V1",
+      "status": "asset_verified",
+      "archive_name": "pinewood_derby_v1.sd7",
+      "bytes": 25442962,
+      "sha256": "24d7e0309d7a5b693e69f088c887f43fb06dc44dfa68fd61414a9d2677916bde",
+      "wall_seconds": 4.849298494999857
+    },
+    {
+      "map_file": "altair_crossing_v4.1",
+      "map_name": "Altair_Crossing_V4.1",
+      "status": "asset_verified",
+      "archive_name": "altair_crossing_v4.1.sd7",
+      "bytes": 24014233,
+      "sha256": "544140675fec3da82b8e9703f63608f1b8f9cec5b07d6b5449ffa0c15491af5f",
+      "wall_seconds": 6.161896738999985
+    },
+    {
+      "map_file": "aurelia_v4.1",
+      "map_name": "Aurelia v4.1",
+      "status": "asset_verified",
+      "archive_name": "aurelia_v4.1.sd7",
+      "bytes": 60496591,
+      "sha256": "187ddc6c6fab4c6f2e708e93a13c4146c5eb8b96c3d7a4d3744216fa817e48b8",
+      "wall_seconds": 14.848620767000284
+    },
+    {
+      "map_file": "comet_catcher_remake_1.8",
+      "map_name": "Comet Catcher Remake 1.8",
+      "status": "asset_verified",
+      "archive_name": "comet_catcher_remake_1.8.sd7",
+      "bytes": 41565457,
+      "sha256": "e5c574c268d1e4fbef01c0864b3c4857afd02f534cdb72618042c4cbbf7b37b9",
+      "wall_seconds": 8.922728404000281
+    },
+    {
+      "map_file": "feast_of_hades_1.0.1",
+      "map_name": "Feast of Hades 1.0.1",
+      "status": "asset_verified",
+      "archive_name": "feast_of_hades_1.0.1.sd7",
+      "bytes": 85829286,
+      "sha256": "9366361465c911afaffa13aee5f97b3d7a89126244a429e687ff50b8ad07676e",
+      "wall_seconds": 18.950036300000193
+    },
+    {
+      "map_file": "full_metal_plate_1.7",
+      "map_name": "Full Metal Plate 1.7",
+      "status": "asset_verified",
+      "archive_name": "full_metal_plate_1.7.sd7",
+      "bytes": 69333405,
+      "sha256": "cbad23a51bd903beefe23319fdfe87c3d318253fb9bc428759db763fad03847b",
+      "wall_seconds": 8.58017136799981
+    },
+    {
+      "map_file": "great_divide_v1",
+      "map_name": "Great Divide V1",
+      "status": "asset_verified",
+      "archive_name": "great_divide_v1.sd7",
+      "bytes": 32343238,
+      "sha256": "49c9dc7e3bd3fdb44288d54930820711c563336de67c7b6a6471b03d41dc2395",
+      "wall_seconds": 0.03939641099987057
+    },
+    {
+      "map_file": "high_noon_remake_1.0",
+      "map_name": "High Noon Remake 1.0",
+      "status": "asset_verified",
+      "archive_name": "high_noon_remake_1.0.sd7",
+      "bytes": 62552236,
+      "sha256": "6aaed43e2b5214d6fc03147693ca5415cddd531a56ab67113248a5b1d7396a52",
+      "wall_seconds": 10.282525433000046
+    },
+    {
+      "map_file": "isidis_crack_1.1",
+      "map_name": "Isidis crack 1.1",
+      "status": "asset_verified",
+      "archive_name": "isidis_crack_1.1.sd7",
+      "bytes": 54413265,
+      "sha256": "4885656fe3cb4abc968836ba0be64d903bb9204d5f8077f0b4d2c7452be1243a",
+      "wall_seconds": 0.030163168999933987
+    },
+    {
+      "map_file": "quicksilver_remake_1.24",
+      "map_name": "Quicksilver Remake 1.24",
+      "status": "asset_verified",
+      "archive_name": "quicksilver_remake_1.24.sd7",
+      "bytes": 53371085,
+      "sha256": "2536114fa79ba06aa888636699a51db23fbe07462012adee0368dd7b5cce8391",
+      "wall_seconds": 12.416627637999682
+    },
+    {
+      "map_file": "red_comet_remake_1.8",
+      "map_name": "Red Comet Remake 1.8",
+      "status": "asset_verified",
+      "archive_name": "red_comet_remake_1.8.sd7",
+      "bytes": 36616210,
+      "sha256": "f654e13e2de1cc051dbdc499e5a696d5ce5ae7a9c5f7f6df2b70fe5c5d686d65",
+      "wall_seconds": 9.728311572000166
+    },
+    {
+      "map_file": "ring_atoll_remake_v2.0",
+      "map_name": "Ring Atoll Remake v2.0",
+      "status": "asset_verified",
+      "archive_name": "ring_atoll_remake_v2.0.sd7",
+      "bytes": 77449027,
+      "sha256": "7131253b3519b1457530bd4acccf84ae4e4e6e1ee54653dc0766648280de4795",
+      "wall_seconds": 20.13570929799971
+    },
+    {
+      "map_file": "speedmetal_bar_v2",
+      "map_name": "SpeedMetal BAR V2",
+      "status": "asset_verified",
+      "archive_name": "speedmetal_bar_v2.sd7",
+      "bytes": 25787255,
+      "sha256": "4d9651d67ea3d9a1677571e64978d104872c8d437f6713a4ef66b4b93c3eb846",
+      "wall_seconds": 6.996504150999954
+    },
+    {
+      "map_file": "supreme_isthmus_v2.1",
+      "map_name": "Supreme Isthmus v2.1",
+      "status": "failed",
+      "error": "CalledProcessError: Command '['/home/david/hpml/bar/runtime/engine/pr-downloader', '--filesystem-writepath', '/home/david/hpml/bar/runtime/data', '--download-map', 'Supreme Isthmus v2.1']' returned non-zero exit status 1.",
+      "wall_seconds": 0.8309354909997637
+    }
+  ],
+  "runtime_compatibility": "Established separately by each replay engine audit, not by asset presence."
+}

@@ -1,0 +1,195 @@
+#!/usr/bin/env python3
+"""Extract one frozen DATA-05 match with independent runtime and raw-data checks."""
+import argparse
+from collections import Counter
+import hashlib
+import json
+from pathlib import Path
+import subprocess
+import sys
+import time
+
+from join_state_commands import player_teams_from_script, read_jsonl
+from run_data01 import measure, sha256
+from validate_match import validate
+from audit_engine_log import audit as audit_engine
+
+ROOT = Path(__file__).resolve().parents[1]
+STAGES = ('download', 'engine', 'game', 'map', 'decode', 'playback', 'extraction', 'validation')
+
+
+def save(path, value):
+    temporary = path.with_suffix(path.suffix + '.tmp')
+    temporary.write_text(json.dumps(value, indent=2) + '\n')
+    temporary.replace(path)
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def audit_capture(run):
+    """Check actual saved commands, pairs, groups, diagnostics and earlier states."""
+    decoded = json.loads((run / 'decoded/summary.json').read_text())
+    mapping = player_teams_from_script(run / 'decoded/startscript.txt')
+    end = decoded['gameover_messages'][0]['frame']
+    commands = list(read_jsonl(run / 'decoded/commands.jsonl'))
+    expected = [c for c in commands if 0 < c['frame'] <= end and c['player_id'] in mapping]
+    needed = {(mapping[c['player_id']], c['frame'] - 1) for c in expected}
+    states = {}
+    # Read the raw export independently from the joiner's offset index.
+    for row in read_jsonl(run / 'data/bar_state_frames.jsonl'):
+        key = row['viewTeam'], row['frame']
+        if key in needed:
+            require(key not in states, f'duplicate predecessor {key}')
+            states[key] = row
+    require(len(states) == len(needed), 'absent source predecessor')
+    pairs = iter(read_jsonl(run / 'paired/state_command_pairs.jsonl'))
+    for command in expected:
+        pair = next(pairs, None)
+        require(pair is not None, 'missing pair')
+        team = mapping[command['player_id']]
+        earlier = states[(team, command['frame'] - 1)]
+        require(pair['action'] == command, 'changed or reordered original command')
+        require(pair['state_frame'] == command['frame'] - 1 and pair['action_frame'] == command['frame'], 'noncausal pair')
+        require(pair['player_id'] == command['player_id'] and pair['view_team'] == team, 'wrong pair perspective')
+        require(pair['state_phase'] == earlier['phase'] and pair['state'] == earlier['state'], 'changed pair observation')
+    require(next(pairs, None) is None, 'extra pair')
+    identity = lambda c: (c['packet_index'], c['command_index'])
+    grouped, group_keys = [], set()
+    for group in read_jsonl(run / 'paired/state_action_groups.jsonl'):
+        key = group['player_id'], group['action_frame']
+        require(key not in group_keys, 'duplicate action group')
+        group_keys.add(key)
+        require(group['state_frame'] == key[1] - 1, 'wrong group predecessor')
+        earlier = states[(mapping[key[0]], key[1] - 1)]
+        require(group['state'] == earlier['state'], 'changed group observation')
+        require([identity(c) for c in group['actions']] == sorted(identity(c) for c in group['actions']), 'reordered group')
+        require(all((c['player_id'], c['frame']) == key for c in group['actions']), 'wrong grouped action')
+        grouped.extend(group['actions'])
+    require(sorted(grouped, key=identity) == expected, 'group conservation failed')
+    outcomes = list(read_jsonl(run / 'paired/command_outcomes.jsonl'))
+    require([o['action'] for o in outcomes] == commands, 'outcome conservation failed')
+    require([o['action'] for o in outcomes if o['outcome'] == 'paired'] == expected, 'incorrect pair classifications')
+    events = list(read_jsonl(run / 'data/bar_state_command_widget.jsonl'))
+    complete = [e for e in events if e['kind'] == 'completion']
+    gameovers = [e for e in events if e['kind'] == 'game_over']
+    require(len(complete) == len(gameovers) == 1, 'missing/duplicate completion or actual GameOver')
+    complete = complete[0]
+    require(complete['complete'] and complete['reason'] == 'game_over', 'incomplete game')
+    require(complete['gameOverFrame'] == gameovers[0]['frame'], 'GameOver evidence mismatch')
+    require(complete['sampledFrames'] == end + 1 and complete['lastFrame'] == end, 'wrong capture endpoint/count')
+    require(complete['diagnosticEventsDropped'] == 0, 'dropped diagnostic callbacks')
+    require(complete['diagnosticEvents'] == sum(e['kind'] == 'command' for e in events), 'callback accounting mismatch')
+    return {'passed': True, 'source_commands': len(commands), 'pairs_verified': len(expected),
+            'groups_verified': len(group_keys), 'predecessors_verified': len(states),
+            'original_packet_order_preserved': True, 'player_to_team': mapping,
+            'actual_gameover_frame': gameovers[0]['frame'], 'recorded_endpoint_frame': end,
+            'outcomes': dict(Counter(o['outcome'] for o in outcomes))}
+
+
+def run_match(row, engine, assets, demos, run, timeout=7200, speed=20):
+    run.mkdir(parents=True, exist_ok=False)
+    status = {'replay_id': row['replay_id'], 'split': row['split'], 'started_unix': time.time(),
+              'stages': {stage: 'not_attempted' for stage in STAGES}, 'complete': False}
+    stage = 'download'
+    metrics = {}
+    try:
+        replay = demos / (row['replay_id'] + '.sdfz')
+        require(sha256(replay) == row['compressed_sha256'], 'frozen replay SHA-256 mismatch')
+        status['stages']['download'] = 'passed'
+        stage = 'engine'
+        pins = json.loads((ROOT / 'evidence/provenance.json').read_text())
+        version = subprocess.check_output([str(engine / 'spring-headless'), '--sync-version'], text=True).strip()
+        require(version == row['engine_version'] == pins['engineVersion'], 'engine version mismatch')
+        engine_hash = sha256(engine / 'spring-headless')
+        require(engine_hash == json.loads((ROOT / 'evidence/data-01/full-a/manifest.json').read_text())['engine_executable_sha256'], 'pinned engine executable mismatch')
+        status['stages']['engine'] = 'passed'
+        stage = 'game'
+        require(row['game_version'] == 'Beyond All Reason test-31368-8379d65', 'unaudited game version')
+        package = assets / 'packages/94e5ffea31d0f07f69e196472aeba83a.sdp'
+        require(sha256(package) == pins['files']['game_package.sdp']['sha256'], 'pinned game package mismatch')
+        status['stages']['game'] = 'asset_verified'
+        stage = 'map'
+        maps = [p for p in (assets / 'maps').iterdir() if p.suffix in ('.sd7', '.sdz') and p.stem.lower() == row['map_file'].lower()]
+        require(len(maps) == 1, f'expected one map asset for {row["map_file"]}')
+        map_path = maps[0]
+        status['stages']['map'] = 'asset_present'
+        stage = 'decode'
+        metrics['decode'] = measure('decode', [sys.executable, ROOT / 'scripts/parse_bar_demo.py', replay, '--out', run / 'decoded'], run, timeout)
+        decoded = json.loads((run / 'decoded/summary.json').read_text())
+        require(bool(decoded['gameover_messages']), 'no independently decoded GAMEOVER endpoint')
+        end = int(decoded['gameover_messages'][0]['frame'])
+        status['stages']['decode'] = 'passed'
+        mapping = player_teams_from_script(run / 'decoded/startscript.txt')
+        require(len(mapping) == 2 and len(set(mapping.values())) == 2, 'selected match is not a two-player duel')
+        safe_script = '[game]\n{\n' + ''.join(f'  [player{player}] {{ team={team}; spectator=0; }}\n' for player, team in sorted(mapping.items())) + '}\n'
+        (run / 'player_teams.txt').write_text(safe_script)
+        setup = [sys.executable, ROOT / 'scripts/prepare_runtime.py', engine, run / 'data', '--max-frame', str(end), '--max-events', '10000000', '--speed', str(speed), '--auto-quit', '--full-match']
+        subprocess.run(list(map(str, setup)), check=True, stdout=subprocess.DEVNULL)
+        for name in ('maps', 'pool', 'packages'):
+            target = run / 'data' / name
+            if target.exists():
+                target.rmdir()
+            target.symlink_to(assets / name, target_is_directory=True)
+        files = ['scripts/run_data05_match.py', 'scripts/run_data01.py', 'scripts/run_replay.sh', 'scripts/prepare_runtime.py', 'scripts/join_state_commands.py', 'scripts/validate_match.py', 'scripts/audit_engine_log.py', 'lua/bar_proof_common.lua', 'lua/bar_state_command_proof_widget.lua']
+        manifest = {'replay_id': row['replay_id'], 'split': row['split'], 'replay_sha256': row['compressed_sha256'],
+                    'engine': version, 'engine_executable_sha256': engine_hash, 'game_version': row['game_version'],
+                    'game_package_sha256': sha256(package), 'map_name': row['map_name'], 'map_file': map_path.name,
+                    'map_sha256': sha256(map_path), 'expected_end_frame': end, 'player_to_team': mapping,
+                    'observation_hz': 30, 'alignment': 'GameFrame F-1 for command F', 'requested_speed': speed,
+                    'base_commit': subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip(),
+                    'source_sha256': {name: sha256(ROOT / name) for name in files}, 'reuse': False}
+        save(run / 'manifest.json', manifest)
+        stage = 'playback'
+        status['stages']['playback'] = 'running'
+        save(run / 'status.json', status)
+        metrics['playback'] = measure('playback', ['bash', ROOT / 'scripts/run_replay.sh', engine, run / 'data', replay], run, timeout)
+        status['stages']['playback'] = 'passed'
+        stage = 'extraction'
+        engine_audit = audit_engine(run / 'data/infolog.txt')
+        save(run / 'engine-audit.json', engine_audit)
+        require(engine_audit['compatible'], 'engine content checksum/desync audit failed')
+        status['stages']['engine'] = status['stages']['game'] = status['stages']['map'] = 'runtime_verified'
+        metrics['join'] = measure('join', [sys.executable, ROOT / 'scripts/join_state_commands.py', '--states', run / 'data/bar_state_frames.jsonl', '--commands', run / 'decoded/commands.jsonl', '--startscript', run / 'decoded/startscript.txt', '--end-frame', str(end), '--out', run / 'paired'], run, timeout)
+        status['stages']['extraction'] = 'passed'
+        stage = 'validation'
+        validation = validate(run / 'data/bar_state_frames.jsonl', run / 'data/bar_state_command_widget.jsonl', run / 'decoded/summary.json', run / 'decoded/startscript.txt', run / 'paired/pairing_summary.json')
+        save(run / 'validation.json', validation)
+        require(validation['valid'], f'capture validation failed: {validation["errors"]}')
+        independent = audit_capture(run)
+        save(run / 'independent-audit.json', independent)
+        save(run / 'metrics.json', metrics)
+        status['stages']['validation'] = 'passed'
+        status['complete'] = True
+    except Exception as error:
+        status['stages'][stage] = 'failed'
+        status['failure_stage'] = stage
+        status['error'] = f'{type(error).__name__}: {error}'
+        raise
+    finally:
+        status['finished_unix'] = time.time()
+        save(run / 'status.json', status)
+    print(json.dumps({'replay_id': row['replay_id'], 'complete': True, 'run': str(run)}), flush=True)
+    return status
+
+
+def main():
+    import csv
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('replay_id')
+    parser.add_argument('--engine', type=Path, default=ROOT / 'runtime/engine')
+    parser.add_argument('--assets', type=Path, default=ROOT / 'runtime/data')
+    parser.add_argument('--demos', type=Path, default=ROOT / 'runtime/data05/demos')
+    parser.add_argument('--out', type=Path)
+    parser.add_argument('--timeout', type=int, default=7200)
+    args = parser.parse_args()
+    rows = list(csv.DictReader((ROOT / 'evidence/data-05/v0_matches.csv').open()))
+    row = next((row for row in rows if row['replay_id'] == args.replay_id), None)
+    require(row is not None, 'replay is not in the frozen first 20')
+    run_match(row, args.engine.resolve(), args.assets.resolve(), args.demos.resolve(), (args.out or ROOT / 'output/data-05/runs' / args.replay_id).resolve(), args.timeout)
+
+
+if __name__ == '__main__':
+    main()
