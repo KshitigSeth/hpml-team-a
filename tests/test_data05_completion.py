@@ -8,6 +8,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 import test_data01
@@ -17,6 +18,8 @@ from package_data05 import archive_file
 from restore_data05 import restore_file, safe_path
 from report_data05 import stage_record
 from data05_resource_guard import validate_profile
+from checkpoint_data05 import checkpoint_match, publication_paths
+from package_data05 import FILES
 
 
 class RawAuditTests(unittest.TestCase):
@@ -226,6 +229,53 @@ class StageTests(unittest.TestCase):
         result = stage_record(metadata)
         self.assertEqual(result['metadata_reject_reason'], 'shorter_than_minimum')
         self.assertEqual(result['download_status'], 'not_attempted')
+
+
+class PublicationCheckpointTests(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name)
+        self.row = {'replay_id': '0' * 32, 'split': 'train'}
+        release = self.root / 'output/data-05/release'
+        source = self.root / 'raw'
+        source.write_bytes(b'test record\n')
+        record = archive_file(source, release)
+        self.part = release / record['parts'][0]['path']
+        manifest = {'metadata': self.row, 'complete': True, 'split': 'train',
+                    'checks': {'coverage': True, 'independent_raw_audit': True, 'engine_compatible': True},
+                    'files': {name: record for name in (*FILES, 'replay.sdfz')}}
+        (release / 'manifests').mkdir()
+        self.manifest = release / 'manifests' / ('0' * 32 + '.json')
+        self.manifest.write_text(json.dumps(manifest))
+        reports = self.root / 'evidence/data-05/completion/matches'
+        reports.mkdir(parents=True)
+        analysis = dict(self.row, states_sha256=record['sha256'], commands_sha256=record['sha256'], packets_sha256=record['sha256'])
+        (reports / ('0' * 32 + '.analysis.json')).write_text(json.dumps(analysis))
+        (reports / ('0' * 32 + '.run.json')).write_text(json.dumps({'status': dict(self.row, complete=True)}))
+
+    def test_checkpoint_allowlist_contains_no_unrelated_files(self):
+        (self.root / 'user-edit.py').write_text('local work')
+        paths = publication_paths(self.row, self.root)
+        self.assertEqual(len(paths), 4)
+        self.assertNotIn('user-edit.py', paths)
+        self.assertIn(self.part.relative_to(self.root).as_posix(), paths)
+
+    def test_corrupt_part_cannot_be_staged(self):
+        self.part.write_bytes(b'corrupt')
+        with self.assertRaisesRegex(ValueError, 'checksum'):
+            publication_paths(self.row, self.root)
+
+    def test_unrelated_staged_work_prevents_automatic_commit(self):
+        def fake_git(arguments, **kwargs):
+            if 'branch' in arguments:
+                return subprocess.CompletedProcess(arguments, 0, 'team-a\n', '')
+            if '--cached' in arguments:
+                return subprocess.CompletedProcess(arguments, 0, 'user-edit.py\0', '')
+            self.fail('No staging/commit/push is allowed after unrelated staged work is found')
+        with patch('checkpoint_data05.subprocess.run', side_effect=fake_git):
+            with self.assertRaisesRegex(ValueError, 'unrelated staged'):
+                checkpoint_match(self.row, self.root)
 
 
 class ResourcePolicyTests(unittest.TestCase):

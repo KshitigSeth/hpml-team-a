@@ -15,6 +15,7 @@ from run_data05_match import ROOT, audit_capture, require, save
 from join_state_commands import player_teams_from_script
 from validate_match import validate
 from data05_resource_guard import require_capture_budget
+from checkpoint_data05 import checkpoint_match
 
 DATA01 = 'd2b6b16a453a0b1db4c263d5aa0bc683'
 
@@ -108,6 +109,7 @@ def main():
                 subprocess.run([sys.executable, str(ROOT / 'scripts/analyse_data05.py'), '--match', rid], check=True)
             if not publication.exists() or not report.exists():
                 subprocess.run([sys.executable, str(ROOT / 'scripts/package_data05.py'), '--match', rid], check=True)
+            checkpoint_match(row)
         except Exception as error:
             result = {'replay_id': row['replay_id'], 'status': 'failed', 'error': f'{type(error).__name__}: {error}'}
         outcomes.append(result)

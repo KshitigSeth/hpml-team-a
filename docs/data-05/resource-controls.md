@@ -36,4 +36,6 @@ systemctl --user show hpml-data05-capture.service \
 
 The service continues independently of the editor connection. To stop this workload, use `systemctl --user stop hpml-data05-capture.service`; partial files remain identifiable and are not treated as completed data. Inspect any incomplete attempt before retrying. Original completed captures and published artifacts must not be overwritten.
 
+After each completed match, the same limited service verifies its archive-part checksums, commits only that match's manifest/data/reports, pushes `team-a` and verifies the remote commit before starting another engine. Git packing uses one thread and no delta-search window. Unrelated staged files or a failed push stop the pipeline. Thus a later VM restart does not leave completed match data only on the workstation. The full release index and final acceptance report remain pending until all 20 matches pass.
+
 The capture entry points reject unbounded execution and reject `--workers 2`. Lightweight offline loading/restoration remains separate and does not require these Linux capture controls.

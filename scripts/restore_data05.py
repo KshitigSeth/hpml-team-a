@@ -70,7 +70,15 @@ def main():
     parser.add_argument('--release', type=Path, default=ROOT / 'output/data-05/release')
     parser.add_argument('--out', type=Path, default=ROOT / 'output/data-05/restored')
     args = parser.parse_args()
-    index = json.loads((args.release / 'index.json').read_text())
+    index_path = args.release / 'index.json'
+    if not index_path.exists() and args.replay_id:
+        path = safe_path(args.release, 'manifests/' + args.replay_id + '.json')
+        manifest = json.loads(path.read_text())
+        if manifest['replay_id'] != args.replay_id:
+            raise ValueError('Checkpoint manifest identity mismatch')
+        restore_match(args.release, args.out, manifest)
+        return
+    index = json.loads(index_path.read_text())
     entries = [entry for entry in index['matches'] if args.replay_id is None or entry['replay_id'] == args.replay_id]
     if not entries:
         raise ValueError('Match is not in the published release')

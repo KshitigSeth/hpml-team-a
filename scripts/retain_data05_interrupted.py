@@ -2,6 +2,7 @@
 """Retain named incomplete attempts after their execution handles are confirmed gone."""
 import argparse
 import json
+import re
 from pathlib import Path
 import shutil
 from run_data01 import sha256
@@ -14,8 +15,16 @@ def main():
     parser.add_argument('--confirmed-stopped', action='store_true', required=True,
                         help='Caller must verify the old process/session is absent first.')
     args = parser.parse_args()
-    evidence = ROOT / 'evidence/data-05/completion/interrupted-attempts.json'
-    result = json.loads(evidence.read_text()) if evidence.exists() else {'attempts': [], 'selection_unchanged': True}
+    directory = ROOT / 'evidence/data-05/completion'
+    snapshots = []
+    for path in directory.glob('interrupted-attempts*.json'):
+        match = re.fullmatch(r'interrupted-attempts(?:-v(\d+))?\.json', path.name)
+        if match:
+            snapshots.append((int(match.group(1) or 1), path))
+    version, previous = max(snapshots, default=(0, None))
+    evidence = directory / f'interrupted-attempts-v{version + 1}.json'
+    result = json.loads(previous.read_text()) if previous else {'attempts': [], 'selection_unchanged': True}
+    # Published snapshots are immutable; each invocation creates a new version.
     for rid in args.replay_ids:
         run = ROOT / 'output/data-05/runs' / rid
         require(run.exists(), 'named run does not exist')
