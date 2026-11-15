@@ -1,0 +1,402 @@
+{
+  "status": {
+    "replay_id": "e2b6b16a5a79953532075f269ade4ab5",
+    "split": "train",
+    "started_unix": 1794782276.7732513,
+    "stages": {
+      "download": "passed",
+      "engine": "runtime_verified",
+      "game": "runtime_verified",
+      "map": "runtime_verified",
+      "decode": "passed",
+      "playback": "passed",
+      "extraction": "passed",
+      "validation": "passed"
+    },
+    "complete": true,
+    "finished_unix": 1794785250.4571164
+  },
+  "manifest": {
+    "replay_id": "e2b6b16a5a79953532075f269ade4ab5",
+    "split": "train",
+    "replay_sha256": "4fb7054d2da9ebd29978b889501ceabdb2ac9cec1e07a609e726375091a80acb",
+    "engine": "2026.07.04",
+    "engine_executable_sha256": "651d6dca67ad99fde1a593d57eede0dfee167e200558988f154ad2bac1cfce21",
+    "game_version": "Beyond All Reason test-31368-8379d65",
+    "game_package_sha256": "2ecd498a162f288806de753b79009e26581fd91b16db00cca64521394eddd1ac",
+    "map_name": "Supreme Isthmus v2.1",
+    "map_file": "supreme_isthmus_v2.1.sd7",
+    "map_sha256": "06156e19cb82d12c5858b6e5bf086f6512e2980f67de923905d161a65fba630b",
+    "expected_end_frame": 55867,
+    "player_to_team": {
+      "1": 1,
+      "0": 0
+    },
+    "observation_hz": 30,
+    "alignment": "GameFrame F-1 for command F",
+    "requested_speed": 20,
+    "base_commit": "f6339a14c9fc613f555ad2290a2a152ff6b20253",
+    "source_sha256": {
+      "scripts/run_data05_match.py": "e2a65c3c835d7f5d53f4e2e45fa34dea6abce7f42b5f3cfb1b2bad805af6461d",
+      "scripts/run_data01.py": "40bd2f841d51edf898767c8d34727890265ea9353f103ab0fcbefc35e0587459",
+      "scripts/run_replay.sh": "c6420bd966d8ff048ceb839d495844c12b8ca9d2ae1cc92e2dfd8e22eb0a099d",
+      "scripts/prepare_runtime.py": "2ed9bc8a582270240a1ea8c8fd811f17141f60f3151b515a95899937e2f028be",
+      "scripts/join_state_commands.py": "ff101fa9458c579d66025158232b695d5f2ea9449171efe6b51c9044fe7e1d69",
+      "scripts/validate_match.py": "d90eebed34e707425a8f065aaa6a38aef3cb1e237e705bd98873bff8e7ef6949",
+      "scripts/audit_engine_log.py": "65adf84e46be69262bf340f0a6855953cdef7b95abd0c8d76b139581217108c3",
+      "scripts/data05_resource_guard.py": "3226d56f2a1c620d103c2a0c8c7e83430a907f40b86fbfe2a060c1c345a8246a",
+      "lua/bar_proof_common.lua": "85881e49b2a1e9e1242f3193bf74b8a35eef22d38eb0a6f348ca5b288b59e999",
+      "lua/bar_state_command_proof_widget.lua": "45b205a97d17a87862c4961cc9f283126d1f595f7596b5472f4f69739fb00926"
+    },
+    "reuse": false,
+    "resource_profile": {
+      "group": "/user.slice/user-1000.slice/user@1000.service/app.slice/hpml-data05-capture.service",
+      "memory_max": "8589934592",
+      "swap_max": "0",
+      "cpu_max": "150000 100000",
+      "nice": 10,
+      "oom_score_adj": 500,
+      "io_priority": "idle",
+      "memory.current": "536199168",
+      "memory.peak": "537296896",
+      "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+      "host_mem_available_bytes": 28596973568
+    }
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "expected_first_frame": 0,
+    "expected_last_frame": 55867,
+    "endpoint_source": "decoded first GAMEOVER packet",
+    "decoded_gameover_messages": [
+      {
+        "frame": 55867,
+        "sim_seconds": 1862.2333333333333,
+        "raw_hex": "1e040000"
+      },
+      {
+        "frame": 55869,
+        "sim_seconds": 1862.3,
+        "raw_hex": "1e040100"
+      },
+      {
+        "frame": 55870,
+        "sim_seconds": 1862.3333333333333,
+        "raw_hex": "1e040200"
+      }
+    ],
+    "decoded_last_replay_frame": 56009,
+    "time_seconds_validation": "Frames authoritative; float32 relative rounding bound 2^-23, absolute floor 1e-12 for Lua serialization. Capture comparison still exact.",
+    "player_to_team": {
+      "1": 1,
+      "0": 0
+    },
+    "teams": {
+      "0.0": {
+        "human_players": [
+          0
+        ],
+        "expected_frames": 55868,
+        "observed_rows": 55868,
+        "unique_frames": 55868,
+        "first_frame": 0.0,
+        "last_frame": 55867.0,
+        "missing_frames": 0,
+        "missing_ranges": [],
+        "duplicate_frames": [],
+        "out_of_order_rows": 0,
+        "extra_ranges": []
+      },
+      "1.0": {
+        "human_players": [
+          1
+        ],
+        "expected_frames": 55868,
+        "observed_rows": 55868,
+        "unique_frames": 55868,
+        "first_frame": 0.0,
+        "last_frame": 55867.0,
+        "missing_frames": 0,
+        "missing_ranges": [],
+        "duplicate_frames": [],
+        "out_of_order_rows": 0,
+        "extra_ranges": []
+      },
+      "2.0": {
+        "human_players": [],
+        "expected_frames": 55868,
+        "observed_rows": 55868,
+        "unique_frames": 55868,
+        "first_frame": 0.0,
+        "last_frame": 55867.0,
+        "missing_frames": 0,
+        "missing_ranges": [],
+        "duplicate_frames": [],
+        "out_of_order_rows": 0,
+        "extra_ranges": []
+      }
+    },
+    "malformed_rows": [],
+    "completion": {
+      "complete": true,
+      "diagnosticEvents": 25851.0,
+      "diagnosticEventsDropped": 0.0,
+      "firstFrame": 0.0,
+      "fullMatch": true,
+      "gameOverFrame": 55857.0,
+      "gapCount": 0.0,
+      "kind": "completion",
+      "lastFrame": 55867.0,
+      "maxEvents": 10000000.0,
+      "reason": "game_over",
+      "sampledFrames": 55868.0,
+      "skippedVisibilityFrames": 0.0,
+      "winners": [
+        0.0
+      ]
+    },
+    "pairing": {
+      "player_to_team": {
+        "1": 1,
+        "0": 0
+      },
+      "state_rows_all_teams": 167604,
+      "state_rows_human_teams": 111736,
+      "state_cadence_by_team": {
+        "0.0": {
+          "count": 55868,
+          "first_frame": 0.0,
+          "last_frame": 55867.0,
+          "nonconsecutive_gaps": 0,
+          "unique_frame_steps": [
+            1.0
+          ],
+          "out_of_order_rows": 0
+        },
+        "1.0": {
+          "count": 55868,
+          "first_frame": 0.0,
+          "last_frame": 55867.0,
+          "nonconsecutive_gaps": 0,
+          "unique_frame_steps": [
+            1.0
+          ],
+          "out_of_order_rows": 0
+        },
+        "2.0": {
+          "count": 55868,
+          "first_frame": 0.0,
+          "last_frame": 55867.0,
+          "nonconsecutive_gaps": 0,
+          "unique_frame_steps": [
+            1.0
+          ],
+          "out_of_order_rows": 0
+        }
+      },
+      "paired_command_records": 17132,
+      "paired_original_order_packets": 15787,
+      "distinct_player_frame_action_groups": 3932,
+      "paired_records_by_player": {
+        "1": 5259,
+        "0": 11873
+      },
+      "unmatched_commands_in_exported_frame_range": 0,
+      "pair_action_first_frame": 11,
+      "pair_action_last_frame": 55853,
+      "all_states_strictly_before_actions": true,
+      "command_outcomes": {
+        "paired": 17132,
+        "after_match_endpoint": 78
+      },
+      "command_records_accounted_for": 17210,
+      "intended_end_frame": 55867,
+      "visibility": "Current LOS plus allied units; radar-only contacts and last-seen memory omitted.",
+      "limits": [
+        "State schema is a feature subset; enemy-property visibility is not fully audited.",
+        "F-1 GameFrame observations precede that frame's main simulation update.",
+        "Original orders are requests, not proof of acceptance or execution.",
+        "Unsupported packet families are not idle labels; same-frame commands remain ordered."
+      ]
+    }
+  },
+  "independent-audit": {
+    "passed": true,
+    "source_commands": 17210,
+    "pairs_verified": 17132,
+    "groups_verified": 3932,
+    "predecessors_verified": 3932,
+    "original_packet_order_preserved": true,
+    "player_to_team": {
+      "1": 1,
+      "0": 0
+    },
+    "actual_gameover_frame": 55857.0,
+    "recorded_endpoint_frame": 55867,
+    "outcomes": {
+      "paired": 17132,
+      "after_match_endpoint": 78
+    }
+  },
+  "engine-audit": {
+    "compatible": true,
+    "errors": [],
+    "checksum_records": [
+      {
+        "kind": "map",
+        "server": "ffa8cfdc97628853c8e426e709cafcd3f3d29f5689616134a9ba253da1f130a27acdfcbba583ca8c7df983c4502fa84920c346c5723b5801c054898f4961af0c",
+        "client": "ffa8cfdc97628853c8e426e709cafcd3f3d29f5689616134a9ba253da1f130a27acdfcbba583ca8c7df983c4502fa84920c346c5723b5801c054898f4961af0c",
+        "match": true
+      },
+      {
+        "kind": "mod",
+        "server": "ad48ba48d49cee0007651e40334d838407c79c00dc6f76f909a4dafb18d4f64e44e6faf19938b0b290b86d46cb0e969e97eab97fa44fa7d86dbc3a97c1592c90",
+        "client": "ad48ba48d49cee0007651e40334d838407c79c00dc6f76f909a4dafb18d4f64e44e6faf19938b0b290b86d46cb0e969e97eab97fa44fa7d86dbc3a97c1592c90",
+        "match": true
+      },
+      {
+        "kind": "map",
+        "server": "ffa8cfdc97628853c8e426e709cafcd3f3d29f5689616134a9ba253da1f130a27acdfcbba583ca8c7df983c4502fa84920c346c5723b5801c054898f4961af0c",
+        "client": "ffa8cfdc97628853c8e426e709cafcd3f3d29f5689616134a9ba253da1f130a27acdfcbba583ca8c7df983c4502fa84920c346c5723b5801c054898f4961af0c",
+        "match": true
+      },
+      {
+        "kind": "mod",
+        "server": "ad48ba48d49cee0007651e40334d838407c79c00dc6f76f909a4dafb18d4f64e44e6faf19938b0b290b86d46cb0e969e97eab97fa44fa7d86dbc3a97c1592c90",
+        "client": "ad48ba48d49cee0007651e40334d838407c79c00dc6f76f909a4dafb18d4f64e44e6faf19938b0b290b86d46cb0e969e97eab97fa44fa7d86dbc3a97c1592c90",
+        "match": true
+      },
+      {
+        "kind": "map",
+        "server": "ffa8cfdc97628853c8e426e709cafcd3f3d29f5689616134a9ba253da1f130a27acdfcbba583ca8c7df983c4502fa84920c346c5723b5801c054898f4961af0c",
+        "client": "ffa8cfdc97628853c8e426e709cafcd3f3d29f5689616134a9ba253da1f130a27acdfcbba583ca8c7df983c4502fa84920c346c5723b5801c054898f4961af0c",
+        "match": true
+      },
+      {
+        "kind": "mod",
+        "server": "ad48ba48d49cee0007651e40334d838407c79c00dc6f76f909a4dafb18d4f64e44e6faf19938b0b290b86d46cb0e969e97eab97fa44fa7d86dbc3a97c1592c90",
+        "client": "ad48ba48d49cee0007651e40334d838407c79c00dc6f76f909a4dafb18d4f64e44e6faf19938b0b290b86d46cb0e969e97eab97fa44fa7d86dbc3a97c1592c90",
+        "match": true
+      },
+      {
+        "kind": "map",
+        "server": "ffa8cfdc97628853c8e426e709cafcd3f3d29f5689616134a9ba253da1f130a27acdfcbba583ca8c7df983c4502fa84920c346c5723b5801c054898f4961af0c",
+        "client": "ffa8cfdc97628853c8e426e709cafcd3f3d29f5689616134a9ba253da1f130a27acdfcbba583ca8c7df983c4502fa84920c346c5723b5801c054898f4961af0c",
+        "match": true
+      },
+      {
+        "kind": "mod",
+        "server": "ad48ba48d49cee0007651e40334d838407c79c00dc6f76f909a4dafb18d4f64e44e6faf19938b0b290b86d46cb0e969e97eab97fa44fa7d86dbc3a97c1592c90",
+        "client": "ad48ba48d49cee0007651e40334d838407c79c00dc6f76f909a4dafb18d4f64e44e6faf19938b0b290b86d46cb0e969e97eab97fa44fa7d86dbc3a97c1592c90",
+        "match": true
+      }
+    ],
+    "desync_warning_count": 0,
+    "desync_frames": [],
+    "direct_warning_error_messages": {
+      "Warning: [ArchiveData] version \"2\" included in name \"SpeedMetal BAR V2\"": 1,
+      "Warning: [AS::ScanArchive] set the 'mapfile' key in mapinfo.lua of archive \"/home/david/hpml/bar/output/data-05/runs/e2b6b16a5a79953532075f269ade4ab5/data/maps/speedmetal_bar_v2.sd7\" for faster loading!": 1,
+      "Warning: [AS::ScanArchive] set the 'mapfile' key in mapinfo.lua of archive \"/home/david/hpml/bar/output/data-05/runs/e2b6b16a5a79953532075f269ade4ab5/data/maps/aurelia_v4.1.sd7\" for faster loading!": 1,
+      "Warning: [ArchiveData] version \"4.1\" included in name \"Altair_Crossing_V4.1\"": 1,
+      "Warning: [ArchiveData] version \"1\" included in name \"Great Divide V1\"": 1,
+      "Warning: [ArchiveData] version \"2.0\" included in name \"Ring Atoll Remake v2.0\"": 1,
+      "Warning: [ArchiveData] version \"1\" included in name \"Pinewood_Derby_V1\"": 1,
+      "Warning: [ArchiveData] version \"2.1\" included in name \"Supreme Isthmus v2.1\"": 1,
+      "Error: [SetConfigInt] key \"AdvSky\" is deprecated": 1,
+      "Warning: [CSMFReadMap::CreateSplatDetailTextures] Invalid SMF splatDetailTex maps/iwantDNTS.tga. Creating fallback texture": 1,
+      "Warning: WeaponDefs: Unknown tag \"shield.energyupkeep\" in \"armcomcon_repulsor1\"": 1,
+      "Warning: WeaponDefs: Unknown tag \"shield.energyupkeep\" in \"armfgate_sea_repulsor\"": 1,
+      "Warning: WeaponDefs: Unknown tag \"shield.energyupkeep\" in \"armgate_repulsor\"": 1,
+      "Warning: WeaponDefs: Unknown tag \"shield.energyupkeep\" in \"corcomcon_repulsor1\"": 1,
+      "Warning: WeaponDefs: Unknown tag \"shield.energyupkeep\" in \"corfgate_sea_repulsor\"": 1,
+      "Warning: WeaponDefs: Unknown tag \"shield.energyupkeep\" in \"corgate_repulsor\"": 1,
+      "Warning: WeaponDefs: Unknown tag \"comment\" in \"corjuno_juno_pulse_ghost\"": 1,
+      "Warning: [CreateYardMap] armanavaldefturret: given yardmap requires 13 extra char(s)!": 1,
+      "Warning: [CreateYardMap] armhaap: given yardmap requires 81 extra char(s)!": 1,
+      "Warning: [CreateYardMap] coranavaldefturret: given yardmap requires 13 extra char(s)!": 1,
+      "Warning: [CreateYardMap] corhasy: given yardmap requires 48 extra char(s)!": 1,
+      "Warning: [CreateYardMap] leghaap: given yardmap requires 36 extra char(s)!": 1,
+      "Error: [GetFeatureDef] could not find FeatureDef \"corfast_dead\"": 1,
+      "Error: [GetFeatureDef] could not find FeatureDef \"corhack_dead\"": 1,
+      "Error: Could not finalize groundFX texture atlas. Use fewer/smaller textures.": 1,
+      "Warning: [CCEG::Load] genericshellexplosion-small-bomb: unknown class \"groundflash_anim\"": 1,
+      "Warning: Shadows are disabled; change your configuration and restart to use them": 2,
+      "Warning: Emergency garbage collection due to exceeding 1.2GB LuaRAM": 259,
+      "Warning: [LoadSoundFile] could not load sound \"xplomed2\" from {Unit,Weapon}Def": 4,
+      "Warning: [LoadSoundFile] could not load sound \"bombssml1\" from {Unit,Weapon}Def": 1,
+      "Warning: [LoadSoundFile] could not load sound \"xplosml3\" from {Unit,Weapon}Def": 6,
+      "Warning: [LoadSoundFile] could not load sound \"xplosml2\" from {Unit,Weapon}Def": 3,
+      "Warning: [LoadSoundFile] could not load sound \"packohit\" from {Unit,Weapon}Def": 1,
+      "Warning: [LoadSoundFile] could not load sound \"fireburnshort\" from {Unit,Weapon}Def": 2,
+      "Warning: [LoadSoundFile] could not load sound \"xplolrg3\" from {Unit,Weapon}Def": 8,
+      "Warning: [LoadSoundFile] could not load sound \"flakhit2\" from {Unit,Weapon}Def": 1,
+      "Warning: [LoadSoundFile] could not load sound \"impact\" from {Unit,Weapon}Def": 1,
+      "Warning: [LoadSoundFile] could not load sound \"xplomed1\" from {Unit,Weapon}Def": 2,
+      "Warning: [LoadSoundFile] could not load sound \"xplolrg4\" from {Unit,Weapon}Def": 3,
+      "Warning: [LoadSoundFile] could not load sound \"xplomas2s\" from {Unit,Weapon}Def": 1,
+      "Warning: [LoadSoundFile] could not load sound \"newboom\" from {Unit,Weapon}Def": 1,
+      "Warning: [LoadSoundFile] could not load sound \"xplonuk3\" from {Unit,Weapon}Def": 5,
+      "Warning: [LoadSoundFile] could not load sound \"nukelaunchalarm\" from {Unit,Weapon}Def": 1
+    },
+    "interpretation": "Matching content checksums plus no reported desync are compatibility evidence, not a proof of exhaustive state/visibility semantics."
+  },
+  "metrics": {
+    "decode": {
+      "wall_seconds": 0.39,
+      "user_seconds": 0.32,
+      "system_seconds": 0.05,
+      "peak_rss_kib": 49012,
+      "exit_status": 0,
+      "command": [
+        "/home/linuxbrew/.linuxbrew/opt/python@3.13/bin/python3.13",
+        "/home/david/hpml/bar/scripts/parse_bar_demo.py",
+        "/home/david/hpml/bar/runtime/data05/demos/e2b6b16a5a79953532075f269ade4ab5.sdfz",
+        "--out",
+        "/home/david/hpml/bar/output/data-05/runs/e2b6b16a5a79953532075f269ade4ab5/decoded"
+      ],
+      "started_unix": 1794782278.032352,
+      "process_returncode": 0
+    },
+    "playback": {
+      "wall_seconds": 2482.29,
+      "user_seconds": 2867.63,
+      "system_seconds": 795.83,
+      "peak_rss_kib": 6929596,
+      "exit_status": 0,
+      "command": [
+        "bash",
+        "/home/david/hpml/bar/scripts/run_replay.sh",
+        "/home/david/hpml/bar/runtime/engine",
+        "/home/david/hpml/bar/output/data-05/runs/e2b6b16a5a79953532075f269ade4ab5/data",
+        "/home/david/hpml/bar/runtime/data05/demos/e2b6b16a5a79953532075f269ade4ab5.sdfz"
+      ],
+      "started_unix": 1794782278.578731,
+      "process_returncode": 0
+    },
+    "join": {
+      "wall_seconds": 191.16,
+      "user_seconds": 164.78,
+      "system_seconds": 22.71,
+      "peak_rss_kib": 55740,
+      "exit_status": 0,
+      "command": [
+        "/home/linuxbrew/.linuxbrew/opt/python@3.13/bin/python3.13",
+        "/home/david/hpml/bar/scripts/join_state_commands.py",
+        "--states",
+        "/home/david/hpml/bar/output/data-05/runs/e2b6b16a5a79953532075f269ade4ab5/data/bar_state_frames.jsonl",
+        "--commands",
+        "/home/david/hpml/bar/output/data-05/runs/e2b6b16a5a79953532075f269ade4ab5/decoded/commands.jsonl",
+        "--startscript",
+        "/home/david/hpml/bar/output/data-05/runs/e2b6b16a5a79953532075f269ade4ab5/decoded/startscript.txt",
+        "--end-frame",
+        "55867",
+        "--out",
+        "/home/david/hpml/bar/output/data-05/runs/e2b6b16a5a79953532075f269ade4ab5/paired"
+      ],
+      "started_unix": 1794784760.886672,
+      "process_returncode": 0
+    }
+  },
+  "publication_manifest": "output/data-05/release/manifests/e2b6b16a5a79953532075f269ade4ab5.json"
+}
