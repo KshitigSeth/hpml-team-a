@@ -2,7 +2,7 @@
 
 Issue [#5](https://github.com/Na00s/hpml/issues/5), branch `data-05-census`, built on the DATA-01 commit `8d6792b`. Measured November 12, 2026.
 
-This covers the archive census, the duplicate check, a frozen train/validation/test split, and the first 20 matches. It does not cover playback, extraction or validation of those matches. Only one of the 20, the DATA-01 match, has been extracted so far.
+This is the November 12 census report. Its original counts and frozen inputs are retained below. Playback, extraction, train-only statistics and release acceptance are tracked in the [completion report](completion.md); completed data checkpoints have [restore instructions](../../output/data-05/release/README.md).
 
 ## Result
 
@@ -87,7 +87,7 @@ The census cache under `output/data-05/cache` holds player names and account IDs
 
 The archive is live, so a later census of the same dates can differ if replays are imported or removed. `census_summary.json` records the manifest hash for this run.
 
-## Not done
+## Scope at the November 12 checkpoint
 
 - Playback, extraction and validation for 19 of the 20 matches.
 - Normalization and action-frequency statistics. Fit them on train only once features exist.
