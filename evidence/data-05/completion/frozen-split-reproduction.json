@@ -1,0 +1,31 @@
+{
+  "passed": true,
+  "method": "Rerun the production split/filter/selection CLI on the frozen census and verified download table, without overwriting published inputs. Compare both CSV outputs byte for byte.",
+  "command": "python3 scripts/split_replays.py --manifest evidence/data-05/census_manifest.csv --downloads evidence/data-05/downloads.csv --out output/data-05/frozen-split-reproduction",
+  "script_sha256": "f14c36cf013570286bbb7ec3347d64697c0b89f301809a4b7e680d8e2cc2e2ac",
+  "eligible_matches": 361,
+  "eligible_split_counts": {
+    "train": 297,
+    "test": 38,
+    "validation": 26
+  },
+  "selected_matches": 20,
+  "selected_split_counts": {
+    "train": 14,
+    "test": 3,
+    "validation": 3
+  },
+  "checks": {
+    "split_manifest.csv": {
+      "byte_exact": true,
+      "sha256": "0dc283fac410b8f1fcae8f27ddcd8292e54721050562f24dd5484023becc696f",
+      "bytes": 149509
+    },
+    "v0_matches.csv": {
+      "byte_exact": true,
+      "sha256": "23102e6cdea7b93c5c2f85bbf8b3c56d921a7f8589f706946db93dc4511193be",
+      "bytes": 8499
+    }
+  },
+  "scope": "Proves frozen metadata filtering, split and first-20 selection reproduction; actual captured history ranges are checked separately after all 20 validate."
+}

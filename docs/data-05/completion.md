@@ -6,6 +6,8 @@ The [acceptance plan](completion-plan.md) follows [issue #5](https://github.com/
 
 The November 12 [census report](README.md) describes the 361 eligible downloads and deterministic selection. [Input provenance](../../evidence/data-05/completion/input-provenance.json) records hashes of all frozen inputs. Later processing results live under `evidence/data-05/completion/`; they do not replace the frozen census or its estimated frame counts.
 
+The production filtering/splitting/selection command was rerun on the frozen inputs. Both the 361-match split CSV and the first-20 CSV reproduced byte for byte; see [the measured check](../../evidence/data-05/completion/frozen-split-reproduction.json). This proves the recorded selection without changing any assignment. Actual captured history boundaries have a separate final audit.
+
 Restore an individually published match using the [release instructions](../../output/data-05/release/README.md). Once the full index is published, restore all matches with:
 
 ```bash
