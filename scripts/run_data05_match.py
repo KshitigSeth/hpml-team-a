@@ -210,8 +210,10 @@ def main():
     parser.add_argument('--assets', type=Path, default=ROOT / 'runtime/data')
     parser.add_argument('--demos', type=Path, default=ROOT / 'runtime/data05/demos')
     parser.add_argument('--out', type=Path)
-    parser.add_argument('--timeout', type=int, default=7200)
+    parser.add_argument('--timeout', type=int, default=14400,
+                        help='Per-stage wall-clock limit; four hours accommodates unit-heavy matches at the workstation CPU quota.')
     args = parser.parse_args()
+    require(args.timeout > 0, 'stage timeout must be positive')
     rows = list(csv.DictReader((ROOT / 'evidence/data-05/v0_matches.csv').open()))
     row = next((row for row in rows if row['replay_id'] == args.replay_id), None)
     require(row is not None, 'replay is not in the frozen first 20')

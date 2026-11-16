@@ -12,6 +12,7 @@ The remaining pipeline uses one worker and executes engine playback, joining/val
 - At least 12 GiB available Linux memory is required before beginning another match.
 - A process-held file lock prevents a second batch pipeline from starting.
 - The pipeline stops after a failed stage instead of automatically launching more heavy jobs.
+- New match runs have a four-hour wall-clock limit per measured stage. This accommodates unit-heavy matches under the low CPU quota; it does not change memory, swap, CPU or I/O limits. A running process retains its original timeout.
 
 The limits apply only to this temporary user service. They do not change global WSL settings or other applications' limits. [The initial probe](../../evidence/data-05/completion/resource-limit-probe.json) records actual kernel values. The running pipeline saves its full profile in `evidence/data-05/completion/resource-profile.json` and each new capture's manifest.
 
