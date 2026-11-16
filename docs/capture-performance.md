@@ -26,6 +26,8 @@ The preliminary version-2 baseline completed after the collection fix. That suit
 
 The benchmark uses Full Metal Plate replay `cb99b26a95bd6b6b221a22b458cbd856`, frames 24000–24299 inclusive: 300 simulation frames, or ten seconds. It fast-forwards the earlier replay without this exporter's snapshot work. It retains the normal engine/game widgets in all modes. The order is legacy, compact, control, control, compact, legacy. The control disables this exporter, giving a measured engine/other-widget reference. Window timing excludes startup and prefix replay; whole-process timings are also saved. Both capture variants use the same profiling instrumentation.
 
+The definitive version-3 follow-up reuses the baseline and control recordings from the completed version-2 timing suite. It verifies identical legacy widget/common source files and section bounds, and records each reused path. The two corrected compact-format captures are new. Baseline/control timing therefore comes from the earlier suite; host-load changes between suites remain a limitation. The command below runs all six cases fresh when no reuse option is supplied.
+
 Only one engine or heavy processing stage runs at a time. The benchmark must run in a user service with `MemoryMax=8G`, `MemorySwapMax=0`, `CPUQuota=150%`, `Nice=10`, idle I/O and `OOMScoreAdjust=500`, using the same resource guard and global capture lock as DATA-05. It stops at a failure. No full-match batch is resumed.
 
 ```bash
@@ -46,3 +48,5 @@ python3 scripts/benchmark_capture.py --restore-to output/capture-benchmark/resto
 ```
 
 This restores and checks compressed-part, decompressed-part and original-file SHA-256 values and sizes, refusing to overwrite changed local files. Publication and a fresh retrieval check are required before reporting benchmark artifacts delivered.
+
+If all captures finished but offline verification was interrupted, rerun it with `--finalize-only` in the same limited service. This reuses the saved captures and refuses to replace accepted `results.json` evidence.

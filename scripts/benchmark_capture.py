@@ -67,6 +67,7 @@ def finalize(args, runs):
     args.repetitions = manifest['repetitions']
     last = manifest['last_frame']
     replay = ROOT / 'runtime/data05/demos' / (RID + '.sdfz')
+    commands, players = args.out / 'commands.jsonl', args.out / 'player_teams.txt'
     require([r['mode'] for r in runs] == manifest['order'], 'Not all benchmark captures are complete')
     for record in runs:
         require(record['measurement']['exit_status'] == 0, 'Failed benchmark capture')
