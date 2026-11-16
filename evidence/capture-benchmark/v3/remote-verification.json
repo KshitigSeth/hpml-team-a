@@ -1,0 +1,56 @@
+{
+  "passed": true,
+  "git_commit": "ae78e697597165bcf6c066da2a1d54e7e3d552a8",
+  "git_origin": "git@github.com:Na00s/hpml.git",
+  "publication_index_sha256": "ab87f52c5deb6fb769f7e0fecc4df2712c8228c2f4a0f2e4cdf1a56212fe407e",
+  "files_restored_and_sha256_verified": 48,
+  "original_bytes_verified": 1892202974,
+  "section_checks": [
+    {
+      "passed": true,
+      "rows": 900,
+      "teams": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "first_frame": 24000,
+      "last_frame": 24299,
+      "comparison": "Exact parsed observations, including field presence, values and unit-array order; no float tolerance."
+    },
+    {
+      "passed": true,
+      "rows": 900,
+      "teams": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "first_frame": 24000,
+      "last_frame": 24299,
+      "comparison": "Exact parsed observations, including field presence, values and unit-array order; no float tolerance."
+    }
+  ],
+  "reference_check": {
+    "passed": true,
+    "counts": {
+      "state_command_pairs.jsonl": 958,
+      "state_action_groups.jsonl": 94
+    }
+  },
+  "capture_source_hashes_verified": 7,
+  "resource_profile": {
+    "group": "/user.slice/user-1000.slice/user@1000.service/app.slice/hpml-capture-verify-v3.service",
+    "memory_max": "8589934592",
+    "swap_max": "0",
+    "cpu_max": "150000 100000",
+    "nice": 10,
+    "oom_score_adj": 500,
+    "io_priority": "idle",
+    "memory.current": "27111424",
+    "memory.peak": "27230208",
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+    "host_mem_available_bytes": 28432007168
+  },
+  "scope": "Fresh retrieval and lossless byte restoration, exact section observation comparisons and source reference resolution. Does not rerun engine timing."
+}

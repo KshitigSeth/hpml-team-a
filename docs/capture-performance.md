@@ -66,3 +66,13 @@ The two-repeat, 300-frame Full Metal Plate section passed exact parsed-observati
 Sizes use decimal MB. The measured window is 2.46 times faster and raw state output is 86.9% smaller. These are section results under a 1.5-core quota, not a demonstrated full-match speedup. Baseline/control recordings were reused as described above. Serialization remains the largest measured exporter phase: median 46.96 s became 16.17 s; observation collection became 7.70 s from 10.70 s. Lua byte counters have float32 rounding, so the size table uses exact archived original-file lengths.
 
 The complete 48 original benchmark files are losslessly archived under the release directory. The test suite passed 125 tests with no skips. The full 20-match batch remains paused.
+
+[Fresh GitHub retrieval verification](../evidence/capture-benchmark/v3/remote-verification.json) passed against data commit `ae78e697597165bcf6c066da2a1d54e7e3d552a8`: all 48 originals (1,892,202,974 bytes) restored with exact SHA-256 verification, both section comparisons repeated successfully, and all 958 pair/94 group references resolved correctly. The 58 content-addressed archive parts occupy 4,996,532 bytes in Git. This verification checks the published data and source hashes; it does not rerun engine timing.
+
+To repeat the retrieval audit from a fresh checkout, run this command inside the same limited user service:
+
+```bash
+python3 scripts/verify_capture_benchmark.py \
+  --restored runtime/capture-benchmark-restored-v3 \
+  --out runtime/capture-benchmark-verification-v3.json
+```
