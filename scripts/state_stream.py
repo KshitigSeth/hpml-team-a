@@ -15,7 +15,9 @@ def open_text(path, mode='rt'):
 def iter_states(path):
     with open_text(path) as stream:
         first = json.loads(next(stream))
-        if first.get('format') != 'bar-state-delta-v1':
+        if 'format' in first and first['format'] != 'bar-state-delta-v2':
+            raise ValueError('Unsupported compact observation version')
+        if first.get('format') != 'bar-state-delta-v2':
             yield first
             for line in stream:
                 yield json.loads(line)
@@ -24,7 +26,7 @@ def iter_states(path):
             raise ValueError('Unsupported compact observation schema')
         caches, orders, previous = {}, {}, None
         for line in stream:
-            frame, keyframe, views = json.loads(line)
+            frame, keyframe, views, time_seconds = json.loads(line)
             if (previous is None and not keyframe) or (previous is not None and frame != previous + 1):
                 raise ValueError('Missing keyframe or nonconsecutive compact frames')
             previous = frame
@@ -39,8 +41,10 @@ def iter_states(path):
                 changed_ids = set()
                 for record in changed:
                     mask, *values = record
-                    if len(values) != len(FIELDS) or not isinstance(mask, int) or not 0 <= mask < 2 ** len(FIELDS):
+                    if (len(values) != len(FIELDS) or isinstance(mask, bool) or
+                            not isinstance(mask, (int, float)) or not 0 <= mask < 2 ** len(FIELDS) or int(mask) != mask):
                         raise ValueError('Invalid unit presence mask')
+                    mask = int(mask)
                     unit = {name: value for i, (name, value) in enumerate(zip(FIELDS, values)) if mask & (1 << i)}
                     identity = unit['id']
                     if identity in changed_ids:
@@ -56,7 +60,7 @@ def iter_states(path):
                 ids = orders[team]
                 if len(ids) != len(set(ids)) or set(ids) != set(cache):
                     raise ValueError('Unit order/cache mismatch')
-                yield {'kind': 'state', 'phase': 'GameFrame', 'frame': frame, 'timeSeconds': frame / 30,
+                yield {'kind': 'state', 'phase': 'GameFrame', 'frame': frame, 'timeSeconds': time_seconds,
                        'viewTeam': team, 'state': {'teamID': team, 'allyTeamID': ally, 'resources': resources,
                        'units': [cache[identity] for identity in ids] if ids else {}, 'visibility': first['visibility']}}
 

@@ -42,6 +42,29 @@ class CompactTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'order/cache'):
             list(iter_states(self.root / 'bad.jsonl'))
 
+    def test_engine_integral_float_masks_are_lossless(self):
+        lines = (self.root / 'compact.jsonl').read_text().splitlines()
+        output = [lines[0]]
+        for line in lines[1:]:
+            frame = json.loads(line)
+            for view in frame[2]:
+                for unit in view[4]:
+                    unit[0] = float(unit[0])
+            output.append(json.dumps(frame))
+        (self.root / 'engine.jsonl').write_text('\n'.join(output)+'\n')
+        self.assertEqual(list(iter_states(self.root / 'legacy.jsonl')), list(iter_states(self.root / 'engine.jsonl')))
+
+    def test_timestamp_values_are_preserved_without_recomputing_division(self):
+        import struct
+        lines = (self.root / 'compact.jsonl').read_text().splitlines()
+        frame = json.loads(lines[2])
+        frame[3] = struct.unpack('f', struct.pack('f', 1/30))[0]
+        lines[2] = json.dumps(frame)
+        (self.root / 'float32.jsonl').write_text('\n'.join(lines)+'\n')
+        row = list(iter_states(self.root / 'float32.jsonl'))[3]
+        self.assertEqual(row['timeSeconds'], frame[3])
+        self.assertNotEqual(row['timeSeconds'], 1/30)
+
     def test_reference_pairs_preserve_actions_and_f_minus_one_without_state_copies(self):
         (self.root / 'players.txt').write_text('[game]{[player0]{team=0;spectator=0;}[player1]{team=1;spectator=0;}}')
         actions = [{'frame': f, 'player_id': p, 'packet_index': i, 'command_index': 0, 'command_id': 10}

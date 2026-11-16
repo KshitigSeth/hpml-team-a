@@ -48,7 +48,7 @@ end
 function M.new(U,keyframeInterval)
   local writer={cache={},orders={},count=0}
   function writer:header()
-    return U.json({format='bar-state-delta-v1',observation_hz=30,unit_fields=M.fields,
+    return U.json({format='bar-state-delta-v2',observation_hz=30,unit_fields=M.fields,
       keyframe_interval=keyframeInterval,visibility='allied plus current LOS only; radar-only and last-seen contacts omitted'})..'\n'
   end
   function writer:encode(frame,views)
@@ -79,7 +79,7 @@ function M.new(U,keyframeInterval)
       out[#out+1]='['..U.json(team)..','..U.json(view.allyTeamID)..','..U.json(view.resources)..','..
         encodedOrder..',['..table.concat(changed,',')..'],'..array(U,removed)..']'
     end
-    return '['..U.json(frame)..','..tostring(keyframe)..',['..table.concat(out,',')..']]\n'
+    return '['..U.json(frame)..','..tostring(keyframe)..',['..table.concat(out,',')..'],'..U.json(frame/30)..']\n'
   end
   return writer
 end
