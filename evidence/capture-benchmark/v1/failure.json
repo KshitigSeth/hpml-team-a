@@ -1,0 +1,13 @@
+{
+  "successful_benchmark": false,
+  "stage": "legacy-1",
+  "last_complete_frame": 24032,
+  "cause": "Engine log reports LuaUI internal allocation limit 1610612736 bytes exceeded; not an OS cgroup OOM. Service stopped before another benchmark mode started.",
+  "error": "LUA_ERRMEM: not enough memory",
+  "partial_state_bytes": 58158500,
+  "partial_state_sha256": "37981a3b36c4896e009b75b1c84e287d19464bbc8d14016d1b8e6cda30dbab40",
+  "partial_state_local_path": "output/capture-benchmark/v1/legacy-1/data/bar_state_frames.jsonl",
+  "partial_data_is_not_a_validated_section": true,
+  "replacement": "evidence/capture-benchmark/v2",
+  "fix": "Identical explicit garbage-collection policy in all modes, with collection timing reported separately; memory and CPU caps unchanged."
+}

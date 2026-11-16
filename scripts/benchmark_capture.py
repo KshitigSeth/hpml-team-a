@@ -60,8 +60,8 @@ def audit_references(embedded, references, states):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--out', type=Path, default=ROOT / 'output/capture-benchmark/v1')
-    parser.add_argument('--evidence', type=Path, default=ROOT / 'evidence/capture-benchmark/v1')
+    parser.add_argument('--out', type=Path, default=ROOT / 'output/capture-benchmark/v2')
+    parser.add_argument('--evidence', type=Path, default=ROOT / 'evidence/capture-benchmark/v2')
     parser.add_argument('--start-frame', type=int, default=24000)
     parser.add_argument('--frames', type=int, default=300)
     parser.add_argument('--repetitions', type=int, choices=(1, 2), default=2)
@@ -120,7 +120,7 @@ def main():
         run = args.out / name; data = run / 'data';run.mkdir()
         setup = [sys.executable, ROOT / 'scripts/prepare_runtime.py', engine, data,
                  '--start-frame', args.start_frame, '--max-frame', last, '--max-events', 10000000,
-                 '--speed', 1000, '--auto-quit', '--capture-format', mode, '--profile']
+                 '--speed', 1000, '--auto-quit', '--capture-format', mode, '--profile', '--gc-step-kib', 1024]
         subprocess.run(list(map(str, setup)), check=True)
         for directory in ('maps', 'pool', 'packages'):
             target = data / directory
@@ -134,6 +134,7 @@ def main():
         profile = json.loads((data / 'capture_profile.json').read_text())
         require((profile['first_frame'], profile['last_frame'], profile['frames']) == (args.start_frame, last, args.frames), 'Section was not fully captured')
         require(profile['reason'] == 'frame_limit', 'Wrong section termination')
+        require(0 < profile['window_seconds'] <= metric['wall_seconds'] + 0.5, 'Invalid window timer units or bounds')
         record = {'name': name, 'mode': mode, 'measurement': metric, 'profile': profile}
         runs.append(record);save(args.evidence / 'runs.json', runs)
         print(json.dumps({'finished': name, 'window_seconds': profile['window_seconds'], 'bytes': profile['state_bytes']}), flush=True)
@@ -168,7 +169,7 @@ def main():
     files['replay.sdfz'] = archive_file(replay, release)
     save(release / 'index.json', {'format': 'capture-benchmark-xz-v1', 'files': files})
     medians = {mode: {key: statistics.median(r['profile'][key] for r in runs if r['mode'] == mode)
-                     for key in ('window_seconds', 'query_seconds', 'encode_seconds', 'write_seconds', 'flush_seconds', 'state_bytes')}
+                     for key in ('window_seconds', 'query_seconds', 'encode_seconds', 'write_seconds', 'flush_seconds', 'gc_seconds', 'state_bytes')}
                for mode in ('legacy', 'compact', 'control')}
     paired_sizes = {mode: sum(p.stat().st_size for p in (args.out / ('paired-'+mode)).glob('*.jsonl')) for mode in ('embedded', 'reference')}
     result = {'passed': True, 'section_checks': checks, 'reference_check': reference_check,

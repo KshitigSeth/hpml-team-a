@@ -7,6 +7,7 @@ local START_FRAME=Spring.GetConfigInt('BarProofStartFrame',0)
 local FORMAT=Spring.GetConfigInt('BarProofCaptureFormat',0)
 local FLUSH_FRAMES=Spring.GetConfigInt('BarProofFlushFrames',FORMAT==0 and 1 or 300)
 local PROFILE=Spring.GetConfigInt('BarProofProfile',0)==1
+local GC_STEP=Spring.GetConfigInt('BarProofGCStepKB',FORMAT==1 and 1024 or 0)
 local MAX_EVENTS=Spring.GetConfigInt('BarProofMaxEvents',2000)
 local FULL_MATCH=Spring.GetConfigInt('BarProofFullMatch',0)==1
 local AUTO_QUIT=Spring.GetConfigInt('BarProofAutoQuit',0)==1
@@ -15,8 +16,9 @@ local C=FORMAT==1 and VFS.Include('bar_capture_compact.lua',nil,VFS.RAW_FIRST)
 local writer=C and C.new(U,300)
 local stateName=FORMAT==1 and 'bar_state_frames.compact.jsonl' or 'bar_state_frames.jsonl'
 local profile={query_seconds=0,encode_seconds=0,write_seconds=0,flush_seconds=0,
-  diagnostic_seconds=0,flushes=0,state_bytes=0,capture_format=FORMAT,flush_frames=FLUSH_FRAMES}
-local windowStart
+  diagnostic_seconds=0,gc_seconds=0,gc_collections=0,flushes=0,state_bytes=0,
+  capture_format=FORMAT,flush_frames=FLUSH_FRAMES,gc_step_kib=GC_STEP}
+local windowStart,gcBase
 local function timer() if PROFILE then return Spring.GetTimer() end end
 local function elapsed(t) if t then return Spring.DiffTimers(Spring.GetTimer(),t) end;return 0 end
 local file,stateFile,sequence = nil,nil,0
@@ -90,6 +92,20 @@ function widget:GameFrame(frame)
   if frame<START_FRAME then return end
   local spec,fullView=Spring.GetSpectatingState()
   if not (spec and fullView) then skippedVisibility=skippedVisibility+1;return end
+  if GC_STEP>0 then
+    local t=timer()
+    if not gcBase then
+      profile.lua_kib_before_start_gc=collectgarbage('count')
+      collectgarbage('collect');gcBase=collectgarbage('count')
+      profile.lua_kib_after_start_gc=gcBase;profile.start_gc_seconds=elapsed(t)
+    else
+      collectgarbage('step',GC_STEP)
+      if collectgarbage('count')>gcBase+65536 then
+        collectgarbage('collect');profile.gc_collections=profile.gc_collections+1
+      end
+      profile.gc_seconds=profile.gc_seconds+elapsed(t)
+    end
+  end
   if lastSample and frame~=lastSample+1 then gaps=gaps+1 end
   sampleFrames=sampleFrames+1;firstSample=firstSample or frame;lastSample=frame
   if not windowStart then windowStart=timer() end

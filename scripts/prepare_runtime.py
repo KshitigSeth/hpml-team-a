@@ -21,6 +21,7 @@ def main():
     parser.add_argument('--capture-format', choices=('legacy', 'compact', 'control'), default='legacy')
     parser.add_argument('--flush-frames', type=int)
     parser.add_argument('--profile', action='store_true')
+    parser.add_argument('--gc-step-kib', type=int)
     args = parser.parse_args()
     if args.max_frame < 0 or args.max_events < 0 or args.speed < 1:
         parser.error("frame/event limits must be nonnegative and speed positive")
@@ -29,6 +30,9 @@ def main():
     flush_frames = args.flush_frames if args.flush_frames is not None else (1 if args.capture_format == 'legacy' else 300)
     if flush_frames < 1:
         parser.error('flush-frames must be positive')
+    gc_step = args.gc_step_kib if args.gc_step_kib is not None else (1024 if args.capture_format == 'compact' else 0)
+    if gc_step < 0:
+        parser.error('gc-step-kib must be nonnegative')
     engine, data = args.engine.resolve(), args.data.resolve()
     if not (engine / "spring-headless").is_file():
         parser.error(f"spring-headless not found in {engine}")
@@ -59,6 +63,7 @@ def main():
         f"BarProofCaptureFormat = {('legacy','compact','control').index(args.capture_format)}\n"
         f"BarProofFlushFrames = {flush_frames}\n"
         f"BarProofProfile = {int(args.profile)}\n"
+        f"BarProofGCStepKB = {gc_step}\n"
         f"BarProofMaxEvents = {args.max_events}\n"
         f"BarProofPlaybackSpeed = {args.speed}\n"
         f"BarProofFullMatch = {int(args.full_match)}\n"

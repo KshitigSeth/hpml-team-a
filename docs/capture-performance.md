@@ -1,4 +1,4 @@
-# Capture performance, version 1
+# Capture performance
 
 This work is separate from the paused 20-match DATA-05 batch. Existing published captures and their restore paths are unchanged. The optimized paths are explicit options; the legacy format remains the default for existing callers.
 
@@ -18,6 +18,8 @@ python3 scripts/state_stream.py INPUT.compact.jsonl OUTPUT.jsonl
 
 Both input and output can use `.gz`. Expansion restores the exact parsed observations; it does not reproduce legacy whitespace or number spelling. Archive restoration separately verifies the exact original bytes of every committed benchmark deliverable.
 
+Compact capture performs an initial Lua garbage collection and bounded incremental work at subsequent frames, collecting fully if the heap grows 64 MiB above the starting level. The benchmark applies this same policy to every variant and measures collection time separately. The initial version-1 attempt hit Recoil's internal 1.5 GiB Lua allocation ceiling after fast-forwarding; it is retained as a failed attempt. Version 2 uses explicit collection without raising either the engine allocation ceiling or the OS memory limit.
+
 ## Benchmark protocol
 
 The benchmark uses Full Metal Plate replay `cb99b26a95bd6b6b221a22b458cbd856`, frames 24000–24299 inclusive: 300 simulation frames, or ten seconds. It fast-forwards the earlier replay without this exporter's snapshot work. It retains the normal engine/game widgets in all modes. The order is legacy, compact, control, control, compact, legacy. The control disables this exporter, giving a measured engine/other-widget reference. Window timing excludes startup and prefix replay; whole-process timings are also saved. Both capture variants use the same profiling instrumentation.
@@ -35,10 +37,10 @@ The driver requires exact parsed observation equality across both baseline/compa
 
 ## Published benchmark files
 
-After a successful benchmark, `evidence/capture-benchmark/v1/` contains the source manifest, run measurements, comparisons and lossless archive parts. They include the complete baseline/compact sections, profiles, diagnostic records, original replay and both pairing representations. Raw engine logs and identifying decoded startscripts remain local.
+After a successful benchmark, `evidence/capture-benchmark/v2/` contains the source manifest, run measurements, comparisons and lossless archive parts. They include the complete baseline/compact sections, profiles, diagnostic records, original replay and both pairing representations. Raw engine logs and identifying decoded startscripts remain local.
 
 ```bash
-python3 scripts/benchmark_capture.py --restore-to output/capture-benchmark/restored-v1
+python3 scripts/benchmark_capture.py --restore-to output/capture-benchmark/restored-v2
 ```
 
 This restores and checks compressed-part, decompressed-part and original-file SHA-256 values and sizes, refusing to overwrite changed local files. Publication and a fresh retrieval check are required before reporting benchmark artifacts delivered.
