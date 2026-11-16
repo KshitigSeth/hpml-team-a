@@ -65,13 +65,22 @@ def finalize_native(args, runs):
               for i in range(1, repetitions+1) for mode in MODES[1:]]
     if repetitions == 2:
         checks += [compare_canonical(state_path(args.out, mode, 1), state_path(args.out, mode, 2), first, last) for mode in MODES]
-    baseline = state_path(args.out, 'compact', 1)
+    # The embedded compatibility join requires ordinary JSONL byte offsets.
+    # Expand once after capture, separately measured; native joins stay streaming.
+    baseline = args.out / 'baseline-expanded.jsonl'
+    if baseline.exists():
+        expansion = json.loads((args.out / 'expand-baseline-metrics.json').read_text())
+        require(expansion['exit_status'] == 0, 'Previous baseline expansion failed')
+        compare_canonical(state_path(args.out, 'compact', 1), baseline, first, last)
+    else:
+        expansion = measure('expand-baseline', [sys.executable, ROOT / 'scripts/state_stream.py',
+                            state_path(args.out, 'compact', 1), baseline], args.out, args.timeout)
     commands, players = args.out / 'commands.jsonl', args.out / 'player_teams.txt'
     joins, references = {}, {}
     for mode in MODES:
         out = args.out / ('paired-' + mode)
         joins[mode] = measure('join-' + mode, [sys.executable, ROOT / 'scripts/join_state_commands.py',
-            '--states', state_path(args.out, mode, 1), '--commands', commands, '--startscript', players,
+            '--states', baseline if mode == 'compact' else state_path(args.out, mode, 1), '--commands', commands, '--startscript', players,
             '--out', out, '--end-frame', last, '--state-mode', 'embedded' if mode == 'compact' else 'reference'], args.out, args.timeout)
         if mode != 'compact':
             references[mode] = audit_references(args.out / 'paired-compact', out, state_path(args.out, mode, 1), canonical_engine)
@@ -94,7 +103,7 @@ def finalize_native(args, runs):
             if source == state:
                 compression[name] = {'wall_seconds': time.perf_counter()-before, 'raw_bytes': record['bytes'],
                                      'xz_bytes': sum(p['bytes'] for p in record['parts'])}
-    extras = [commands, players, args.out / 'decode-metrics.json']
+    extras = [commands, players, args.out / 'decode-metrics.json', baseline, args.out / 'expand-baseline-metrics.json']
     for mode in MODES:
         extras += [args.out / ('join-'+mode+'-metrics.json'), *(args.out / ('paired-'+mode)).glob('*.json*')]
     for source in extras:files[source.relative_to(args.out).as_posix()] = archive_file(source, release)
@@ -104,6 +113,7 @@ def finalize_native(args, runs):
     result = {'passed': True, 'checks': checks, 'references': references, 'median_profiles': medians,
               'recommended_mode': winner, 'speedups_over_json_delta': {m: medians['compact']['window_seconds']/medians[m]['window_seconds'] for m in MODES[1:]},
               'exact_state_bytes': sizes, 'compression': compression, 'join_measurements': joins,
+              'baseline_expansion_measurement': expansion,
               'action_window_checks': action_windows(read_jsonl(commands), first),
               'files_published': len(files), 'publication_index_sha256': sha256(release / 'index.json'),
               'analysis_source_commit': subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip(),
