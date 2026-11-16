@@ -1,0 +1,49 @@
+{
+  "replay_id": "cb99b26a95bd6b6b221a22b458cbd856",
+  "map": "Full Metal Plate 1.7",
+  "first_frame": 24000,
+  "last_frame": 24299,
+  "observation_hz": 30,
+  "repetitions": 2,
+  "order": [
+    "legacy",
+    "compact",
+    "control",
+    "control",
+    "compact",
+    "legacy"
+  ],
+  "resource_profile": {
+    "group": "/user.slice/user-1000.slice/user@1000.service/app.slice/hpml-capture-benchmark-v3.service",
+    "memory_max": "8589934592",
+    "swap_max": "0",
+    "cpu_max": "150000 100000",
+    "nice": 10,
+    "oom_score_adj": 500,
+    "io_priority": "idle",
+    "memory.current": "10514432",
+    "memory.peak": "10633216",
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+    "host_mem_available_bytes": 28428660736
+  },
+  "source_commit": "904b78044079062b84f57d36049a9a5058b53961",
+  "source_sha256": {
+    "lua/bar_proof_common.lua": "6ecf0038b46876f02407f25973ca7a2a42d6ee2a7bd95e43e38b2c04bcc48448",
+    "lua/bar_capture_compact.lua": "e4d87e770b957272eb0e34e423711fb2db8d93b1fe1544a2c02e23ab3ad90614",
+    "lua/bar_state_command_proof_widget.lua": "543e1a063c3ea53424dfbc3efd28b582c31c3a3549b6655191d2c1c27611f256",
+    "scripts/prepare_runtime.py": "d368654971590c2ad62f4ae6402a0c53135ac3843879162f2647a62977ae7676",
+    "scripts/state_stream.py": "6eb679083745d5605091075334e821d71a36249c50672dd66236f192f4a9be8f",
+    "scripts/join_state_commands.py": "6562b44bc0cc781dbe397922c0651c7256f397b3a931692936c45a3d0ffe6ed8",
+    "scripts/benchmark_capture.py": "b361f4a1f2a9602749636b72d30335fb99781a1d49d132f6e4ecb58f74b72c13"
+  },
+  "engine_sha256": "651d6dca67ad99fde1a593d57eede0dfee167e200558988f154ad2bac1cfce21",
+  "replay_sha256": "41b6223e2485e87a843ef1ded37d0003f1b03e70440195d62c26a74ef65c5919",
+  "scope": "Short nonterminal replay section; not a complete validated DATA-05 match. Control disables this exporter only; normal engine/game widgets remain enabled.",
+  "reused_reference_runs": {
+    "legacy-2": "output/capture-benchmark/v2/legacy-2",
+    "legacy-1": "output/capture-benchmark/v2/legacy-1",
+    "control-2": "output/capture-benchmark/v2/control-2",
+    "control-1": "output/capture-benchmark/v2/control-1"
+  },
+  "timing_design": "Versioned follow-up: reuse baseline/control recordings from the preceding mirrored-order suite; capture two new compact-format runs. Legacy widget and common sources, bounds and resource caps are unchanged. Not an all-fresh interleaved timing suite."
+}

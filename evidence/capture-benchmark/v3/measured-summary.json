@@ -1,0 +1,18 @@
+{
+  "source_results_sha256": "2eb19bacc682bcae34ac069348afdad2c42228a86b81fc462af9dc551d818c6f",
+  "sizes_use_exact_archived_file_bytes": true,
+  "legacy_state_bytes": 528485487,
+  "compact_state_bytes": 69279461,
+  "state_size_reduction_percent": 86.89094351610832,
+  "legacy_xz_bytes": 1417868,
+  "compact_xz_bytes": 970208,
+  "window_speedup": 2.4648891628430474,
+  "window_time_reduction_percent": 59.430224487393104,
+  "embedded_join_seconds": 16.64,
+  "reference_join_seconds": 0.68,
+  "paired_jsonl_bytes": {
+    "embedded": 690110061,
+    "reference": 1237706
+  },
+  "profile_counter_note": "Lua state_bytes counters use engine float32 arithmetic and are approximate; these sizes use the exact original-file archive records."
+}

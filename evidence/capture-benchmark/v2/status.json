@@ -1,0 +1,8 @@
+{
+  "capture_runs_completed": 6,
+  "acceptance_passed": false,
+  "reason": "Initial decoder did not support engine-encoded integral float masks or exact engine timestamp arithmetic. Replaced by explicit-timestamp compact format and fresh verification in v3.",
+  "baseline_and_control_runs_reused_in": "v3",
+  "reused_original_files_published_in": "evidence/capture-benchmark/v3/release",
+  "superseded_compact_format": "bar-state-delta-v1"
+}

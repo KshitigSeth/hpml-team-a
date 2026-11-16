@@ -1,0 +1,17 @@
+{
+  "game_version": "Beyond All Reason test-31368-8379d65",
+  "engine_version": "2026.07.04",
+  "map": {
+    "map_file": "full_metal_plate_1.7",
+    "map_name": "Full Metal Plate 1.7",
+    "search_url": "https://files-cdn.beyondallreason.dev/find",
+    "status": "asset_verified",
+    "archive_name": "full_metal_plate_1.7.sd7",
+    "bytes": 69333405,
+    "sha256": "cbad23a51bd903beefe23319fdfe87c3d318253fb9bc428759db763fad03847b",
+    "wall_seconds": 0.0828814080000484
+  },
+  "game_package_sha256": "2ecd498a162f288806de753b79009e26581fd91b16db00cca64521394eddd1ac",
+  "game_pool_proof": "evidence/data-05/completion/pool-validation.json",
+  "input_source": "Frozen DATA-05 first-20 replay and verified runtime assets; every benchmark engine audit also checks replay server/client map and mod checksums."
+}

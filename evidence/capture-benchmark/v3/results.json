@@ -1,0 +1,165 @@
+{
+  "passed": true,
+  "section_checks": [
+    {
+      "passed": true,
+      "rows": 900,
+      "teams": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "first_frame": 24000,
+      "last_frame": 24299,
+      "comparison": "Exact parsed observations, including field presence, values and unit-array order; no float tolerance."
+    },
+    {
+      "passed": true,
+      "rows": 900,
+      "teams": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "first_frame": 24000,
+      "last_frame": 24299,
+      "comparison": "Exact parsed observations, including field presence, values and unit-array order; no float tolerance."
+    },
+    {
+      "passed": true,
+      "rows": 900,
+      "teams": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "first_frame": 24000,
+      "last_frame": 24299,
+      "comparison": "Exact parsed observations, including field presence, values and unit-array order; no float tolerance."
+    }
+  ],
+  "reference_check": {
+    "passed": true,
+    "counts": {
+      "state_command_pairs.jsonl": 958,
+      "state_action_groups.jsonl": 94
+    }
+  },
+  "median_profiles": {
+    "legacy": {
+      "window_seconds": 77.24099731445312,
+      "query_seconds": 10.704004764556885,
+      "encode_seconds": 46.96150016784668,
+      "write_seconds": 0.6544963717460635,
+      "flush_seconds": 0.0105000007897615,
+      "gc_seconds": 0.3679994195699695,
+      "state_bytes": 528486304.0
+    },
+    "compact": {
+      "window_seconds": 31.336499214172363,
+      "query_seconds": 7.69549560546875,
+      "encode_seconds": 16.171000480651855,
+      "write_seconds": 0.107500039041042,
+      "flush_seconds": 0.0,
+      "gc_seconds": 0.4504994601011275,
+      "state_bytes": 69279456.0
+    },
+    "control": {
+      "window_seconds": 2.2365000247955322,
+      "query_seconds": 0.0,
+      "encode_seconds": 0.0,
+      "write_seconds": 0.0,
+      "flush_seconds": 0.0,
+      "gc_seconds": 0.6054987907409666,
+      "state_bytes": 0.0
+    }
+  },
+  "window_speedup": 2.4648891628430474,
+  "capture_bytes_ratio": 7.628326411800924,
+  "postprocess_measurements": {
+    "embedded": {
+      "wall_seconds": 16.64,
+      "user_seconds": 15.01,
+      "system_seconds": 1.62,
+      "peak_rss_kib": 38624,
+      "exit_status": 0,
+      "command": [
+        "/home/linuxbrew/.linuxbrew/opt/python@3.13/bin/python3.13",
+        "/home/david/hpml/bar/scripts/join_state_commands.py",
+        "--states",
+        "/home/david/hpml/bar/output/capture-benchmark/v3/legacy-1/data/bar_state_frames.jsonl",
+        "--commands",
+        "/home/david/hpml/bar/output/capture-benchmark/v3/commands.jsonl",
+        "--startscript",
+        "/home/david/hpml/bar/output/capture-benchmark/v3/player_teams.txt",
+        "--out",
+        "/home/david/hpml/bar/output/capture-benchmark/v3/paired-embedded",
+        "--end-frame",
+        "24299",
+        "--state-mode",
+        "embedded"
+      ],
+      "started_unix": 1794868325.9503498,
+      "process_returncode": 0
+    },
+    "reference": {
+      "wall_seconds": 0.68,
+      "user_seconds": 0.64,
+      "system_seconds": 0.03,
+      "peak_rss_kib": 27712,
+      "exit_status": 0,
+      "command": [
+        "/home/linuxbrew/.linuxbrew/opt/python@3.13/bin/python3.13",
+        "/home/david/hpml/bar/scripts/join_state_commands.py",
+        "--states",
+        "/home/david/hpml/bar/output/capture-benchmark/v3/compact-1/data/bar_state_frames.compact.jsonl",
+        "--commands",
+        "/home/david/hpml/bar/output/capture-benchmark/v3/commands.jsonl",
+        "--startscript",
+        "/home/david/hpml/bar/output/capture-benchmark/v3/player_teams.txt",
+        "--out",
+        "/home/david/hpml/bar/output/capture-benchmark/v3/paired-reference",
+        "--end-frame",
+        "24299",
+        "--state-mode",
+        "reference"
+      ],
+      "started_unix": 1794868342.5918787,
+      "process_returncode": 0
+    }
+  },
+  "paired_bytes": {
+    "embedded": 690110061,
+    "reference": 1237706
+  },
+  "compression": {
+    "legacy-1": {
+      "wall_seconds": 3.0618365410045953,
+      "cpu_seconds": 3.0609194980000005,
+      "raw_bytes": 528485487,
+      "xz_bytes": 1417868
+    },
+    "compact-1": {
+      "wall_seconds": 0.5493402389984112,
+      "cpu_seconds": 0.5492914599999992,
+      "raw_bytes": 69279461,
+      "xz_bytes": 970208
+    },
+    "compact-2": {
+      "wall_seconds": 0.5930668229993898,
+      "cpu_seconds": 0.5930138579999991,
+      "raw_bytes": 69279461,
+      "xz_bytes": 970208
+    },
+    "legacy-2": {
+      "wall_seconds": 3.1085750320053194,
+      "cpu_seconds": 3.1036870860000008,
+      "raw_bytes": 528485487,
+      "xz_bytes": 1417868
+    }
+  },
+  "analysis_source_commit": "82a8c50d8498e614d00e3df145d04c73e9cae18a",
+  "published_original_files": 48,
+  "publication_index_sha256": "ab87f52c5deb6fb769f7e0fecc4df2712c8228c2f4a0f2e4cdf1a56212fe407e",
+  "limits": "Two short-section repeats when repetitions=2; no claim about full-match speedup, other maps, GPU performance or parallel throughput. Window timing excludes startup and prefix replay. Both variants use identical timing instrumentation."
+}

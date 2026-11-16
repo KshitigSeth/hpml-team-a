@@ -1,0 +1,42 @@
+{
+  "replay_id": "cb99b26a95bd6b6b221a22b458cbd856",
+  "map": "Full Metal Plate 1.7",
+  "first_frame": 24000,
+  "last_frame": 24299,
+  "observation_hz": 30,
+  "repetitions": 2,
+  "order": [
+    "legacy",
+    "compact",
+    "control",
+    "control",
+    "compact",
+    "legacy"
+  ],
+  "resource_profile": {
+    "group": "/user.slice/user-1000.slice/user@1000.service/app.slice/hpml-capture-benchmark-v2.service",
+    "memory_max": "8589934592",
+    "swap_max": "0",
+    "cpu_max": "150000 100000",
+    "nice": 10,
+    "oom_score_adj": 500,
+    "io_priority": "idle",
+    "memory.current": "9695232",
+    "memory.peak": "9818112",
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+    "host_mem_available_bytes": 28431572992
+  },
+  "source_commit": "3decf9589c1d63a1dc227f1d4993621b6b6d7d7c",
+  "source_sha256": {
+    "lua/bar_proof_common.lua": "6ecf0038b46876f02407f25973ca7a2a42d6ee2a7bd95e43e38b2c04bcc48448",
+    "lua/bar_capture_compact.lua": "8cc71ad15727a753f146bdaadbc2f296481f54c5f8cf1122f4fce80e47d7dc9a",
+    "lua/bar_state_command_proof_widget.lua": "543e1a063c3ea53424dfbc3efd28b582c31c3a3549b6655191d2c1c27611f256",
+    "scripts/prepare_runtime.py": "d368654971590c2ad62f4ae6402a0c53135ac3843879162f2647a62977ae7676",
+    "scripts/state_stream.py": "b528bfe553b46824efe99b470c1bea28507eaa9415a98893d6f0ca5863381301",
+    "scripts/join_state_commands.py": "6562b44bc0cc781dbe397922c0651c7256f397b3a931692936c45a3d0ffe6ed8",
+    "scripts/benchmark_capture.py": "3cd51d12f79966e9f06ee587729a5d3139cb7877e8742cb6bf735d073b68051c"
+  },
+  "engine_sha256": "651d6dca67ad99fde1a593d57eede0dfee167e200558988f154ad2bac1cfce21",
+  "replay_sha256": "41b6223e2485e87a843ef1ded37d0003f1b03e70440195d62c26a74ef65c5919",
+  "scope": "Short nonterminal replay section; not a complete validated DATA-05 match. Control disables this exporter only; normal engine/game widgets remain enabled."
+}

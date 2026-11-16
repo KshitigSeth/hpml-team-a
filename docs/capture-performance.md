@@ -50,3 +50,19 @@ python3 scripts/benchmark_capture.py --restore-to output/capture-benchmark/resto
 This restores and checks compressed-part, decompressed-part and original-file SHA-256 values and sizes, refusing to overwrite changed local files. Publication and a fresh retrieval check are required before reporting benchmark artifacts delivered.
 
 If all captures finished but offline verification was interrupted, rerun it with `--finalize-only` in the same limited service. This reuses the saved captures and refuses to replace accepted `results.json` evidence.
+
+## Measured results
+
+The two-repeat, 300-frame Full Metal Plate section passed exact parsed-observation comparisons, including original timestamps and unit ordering. Every reference resolved to its original state: 958 command pairs and 94 action groups. See [results](../evidence/capture-benchmark/v3/results.json), [exact file-size summary](../evidence/capture-benchmark/v3/measured-summary.json), and [run provenance](../evidence/capture-benchmark/v3/manifest.json).
+
+| Measurement | Baseline | Optimized |
+|---|---:|---:|
+| Median capture window | 77.24 s | 31.34 s |
+| Raw state file | 528.49 MB | 69.28 MB |
+| State file, lossless XZ | 1.42 MB | 0.97 MB |
+| Pair/group generation | 16.64 s | 0.68 s |
+| Paired JSONL outputs | 690.11 MB | 1.24 MB |
+
+Sizes use decimal MB. The measured window is 2.46 times faster and raw state output is 86.9% smaller. These are section results under a 1.5-core quota, not a demonstrated full-match speedup. Baseline/control recordings were reused as described above. Serialization remains the largest measured exporter phase: median 46.96 s became 16.17 s; observation collection became 7.70 s from 10.70 s. Lua byte counters have float32 rounding, so the size table uses exact archived original-file lengths.
+
+The complete 48 original benchmark files are losslessly archived under the release directory. The test suite passed 125 tests with no skips. The full 20-match batch remains paused.

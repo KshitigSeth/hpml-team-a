@@ -1,0 +1,258 @@
+[
+  {
+    "name": "legacy-1",
+    "mode": "legacy",
+    "measurement": {
+      "wall_seconds": 275.62,
+      "user_seconds": 280.36,
+      "system_seconds": 68.47,
+      "peak_rss_kib": 6956620,
+      "exit_status": 0,
+      "command": [
+        "bash",
+        "/home/david/hpml/bar/scripts/run_replay.sh",
+        "/home/david/hpml/bar/runtime/engine",
+        "/home/david/hpml/bar/output/capture-benchmark/v2/legacy-1/data",
+        "/home/david/hpml/bar/runtime/data05/demos/cb99b26a95bd6b6b221a22b458cbd856.sdfz"
+      ],
+      "started_unix": 1794862603.6955087,
+      "process_returncode": 0
+    },
+    "profile": {
+      "capture_format": 0.0,
+      "diagnostic_seconds": 0.096000015735626,
+      "encode_seconds": 48.60499954223633,
+      "first_frame": 24000.0,
+      "flush_frames": 1.0,
+      "flush_seconds": 0.011000000871718,
+      "flushes": 300.0,
+      "frames": 300.0,
+      "gc_collections": 0.0,
+      "gc_seconds": 0.376999229192734,
+      "gc_step_kib": 1024.0,
+      "last_frame": 24299.0,
+      "lua_kib_after_start_gc": 49948.5859375,
+      "lua_kib_before_start_gc": 208775.28125,
+      "query_seconds": 11.155011177062988,
+      "reason": "frame_limit",
+      "start_gc_seconds": 0.238999992609024,
+      "state_bytes": 528486304.0,
+      "window_seconds": 79.95899963378906,
+      "write_seconds": 0.70199590921402
+    },
+    "reused_from": "output/capture-benchmark/v2/legacy-1"
+  },
+  {
+    "name": "compact-1",
+    "mode": "compact",
+    "measurement": {
+      "wall_seconds": 213.66,
+      "user_seconds": 216.11,
+      "system_seconds": 56.5,
+      "peak_rss_kib": 6978216,
+      "exit_status": 0,
+      "command": [
+        "bash",
+        "/home/david/hpml/bar/scripts/run_replay.sh",
+        "/home/david/hpml/bar/runtime/engine",
+        "/home/david/hpml/bar/output/capture-benchmark/v3/compact-1/data",
+        "/home/david/hpml/bar/runtime/data05/demos/cb99b26a95bd6b6b221a22b458cbd856.sdfz"
+      ],
+      "started_unix": 1794867734.7515106,
+      "process_returncode": 0
+    },
+    "profile": {
+      "capture_format": 1.0,
+      "diagnostic_seconds": 0.067999958992004,
+      "encode_seconds": 16.173999786376953,
+      "first_frame": 24000.0,
+      "flush_frames": 300.0,
+      "flush_seconds": 0.0,
+      "flushes": 1.0,
+      "frames": 300.0,
+      "gc_collections": 0.0,
+      "gc_seconds": 0.458999454975128,
+      "gc_step_kib": 1024.0,
+      "last_frame": 24299.0,
+      "lua_kib_after_start_gc": 49997.05859375,
+      "lua_kib_before_start_gc": 211920.859375,
+      "query_seconds": 7.604996681213379,
+      "reason": "frame_limit",
+      "start_gc_seconds": 0.223999992012978,
+      "state_bytes": 69279456.0,
+      "window_seconds": 30.868000030517578,
+      "write_seconds": 0.107000038027763
+    }
+  },
+  {
+    "name": "control-1",
+    "mode": "control",
+    "measurement": {
+      "wall_seconds": 184.46,
+      "user_seconds": 182.19,
+      "system_seconds": 52.82,
+      "peak_rss_kib": 6918680,
+      "exit_status": 0,
+      "command": [
+        "bash",
+        "/home/david/hpml/bar/scripts/run_replay.sh",
+        "/home/david/hpml/bar/runtime/engine",
+        "/home/david/hpml/bar/output/capture-benchmark/v2/control-1/data",
+        "/home/david/hpml/bar/runtime/data05/demos/cb99b26a95bd6b6b221a22b458cbd856.sdfz"
+      ],
+      "started_unix": 1794863092.6772792,
+      "process_returncode": 0
+    },
+    "profile": {
+      "capture_format": 2.0,
+      "diagnostic_seconds": 0.003999999724329,
+      "encode_seconds": 0.0,
+      "first_frame": 24000.0,
+      "flush_frames": 300.0,
+      "flush_seconds": 0.0,
+      "flushes": 1.0,
+      "frames": 300.0,
+      "gc_collections": 0.0,
+      "gc_seconds": 0.644998788833618,
+      "gc_step_kib": 1024.0,
+      "last_frame": 24299.0,
+      "lua_kib_after_start_gc": 49966.6015625,
+      "lua_kib_before_start_gc": 222077.203125,
+      "query_seconds": 0.0,
+      "reason": "frame_limit",
+      "start_gc_seconds": 0.221000000834465,
+      "state_bytes": 0.0,
+      "window_seconds": 2.290999889373779,
+      "write_seconds": 0.0
+    },
+    "reused_from": "output/capture-benchmark/v2/control-1"
+  },
+  {
+    "name": "control-2",
+    "mode": "control",
+    "measurement": {
+      "wall_seconds": 183.58,
+      "user_seconds": 181.7,
+      "system_seconds": 53.31,
+      "peak_rss_kib": 6922100,
+      "exit_status": 0,
+      "command": [
+        "bash",
+        "/home/david/hpml/bar/scripts/run_replay.sh",
+        "/home/david/hpml/bar/runtime/engine",
+        "/home/david/hpml/bar/output/capture-benchmark/v2/control-2/data",
+        "/home/david/hpml/bar/runtime/data05/demos/cb99b26a95bd6b6b221a22b458cbd856.sdfz"
+      ],
+      "started_unix": 1794863277.1853318,
+      "process_returncode": 0
+    },
+    "profile": {
+      "capture_format": 2.0,
+      "diagnostic_seconds": 0.003999999724329,
+      "encode_seconds": 0.0,
+      "first_frame": 24000.0,
+      "flush_frames": 300.0,
+      "flush_seconds": 0.0,
+      "flushes": 1.0,
+      "frames": 300.0,
+      "gc_collections": 0.0,
+      "gc_seconds": 0.565998792648315,
+      "gc_step_kib": 1024.0,
+      "last_frame": 24299.0,
+      "lua_kib_after_start_gc": 49961.265625,
+      "lua_kib_before_start_gc": 218738.046875,
+      "query_seconds": 0.0,
+      "reason": "frame_limit",
+      "start_gc_seconds": 0.215999990701675,
+      "state_bytes": 0.0,
+      "window_seconds": 2.182000160217285,
+      "write_seconds": 0.0
+    },
+    "reused_from": "output/capture-benchmark/v2/control-2"
+  },
+  {
+    "name": "compact-2",
+    "mode": "compact",
+    "measurement": {
+      "wall_seconds": 216.33,
+      "user_seconds": 220.07,
+      "system_seconds": 56.63,
+      "peak_rss_kib": 6947984,
+      "exit_status": 0,
+      "command": [
+        "bash",
+        "/home/david/hpml/bar/scripts/run_replay.sh",
+        "/home/david/hpml/bar/runtime/engine",
+        "/home/david/hpml/bar/output/capture-benchmark/v3/compact-2/data",
+        "/home/david/hpml/bar/runtime/data05/demos/cb99b26a95bd6b6b221a22b458cbd856.sdfz"
+      ],
+      "started_unix": 1794867948.4744153,
+      "process_returncode": 0
+    },
+    "profile": {
+      "capture_format": 1.0,
+      "diagnostic_seconds": 0.067999958992004,
+      "encode_seconds": 16.168001174926758,
+      "first_frame": 24000.0,
+      "flush_frames": 300.0,
+      "flush_seconds": 0.0,
+      "flushes": 1.0,
+      "frames": 300.0,
+      "gc_collections": 0.0,
+      "gc_seconds": 0.441999465227127,
+      "gc_step_kib": 1024.0,
+      "last_frame": 24299.0,
+      "lua_kib_after_start_gc": 49955.578125,
+      "lua_kib_before_start_gc": 228619.671875,
+      "query_seconds": 7.785994529724121,
+      "reason": "frame_limit",
+      "start_gc_seconds": 0.340000003576279,
+      "state_bytes": 69279456.0,
+      "window_seconds": 31.80499839782715,
+      "write_seconds": 0.108000040054321
+    }
+  },
+  {
+    "name": "legacy-2",
+    "mode": "legacy",
+    "measurement": {
+      "wall_seconds": 255.26,
+      "user_seconds": 259.61,
+      "system_seconds": 61.7,
+      "peak_rss_kib": 6893556,
+      "exit_status": 0,
+      "command": [
+        "bash",
+        "/home/david/hpml/bar/scripts/run_replay.sh",
+        "/home/david/hpml/bar/runtime/engine",
+        "/home/david/hpml/bar/output/capture-benchmark/v2/legacy-2/data",
+        "/home/david/hpml/bar/runtime/data05/demos/cb99b26a95bd6b6b221a22b458cbd856.sdfz"
+      ],
+      "started_unix": 1794863671.1558294,
+      "process_returncode": 0
+    },
+    "profile": {
+      "capture_format": 0.0,
+      "diagnostic_seconds": 0.123999997973442,
+      "encode_seconds": 45.31800079345703,
+      "first_frame": 24000.0,
+      "flush_frames": 1.0,
+      "flush_seconds": 0.010000000707805,
+      "flushes": 300.0,
+      "frames": 300.0,
+      "gc_collections": 0.0,
+      "gc_seconds": 0.358999609947205,
+      "gc_step_kib": 1024.0,
+      "last_frame": 24299.0,
+      "lua_kib_after_start_gc": 49967.95703125,
+      "lua_kib_before_start_gc": 219584.625,
+      "query_seconds": 10.252998352050781,
+      "reason": "frame_limit",
+      "start_gc_seconds": 0.257999986410141,
+      "state_bytes": 528486304.0,
+      "window_seconds": 74.52299499511719,
+      "write_seconds": 0.606996834278107
+    },
+    "reused_from": "output/capture-benchmark/v2/legacy-2"
+  }
+]
