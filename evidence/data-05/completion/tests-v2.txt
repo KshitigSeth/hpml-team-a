@@ -1,0 +1,3 @@
+PATH="$PWD/runtime/tools/lua/extracted/usr/bin:$PATH" python3 -m unittest discover -s tests -q
+Ran 120 tests in 0.380s
+OK (no skips)

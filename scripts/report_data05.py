@@ -114,6 +114,9 @@ def main():
                'metadata_rejections': dict(Counter(r['metadata_reject_reason'] for r in records if r['metadata_reject_reason'])),
                'validated_matches': len(analyses), 'selected_matches_replaced': 0,
                'release_description': describe(selected), 'candidate_description': describe(list(splits.values())),
+               'version_composition': {name: {field: dict(Counter(row[field] for row in subset))
+                                               for field in ('engine_version', 'game_version')}
+                                       for name, subset in [('screened_duels', census), ('eligible_candidates', list(splits.values())), ('validated_release', selected)]},
                'actual_preterminal_match_hours': sum(a['actual_gameover_frame'] for a in analyses) / 30 / 3600,
                'actual_preterminal_player_hours': 2 * sum(a['actual_gameover_frame'] for a in analyses) / 30 / 3600,
                'phases': {key: dict(value) for key, value in phase_summary.items()},
