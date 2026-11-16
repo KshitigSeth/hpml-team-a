@@ -184,6 +184,7 @@ def main():
     if args.native_suite:
         source_files += [ROOT / 'lua/bar_capture_native.lua', ROOT / 'scripts/native_state_stream.py', ROOT / 'scripts/native_capture_benchmark.py']
     manifest = {'replay_id': RID, 'map': row['map_name'], 'first_frame': args.start_frame, 'last_frame': last,
+                'split': row['split'], 'usage': 'Lossless transport/performance verification only; no model fitting or normalization statistics.',
                 'observation_hz': 30, 'repetitions': args.repetitions, 'order': modes, 'resource_profile': resource,
                 'source_commit': subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip(),
                 'source_sha256': {p.relative_to(ROOT).as_posix(): sha256(p) for p in source_files},
