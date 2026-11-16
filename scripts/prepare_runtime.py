@@ -18,7 +18,7 @@ def main():
     parser.add_argument("--full-match", action="store_true")
     parser.add_argument("--auto-quit", action="store_true")
     parser.add_argument('--start-frame', type=int, default=0)
-    parser.add_argument('--capture-format', choices=('legacy', 'compact', 'control'), default='legacy')
+    parser.add_argument('--capture-format', choices=('legacy', 'compact', 'control', 'native', 'native-field'), default='legacy')
     parser.add_argument('--flush-frames', type=int)
     parser.add_argument('--profile', action='store_true')
     parser.add_argument('--gc-step-kib', type=int)
@@ -30,7 +30,7 @@ def main():
     flush_frames = args.flush_frames if args.flush_frames is not None else (1 if args.capture_format == 'legacy' else 300)
     if flush_frames < 1:
         parser.error('flush-frames must be positive')
-    gc_step = args.gc_step_kib if args.gc_step_kib is not None else (1024 if args.capture_format == 'compact' else 0)
+    gc_step = args.gc_step_kib if args.gc_step_kib is not None else (0 if args.capture_format in ('legacy', 'control') else 1024)
     if gc_step < 0:
         parser.error('gc-step-kib must be nonnegative')
     engine, data = args.engine.resolve(), args.data.resolve()
@@ -53,6 +53,7 @@ def main():
     source = Path(__file__).resolve().parents[1] / "lua"
     shutil.copy2(source / "bar_proof_common.lua", data)
     shutil.copy2(source / 'bar_capture_compact.lua', data)
+    shutil.copy2(source / 'bar_capture_native.lua', data)
     shutil.copy2(source / "bar_state_command_proof_widget.lua", data / "LuaUI/Widgets")
     settings = data / "springsettings.cfg"
     if settings.exists():
@@ -60,7 +61,7 @@ def main():
     settings.write_text(
         f"BarProofMaxFrame = {args.max_frame}\n"
         f"BarProofStartFrame = {args.start_frame}\n"
-        f"BarProofCaptureFormat = {('legacy','compact','control').index(args.capture_format)}\n"
+        f"BarProofCaptureFormat = {('legacy','compact','control','native','native-field').index(args.capture_format)}\n"
         f"BarProofFlushFrames = {flush_frames}\n"
         f"BarProofProfile = {int(args.profile)}\n"
         f"BarProofGCStepKB = {gc_step}\n"

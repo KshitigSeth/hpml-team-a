@@ -39,7 +39,7 @@ def compare_states(left, right, first, last):
             'last_frame': last, 'comparison': 'Exact parsed observations, including field presence, values and unit-array order; no float tolerance.'}
 
 
-def audit_references(embedded, references, states):
+def audit_references(embedded, references, states, canonical=lambda value: value):
     result = {}
     for name in ('state_command_pairs.jsonl', 'state_action_groups.jsonl'):
         frames = iter(groupby(iter_states(states), key=lambda row: row['frame']))
@@ -51,7 +51,7 @@ def audit_references(embedded, references, states):
             while current_frame < frame:
                 current_frame, group = next(frames)
                 views = {row['viewTeam']: row for row in group}
-            require(current_frame == frame and original['state'] == views[team]['state'], 'Reference resolved to a changed observation')
+            require(current_frame == frame and canonical(original['state']) == canonical(views[team]['state']), 'Reference resolved to a changed observation')
             require({k: v for k, v in original.items() if k != 'state'} ==
                     {k: v for k, v in reference.items() if k != 'state_ref'}, 'Reference changed action or metadata')
             count += 1
@@ -127,6 +127,7 @@ def main():
     parser.add_argument('--restore-to', type=Path)
     parser.add_argument('--finalize-only', action='store_true', help='Recheck and package completed captures without replaying the engine.')
     parser.add_argument('--reuse-reference', type=Path, help='Reuse completed baseline/control runs with identical widget/common code and section bounds.')
+    parser.add_argument('--native-suite', action='store_true', help='Compare JSON deltas, native unit deltas and native field deltas.')
     args = parser.parse_args()
     if args.restore_to:
         release = args.evidence / 'release'
@@ -141,7 +142,11 @@ def main():
     fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
     if args.finalize_only:
         require(not (args.evidence / 'results.json').exists(), 'Accepted benchmark evidence is immutable')
-        finalize(args, json.loads((args.evidence / 'runs.json').read_text()))
+        if args.native_suite:
+            from native_capture_benchmark import finalize_native
+            finalize_native(args, json.loads((args.evidence / 'runs.json').read_text()))
+        else:
+            finalize(args, json.loads((args.evidence / 'runs.json').read_text()))
         return
     require(not args.out.exists() and not args.evidence.exists(), 'Use fresh versioned benchmark destinations')
     args.out.mkdir(parents=True);args.evidence.mkdir(parents=True)
@@ -151,6 +156,12 @@ def main():
     pins = json.loads((ROOT / 'evidence/data-05/completion/input-provenance.json').read_text())
     require(sha256(engine / 'spring-headless') == pins['engine_executable_sha256'], 'Changed engine executable')
     require(sha256(replay) == row['compressed_sha256'], 'Changed source replay')
+    asset_report = json.loads((ROOT / 'evidence/data-05/completion/assets.json').read_text())
+    map_record = next(r for r in asset_report['maps'] if r['map_file'] == row['map_file'])
+    require(sha256(assets / 'maps' / map_record['archive_name']) == map_record['sha256'], 'Changed map archive')
+    package = assets / 'packages/94e5ffea31d0f07f69e196472aeba83a.sdp'
+    original_pins = json.loads((ROOT / 'evidence/provenance.json').read_text())
+    require(sha256(package) == original_pins['files']['game_package.sdp']['sha256'], 'Changed game package')
     decoded = args.out / 'decoded'
     measure('decode', [sys.executable, ROOT / 'scripts/parse_bar_demo.py', replay, '--out', decoded], args.out, args.timeout)
     last = args.start_frame + args.frames - 1
@@ -164,20 +175,26 @@ def main():
     mapping = player_teams_from_script(decoded / 'startscript.txt')
     players = args.out / 'player_teams.txt'
     players.write_text('[game]{' + ''.join(f'[player{p}]{{team={t};spectator=0;}}' for p, t in sorted(mapping.items())) + '}\n')
-    modes = ['legacy', 'compact', 'control']
+    modes = ['compact', 'native', 'native-field'] if args.native_suite else ['legacy', 'compact', 'control']
     if args.repetitions == 2:
         modes += list(reversed(modes))
     source_files = [ROOT / 'lua/bar_proof_common.lua', ROOT / 'lua/bar_capture_compact.lua',
                     ROOT / 'lua/bar_state_command_proof_widget.lua', ROOT / 'scripts/prepare_runtime.py',
                     ROOT / 'scripts/state_stream.py', ROOT / 'scripts/join_state_commands.py', Path(__file__)]
+    if args.native_suite:
+        source_files += [ROOT / 'lua/bar_capture_native.lua', ROOT / 'scripts/native_state_stream.py', ROOT / 'scripts/native_capture_benchmark.py']
     manifest = {'replay_id': RID, 'map': row['map_name'], 'first_frame': args.start_frame, 'last_frame': last,
                 'observation_hz': 30, 'repetitions': args.repetitions, 'order': modes, 'resource_profile': resource,
                 'source_commit': subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip(),
                 'source_sha256': {p.relative_to(ROOT).as_posix(): sha256(p) for p in source_files},
                 'engine_sha256': sha256(engine / 'spring-headless'), 'replay_sha256': sha256(replay),
+                'game_package_sha256': sha256(package), 'map_archive_sha256': map_record['sha256'],
+                'game_version': row['game_version'], 'engine_version': row['engine_version'],
+                'suite': 'native-ablation-v1' if args.native_suite else 'json-delta-v2',
                 'scope': 'Short nonterminal replay section; not a complete validated DATA-05 match. Control disables this exporter only; normal engine/game widgets remain enabled.'}
     reused = {}
     if args.reuse_reference:
+        require(not args.native_suite, 'Native suite uses fresh matched captures')
         for p in args.reuse_reference.glob('*/data/capture_profile.json'):
             name = p.parent.parent.name
             if not name.startswith(('legacy-', 'control-')):
@@ -228,7 +245,11 @@ def main():
         record = {'name': name, 'mode': mode, 'measurement': metric, 'profile': profile}
         runs.append(record);save(args.evidence / 'runs.json', runs)
         print(json.dumps({'finished': name, 'window_seconds': profile['window_seconds'], 'bytes': profile['state_bytes']}), flush=True)
-    finalize(args, runs)
+    if args.native_suite:
+        from native_capture_benchmark import finalize_native
+        finalize_native(args, runs)
+    else:
+        finalize(args, runs)
 
 
 if __name__ == '__main__':

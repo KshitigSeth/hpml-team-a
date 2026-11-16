@@ -1,0 +1,31 @@
+{
+  "repository": "Na00s/hpml",
+  "scope": "Capture transport optimization; not closure of DATA issues",
+  "issues": [
+    {
+      "number": 1,
+      "title": "[DATA-01] Reconstruct one complete match and show that we can trust it",
+      "url": "https://github.com/Na00s/hpml/issues/1"
+    },
+    {
+      "number": 2,
+      "title": "[DATA-02] Write down everything the game state contains, then measure what we capture",
+      "url": "https://github.com/Na00s/hpml/issues/2"
+    },
+    {
+      "number": 3,
+      "title": "[DATA-03] Test fog of war, radar and memory before training on the observations",
+      "url": "https://github.com/Na00s/hpml/issues/3"
+    },
+    {
+      "number": 4,
+      "title": "[DATA-04] Recover the action sequence and check its timing against the state",
+      "url": "https://github.com/Na00s/hpml/issues/4"
+    },
+    {
+      "number": 5,
+      "title": "[DATA-05] Build a replay census and a split that gives us an honest test",
+      "url": "https://github.com/Na00s/hpml/issues/5"
+    }
+  ]
+}

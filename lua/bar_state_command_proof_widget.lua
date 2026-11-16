@@ -7,14 +7,15 @@ local START_FRAME=Spring.GetConfigInt('BarProofStartFrame',0)
 local FORMAT=Spring.GetConfigInt('BarProofCaptureFormat',0)
 local FLUSH_FRAMES=Spring.GetConfigInt('BarProofFlushFrames',FORMAT==0 and 1 or 300)
 local PROFILE=Spring.GetConfigInt('BarProofProfile',0)==1
-local GC_STEP=Spring.GetConfigInt('BarProofGCStepKB',FORMAT==1 and 1024 or 0)
+local GC_STEP=Spring.GetConfigInt('BarProofGCStepKB',(FORMAT==1 or FORMAT>=3) and 1024 or 0)
 local MAX_EVENTS=Spring.GetConfigInt('BarProofMaxEvents',2000)
 local FULL_MATCH=Spring.GetConfigInt('BarProofFullMatch',0)==1
 local AUTO_QUIT=Spring.GetConfigInt('BarProofAutoQuit',0)==1
 local U=VFS.Include('bar_proof_common.lua',nil,VFS.RAW_FIRST)
-local C=FORMAT==1 and VFS.Include('bar_capture_compact.lua',nil,VFS.RAW_FIRST)
-local writer=C and C.new(U,300)
-local stateName=FORMAT==1 and 'bar_state_frames.compact.jsonl' or 'bar_state_frames.jsonl'
+local C=(FORMAT==1 or FORMAT>=3) and VFS.Include('bar_capture_compact.lua',nil,VFS.RAW_FIRST)
+local B=FORMAT>=3 and VFS.Include('bar_capture_native.lua',nil,VFS.RAW_FIRST)
+local writer=B and B.new(U,C.fields,300,FORMAT==4) or (C and C.new(U,300))
+local stateName=FORMAT>=3 and 'bar_state_frames.native.bin' or (FORMAT==1 and 'bar_state_frames.compact.jsonl' or 'bar_state_frames.jsonl')
 local profile={query_seconds=0,encode_seconds=0,write_seconds=0,flush_seconds=0,
   diagnostic_seconds=0,gc_seconds=0,gc_collections=0,flushes=0,state_bytes=0,
   capture_format=FORMAT,flush_frames=FLUSH_FRAMES,gc_step_kib=GC_STEP}
@@ -54,7 +55,7 @@ local function finish(reason,gameOverFrame,winners)
   if finished then return end
   finished=true
   emit({kind='cadence',sampledFrames=sampleFrames,firstFrame=firstSample,lastFrame=lastSample,
-    gapCount=gaps,expectedSimulationHz=30,stateFile='bar_state_frames.jsonl',
+    gapCount=gaps,expectedSimulationHz=30,stateFile=stateName,
     phase='GameFrame before main simulation update'})
   emit({kind='completion',reason=reason,gameOverFrame=gameOverFrame,winners=winners,
     firstFrame=firstSample,lastFrame=lastSample,sampledFrames=sampleFrames,gapCount=gaps,
@@ -72,7 +73,7 @@ end
 function widget:Initialize()
   assert(Spring.IsReplay(),'Exporter requires a replay')
   file=assert(io.open('bar_state_command_widget.jsonl','w'))
-  stateFile=assert(io.open(stateName,'w'))
+  stateFile=assert(io.open(stateName,FORMAT>=3 and 'wb' or 'w'))
   if FLUSH_FRAMES>1 then assert(stateFile:setvbuf('full',1024*1024));assert(file:setvbuf('full',1024*1024)) end
   if writer then writeState(writer:header()) end
   Spring.SendCommands('specfullview 1')
@@ -110,7 +111,7 @@ function widget:GameFrame(frame)
   sampleFrames=sampleFrames+1;firstSample=firstSample or frame;lastSample=frame
   if not windowStart then windowStart=timer() end
   previous=current;current={}
-  if FORMAT==1 then
+  if FORMAT==1 or FORMAT>=3 then
     local t=timer();local views=C.collect(U,Spring.GetTeamList(),Spring.GetAllUnits())
     profile.query_seconds=profile.query_seconds+elapsed(t)
     for _,v in ipairs(views) do current[v.teamID]={frame=frame} end

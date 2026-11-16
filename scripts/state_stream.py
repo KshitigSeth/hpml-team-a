@@ -3,6 +3,7 @@ import argparse
 import gzip
 import json
 from pathlib import Path
+from native_state_stream import iter_native_states
 
 FIELDS = ['buildProgress', 'capture', 'defID', 'health', 'id', 'los', 'maxHealth',
           'paralyze', 'position', 'queue', 'teamID']
@@ -13,8 +14,12 @@ def open_text(path, mode='rt'):
 
 
 def iter_states(path):
-    with open_text(path) as stream:
+    opener = gzip.open if str(path).endswith('.gz') else open
+    with opener(path, 'rb') as stream:
         first = json.loads(next(stream))
+        if first.get('format') == 'bar-state-native-v1':
+            yield from iter_native_states(stream, first)
+            return
         if 'format' in first and first['format'] != 'bar-state-delta-v2':
             raise ValueError('Unsupported compact observation version')
         if first.get('format') != 'bar-state-delta-v2':
