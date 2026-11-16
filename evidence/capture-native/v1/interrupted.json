@@ -1,0 +1,12 @@
+{
+  "accepted": false,
+  "reason": "Manually stopped during engine initialization, before the first native observation; no completed native capture or performance result.",
+  "run": "output/capture-native/v1/opening/native-1",
+  "source_commit": "93ba010",
+  "resource_limits": {"memory_gib": 8, "swap_gib": 0, "cpu_percent": 150},
+  "last_log_phase": "Beginning demo playback; simulation frame -1",
+  "baseline_total_wall_seconds": 109.46,
+  "baseline_first_frame_log_seconds": 106.630468,
+  "interpretation": "The stop preceded the baseline startup duration. Reaching the cgroup memory limit includes reclaimable file cache and does not establish a native serialization fault. No OOM or OOM kill was recorded before the stop.",
+  "replacement": "Fresh opening and suite captures in evidence/capture-native/v2; incomplete native data must not be counted as a validated section or full match."
+}

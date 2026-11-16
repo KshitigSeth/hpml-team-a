@@ -76,5 +76,21 @@ class NativeTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'restricted_probe'):
             adapter.step(row)
 
+    def test_independent_action_audit_detects_reordered_requests(self):
+        from verify_native_benchmark import check_actions
+        players=self.root/'player_teams.txt';players.write_text('[game]{[player0]{team=0;spectator=0;}}')
+        commands=self.root/'commands.jsonl'
+        actions=[{'frame':f,'player_id':0,'packet_index':i,'command_index':0,
+                  'command_id':10,'unit_ids':[1,2],'options':{'shift':True}} for i,f in enumerate((1,2,2,7))]
+        commands.write_text(''.join(json.dumps(a)+'\n' for a in actions))
+        with contextlib.redirect_stdout(io.StringIO()):
+            run(self.root/'fields.bin',commands,players,self.root/'paired-native-field',7,'reference')
+        self.assertEqual(check_actions(self.root,'native-field')['original_requests'],4)
+        pairs=self.root/'paired-native-field/state_command_pairs.jsonl'
+        rows=pairs.read_text().splitlines();rows[1],rows[2]=rows[2],rows[1]
+        pairs.write_text('\n'.join(rows)+'\n')
+        with self.assertRaisesRegex(ValueError,'reordered'):
+            check_actions(self.root,'native-field')
+
 
 if __name__=='__main__':unittest.main()
