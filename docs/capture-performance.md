@@ -1,0 +1,44 @@
+# Capture performance, version 1
+
+This work is separate from the paused 20-match DATA-05 batch. Existing published captures and their restore paths are unchanged. The optimized paths are explicit options; the legacy format remains the default for existing callers.
+
+## Implementation
+
+`prepare_runtime.py --capture-format compact` enables a lossless `bar-state-delta-v1` stream. It retains every 30 Hz observation, every team perspective, original unit ordering, all captured properties, queue contents and the distinction between absent fields and JSON null. It shares unit property queries within a frame, encodes changed unit records with fixed columns and presence masks, emits order/removal changes, and periodically starts an independent keyframe. Caches expire or update every frame; no visibility information is carried across perspectives. This preserves the existing legacy observation contract, including its separately documented DATA-03 limitations.
+
+Compact capture buffers writes and flushes every 300 captured frames; final close flushes the remainder. A forced termination can lose buffered tail data, so existing coverage/completion gates still apply. Diagnostics follow the same buffered protocol. Legacy callers retain their previous per-frame flushing default.
+
+`join_state_commands.py --state-mode reference` stores `[view_team, state_frame]` references and ordered actions, with a checksummed source path in `pairing_summary.json`. It supports both compact and legacy observations. The default embedded format remains available. This reduces pairing size and processing after playback; it does not itself accelerate engine playback.
+
+Restore compact observations to ordinary JSONL when needed:
+
+```bash
+python3 scripts/state_stream.py INPUT.compact.jsonl OUTPUT.jsonl
+```
+
+Both input and output can use `.gz`. Expansion restores the exact parsed observations; it does not reproduce legacy whitespace or number spelling. Archive restoration separately verifies the exact original bytes of every committed benchmark deliverable.
+
+## Benchmark protocol
+
+The benchmark uses Full Metal Plate replay `cb99b26a95bd6b6b221a22b458cbd856`, frames 24000–24299 inclusive: 300 simulation frames, or ten seconds. It fast-forwards the earlier replay without this exporter's snapshot work. It retains the normal engine/game widgets in all modes. The order is legacy, compact, control, control, compact, legacy. The control disables this exporter, giving a measured engine/other-widget reference. Window timing excludes startup and prefix replay; whole-process timings are also saved. Both capture variants use the same profiling instrumentation.
+
+Only one engine or heavy processing stage runs at a time. The benchmark must run in a user service with `MemoryMax=8G`, `MemorySwapMax=0`, `CPUQuota=150%`, `Nice=10`, idle I/O and `OOMScoreAdjust=500`, using the same resource guard and global capture lock as DATA-05. It stops at a failure. No full-match batch is resumed.
+
+```bash
+python3 -u scripts/benchmark_capture.py \
+  --start-frame 24000 --frames 300 --repetitions 2
+```
+
+Run that command inside the documented limited user service, using fresh versioned output/evidence paths for replacements. Required runtime engine, game, maps and demo assets are the same pinned inputs as DATA-05. The driver checks replay and engine hashes and each engine's runtime compatibility evidence.
+
+The driver requires exact parsed observation equality across both baseline/compact pairs and across baseline repetitions, checks every section frame/perspective, and resolves every reference pair/group against the source observations. It measures capture-window phases, total process time, raw and losslessly compressed sizes, and embedded/reference join time. A short-section result does not establish full-match, GPU or parallel speedups.
+
+## Published benchmark files
+
+After a successful benchmark, `evidence/capture-benchmark/v1/` contains the source manifest, run measurements, comparisons and lossless archive parts. They include the complete baseline/compact sections, profiles, diagnostic records, original replay and both pairing representations. Raw engine logs and identifying decoded startscripts remain local.
+
+```bash
+python3 scripts/benchmark_capture.py --restore-to output/capture-benchmark/restored-v1
+```
+
+This restores and checks compressed-part, decompressed-part and original-file SHA-256 values and sizes, refusing to overwrite changed local files. Publication and a fresh retrieval check are required before reporting benchmark artifacts delivered.

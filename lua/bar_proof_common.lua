@@ -38,11 +38,11 @@ function M.resources(team)
   end
   return {metal=read('metal'), energy=read('energy')}
 end
-function M.unit(id, withQueue)
+function M.unit(id, withQueue, knownTeam)
   local x,y,z = Spring.GetUnitPosition(id)
   if x == nil then return nil end
   local hp,maxhp,paralyze,capture,build = Spring.GetUnitHealth(id)
-  local rec = {id=id, defID=Spring.GetUnitDefID(id), teamID=Spring.GetUnitTeam(id),
+  local rec = {id=id, defID=Spring.GetUnitDefID(id), teamID=knownTeam or Spring.GetUnitTeam(id),
     position={x,y,z}, health=hp, maxHealth=maxhp, paralyze=paralyze, capture=capture, buildProgress=build}
   if withQueue then rec.queue=Spring.GetUnitCommands(id, 16) end
   return rec

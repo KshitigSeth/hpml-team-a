@@ -9,6 +9,9 @@ import collections
 import json
 import pathlib
 import re
+import os
+from state_stream import iter_states
+from run_data01 import sha256
 
 
 def read_jsonl(path):
@@ -53,9 +56,22 @@ def index_states(path):
     return offsets, by_team
 
 
-def run(states_path, commands_path, script_path, out, end_frame=None):
+def run(states_path, commands_path, script_path, out, end_frame=None, state_mode='embedded'):
     player_teams = player_teams_from_script(script_path)
-    offsets, by_team = index_states(states_path)
+    if state_mode == 'reference':
+        offsets, by_team = {}, collections.defaultdict(list)
+        for row in iter_states(states_path):
+            key = (row['viewTeam'], row['frame'])
+            if key in offsets:
+                raise ValueError(f'Duplicate state {key}')
+            offsets[key] = row['phase']
+            by_team[key[0]].append(key[1])
+        if not offsets:
+            raise ValueError('No actual state rows found')
+    elif state_mode == 'embedded':
+        offsets, by_team = index_states(states_path)
+    else:
+        raise ValueError('Unsupported state storage mode')
     max_frame = max(frame for _, frame in offsets)
     end_frame = max_frame if end_frame is None else end_frame
     out.mkdir(parents=True, exist_ok=True)
@@ -98,12 +114,18 @@ def run(states_path, commands_path, script_path, out, end_frame=None):
             audit.write(json.dumps({"outcome": reason, "action": cmd}, separators=(",", ":")) + "\n")
             if reason != "paired":
                 continue
-            states.seek(offsets[(team, frame - 1)])
-            before = json.loads(states.readline())
-            pair = {"state_frame": before["frame"], "state_phase": before["phase"],
+            before = None
+            if state_mode == 'embedded':
+                states.seek(offsets[(team, frame - 1)])
+                before = json.loads(states.readline())
+            pair = {"state_frame": frame - 1, "state_phase": before['phase'] if before else offsets[(team, frame - 1)],
                     "action_frame": frame, "player_id": cmd["player_id"], "view_team": team,
-                    "state": before["state"], "action": cmd,
+                    "action": cmd,
                     "alignment": "GameFrame snapshot at F-1 paired with original network unit-command request at F"}
+            if before is not None:
+                pair['state'] = before['state']
+            else:
+                pair['state_ref'] = [team, frame - 1]
             pairs.write(json.dumps(pair, separators=(",", ":")) + "\n")
             key = (cmd["player_id"], frame)
             if key not in pending:
@@ -139,6 +161,9 @@ def run(states_path, commands_path, script_path, out, end_frame=None):
                           "F-1 GameFrame observations precede that frame's main simulation update.",
                           "Original orders are requests, not proof of acceptance or execution.",
                           "Unsupported packet families are not idle labels; same-frame commands remain ordered."]}
+    if state_mode == 'reference':
+        summary['state_storage'] = {'format': 'state-reference-v1', 'source': os.path.relpath(states_path, out),
+                                    'source_sha256': sha256(states_path), 'key': ['view_team', 'state_frame']}
     (out / "pairing_summary.json").write_text(json.dumps(summary, indent=2) + "\n")
     print(json.dumps(summary, indent=2))
     return summary
@@ -151,5 +176,6 @@ if __name__ == "__main__":
     p.add_argument("--startscript", type=pathlib.Path, required=True)
     p.add_argument("--out", type=pathlib.Path, required=True)
     p.add_argument("--end-frame", type=int, help="Independent intended match endpoint (inclusive)")
+    p.add_argument('--state-mode', choices=('embedded', 'reference'), default='embedded')
     a = p.parse_args()
-    run(a.states, a.commands, a.startscript, a.out, a.end_frame)
+    run(a.states, a.commands, a.startscript, a.out, a.end_frame, a.state_mode)
