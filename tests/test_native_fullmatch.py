@@ -93,6 +93,13 @@ class NativeFullMatchTests(unittest.TestCase):
         with contextlib.redirect_stdout(io.StringIO()):restore_match(self.root/'release',self.root/'restored',manifest)
         self.assertEqual((self.root/'restored/fixture/data/bar_state_frames.native.bin').read_bytes(),p.read_bytes())
 
+    def test_restored_audit_compares_serialized_player_keys_and_rejects_changes(self):
+        from run_data05_native import verify_saved_audit
+        actual=self.audit();p=self.root/'independent-audit.json'
+        p.write_text(json.dumps(actual));verify_saved_audit(self.audit(),p)
+        damaged=json.loads(p.read_text());damaged['pairs_verified']+=1;p.write_text(json.dumps(damaged))
+        with self.assertRaisesRegex(ValueError,'not reproducible'):verify_saved_audit(self.audit(),p)
+
 
 class CleanupTests(unittest.TestCase):
     def test_cleanup_keeps_tracked_publications_and_symlink_targets(self):

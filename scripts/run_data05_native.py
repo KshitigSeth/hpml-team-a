@@ -108,6 +108,11 @@ def finalize(rows):
     subprocess.run([sys.executable,ROOT/'scripts/report_data05.py','--completion',EVIDENCE],check=True)
 
 
+def verify_saved_audit(actual, path):
+    # JSON object keys are strings, including the player-to-team mapping's IDs.
+    require(json.loads(json.dumps(actual)) == json.loads(path.read_text()), 'Independent audit not reproducible')
+
+
 def verify_release(evidence, destination, out):
     require_capture_budget();rows = selected();release = evidence/'release'
     require(not out.exists(), 'Use a fresh immutable verification report')
@@ -133,7 +138,7 @@ def verify_release(evidence, destination, out):
         coverage = validate(capture_state_path(run),run/'data/bar_state_command_widget.jsonl',run/'decoded/summary.json',run/'player_teams.txt',run/'paired/pairing_summary.json')
         require(coverage['valid'], 'Restored frame coverage failed')
         audit = audit_capture(run,run/'player_teams.txt')
-        require(audit == json.loads((run/'independent-audit.json').read_text()), 'Independent audit not reproducible')
+        verify_saved_audit(audit,run/'independent-audit.json')
         require(json.loads((run/'engine-audit.json').read_text())['compatible'], 'Engine evidence failed')
         analysis = analyse_run(row,run)
         require(analysis == json.loads((evidence/'matches'/(rid+'.analysis.json')).read_text()), 'Analysis not reproducible')
