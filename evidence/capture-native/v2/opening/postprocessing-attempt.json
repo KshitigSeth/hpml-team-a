@@ -1,0 +1,9 @@
+{
+  "stage": "Post-capture compatibility join",
+  "accepted_at_this_attempt": false,
+  "capture_status": "All three opening sections completed and exact canonical observation comparisons passed.",
+  "failure": "The benchmark incorrectly supplied a compact delta stream to the legacy embedded join's JSONL offset index.",
+  "resolution_commit": "545e96a",
+  "resolution": "Measure a separate baseline expansion to ordinary JSONL before the embedded compatibility join. Native reference joins continue to read native streams directly. Reuse completed captures; no engine rerun.",
+  "final_acceptance": "results.json and fresh retrieval verification; this record alone is not acceptance."
+}

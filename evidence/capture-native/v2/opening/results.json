@@ -1,0 +1,213 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "passed": true,
+      "rows": 180,
+      "perspectives": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "first_frame": 0,
+      "last_frame": 59,
+      "numeric_contract": "Exact canonical engine float32 bits; no tolerance; masks, shapes, booleans and order preserved."
+    },
+    {
+      "passed": true,
+      "rows": 180,
+      "perspectives": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "first_frame": 0,
+      "last_frame": 59,
+      "numeric_contract": "Exact canonical engine float32 bits; no tolerance; masks, shapes, booleans and order preserved."
+    }
+  ],
+  "references": {
+    "native": {
+      "passed": true,
+      "counts": {
+        "state_command_pairs.jsonl": 8,
+        "state_action_groups.jsonl": 1
+      }
+    },
+    "native-field": {
+      "passed": true,
+      "counts": {
+        "state_command_pairs.jsonl": 8,
+        "state_action_groups.jsonl": 1
+      }
+    }
+  },
+  "median_profiles": {
+    "compact": {
+      "window_seconds": 0.160999998450279,
+      "query_seconds": 0.001999999862164,
+      "encode_seconds": 0.010000000707805,
+      "write_seconds": 0.001999999862164,
+      "gc_seconds": 0.081999987363815
+    },
+    "native": {
+      "window_seconds": 0.17399999499321,
+      "query_seconds": 0.002999999793246,
+      "encode_seconds": 0.017000000923872,
+      "write_seconds": 0.000999999931082,
+      "gc_seconds": 0.093999974429607
+    },
+    "native-field": {
+      "window_seconds": 0.184999987483025,
+      "query_seconds": 0.004999999888241,
+      "encode_seconds": 0.012000000104308,
+      "write_seconds": 0.000999999931082,
+      "gc_seconds": 0.108000010251999
+    }
+  },
+  "recommended_mode": "native",
+  "speedups_over_json_delta": {
+    "native": 0.9252873740402218,
+    "native-field": 0.8702703207753019
+  },
+  "exact_state_bytes": {
+    "compact-1": 117372,
+    "native-1": 72640,
+    "native-field-1": 67863
+  },
+  "compression": {
+    "compact-1": {
+      "wall_seconds": 0.0014465489948634058,
+      "raw_bytes": 117372,
+      "xz_bytes": 1492
+    },
+    "native-1": {
+      "wall_seconds": 0.0010064350062748417,
+      "raw_bytes": 72640,
+      "xz_bytes": 1508
+    },
+    "native-field-1": {
+      "wall_seconds": 0.0009002739971037954,
+      "raw_bytes": 67863,
+      "xz_bytes": 1488
+    }
+  },
+  "join_measurements": {
+    "compact": {
+      "wall_seconds": 0.03,
+      "user_seconds": 0.03,
+      "system_seconds": 0.0,
+      "peak_rss_kib": 18432,
+      "exit_status": 0,
+      "command": [
+        "/home/linuxbrew/.linuxbrew/opt/python@3.13/bin/python3.13",
+        "/home/david/hpml/bar/scripts/join_state_commands.py",
+        "--states",
+        "output/capture-native/v2/opening/baseline-expanded.jsonl",
+        "--commands",
+        "output/capture-native/v2/opening/commands.jsonl",
+        "--startscript",
+        "output/capture-native/v2/opening/player_teams.txt",
+        "--out",
+        "output/capture-native/v2/opening/paired-compact",
+        "--end-frame",
+        "59",
+        "--state-mode",
+        "embedded"
+      ],
+      "started_unix": 1794873279.8261464,
+      "process_returncode": 0
+    },
+    "native": {
+      "wall_seconds": 0.04,
+      "user_seconds": 0.02,
+      "system_seconds": 0.01,
+      "peak_rss_kib": 18688,
+      "exit_status": 0,
+      "command": [
+        "/home/linuxbrew/.linuxbrew/opt/python@3.13/bin/python3.13",
+        "/home/david/hpml/bar/scripts/join_state_commands.py",
+        "--states",
+        "output/capture-native/v2/opening/native-1/data/bar_state_frames.native.bin",
+        "--commands",
+        "output/capture-native/v2/opening/commands.jsonl",
+        "--startscript",
+        "output/capture-native/v2/opening/player_teams.txt",
+        "--out",
+        "output/capture-native/v2/opening/paired-native",
+        "--end-frame",
+        "59",
+        "--state-mode",
+        "reference"
+      ],
+      "started_unix": 1794873279.8680513,
+      "process_returncode": 0
+    },
+    "native-field": {
+      "wall_seconds": 0.04,
+      "user_seconds": 0.02,
+      "system_seconds": 0.01,
+      "peak_rss_kib": 18816,
+      "exit_status": 0,
+      "command": [
+        "/home/linuxbrew/.linuxbrew/opt/python@3.13/bin/python3.13",
+        "/home/david/hpml/bar/scripts/join_state_commands.py",
+        "--states",
+        "output/capture-native/v2/opening/native-field-1/data/bar_state_frames.native.bin",
+        "--commands",
+        "output/capture-native/v2/opening/commands.jsonl",
+        "--startscript",
+        "output/capture-native/v2/opening/player_teams.txt",
+        "--out",
+        "output/capture-native/v2/opening/paired-native-field",
+        "--end-frame",
+        "59",
+        "--state-mode",
+        "reference"
+      ],
+      "started_unix": 1794873279.9117885,
+      "process_returncode": 0
+    }
+  },
+  "baseline_expansion_measurement": {
+    "wall_seconds": 0.03,
+    "user_seconds": 0.02,
+    "system_seconds": 0.0,
+    "peak_rss_kib": 12800,
+    "exit_status": 0,
+    "command": [
+      "/home/linuxbrew/.linuxbrew/opt/python@3.13/bin/python3.13",
+      "/home/david/hpml/bar/scripts/state_stream.py",
+      "output/capture-native/v2/opening/compact-1/data/bar_state_frames.compact.jsonl",
+      "output/capture-native/v2/opening/baseline-expanded.jsonl"
+    ],
+    "started_unix": 1794873279.7921093,
+    "process_returncode": 0
+  },
+  "action_window_checks": {
+    "2": {
+      "ordered_batches": 0,
+      "actions_covered": 0,
+      "outside_section_predecessor": 8,
+      "observation_age_frames": {
+        "min": null,
+        "max": null
+      },
+      "no_wait_labels_invented": true
+    },
+    "5": {
+      "ordered_batches": 0,
+      "actions_covered": 0,
+      "outside_section_predecessor": 8,
+      "observation_age_frames": {
+        "min": null,
+        "max": null
+      },
+      "no_wait_labels_invented": true
+    }
+  },
+  "files_published": 39,
+  "publication_index_sha256": "10d1313f6baede7195b1496925b898f1bd261e7612f1a0813d211d7ecbc0ee04",
+  "analysis_source_commit": "545e96a806e0a480815ba6fdd422e30b68f90e11",
+  "scope": "Transport equivalence and short-section timings. Legacy audit visibility limitations remain; this does not certify DATA03 or complete DATA04/DATA05."
+}

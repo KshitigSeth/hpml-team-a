@@ -1,0 +1,67 @@
+{
+  "passed": true,
+  "comparison_base_commit": "4cced30a1b0631bb5f218ac94d0ccba6370fe8d3",
+  "requirements_snapshot": "evidence/capture-native/v1/requirements-snapshot.json",
+  "requirements_snapshot_sha256": "50d7660cf741c2fd948efc4b8b84963c552d5f8eeaee4d8fb26f79150cb064b1",
+  "all_frozen_inputs_unchanged": {
+    "census_manifest.csv": {
+      "bytes": 388557,
+      "sha256": "5048ef3b7055d2b33ae7d7b5a5de9e42d7fb0438f4bdceeb3d8d068e26d734e2"
+    },
+    "census_summary.json": {
+      "bytes": 4506,
+      "sha256": "80e7fad59e826f71157592139b45a453c56e94814e92a8056032562a391dc2cd"
+    },
+    "downloads.csv": {
+      "bytes": 85965,
+      "sha256": "5336b6400b50d9c9f7da4e678deb96bbc45761e886c464ca86b87e5a4dc9085b"
+    },
+    "download_summary.json": {
+      "bytes": 367,
+      "sha256": "6569d4b8724f4b8027f39128d42bc7595f25ff01ea4fb98a55716e615e88065b"
+    },
+    "split_manifest.csv": {
+      "bytes": 149509,
+      "sha256": "0dc283fac410b8f1fcae8f27ddcd8292e54721050562f24dd5484023becc696f"
+    },
+    "split_summary.json": {
+      "bytes": 5862,
+      "sha256": "c3a985eeec9c6647b14eb2fb6138457c2f2df1340bc4f2371c015aa7206c3184"
+    },
+    "v0_matches.csv": {
+      "bytes": 8499,
+      "sha256": "23102e6cdea7b93c5c2f85bbf8b3c56d921a7f8589f706946db93dc4511193be"
+    },
+    "v0_decode_check.json": {
+      "bytes": 6130,
+      "sha256": "290f25584548460d0e26a3040de1b11a84de62d4d3a7ad6ee8b6f3152f4b538c"
+    }
+  },
+  "unchanged_observation_collector_sources_sha256": {
+    "lua/bar_proof_common.lua": "6ecf0038b46876f02407f25973ca7a2a42d6ee2a7bd95e43e38b2c04bcc48448",
+    "lua/bar_capture_compact.lua": "e4d87e770b957272eb0e34e423711fb2db8d93b1fe1544a2c02e23ab3ad90614"
+  },
+  "engine_sha256": "651d6dca67ad99fde1a593d57eede0dfee167e200558988f154ad2bac1cfce21",
+  "game_package_sha256": "2ecd498a162f288806de753b79009e26581fd91b16db00cca64521394eddd1ac",
+  "map_archive_sha256": "cbad23a51bd903beefe23319fdfe87c3d318253fb9bc428759db763fad03847b",
+  "benchmark_replay_id": "cb99b26a95bd6b6b221a22b458cbd856",
+  "benchmark_split": "validation",
+  "held_out_usage": "Lossless transport and performance checks only. No model fitting, normalization or action-frequency fitting.",
+  "observation_hz": 30,
+  "retained_unit_fields": [
+    "buildProgress",
+    "capture",
+    "defID",
+    "health",
+    "id",
+    "los",
+    "maxHealth",
+    "paralyze",
+    "position",
+    "queue",
+    "teamID"
+  ],
+  "scope": "No additional fields omitted; all original observations, array order, missing/null masks and requested actions retained. Player availability is the existing audit subset; DATA03 certification, DATA04 coverage audit and complete DATA05 corpus remain separate unfinished requirements.",
+  "full_data05_batch": "paused; no full match added by these section benchmarks",
+  "legacy_release_pipeline": "unchanged; native transport is explicit opt-in and legacy-only validators require expansion"
+}

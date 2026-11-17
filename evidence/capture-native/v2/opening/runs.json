@@ -1,0 +1,128 @@
+[
+  {
+    "name": "compact-1",
+    "mode": "compact",
+    "measurement": {
+      "wall_seconds": 108.85,
+      "user_seconds": 111.49,
+      "system_seconds": 11.34,
+      "peak_rss_kib": 7147556,
+      "exit_status": 0,
+      "command": [
+        "bash",
+        "/home/david/hpml/bar/scripts/run_replay.sh",
+        "/home/david/hpml/bar/runtime/engine",
+        "output/capture-native/v2/opening/compact-1/data",
+        "/home/david/hpml/bar/runtime/data05/demos/cb99b26a95bd6b6b221a22b458cbd856.sdfz"
+      ],
+      "started_unix": 1794872906.1454933,
+      "process_returncode": 0
+    },
+    "profile": {
+      "capture_format": 1.0,
+      "diagnostic_seconds": 0.001999999862164,
+      "encode_seconds": 0.010000000707805,
+      "first_frame": 0.0,
+      "flush_frames": 300.0,
+      "flush_seconds": 0.0,
+      "flushes": 0.0,
+      "frames": 60.0,
+      "gc_collections": 0.0,
+      "gc_seconds": 0.081999987363815,
+      "gc_step_kib": 1024.0,
+      "last_frame": 59.0,
+      "lua_kib_after_start_gc": 47231.5859375,
+      "lua_kib_before_start_gc": 955935.1875,
+      "query_seconds": 0.001999999862164,
+      "reason": "frame_limit",
+      "start_gc_seconds": 1.506999969482422,
+      "state_bytes": 117372.0,
+      "window_seconds": 0.160999998450279,
+      "write_seconds": 0.001999999862164
+    }
+  },
+  {
+    "name": "native-1",
+    "mode": "native",
+    "measurement": {
+      "wall_seconds": 106.97,
+      "user_seconds": 110.45,
+      "system_seconds": 8.8,
+      "peak_rss_kib": 6941004,
+      "exit_status": 0,
+      "command": [
+        "bash",
+        "/home/david/hpml/bar/scripts/run_replay.sh",
+        "/home/david/hpml/bar/runtime/engine",
+        "output/capture-native/v2/opening/native-1/data",
+        "/home/david/hpml/bar/runtime/data05/demos/cb99b26a95bd6b6b221a22b458cbd856.sdfz"
+      ],
+      "started_unix": 1794873015.0321307,
+      "process_returncode": 0
+    },
+    "profile": {
+      "capture_format": 3.0,
+      "diagnostic_seconds": 0.000999999931082,
+      "encode_seconds": 0.017000000923872,
+      "first_frame": 0.0,
+      "flush_frames": 300.0,
+      "flush_seconds": 0.0,
+      "flushes": 0.0,
+      "frames": 60.0,
+      "gc_collections": 0.0,
+      "gc_seconds": 0.093999974429607,
+      "gc_step_kib": 1024.0,
+      "last_frame": 59.0,
+      "lua_kib_after_start_gc": 47244.5234375,
+      "lua_kib_before_start_gc": 810426.25,
+      "query_seconds": 0.002999999793246,
+      "reason": "frame_limit",
+      "start_gc_seconds": 1.184000015258789,
+      "state_bytes": 72640.0,
+      "window_seconds": 0.17399999499321,
+      "write_seconds": 0.000999999931082
+    }
+  },
+  {
+    "name": "native-field-1",
+    "mode": "native-field",
+    "measurement": {
+      "wall_seconds": 107.63,
+      "user_seconds": 112.46,
+      "system_seconds": 8.42,
+      "peak_rss_kib": 6701768,
+      "exit_status": 0,
+      "command": [
+        "bash",
+        "/home/david/hpml/bar/scripts/run_replay.sh",
+        "/home/david/hpml/bar/runtime/engine",
+        "output/capture-native/v2/opening/native-field-1/data",
+        "/home/david/hpml/bar/runtime/data05/demos/cb99b26a95bd6b6b221a22b458cbd856.sdfz"
+      ],
+      "started_unix": 1794873122.0365202,
+      "process_returncode": 0
+    },
+    "profile": {
+      "capture_format": 4.0,
+      "diagnostic_seconds": 0.001999999862164,
+      "encode_seconds": 0.012000000104308,
+      "first_frame": 0.0,
+      "flush_frames": 300.0,
+      "flush_seconds": 0.0,
+      "flushes": 0.0,
+      "frames": 60.0,
+      "gc_collections": 0.0,
+      "gc_seconds": 0.108000010251999,
+      "gc_step_kib": 1024.0,
+      "last_frame": 59.0,
+      "lua_kib_after_start_gc": 47244.3828125,
+      "lua_kib_before_start_gc": 729663.5625,
+      "query_seconds": 0.004999999888241,
+      "reason": "frame_limit",
+      "start_gc_seconds": 0.638000011444092,
+      "state_bytes": 67863.0,
+      "window_seconds": 0.184999987483025,
+      "write_seconds": 0.000999999931082
+    }
+  }
+]

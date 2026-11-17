@@ -1,0 +1,49 @@
+{
+  "replay_id": "cb99b26a95bd6b6b221a22b458cbd856",
+  "map": "Full Metal Plate 1.7",
+  "first_frame": 0,
+  "last_frame": 59,
+  "split": "validation",
+  "usage": "Lossless transport/performance verification only; no model fitting or normalization statistics.",
+  "observation_hz": 30,
+  "repetitions": 1,
+  "order": [
+    "compact",
+    "native",
+    "native-field"
+  ],
+  "resource_profile": {
+    "group": "/user.slice/user-1000.slice/user@1000.service/app.slice/hpml-native-bench-v2.service",
+    "memory_max": "8589934592",
+    "swap_max": "0",
+    "cpu_max": "150000 100000",
+    "nice": 10,
+    "oom_score_adj": 500,
+    "io_priority": "idle",
+    "memory.current": "10366976",
+    "memory.peak": "10481664",
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+    "host_mem_available_bytes": 28400320512
+  },
+  "source_commit": "93ba010eda541191a922d491417d0e0eaecb1db3",
+  "source_sha256": {
+    "lua/bar_proof_common.lua": "6ecf0038b46876f02407f25973ca7a2a42d6ee2a7bd95e43e38b2c04bcc48448",
+    "lua/bar_capture_compact.lua": "e4d87e770b957272eb0e34e423711fb2db8d93b1fe1544a2c02e23ab3ad90614",
+    "lua/bar_state_command_proof_widget.lua": "d86232f437a0c546af971eea4be902a9d7d579bfbb9b5851e197b417fbc239c4",
+    "scripts/prepare_runtime.py": "892aab1855fc7b29d13cdb191e951fb747cfdabe5eb1a543604294caa12a3a2e",
+    "scripts/state_stream.py": "561c00d075b94de203db1bac773d9a1978ae106c734855ef899dc2413e1143aa",
+    "scripts/join_state_commands.py": "6562b44bc0cc781dbe397922c0651c7256f397b3a931692936c45a3d0ffe6ed8",
+    "scripts/benchmark_capture.py": "4e71ea3e1df7efb82dd901e04c5d214bc402535bc8b1dbfa2df95ac260f222d0",
+    "lua/bar_capture_native.lua": "3b31319f8bd40623c5ef31b0476e89e69512c50fc6836e6c6c804256bf8d9f31",
+    "scripts/native_state_stream.py": "b2d67f8a7b803b96d7fe7733be754e56c9fb73fe1005acce34f0bf045677e6ea",
+    "scripts/native_capture_benchmark.py": "5a68f4e5e4be5603901c61e45537d37f99de8ad72636ee25f621777f564d0a7f"
+  },
+  "engine_sha256": "651d6dca67ad99fde1a593d57eede0dfee167e200558988f154ad2bac1cfce21",
+  "replay_sha256": "41b6223e2485e87a843ef1ded37d0003f1b03e70440195d62c26a74ef65c5919",
+  "game_package_sha256": "2ecd498a162f288806de753b79009e26581fd91b16db00cca64521394eddd1ac",
+  "map_archive_sha256": "cbad23a51bd903beefe23319fdfe87c3d318253fb9bc428759db763fad03847b",
+  "game_version": "Beyond All Reason test-31368-8379d65",
+  "engine_version": "2026.07.04",
+  "suite": "native-ablation-v1",
+  "scope": "Short nonterminal replay section; not a complete validated DATA-05 match. Control disables this exporter only; normal engine/game widgets remain enabled."
+}

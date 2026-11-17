@@ -1,0 +1,44 @@
+[
+  {
+    "name": "compact-1",
+    "mode": "compact",
+    "measurement": {
+      "wall_seconds": 109.46,
+      "user_seconds": 110.52,
+      "system_seconds": 12.19,
+      "peak_rss_kib": 6704344,
+      "exit_status": 0,
+      "command": [
+        "bash",
+        "/home/david/hpml/bar/scripts/run_replay.sh",
+        "/home/david/hpml/bar/runtime/engine",
+        "output/capture-native/v1/opening/compact-1/data",
+        "/home/david/hpml/bar/runtime/data05/demos/cb99b26a95bd6b6b221a22b458cbd856.sdfz"
+      ],
+      "started_unix": 1794872637.9541576,
+      "process_returncode": 0
+    },
+    "profile": {
+      "capture_format": 1.0,
+      "diagnostic_seconds": 0.000999999931082,
+      "encode_seconds": 0.20600001513958,
+      "first_frame": 0.0,
+      "flush_frames": 300.0,
+      "flush_seconds": 0.0,
+      "flushes": 0.0,
+      "frames": 60.0,
+      "gc_collections": 0.0,
+      "gc_seconds": 0.086999982595444,
+      "gc_step_kib": 1024.0,
+      "last_frame": 59.0,
+      "lua_kib_after_start_gc": 47231.578125,
+      "lua_kib_before_start_gc": 712335.25,
+      "query_seconds": 0.002999999793246,
+      "reason": "frame_limit",
+      "start_gc_seconds": 0.802999973297119,
+      "state_bytes": 117372.0,
+      "window_seconds": 0.352999985218048,
+      "write_seconds": 0.0
+    }
+  }
+]
