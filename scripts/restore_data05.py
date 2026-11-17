@@ -56,7 +56,7 @@ def restore_file(release, target, record):
 
 
 def restore_match(release, destination, manifest):
-    if manifest['format'] != 'data05-xz-parts-v1' or not manifest['complete']:
+    if manifest['format'] not in ('data05-xz-parts-v1', 'data05-native-xz-parts-v1') or not manifest['complete']:
         raise ValueError('Unsupported or incomplete match publication')
     root = safe_path(destination, manifest['replay_id'])
     for name, record in manifest['files'].items():

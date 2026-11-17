@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Reconcile every frozen census row with separate measured processing stages."""
 from collections import Counter
+import argparse
 import csv
 import json
 from pathlib import Path
@@ -46,8 +47,11 @@ def stage_record(metadata, download=None, split=None, run=None, asset=None):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--completion', type=Path, default=ROOT / 'evidence/data-05/completion')
+    args = parser.parse_args()
     evidence = ROOT / 'evidence/data-05'
-    completion = evidence / 'completion'
+    completion = args.completion
     frozen = json.loads((completion / 'input-provenance.json').read_text())
     for name, record in frozen['frozen_inputs'].items():
         require(sha256(evidence / name) == record['sha256'], f'frozen input changed: {name}')
@@ -67,6 +71,7 @@ def main():
             require(split['split'] == assign_split(rid), 'frozen split rule mismatch')
         selected_here = split and split['in_v0'] == 'True'
         record = stage_record(metadata, downloads.get(rid), split, run, assets.get(metadata['map_file']) if selected_here else None)
+        if run:record['run_evidence'] = path.relative_to(ROOT).as_posix()
         records.append(record)
         if selected_here:
             require(run is not None and run['status']['complete'], f'unvalidated selected match {rid}')
@@ -91,7 +96,7 @@ def main():
                                'player_to_team': json.dumps(run['independent-audit']['player_to_team'], sort_keys=True, separators=(',', ':')),
                                'map_name': row['map_name'], 'game_version': row['game_version'],
                                'states_sha256': analysis['states_sha256'], 'commands_sha256': analysis['commands_sha256'],
-                               'restored_states_path': row['replay_id'] + '/data/bar_state_frames.jsonl'})
+                               'restored_states_path': row['replay_id'] + '/data/' + ('bar_state_frames.native.bin' if run['manifest'].get('capture_format') == 'native-field' else 'bar_state_frames.jsonl')})
         for phase, values in analysis['phases'].items():
             phase_summary.setdefault(phase, Counter()).update(values)
             phase_summary[phase].update(analysis['actions']['phases'][phase])

@@ -8,7 +8,8 @@ import json
 import math
 from pathlib import Path
 from parse_bar_demo import NAMES
-from run_data05_match import ROOT, require, save
+from run_data05_match import ROOT, capture_state_path, require, save
+from state_stream import iter_states
 from run_data01 import sha256
 from join_state_commands import read_jsonl
 
@@ -170,17 +171,21 @@ def analyse_run(row, run):
     teams = {int(t) for t in independent['player_to_team'].values()}
     digest = hashlib.sha256()
     byte_count = 0
+    states = capture_state_path(run)
     def records():
         nonlocal byte_count
-        with (run / 'data/bar_state_frames.jsonl').open('rb') as source:
+        with states.open('rb') as source:
             for line in source:
                 digest.update(line)
                 byte_count += len(line)
                 yield json.loads(line)
-    result = analyse_states(records(), teams, terminal, row['split'] == 'train')
+    result = analyse_states(iter_states(states) if states.suffix == '.bin' else records(), teams, terminal, row['split'] == 'train')
+    if states.suffix == '.bin':
+        digest = None
+        byte_count = states.stat().st_size
     require(result['counts']['eligible_human_rows'] == terminal * len(teams), 'preterminal observation count mismatch')
     result.update(replay_id=row['replay_id'], split=row['split'], recipe_version=RECIPE['version'],
-                  actual_gameover_frame=terminal, states_sha256=digest.hexdigest(), states_bytes=byte_count,
+                  actual_gameover_frame=terminal, states_sha256=sha256(states) if digest is None else digest.hexdigest(), states_bytes=byte_count,
                   commands_sha256=sha256(run / 'decoded/commands.jsonl'),
                   packets_sha256=sha256(run / 'decoded/command_packets.jsonl'),
                   actions=analyse_actions(run, terminal))

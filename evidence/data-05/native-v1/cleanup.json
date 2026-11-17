@@ -1,0 +1,382 @@
+{
+  "authorization": "User requested old generated captures be deleted and all twenty recaptured from scratch.",
+  "preserved": "Git-tracked publications, frozen manifests, source replay downloads, shared engine/game/maps, unrelated edits.",
+  "previous_run_statuses": [
+    {
+      "path": "output/data-05/runs/e5d8b26a7a914754152326abb16c2a9c/status.json",
+      "status": {
+        "replay_id": "e5d8b26a7a914754152326abb16c2a9c",
+        "split": "train",
+        "started_unix": 1794594872.6134653,
+        "stages": {
+          "download": "passed",
+          "engine": "runtime_verified",
+          "game": "runtime_verified",
+          "map": "runtime_verified",
+          "decode": "passed",
+          "playback": "passed",
+          "extraction": "passed",
+          "validation": "passed"
+        },
+        "complete": true,
+        "finished_unix": 1794595177.4529204
+      }
+    },
+    {
+      "path": "output/data-05/runs/d2b6b16a453a0b1db4c263d5aa0bc683/status.json",
+      "status": {
+        "replay_id": "d2b6b16a453a0b1db4c263d5aa0bc683",
+        "split": "train",
+        "complete": true,
+        "reuse": true,
+        "source": "output/data-01/full-a",
+        "verified_unix": 1794594872.5825822,
+        "stages": {
+          "download": "passed",
+          "engine": "runtime_verified",
+          "game": "runtime_verified",
+          "map": "runtime_verified",
+          "decode": "passed",
+          "playback": "reused_verified",
+          "extraction": "reused_verified",
+          "validation": "passed"
+        }
+      }
+    },
+    {
+      "path": "output/data-05/runs/beb5b16aa654fd087da54b7ebcb973f7/status.json",
+      "status": {
+        "replay_id": "beb5b16aa654fd087da54b7ebcb973f7",
+        "split": "validation",
+        "started_unix": 1794594626.859586,
+        "stages": {
+          "download": "passed",
+          "engine": "runtime_verified",
+          "game": "runtime_verified",
+          "map": "runtime_verified",
+          "decode": "passed",
+          "playback": "passed",
+          "extraction": "passed",
+          "validation": "passed"
+        },
+        "complete": true,
+        "finished_unix": 1794594940.4092906
+      }
+    },
+    {
+      "path": "output/data-05/runs/326cb16ab00eda55152b7a10a7e5433b/status.json",
+      "status": {
+        "replay_id": "326cb16ab00eda55152b7a10a7e5433b",
+        "split": "test",
+        "started_unix": 1794594599.1750374,
+        "stages": {
+          "download": "passed",
+          "engine": "runtime_verified",
+          "game": "runtime_verified",
+          "map": "runtime_verified",
+          "decode": "passed",
+          "playback": "passed",
+          "extraction": "passed",
+          "validation": "passed"
+        },
+        "complete": true,
+        "finished_unix": 1794594855.5643098
+      }
+    },
+    {
+      "path": "output/data-05/runs/b2b2b16ae0eaaba8b65de4a93a044d40/status.json",
+      "status": {
+        "replay_id": "b2b2b16ae0eaaba8b65de4a93a044d40",
+        "split": "train",
+        "started_unix": 1794594135.011382,
+        "stages": {
+          "download": "passed",
+          "engine": "runtime_verified",
+          "game": "runtime_verified",
+          "map": "runtime_verified",
+          "decode": "passed",
+          "playback": "passed",
+          "extraction": "passed",
+          "validation": "passed"
+        },
+        "complete": true,
+        "finished_unix": 1794594326.0320017
+      }
+    },
+    {
+      "path": "output/data-05/runs/cb99b26a95bd6b6b221a22b458cbd856/status.json",
+      "status": {
+        "replay_id": "cb99b26a95bd6b6b221a22b458cbd856",
+        "split": "validation",
+        "started_unix": 1794786674.5762234,
+        "stages": {
+          "download": "passed",
+          "engine": "passed",
+          "game": "asset_verified",
+          "map": "asset_present",
+          "decode": "passed",
+          "playback": "failed",
+          "extraction": "not_attempted",
+          "validation": "not_attempted"
+        },
+        "complete": false,
+        "failure_stage": "playback",
+        "error": "RuntimeError: playback failed (124); inspect /home/david/hpml/bar/output/data-05/runs/cb99b26a95bd6b6b221a22b458cbd856",
+        "finished_unix": 1794793649.3564992
+      }
+    },
+    {
+      "path": "output/data-05/runs/e2b6b16a5a79953532075f269ade4ab5/status.json",
+      "status": {
+        "replay_id": "e2b6b16a5a79953532075f269ade4ab5",
+        "split": "train",
+        "started_unix": 1794782276.7732513,
+        "stages": {
+          "download": "passed",
+          "engine": "runtime_verified",
+          "game": "runtime_verified",
+          "map": "runtime_verified",
+          "decode": "passed",
+          "playback": "passed",
+          "extraction": "passed",
+          "validation": "passed"
+        },
+        "complete": true,
+        "finished_unix": 1794785250.4571164
+      }
+    },
+    {
+      "path": "output/data-05/runs/e680b26a14e52b68c49dcb3a3abce6e8/status.json",
+      "status": {
+        "replay_id": "e680b26a14e52b68c49dcb3a3abce6e8",
+        "split": "train",
+        "started_unix": 1794594413.7934136,
+        "stages": {
+          "download": "passed",
+          "engine": "runtime_verified",
+          "game": "runtime_verified",
+          "map": "runtime_verified",
+          "decode": "passed",
+          "playback": "passed",
+          "extraction": "passed",
+          "validation": "passed"
+        },
+        "complete": true,
+        "finished_unix": 1794594599.1305816
+      }
+    },
+    {
+      "path": "output/data-05/runs/4693b26ab0bf32c982b0cb1598f8aaa6/status.json",
+      "status": {
+        "replay_id": "4693b26ab0bf32c982b0cb1598f8aaa6",
+        "split": "train",
+        "started_unix": 1794785702.8030603,
+        "stages": {
+          "download": "passed",
+          "engine": "runtime_verified",
+          "game": "runtime_verified",
+          "map": "runtime_verified",
+          "decode": "passed",
+          "playback": "passed",
+          "extraction": "passed",
+          "validation": "passed"
+        },
+        "complete": true,
+        "finished_unix": 1794786557.644573
+      }
+    },
+    {
+      "path": "output/data-05/runs/e28fb16a778090a7dc7fa6dbe4949483/status.json",
+      "status": {
+        "replay_id": "e28fb16a778090a7dc7fa6dbe4949483",
+        "split": "train",
+        "started_unix": 1794597806.6532342,
+        "stages": {
+          "download": "passed",
+          "engine": "runtime_verified",
+          "game": "runtime_verified",
+          "map": "runtime_verified",
+          "decode": "passed",
+          "playback": "passed",
+          "extraction": "passed",
+          "validation": "passed"
+        },
+        "complete": true,
+        "finished_unix": 1794600896.2860827
+      }
+    },
+    {
+      "path": "output/data-05/runs/0826b26a1a437409a7511c93f6d6e253/status.json",
+      "status": {
+        "replay_id": "0826b26a1a437409a7511c93f6d6e253",
+        "split": "train",
+        "started_unix": 1794594413.792907,
+        "stages": {
+          "download": "passed",
+          "engine": "runtime_verified",
+          "game": "runtime_verified",
+          "map": "runtime_verified",
+          "decode": "passed",
+          "playback": "passed",
+          "extraction": "passed",
+          "validation": "passed"
+        },
+        "complete": true,
+        "finished_unix": 1794594626.8193877
+      }
+    },
+    {
+      "path": "output/data-05/interrupted/e2b6b16a5a79953532075f269ade4ab5-attempt-2/status.json",
+      "status": {
+        "replay_id": "e2b6b16a5a79953532075f269ade4ab5",
+        "split": "train",
+        "started_unix": 1794601452.4509044,
+        "stages": {
+          "download": "passed",
+          "engine": "passed",
+          "game": "asset_verified",
+          "map": "asset_present",
+          "decode": "passed",
+          "playback": "running",
+          "extraction": "not_attempted",
+          "validation": "not_attempted"
+        },
+        "complete": false
+      }
+    },
+    {
+      "path": "output/data-05/interrupted/e28fb16a778090a7dc7fa6dbe4949483-attempt-1/status.json",
+      "status": {
+        "replay_id": "e28fb16a778090a7dc7fa6dbe4949483",
+        "split": "train",
+        "started_unix": 1794595787.0084186,
+        "stages": {
+          "download": "passed",
+          "engine": "passed",
+          "game": "asset_verified",
+          "map": "asset_present",
+          "decode": "passed",
+          "playback": "running",
+          "extraction": "not_attempted",
+          "validation": "not_attempted"
+        },
+        "complete": false
+      }
+    },
+    {
+      "path": "output/data-05/interrupted/f4e1b16a2896f1b927a228e3fefdefd3-attempt-1/status.json",
+      "status": {
+        "replay_id": "f4e1b16a2896f1b927a228e3fefdefd3",
+        "split": "test",
+        "started_unix": 1794594940.4524858,
+        "stages": {
+          "download": "passed",
+          "engine": "passed",
+          "game": "asset_verified",
+          "map": "asset_present",
+          "decode": "passed",
+          "playback": "running",
+          "extraction": "not_attempted",
+          "validation": "not_attempted"
+        },
+        "complete": false
+      }
+    },
+    {
+      "path": "output/data-05/interrupted/b9acb26a19d2ec97de921635eb02ae8d-attempt-1/status.json",
+      "status": {
+        "replay_id": "b9acb26a19d2ec97de921635eb02ae8d",
+        "split": "test",
+        "started_unix": 1794595177.5142918,
+        "stages": {
+          "download": "passed",
+          "engine": "passed",
+          "game": "asset_verified",
+          "map": "asset_present",
+          "decode": "passed",
+          "playback": "running",
+          "extraction": "not_attempted",
+          "validation": "not_attempted"
+        },
+        "complete": false
+      }
+    },
+    {
+      "path": "output/data-05/interrupted/e2b6b16a5a79953532075f269ade4ab5-attempt-1/status.json",
+      "status": {
+        "replay_id": "e2b6b16a5a79953532075f269ade4ab5",
+        "split": "train",
+        "started_unix": 1794595787.009097,
+        "stages": {
+          "download": "passed",
+          "engine": "passed",
+          "game": "asset_verified",
+          "map": "asset_present",
+          "decode": "passed",
+          "playback": "running",
+          "extraction": "not_attempted",
+          "validation": "not_attempted"
+        },
+        "complete": false
+      }
+    }
+  ],
+  "directories": {
+    "output/data-05/runs": {
+      "files_deleted": 460,
+      "logical_bytes_deleted": 117800812464,
+      "tracked_files_preserved": 0
+    },
+    "output/data-05/interrupted": {
+      "files_deleted": 160,
+      "logical_bytes_deleted": 24627150111,
+      "tracked_files_preserved": 0
+    },
+    "output/data-05/release": {
+      "files_deleted": 225,
+      "logical_bytes_deleted": 64737983,
+      "tracked_files_preserved": 800
+    },
+    "output/data-01/full-a": {
+      "files_deleted": 32,
+      "logical_bytes_deleted": 1197585554,
+      "tracked_files_preserved": 17
+    },
+    "output/data-01/full-b": {
+      "files_deleted": 32,
+      "logical_bytes_deleted": 1197585495,
+      "tracked_files_preserved": 17
+    },
+    "output/data-01/baseline": {
+      "files_deleted": 33,
+      "logical_bytes_deleted": 23148930,
+      "tracked_files_preserved": 17
+    },
+    "output/capture-native": {
+      "files_deleted": 371,
+      "logical_bytes_deleted": 1454532685,
+      "tracked_files_preserved": 0
+    },
+    "output/capture-benchmark": {
+      "files_deleted": 376,
+      "logical_bytes_deleted": 3349581734,
+      "tracked_files_preserved": 0
+    },
+    "runtime/capture-benchmark-restored-v3": {
+      "files_deleted": 48,
+      "logical_bytes_deleted": 1892202974,
+      "tracked_files_preserved": 0
+    },
+    "runtime/native-verify-v2/runtime": {
+      "files_deleted": 96,
+      "logical_bytes_deleted": 1266074273,
+      "tracked_files_preserved": 0
+    },
+    "runtime/verify-capture-v3/runtime": {
+      "files_deleted": 0,
+      "logical_bytes_deleted": 0,
+      "tracked_files_preserved": 0
+    }
+  },
+  "complete": true
+}

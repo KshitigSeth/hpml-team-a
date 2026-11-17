@@ -6,6 +6,7 @@ import json
 import math
 from pathlib import Path
 from join_state_commands import player_teams_from_script, read_jsonl
+from state_stream import iter_states
 
 
 def ranges(values):
@@ -18,6 +19,13 @@ def ranges(values):
     return result
 
 
+def validation_rows(path):
+    try:
+        yield from iter_states(path)
+    except (ValueError, KeyError, TypeError) as error:
+        yield error
+
+
 def validate(states, diagnostics, decoded, startscript, paired=None, expected_end=None):
     replay = json.loads(decoded.read_text())
     end = expected_end if expected_end is not None else replay['gameover_messages'][0]['frame']
@@ -28,32 +36,31 @@ def validate(states, diagnostics, decoded, startscript, paired=None, expected_en
     disorder = collections.Counter()
     previous = {}
     malformed = []
-    with states.open() as stream:
-        for number, line in enumerate(stream, 1):
-            try:
-                row = json.loads(line)
-                if row.get('kind') != 'state':
-                    raise ValueError('non-state row in state file')
-                team, frame = row['viewTeam'], row['frame']
-                if not isinstance(team, (int, float)) or int(team) != team:
-                    raise ValueError('invalid team')
-                if not isinstance(frame, (int, float)) or int(frame) != frame:
-                    raise ValueError('invalid frame')
-                if row['phase'] != 'GameFrame' or not isinstance(row['state'], dict):
-                    raise ValueError('invalid phase/state')
-                # Recoil's Lua numeric configuration exports single-precision seconds.
-                # Frames are authoritative; permit only float32-scale timestamp rounding.
-                if row['state']['teamID'] != team or not math.isclose(row['timeSeconds'], frame/30, rel_tol=2**-23, abs_tol=1e-12):
-                    raise ValueError('inconsistent team/time')
-                if frame in seen[team]:
-                    duplicates[team].append(frame)
-                if team in previous and frame <= previous[team]:
-                    disorder[team] += 1
-                previous[team] = frame
-                seen[team].add(frame)
-                counts[team] += 1
-            except (ValueError, KeyError, TypeError) as error:
-                malformed.append({'line': number, 'error': str(error)})
+    for number, row in enumerate(validation_rows(states), 1):
+        try:
+            if isinstance(row, Exception):raise row
+            if row.get('kind') != 'state':
+                raise ValueError('non-state row in state file')
+            team, frame = row['viewTeam'], row['frame']
+            if not isinstance(team, (int, float)) or int(team) != team:
+                raise ValueError('invalid team')
+            if not isinstance(frame, (int, float)) or int(frame) != frame:
+                raise ValueError('invalid frame')
+            if row['phase'] != 'GameFrame' or not isinstance(row['state'], dict):
+                raise ValueError('invalid phase/state')
+            # Recoil's Lua numeric configuration exports single-precision seconds.
+            # Frames are authoritative; permit only float32-scale timestamp rounding.
+            if row['state']['teamID'] != team or not math.isclose(row['timeSeconds'], frame/30, rel_tol=2**-23, abs_tol=1e-12):
+                raise ValueError('inconsistent team/time')
+            if frame in seen[team]:
+                duplicates[team].append(frame)
+            if team in previous and frame <= previous[team]:
+                disorder[team] += 1
+            previous[team] = frame
+            seen[team].add(frame)
+            counts[team] += 1
+        except (ValueError, KeyError, TypeError) as error:
+            malformed.append({'line': number, 'error': str(error)})
     reports = {}
     for team in sorted(set(seen) | set(players.values())):
         frames = seen[team]

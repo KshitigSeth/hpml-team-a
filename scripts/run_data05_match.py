@@ -30,8 +30,18 @@ def require(condition, message):
         raise ValueError(message)
 
 
+def capture_state_path(run):
+    paths = [run / 'data' / name for name in ('bar_state_frames.jsonl', 'bar_state_frames.native.bin')]
+    found = [p for p in paths if p.exists()]
+    require(len(found) == 1, 'Expected exactly one unambiguous capture state source')
+    return found[0]
+
+
 def audit_capture(run, mapping_path=None):
     """Check actual saved commands, pairs, groups, diagnostics and earlier states."""
+    if capture_state_path(run).suffix == '.bin':
+        from audit_native_match import audit_native_capture
+        return audit_native_capture(run, mapping_path)
     decoded = json.loads((run / 'decoded/summary.json').read_text())
     mapping = player_teams_from_script(mapping_path or run / 'decoded/startscript.txt')
     end = decoded['gameover_messages'][0]['frame']
@@ -114,7 +124,8 @@ def audit_capture(run, mapping_path=None):
             'outcomes': dict(outcome_counts)}
 
 
-def run_match(row, engine, assets, demos, run, timeout=7200, speed=20):
+def run_match(row, engine, assets, demos, run, timeout=7200, speed=20, capture_format='legacy'):
+    require(capture_format in ('legacy', 'native-field'), 'Unsupported full-match capture format')
     resource_profile = require_capture_budget()
     run.mkdir(parents=True, exist_ok=False)
     status = {'replay_id': row['replay_id'], 'split': row['split'], 'started_unix': time.time(),
@@ -152,7 +163,8 @@ def run_match(row, engine, assets, demos, run, timeout=7200, speed=20):
         require(len(mapping) == 2 and len(set(mapping.values())) == 2, 'selected match is not a two-player duel')
         safe_script = '[game]\n{\n' + ''.join(f'  [player{player}] {{ team={team}; spectator=0; }}\n' for player, team in sorted(mapping.items())) + '}\n'
         (run / 'player_teams.txt').write_text(safe_script)
-        setup = [sys.executable, ROOT / 'scripts/prepare_runtime.py', engine, run / 'data', '--max-frame', str(end), '--max-events', '10000000', '--speed', str(speed), '--auto-quit', '--full-match']
+        setup = [sys.executable, ROOT / 'scripts/prepare_runtime.py', engine, run / 'data', '--max-frame', str(end), '--max-events', '10000000', '--speed', str(speed), '--auto-quit', '--full-match', '--capture-format', capture_format]
+        if capture_format == 'native-field':setup += ['--profile']
         subprocess.run(list(map(str, setup)), check=True, stdout=subprocess.DEVNULL)
         for name in ('maps', 'pool', 'packages'):
             target = run / 'data' / name
@@ -160,6 +172,8 @@ def run_match(row, engine, assets, demos, run, timeout=7200, speed=20):
                 target.rmdir()
             target.symlink_to(assets / name, target_is_directory=True)
         files = ['scripts/run_data05_match.py', 'scripts/run_data01.py', 'scripts/run_replay.sh', 'scripts/prepare_runtime.py', 'scripts/join_state_commands.py', 'scripts/validate_match.py', 'scripts/audit_engine_log.py', 'scripts/data05_resource_guard.py', 'lua/bar_proof_common.lua', 'lua/bar_state_command_proof_widget.lua']
+        if capture_format == 'native-field':
+            files += ['lua/bar_capture_compact.lua', 'lua/bar_capture_native.lua', 'scripts/state_stream.py', 'scripts/native_state_stream.py', 'scripts/audit_native_match.py']
         manifest = {'replay_id': row['replay_id'], 'split': row['split'], 'replay_sha256': row['compressed_sha256'],
                     'engine': version, 'engine_executable_sha256': engine_hash, 'game_version': row['game_version'],
                     'game_package_sha256': sha256(package), 'map_name': row['map_name'], 'map_file': map_path.name,
@@ -167,6 +181,7 @@ def run_match(row, engine, assets, demos, run, timeout=7200, speed=20):
                     'observation_hz': 30, 'alignment': 'GameFrame F-1 for command F', 'requested_speed': speed,
                     'base_commit': subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip(),
                     'source_sha256': {name: sha256(ROOT / name) for name in files}, 'reuse': False,
+                    'capture_format': capture_format,
                     'resource_profile': resource_profile}
         save(run / 'manifest.json', manifest)
         stage = 'playback'
@@ -179,10 +194,13 @@ def run_match(row, engine, assets, demos, run, timeout=7200, speed=20):
         save(run / 'engine-audit.json', engine_audit)
         require(engine_audit['compatible'], 'engine content checksum/desync audit failed')
         status['stages']['engine'] = status['stages']['game'] = status['stages']['map'] = 'runtime_verified'
-        metrics['join'] = measure('join', [sys.executable, ROOT / 'scripts/join_state_commands.py', '--states', run / 'data/bar_state_frames.jsonl', '--commands', run / 'decoded/commands.jsonl', '--startscript', run / 'decoded/startscript.txt', '--end-frame', str(end), '--out', run / 'paired'], run, timeout)
+        states = capture_state_path(run)
+        join = [sys.executable, ROOT / 'scripts/join_state_commands.py', '--states', states, '--commands', run / 'decoded/commands.jsonl', '--startscript', run / 'decoded/startscript.txt', '--end-frame', str(end), '--out', run / 'paired']
+        if capture_format == 'native-field':join += ['--state-mode', 'reference']
+        metrics['join'] = measure('join', join, run, timeout)
         status['stages']['extraction'] = 'passed'
         stage = 'validation'
-        validation = validate(run / 'data/bar_state_frames.jsonl', run / 'data/bar_state_command_widget.jsonl', run / 'decoded/summary.json', run / 'decoded/startscript.txt', run / 'paired/pairing_summary.json')
+        validation = validate(states, run / 'data/bar_state_command_widget.jsonl', run / 'decoded/summary.json', run / 'decoded/startscript.txt', run / 'paired/pairing_summary.json')
         save(run / 'validation.json', validation)
         require(validation['valid'], f'capture validation failed: {validation["errors"]}')
         independent = audit_capture(run)
@@ -210,6 +228,7 @@ def main():
     parser.add_argument('--assets', type=Path, default=ROOT / 'runtime/data')
     parser.add_argument('--demos', type=Path, default=ROOT / 'runtime/data05/demos')
     parser.add_argument('--out', type=Path)
+    parser.add_argument('--capture-format', choices=('legacy', 'native-field'), default='legacy')
     parser.add_argument('--timeout', type=int, default=14400,
                         help='Per-stage wall-clock limit; four hours accommodates unit-heavy matches at the workstation CPU quota.')
     args = parser.parse_args()
@@ -217,7 +236,7 @@ def main():
     rows = list(csv.DictReader((ROOT / 'evidence/data-05/v0_matches.csv').open()))
     row = next((row for row in rows if row['replay_id'] == args.replay_id), None)
     require(row is not None, 'replay is not in the frozen first 20')
-    run_match(row, args.engine.resolve(), args.assets.resolve(), args.demos.resolve(), (args.out or ROOT / 'output/data-05/runs' / args.replay_id).resolve(), args.timeout)
+    run_match(row, args.engine.resolve(), args.assets.resolve(), args.demos.resolve(), (args.out or ROOT / 'output/data-05/runs' / args.replay_id).resolve(), args.timeout, capture_format=args.capture_format)
 
 
 if __name__ == '__main__':
