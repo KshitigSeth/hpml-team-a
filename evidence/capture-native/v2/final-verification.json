@@ -1,0 +1,23 @@
+{
+  "passed": true,
+  "data_and_code_commit": "05ccd45d70dc8b0d310d64b8fd560be75deeac61",
+  "unit_tests": {
+    "exit_status": 0,
+    "output": "----------------------------------------------------------------------\nRan 132 tests in 0.551s\n\nOK",
+    "command": "/home/linuxbrew/.linuxbrew/opt/python@3.13/bin/python3.13 -m unittest discover -s tests -q",
+    "lua_available_on_path": "/home/david/hpml/bar/runtime/tools/lua/extracted/usr/bin"
+  },
+  "github_restoration": {
+    "files": 96,
+    "original_bytes": 1266074273,
+    "proof_sha256": {
+      "verification-opening.json": "01c570180d51fe2926e671ffc56ff429f28b547946b8b609d37da9cd3b10dc32",
+      "verification-suite.json": "50ea5559ba0e40f7bc81990f89d24ab1f2d0f59f0cdf810f8cd4cf913dac5975"
+    }
+  },
+  "frozen_inputs_still_match": 8,
+  "selected_capture_mode": "native-field",
+  "mode_is_explicit_opt_in": true,
+  "no_full_match_batch_resumed": true,
+  "scope": "Capture transport optimization complete; full DATA05 corpus and DATA03 certification are not claimed complete."
+}

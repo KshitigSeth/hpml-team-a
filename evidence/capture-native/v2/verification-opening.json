@@ -1,0 +1,111 @@
+{
+  "passed": true,
+  "git_commit": "05ccd45d70dc8b0d310d64b8fd560be75deeac61",
+  "git_origin": "git@github.com:Na00s/hpml.git",
+  "publication_index_sha256": "10d1313f6baede7195b1496925b898f1bd261e7612f1a0813d211d7ecbc0ee04",
+  "files_restored_and_sha256_verified": 39,
+  "original_bytes_verified": 1645830,
+  "section_checks": [
+    {
+      "passed": true,
+      "rows": 180,
+      "perspectives": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "first_frame": 0,
+      "last_frame": 59,
+      "numeric_contract": "Exact canonical engine float32 bits; no tolerance; masks, shapes, booleans and order preserved."
+    },
+    {
+      "passed": true,
+      "rows": 180,
+      "perspectives": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "first_frame": 0,
+      "last_frame": 59,
+      "numeric_contract": "Exact canonical engine float32 bits; no tolerance; masks, shapes, booleans and order preserved."
+    }
+  ],
+  "reference_checks": {
+    "native": {
+      "passed": true,
+      "counts": {
+        "state_command_pairs.jsonl": 8,
+        "state_action_groups.jsonl": 1
+      }
+    },
+    "native-field": {
+      "passed": true,
+      "counts": {
+        "state_command_pairs.jsonl": 8,
+        "state_action_groups.jsonl": 1
+      }
+    }
+  },
+  "original_action_checks": {
+    "compact": {
+      "passed": true,
+      "original_requests": 8,
+      "ordered_groups": 1,
+      "original_packet_command_indices_recipients_options_preserved": true,
+      "alignment": "GameFrame F-1; requested commands, no inferred execution or wait labels"
+    },
+    "native": {
+      "passed": true,
+      "original_requests": 8,
+      "ordered_groups": 1,
+      "original_packet_command_indices_recipients_options_preserved": true,
+      "alignment": "GameFrame F-1; requested commands, no inferred execution or wait labels"
+    },
+    "native-field": {
+      "passed": true,
+      "original_requests": 8,
+      "ordered_groups": 1,
+      "original_packet_command_indices_recipients_options_preserved": true,
+      "alignment": "GameFrame F-1; requested commands, no inferred execution or wait labels"
+    }
+  },
+  "action_window_checks": {
+    "2": {
+      "ordered_batches": 0,
+      "actions_covered": 0,
+      "outside_section_predecessor": 8,
+      "observation_age_frames": {
+        "min": null,
+        "max": null
+      },
+      "no_wait_labels_invented": true
+    },
+    "5": {
+      "ordered_batches": 0,
+      "actions_covered": 0,
+      "outside_section_predecessor": 8,
+      "observation_age_frames": {
+        "min": null,
+        "max": null
+      },
+      "no_wait_labels_invented": true
+    }
+  },
+  "diagnostic_callbacks_equal": true,
+  "capture_source_hashes_verified": 10,
+  "resource_profile": {
+    "group": "/user.slice/user-1000.slice/user@1000.service/app.slice/hpml-native-verify-v2.service",
+    "memory_max": "8589934592",
+    "swap_max": "0",
+    "cpu_max": "150000 100000",
+    "nice": 10,
+    "oom_score_adj": 500,
+    "io_priority": "idle",
+    "memory.current": "12152832",
+    "memory.peak": "12267520",
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+    "host_mem_available_bytes": 28391497728
+  },
+  "scope": "Restored original bytes, exact engine-float32 observations, all original requested actions and diagnostic callbacks; no full-match or DATA03 certification claim."
+}
