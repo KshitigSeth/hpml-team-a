@@ -186,7 +186,10 @@ def main():
             if publication.exists():
                 require(json.loads((run/'status.json').read_text())['complete'],'Incomplete saved native capture')
                 paths = [p for p in EVIDENCE.rglob('*') if p.is_file() and p.suffix != '.tmp']
-                checkpoint(paths,'Verify retained fresh native DATA-05 checkpoint '+rid)
+                commit = checkpoint(paths,'Verify retained fresh native DATA-05 checkpoint '+rid)
+                outcomes.append({'replay_id':rid,'validated':True,'published_commit':commit,'fresh_capture':True})
+                save(RUNS.parent/'progress.json',{'completed':len(list((EVIDENCE/'release/manifests').glob('*.json'))),
+                    'target':20,'active':None,'matches':outcomes,'resource_profile':require_capture_budget()})
                 print(json.dumps({'already_published':rid}),flush=True);continue
             require(not run.exists(),'Incomplete existing native attempt; diagnose/version it before retrying')
             print(json.dumps({'starting_fresh_capture':rid,'capture_format':'native-field'}),flush=True)

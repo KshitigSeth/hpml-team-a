@@ -1,0 +1,10 @@
+{
+  "capture": "b2b2b16ae0eaaba8b65de4a93a044d40",
+  "capture_complete_and_validated": true,
+  "failure_stage": "GitHub publication",
+  "reason": "The user service PATH omitted ~/.local/bin, where the existing git-lfs hook helper is installed. No LFS objects were needed by the native XZ release.",
+  "data_commit": "1fd202e",
+  "recovery_commit": "631b5e9",
+  "recovery": "Add the existing helper directory to the service Git PATH and push the already committed, complete capture. Resume subsequent matches; do not rerun the completed engine capture.",
+  "engine_restarted_for_this_capture": false
+}
