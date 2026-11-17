@@ -1,0 +1,8 @@
+{
+  "stopped_after_validated_capture": "e28fb16a778090a7dc7fa6dbe4949483",
+  "reason": "User authorized higher CPU limits for subsequent captures; current engine was allowed to finish.",
+  "completed_capture_retained": true,
+  "next_cpu_quota_percent": 300,
+  "memory_cap_gib": 8,
+  "job_swap_gib": 0
+}
