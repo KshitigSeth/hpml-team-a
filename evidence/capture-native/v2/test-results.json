@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "tests_run": 132,
+  "skipped": 0,
+  "command": "PATH=/home/david/hpml/bar/runtime/tools/lua/extracted/usr/bin:$PATH python3 -m unittest discover -s tests -q",
+  "recorded_output": "Ran 132 tests in 0.453s\nOK",
+  "test_run_source_commit": "545e96a806e0a480815ba6fdd422e30b68f90e11",
+  "test_tree": "f0cc3dc6897a8a06af43dfe3a6732ffb7c777c76",
+  "python": "3.13.7",
+  "scope": "Existing DATA contract suites plus native transport roundtrip, presence/removal, history and cache separation, malformed input, causal reference joins, restricted policy guard, and independent original-order audit."
+}

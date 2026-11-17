@@ -57,3 +57,39 @@ Expanded JSONL preserves engine float32 values and the original structure/presen
 For an isolated runtime prepared with the existing verified assets, `prepare_runtime.py --capture-format native-field` selects field deltas; `native` selects whole-unit deltas for the benchmark ablation. Legacy and JSON-delta modes remain explicitly selectable. Output directories must be fresh, with the documented DATA-05 resource controls active before invoking the engine.
 
 Independent verification uses `scripts/verify_native_benchmark.py --evidence ... --restored ... --out ...` inside the same capped service. It restores every published file, checks exact canonical observations across transports and repeats, checks every original requested action and ordered group against the source commands, resolves every state reference, compares diagnostic callbacks, and verifies the recorded capture source hashes against Git history.
+
+To reproduce the unit-heavy comparison using the already verified runtime assets, select fresh destinations:
+
+```bash
+systemd-run --user --unit=hpml-native-reproduce-v1 --collect --service-type=exec \
+  --property="WorkingDirectory=$PWD" \
+  --property=MemoryMax=8G --property=MemorySwapMax=0 \
+  --property=CPUQuota=150% --property=Nice=10 --property=IOSchedulingClass=idle \
+  --property=OOMScoreAdjust=500 --property=OOMPolicy=stop \
+  python3 -u scripts/benchmark_capture.py --native-suite \
+  --out output/capture-native/reproduce-v1 --evidence evidence/capture-native/reproduce-v1
+```
+
+The driver checks the global capture lock and resource limits, verifies engine/game/map/replay hashes, measures parsing separately, and runs the mirrored order `compact, native, native-field, native-field, native, compact`. Each section covers frames 24000–24299 of replay `cb99b26a95bd6b6b221a22b458cbd856`. Startup and prefix replay occur for every run; they are excluded from the capture-window timer and included in process wall/CPU/RSS measurements. A failure stops the suite. Use `--finalize-only --native-suite` with the same destinations to fix postprocessing without rerunning completed engine captures; accepted results cannot be overwritten.
+
+## Measured results
+
+Select **`native-field`** for the optimized capture path. On the unit-heavy section, median capture time decreased **40.0% (1.67× faster)** relative to the current JSON-delta mode. Raw state size decreased **93.8%**, retaining the same 30 Hz observations and all three perspectives.
+
+| Capture mode | Median capture window | State file, decimal MB | Lossless XZ, decimal MB | Median whole process |
+|---|---:|---:|---:|---:|
+| Current JSON unit deltas | 32.49 s | 69.28 | 0.970 | 221.80 s |
+| Native unit deltas, ablation | 22.39 s | 39.56 | 0.574 | 207.39 s |
+| **Native field deltas** | **19.50 s** | **4.28** | **0.406** | **208.88 s** |
+
+These are two repeats per mode on one nonterminal replay section under the same resource quota. The whole process includes initialization and replaying the uncaptured prefix, so its measured reduction is only 5.8% for native field deltas. This is not a measured full-match speedup. The native whole-unit case had a slightly lower process median despite a slower capture window; startup/prefix costs are outside the optimization objective. Serialization time decreased from 16.19 to 7.05 seconds; collection remains substantial (9.18 seconds in the native-field runs).
+
+The opening section, frames 0–59, provides a separate correctness check: 180 observations and eight requested orders. Its single-run capture windows were 0.161 s for JSON deltas, 0.174 s for native unit deltas and 0.185 s for native field deltas. Native packing did not improve that tiny section's capture time. The opening report's native selector describes the fastest native ablation; production selection uses the repeated unit-heavy suite.
+
+All six unit-heavy engine processes exited successfully. The [resource snapshot](../evidence/capture-native/v2/resource-capture-end.json) records the 8 GiB/no-swap/150% CPU controls and zero OOM/OOM-kill events after the final capture. The [test report](../evidence/capture-native/v2/test-results.json) records 132 passing tests with no skips. The [contract report](../evidence/capture-native/v2/contracts.json) verifies all eight frozen DATA-05 inputs and the existing observation collector sources remain unchanged.
+
+The [interrupted first attempt](../evidence/capture-native/v1/interrupted.json) was manually stopped during initialization before any native observation. Its completed baseline and diagnostics are retained separately. The [opening postprocessing fix](../evidence/capture-native/v2/opening/postprocessing-attempt.json) added a separately measured JSONL expansion for the embedded baseline join; completed captures were reused. Neither incident is counted as a native capture result or a completed full match.
+
+The [accepted suite results](../evidence/capture-native/v2/suite/results.json) contain seven exact canonical comparisons, each covering all 900 observations across three perspectives. Both native variants resolve all 958 requested-command pairs and 94 original ordered groups to unchanged observations. The 2 Hz illustration covers 955 requests in 33 batches, excludes three requests whose interval predecessor falls outside the section, and introduces ages of 1–15 frames. The 5 Hz illustration covers all 958 requests in 51 batches with ages of 1–6 frames. Neither illustration assigns wait or execution labels or replaces DATA-04's broader packet-family audit.
+
+The native-field reference join took 0.49 s; the expanded embedded compatibility join took 15.61 s, plus a separately measured expansion. This comparison includes the existing reference-storage optimization and is not an isolated packing speedup. The [complete suite archive index](../evidence/capture-native/v2/suite/release/index.json) contains 57 original files totaling 1,264,428,443 bytes, including every state stream, diagnostics, profiles, settings, metrics, joins, source command records and the replay. Lossless parts and restore/hash-verification commands are published alongside the index.

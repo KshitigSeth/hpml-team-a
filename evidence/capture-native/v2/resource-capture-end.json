@@ -1,0 +1,15 @@
+{
+  "all_six_engine_captures_exited_successfully": true,
+  "snapshot_phase": "All engine runs complete; bounded correctness checks/packaging in progress.",
+  "cgroup": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/hpml-native-bench-v2-finish.service",
+  "stats": {
+    "memory.max": "8589934592",
+    "memory.swap.max": "0",
+    "cpu.max": "150000 100000",
+    "memory.current": "1617121280",
+    "memory.peak": "8589934592",
+    "memory.events": "low 0\nhigh 0\nmax 10948\noom 0\noom_kill 0\noom_group_kill 0",
+    "cpu.stat": "usage_usec 1703450897\nuser_usec 1369548520\nsystem_usec 333902376\nnr_periods 13561\nnr_throttled 6653\nthrottled_usec 2330092971\nnr_bursts 0\nburst_usec 0"
+  },
+  "interpretation": "memory.max events include file-cache reclamation; no OOM or OOM kill recorded. Peak is bounded at 8 GiB."
+}

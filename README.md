@@ -55,6 +55,8 @@ DATA-03 adds a [local visibility audit and candidate contract](docs/data-03-visi
 
 DATA-05 adds the [replay census, duplicate checks and frozen whole-match splits](docs/data-05/README.md), with [manifests and evidence](evidence/data-05). Its first 20 selected matches decode successfully; complete state extraction and validation remain pending for 19 of them. The DATA-01, DATA-02/03 and DATA-05 work is consolidated on `team-a`.
 
+Capture optimization is documented in the [JSON-delta performance report](docs/capture-performance.md) and [native packing/field-delta report](docs/capture-native.md), including measured replay sections, Team A contract checks, complete lossless benchmark archives, and restore commands. These sections do not count as additional validated full matches.
+
 ## Working on an issue
 
 Pick one accountable owner and name the teammate reviewing the result. The issue should tell you what question to answer, how to start, which comparisons matter and what evidence to bring back. Large tickets can be split into student-sized subtasks once the first implementation is understood.

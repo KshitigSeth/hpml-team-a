@@ -66,6 +66,13 @@ def verify(evidence, restored, out):
         checks += [compare_canonical(state_path(restored, mode, 1), state_path(restored, mode, 2), first, last) for mode in MODES]
     references = {m: audit_references(restored / 'paired-compact', restored / ('paired-'+m),
                                      state_path(restored, m, 1), canonical_engine) for m in MODES[1:]}
+    for mode in MODES[1:]:
+        paired = restored / ('paired-'+mode)
+        storage = json.loads((paired / 'pairing_summary.json').read_text())['state_storage']
+        source = state_path(restored, mode, 1)
+        require((paired / storage['source']).resolve() == source.resolve() and
+                storage['source_sha256'] == sha256(source) and storage['key'] == ['view_team', 'state_frame'],
+                'Reference source identity/path/hash mismatch')
     actions = {m: check_actions(restored, m) for m in MODES}
     windows = action_windows(read_jsonl(restored / 'commands.jsonl'), first)
     require(windows == results['action_window_checks'], 'Action-window report differs')

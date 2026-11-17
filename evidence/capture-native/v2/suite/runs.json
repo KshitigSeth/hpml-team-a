@@ -1,0 +1,254 @@
+[
+  {
+    "name": "compact-1",
+    "mode": "compact",
+    "measurement": {
+      "wall_seconds": 216.53,
+      "user_seconds": 222.17,
+      "system_seconds": 55.21,
+      "peak_rss_kib": 6882704,
+      "exit_status": 0,
+      "command": [
+        "bash",
+        "/home/david/hpml/bar/scripts/run_replay.sh",
+        "/home/david/hpml/bar/runtime/engine",
+        "output/capture-native/v2/suite/compact-1/data",
+        "/home/david/hpml/bar/runtime/data05/demos/cb99b26a95bd6b6b221a22b458cbd856.sdfz"
+      ],
+      "started_unix": 1794873282.0329928,
+      "process_returncode": 0
+    },
+    "profile": {
+      "capture_format": 1.0,
+      "diagnostic_seconds": 0.075999975204468,
+      "encode_seconds": 16.28499984741211,
+      "first_frame": 24000.0,
+      "flush_frames": 300.0,
+      "flush_seconds": 0.0,
+      "flushes": 1.0,
+      "frames": 300.0,
+      "gc_collections": 0.0,
+      "gc_seconds": 0.549999237060547,
+      "gc_step_kib": 1024.0,
+      "last_frame": 24299.0,
+      "lua_kib_after_start_gc": 49966.765625,
+      "lua_kib_before_start_gc": 201908.6875,
+      "query_seconds": 8.198995590209961,
+      "reason": "frame_limit",
+      "start_gc_seconds": 0.229999989271164,
+      "state_bytes": 69279456.0,
+      "window_seconds": 32.3589973449707,
+      "write_seconds": 0.115000054240227
+    }
+  },
+  {
+    "name": "native-1",
+    "mode": "native",
+    "measurement": {
+      "wall_seconds": 209.26,
+      "user_seconds": 213.44,
+      "system_seconds": 55.23,
+      "peak_rss_kib": 6976096,
+      "exit_status": 0,
+      "command": [
+        "bash",
+        "/home/david/hpml/bar/scripts/run_replay.sh",
+        "/home/david/hpml/bar/runtime/engine",
+        "output/capture-native/v2/suite/native-1/data",
+        "/home/david/hpml/bar/runtime/data05/demos/cb99b26a95bd6b6b221a22b458cbd856.sdfz"
+      ],
+      "started_unix": 1794873498.6085818,
+      "process_returncode": 0
+    },
+    "profile": {
+      "capture_format": 3.0,
+      "diagnostic_seconds": 0.06999996304512,
+      "encode_seconds": 9.045001029968262,
+      "first_frame": 24000.0,
+      "flush_frames": 300.0,
+      "flush_seconds": 0.0,
+      "flushes": 1.0,
+      "frames": 300.0,
+      "gc_collections": 0.0,
+      "gc_seconds": 0.393999338150024,
+      "gc_step_kib": 1024.0,
+      "last_frame": 24299.0,
+      "lua_kib_after_start_gc": 49982.46484375,
+      "lua_kib_before_start_gc": 233431.609375,
+      "query_seconds": 9.800992012023926,
+      "reason": "frame_limit",
+      "start_gc_seconds": 0.234999999403954,
+      "state_bytes": 39560504.0,
+      "window_seconds": 23.14699935913086,
+      "write_seconds": 0.085999995470047
+    }
+  },
+  {
+    "name": "native-field-1",
+    "mode": "native-field",
+    "measurement": {
+      "wall_seconds": 206.68,
+      "user_seconds": 211.25,
+      "system_seconds": 54.18,
+      "peak_rss_kib": 6928236,
+      "exit_status": 0,
+      "command": [
+        "bash",
+        "/home/david/hpml/bar/scripts/run_replay.sh",
+        "/home/david/hpml/bar/runtime/engine",
+        "output/capture-native/v2/suite/native-field-1/data",
+        "/home/david/hpml/bar/runtime/data05/demos/cb99b26a95bd6b6b221a22b458cbd856.sdfz"
+      ],
+      "started_unix": 1794873707.914967,
+      "process_returncode": 0
+    },
+    "profile": {
+      "capture_format": 4.0,
+      "diagnostic_seconds": 0.068999961018562,
+      "encode_seconds": 7.006991863250732,
+      "first_frame": 24000.0,
+      "flush_frames": 300.0,
+      "flush_seconds": 0.0,
+      "flushes": 1.0,
+      "frames": 300.0,
+      "gc_collections": 0.0,
+      "gc_seconds": 0.323999553918839,
+      "gc_step_kib": 1024.0,
+      "last_frame": 24299.0,
+      "lua_kib_after_start_gc": 50000.2109375,
+      "lua_kib_before_start_gc": 230205.234375,
+      "query_seconds": 8.982993125915527,
+      "reason": "frame_limit",
+      "start_gc_seconds": 0.389999985694885,
+      "state_bytes": 4275653.0,
+      "window_seconds": 18.64299964904785,
+      "write_seconds": 0.017000000923872
+    }
+  },
+  {
+    "name": "native-field-2",
+    "mode": "native-field",
+    "measurement": {
+      "wall_seconds": 211.08,
+      "user_seconds": 216.59,
+      "system_seconds": 56.47,
+      "peak_rss_kib": 6899428,
+      "exit_status": 0,
+      "command": [
+        "bash",
+        "/home/david/hpml/bar/scripts/run_replay.sh",
+        "/home/david/hpml/bar/runtime/engine",
+        "output/capture-native/v2/suite/native-field-2/data",
+        "/home/david/hpml/bar/runtime/data05/demos/cb99b26a95bd6b6b221a22b458cbd856.sdfz"
+      ],
+      "started_unix": 1794873914.6416063,
+      "process_returncode": 0
+    },
+    "profile": {
+      "capture_format": 4.0,
+      "diagnostic_seconds": 0.073999971151352,
+      "encode_seconds": 7.087989807128906,
+      "first_frame": 24000.0,
+      "flush_frames": 300.0,
+      "flush_seconds": 0.0,
+      "flushes": 1.0,
+      "frames": 300.0,
+      "gc_collections": 0.0,
+      "gc_seconds": 0.341999500989914,
+      "gc_step_kib": 1024.0,
+      "last_frame": 24299.0,
+      "lua_kib_after_start_gc": 49973.72265625,
+      "lua_kib_before_start_gc": 216974.671875,
+      "query_seconds": 9.369994163513184,
+      "reason": "frame_limit",
+      "start_gc_seconds": 0.255999982357025,
+      "state_bytes": 4275653.0,
+      "window_seconds": 20.347999572753906,
+      "write_seconds": 0.050999995321035
+    }
+  },
+  {
+    "name": "native-2",
+    "mode": "native",
+    "measurement": {
+      "wall_seconds": 205.52,
+      "user_seconds": 209.2,
+      "system_seconds": 53.47,
+      "peak_rss_kib": 6916444,
+      "exit_status": 0,
+      "command": [
+        "bash",
+        "/home/david/hpml/bar/scripts/run_replay.sh",
+        "/home/david/hpml/bar/runtime/engine",
+        "output/capture-native/v2/suite/native-2/data",
+        "/home/david/hpml/bar/runtime/data05/demos/cb99b26a95bd6b6b221a22b458cbd856.sdfz"
+      ],
+      "started_unix": 1794874125.7624395,
+      "process_returncode": 0
+    },
+    "profile": {
+      "capture_format": 3.0,
+      "diagnostic_seconds": 0.080999977886677,
+      "encode_seconds": 8.874000549316406,
+      "first_frame": 24000.0,
+      "flush_frames": 300.0,
+      "flush_seconds": 0.0,
+      "flushes": 1.0,
+      "frames": 300.0,
+      "gc_collections": 0.0,
+      "gc_seconds": 0.394999384880066,
+      "gc_step_kib": 1024.0,
+      "last_frame": 24299.0,
+      "lua_kib_after_start_gc": 50020.35546875,
+      "lua_kib_before_start_gc": 237313.953125,
+      "query_seconds": 9.063990592956543,
+      "reason": "frame_limit",
+      "start_gc_seconds": 0.248999997973442,
+      "state_bytes": 39560504.0,
+      "window_seconds": 21.625,
+      "write_seconds": 0.091000005602837
+    }
+  },
+  {
+    "name": "compact-2",
+    "mode": "compact",
+    "measurement": {
+      "wall_seconds": 227.07,
+      "user_seconds": 234.95,
+      "system_seconds": 59.28,
+      "peak_rss_kib": 7002108,
+      "exit_status": 0,
+      "command": [
+        "bash",
+        "/home/david/hpml/bar/scripts/run_replay.sh",
+        "/home/david/hpml/bar/runtime/engine",
+        "output/capture-native/v2/suite/compact-2/data",
+        "/home/david/hpml/bar/runtime/data05/demos/cb99b26a95bd6b6b221a22b458cbd856.sdfz"
+      ],
+      "started_unix": 1794874331.3362,
+      "process_returncode": 0
+    },
+    "profile": {
+      "capture_format": 1.0,
+      "diagnostic_seconds": 0.063999950885773,
+      "encode_seconds": 16.09099006652832,
+      "first_frame": 24000.0,
+      "flush_frames": 300.0,
+      "flush_seconds": 0.0,
+      "flushes": 1.0,
+      "frames": 300.0,
+      "gc_collections": 0.0,
+      "gc_seconds": 0.504999577999115,
+      "gc_step_kib": 1024.0,
+      "last_frame": 24299.0,
+      "lua_kib_after_start_gc": 49959.859375,
+      "lua_kib_before_start_gc": 203956.078125,
+      "query_seconds": 8.042989730834961,
+      "reason": "frame_limit",
+      "start_gc_seconds": 0.24499998986721,
+      "state_bytes": 69279456.0,
+      "window_seconds": 32.61399841308594,
+      "write_seconds": 0.121000066399574
+    }
+  }
+]
