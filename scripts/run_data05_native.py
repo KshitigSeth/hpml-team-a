@@ -42,6 +42,7 @@ def selected():
 
 def git(arguments, cwd=ROOT):
     env = dict(os.environ, GIT_TERMINAL_PROMPT='0', GIT_SSH_COMMAND='ssh -o BatchMode=yes -o ConnectTimeout=15')
+    env['PATH'] = str(Path.home()/'.local/bin')+':'+env.get('PATH',os.defpath)
     result = subprocess.run(['git', '-c', 'pack.threads=1', '-c', 'pack.window=0', *arguments],
                             cwd=cwd, env=env, text=True, capture_output=True, timeout=1200)
     require(result.returncode == 0, 'Git '+arguments[0]+' failed: '+result.stderr[-2000:])
