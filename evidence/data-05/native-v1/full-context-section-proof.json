@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "replay_id": "cb99b26a95bd6b6b221a22b458cbd856",
+  "first_frame": 24000,
+  "last_frame": 24299,
+  "perspectives": 3,
+  "observations": 900,
+  "reference_archive_index": "evidence/capture-native/v2/suite/release/index.json",
+  "reference_file": "native-field-1/data/bar_state_frames.native.bin",
+  "exact_section_bytes_including_header": 4275653,
+  "full_context_section_sha256": "7862a3e065d1be492c219e514c1ad8e1345c667784fbda5b59ae055adbee7f65",
+  "reference_sha256": "7862a3e065d1be492c219e514c1ad8e1345c667784fbda5b59ae055adbee7f65",
+  "method": "Hash existing full-capture records for this section with their native header; compare to the previously recorded section benchmark. No engine capture rerun or state decoding required.",
+  "scope": "This section is byte-identical across the prior section-only capture and the current full-context capture under the higher CPU allowance; full-match completion is validated separately."
+}
