@@ -124,9 +124,10 @@ def audit_capture(run, mapping_path=None):
             'outcomes': dict(outcome_counts)}
 
 
-def run_match(row, engine, assets, demos, run, timeout=7200, speed=20, capture_format='legacy'):
+def run_match(row, engine, assets, demos, run, timeout=7200, speed=20, capture_format='legacy', cpu_limit=1.5):
     require(capture_format in ('legacy', 'native-field'), 'Unsupported full-match capture format')
-    resource_profile = require_capture_budget()
+    require(cpu_limit == 1.5 or capture_format == 'native-field', 'Higher CPU policy is limited to explicit native captures')
+    resource_profile = require_capture_budget(max_cpu=cpu_limit)
     run.mkdir(parents=True, exist_ok=False)
     status = {'replay_id': row['replay_id'], 'split': row['split'], 'started_unix': time.time(),
               'stages': {stage: 'not_attempted' for stage in STAGES}, 'complete': False}

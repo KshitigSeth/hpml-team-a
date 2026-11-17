@@ -11,7 +11,7 @@ Only one engine or heavy postprocessing stage runs at once. The script checks it
 ```bash
 systemd-run --user --unit=hpml-data05-native-v1 --collect --service-type=exec \
   --property="WorkingDirectory=$PWD" \
-  --property=MemoryMax=8G --property=MemorySwapMax=0 --property=CPUQuota=150% \
+  --property=MemoryMax=8G --property=MemorySwapMax=0 --property=CPUQuota=300% \
   --property=Nice=10 --property=IOSchedulingClass=idle \
   --property=OOMScoreAdjust=500 --property=OOMPolicy=stop \
   --property="StandardOutput=append:$PWD/output/data-05/native-v1.driver.log" \
@@ -19,6 +19,8 @@ systemd-run --user --unit=hpml-data05-native-v1 --collect --service-type=exec \
 ```
 
 Working data: `output/data-05/native-v1/runs/REPLAY_ID`. Each validated match is losslessly archived, committed and pushed before the next engine starts. The native transport file, original command/packet records, state references, diagnostics, settings, profile, stage measurements, manifests and independent audits are all included. Full native states remain in Git as ordinary bounded XZ parts; no LFS service is needed.
+
+The user authorized higher CPU limits during the second capture. The first two captures retain their original 150% quota; subsequent captures and verification may use up to 300%. The 8 GiB memory cap, zero job swap, nice 10, idle I/O and single worker remain. `resource-review.json` records the Windows/WSL headroom check. A completed, validated native capture can resume analysis/publication after a between-match service restart; the engine is not replayed.
 
 ## Restore and use
 

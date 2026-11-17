@@ -6,14 +6,16 @@ import subprocess
 MAX_MEMORY_BYTES = 8 * 1024 ** 3
 
 
-def validate_profile(profile):
+def validate_profile(profile, max_cpu=1.5):
+    if max_cpu not in (1.5, 3.0):
+        raise ValueError('Unsupported capture CPU policy')
     if profile['memory_max'] == 'max' or int(profile['memory_max']) > MAX_MEMORY_BYTES:
         raise ValueError('DATA-05 requires a per-job memory cap of at most 8 GiB')
     if profile['swap_max'] != '0':
         raise ValueError('DATA-05 capture swap must be disabled for this job')
     quota, period = profile['cpu_max'].split()
-    if quota == 'max' or int(quota) > 1.5 * int(period):
-        raise ValueError('DATA-05 requires a per-job CPU quota of at most 150%')
+    if quota == 'max' or int(quota) > max_cpu * int(period):
+        raise ValueError(f'DATA-05 requires a per-job CPU quota of at most {100*max_cpu:g}%')
     if profile['nice'] < 10 or not profile['io_priority'].startswith('idle'):
         raise ValueError('DATA-05 captures require niceness >=10 and idle I/O priority')
     if profile.get('oom_score_adj', 0) < 500:
@@ -36,9 +38,9 @@ def resource_profile():
     return result
 
 
-def require_capture_budget():
+def require_capture_budget(max_cpu=1.5):
     try:
-        profile = validate_profile(resource_profile())
+        profile = validate_profile(resource_profile(), max_cpu)
         available = next(int(line.split()[1]) * 1024 for line in Path('/proc/meminfo').read_text().splitlines() if line.startswith('MemAvailable:'))
         if available < 12 * 1024 ** 3:
             raise ValueError('Less than 12 GiB remains available for the foreground/host; do not start another capture')

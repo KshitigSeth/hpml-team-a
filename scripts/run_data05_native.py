@@ -14,7 +14,7 @@ import sys
 import time
 
 from analyse_data05 import analyse_run, fit_training
-from data05_resource_guard import require_capture_budget
+from data05_resource_guard import require_capture_budget as checked_capture_budget
 from package_data05 import FILES, archive_file
 from restore_data05 import restore_match
 from run_data01 import sha256
@@ -28,6 +28,10 @@ EVIDENCE = ROOT / 'evidence/data-05' / VERSION
 RUNS = ROOT / 'output/data-05' / VERSION / 'runs'
 NATIVE_FILES = tuple('data/bar_state_frames.native.bin' if p == 'data/bar_state_frames.jsonl' else p for p in FILES) + (
     'data/capture_profile.json', 'data/springsettings.cfg')
+
+
+def require_capture_budget():
+    return checked_capture_budget(max_cpu=3.0)
 
 
 def selected():
@@ -191,10 +195,15 @@ def main():
                 save(RUNS.parent/'progress.json',{'completed':len(list((EVIDENCE/'release/manifests').glob('*.json'))),
                     'target':20,'active':None,'matches':outcomes,'resource_profile':require_capture_budget()})
                 print(json.dumps({'already_published':rid}),flush=True);continue
-            require(not run.exists(),'Incomplete existing native attempt; diagnose/version it before retrying')
-            print(json.dumps({'starting_fresh_capture':rid,'capture_format':'native-field'}),flush=True)
-            run_match(row,ROOT/'runtime/engine',ROOT/'runtime/data',ROOT/'runtime/data05/demos',run,
-                      timeout=14400,capture_format='native-field')
+            if run.exists():
+                require((run/'status.json').exists() and json.loads((run/'status.json').read_text())['complete'],
+                        'Incomplete existing native attempt; diagnose/version it before retrying')
+                require(json.loads((run/'manifest.json').read_text())['capture_format'] == 'native-field', 'Legacy capture cannot be reused')
+                print(json.dumps({'resuming_completed_capture_postprocessing':rid}),flush=True)
+            else:
+                print(json.dumps({'starting_fresh_capture':rid,'capture_format':'native-field'}),flush=True)
+                run_match(row,ROOT/'runtime/engine',ROOT/'runtime/data',ROOT/'runtime/data05/demos',run,
+                          timeout=14400,capture_format='native-field',cpu_limit=3.0)
             analysis = analyse_run(row,run);save(EVIDENCE/'matches'/(rid+'.analysis.json'),analysis)
             package(row,run,analysis)
             paths = [p for p in EVIDENCE.rglob('*') if p.is_file() and p.suffix != '.tmp']

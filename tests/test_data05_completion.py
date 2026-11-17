@@ -286,6 +286,15 @@ class ResourcePolicyTests(unittest.TestCase):
     def test_verified_limits_are_accepted(self):
         self.assertEqual(validate_profile(self.profile()), self.profile())
 
+    def test_authorized_native_cpu_policy_preserves_memory_limits(self):
+        profile = self.profile();profile['cpu_max']='300000 100000'
+        self.assertEqual(validate_profile(profile,max_cpu=3.0),profile)
+        with self.assertRaises(ValueError):validate_profile(profile)
+        profile['cpu_max']='350000 100000'
+        with self.assertRaises(ValueError):validate_profile(profile,max_cpu=3.0)
+        profile['cpu_max']='300000 100000';profile['memory_max']=str(9*1024**3)
+        with self.assertRaises(ValueError):validate_profile(profile,max_cpu=3.0)
+
     def test_missing_or_relaxed_controls_are_rejected(self):
         for key, value in [('memory_max', 'max'), ('memory_max', str(9 * 1024 ** 3)),
                            ('swap_max', 'max'), ('cpu_max', 'max 100000'),

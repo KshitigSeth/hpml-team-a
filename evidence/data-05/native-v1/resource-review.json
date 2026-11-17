@@ -1,0 +1,19 @@
+{
+  "authorization": "User requested a modest resource increase for subsequent captures and asked to check WSL memory allocation.",
+  "logical_cpus": 16,
+  "wsl_configured_memory": "29GB",
+  "wsl_configured_swap": "8GB",
+  "guest_usable_gib": 28.39,
+  "guest_available_gib_at_review": 21.38,
+  "windows_total_gib": 31.11,
+  "windows_free_gib_at_review": 5.13,
+  "capture_current_bytes": 6078124032,
+  "capture_memory_limit_bytes": 8589934592,
+  "capture_memory_limit_hits": 0,
+  "capture_oom_events": 0,
+  "cpu_periods_observed": 11151,
+  "cpu_throttled_periods_observed": 10569,
+  "decision": "Raise subsequent capture CPU quota from 150% to 300%; retain the 8 GiB memory cap because it is not binding and Windows headroom is limited. No global WSL configuration changes, no job swap, and no concurrent captures.",
+  "transition": "Allow the active e28fb16a778090a7dc7fa6dbe4949483 capture to finish and validate under its existing limits. Restart between engine captures and resume analysis/publication of its already completed data without rerunning it.",
+  "limits_of_inference": "Configured guest memory is a ceiling, not guaranteed free physical host RAM. Higher CPU quota does not guarantee a proportional speedup, and these controls cannot guarantee the absence of every WSL/VSCode disconnect."
+}
