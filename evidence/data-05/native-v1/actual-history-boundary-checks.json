@@ -1,0 +1,808 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "replay_id": "7b07b16ac57728dcb1e84dc7991fdcf0",
+      "split": "train",
+      "history": 1,
+      "observation_stride_frames": 1,
+      "decision_stride_frames": 15,
+      "actual_preterminal_frames": 42987,
+      "windows_checked": 2866,
+      "both_player_views_share_split": true
+    },
+    {
+      "replay_id": "7b07b16ac57728dcb1e84dc7991fdcf0",
+      "split": "train",
+      "history": 8,
+      "observation_stride_frames": 1,
+      "decision_stride_frames": 15,
+      "actual_preterminal_frames": 42987,
+      "windows_checked": 2866,
+      "both_player_views_share_split": true
+    },
+    {
+      "replay_id": "7b07b16ac57728dcb1e84dc7991fdcf0",
+      "split": "train",
+      "history": 32,
+      "observation_stride_frames": 1,
+      "decision_stride_frames": 15,
+      "actual_preterminal_frames": 42987,
+      "windows_checked": 2864,
+      "both_player_views_share_split": true
+    },
+    {
+      "replay_id": "7b07b16ac57728dcb1e84dc7991fdcf0",
+      "split": "train",
+      "history": 128,
+      "observation_stride_frames": 1,
+      "decision_stride_frames": 15,
+      "actual_preterminal_frames": 42987,
+      "windows_checked": 2858,
+      "both_player_views_share_split": true
+    },
+    {
+      "replay_id": "326cb16ab00eda55152b7a10a7e5433b",
+      "split": "test",
+      "history": 1,
+      "observation_stride_frames": 1,
+      "decision_stride_frames": 15,
+      "actual_preterminal_frames": 18021,
+      "windows_checked": 1202,
+      "both_player_views_share_split": true
+    },
+    {
+      "replay_id": "326cb16ab00eda55152b7a10a7e5433b",
+      "split": "test",
+      "history": 8,
+      "observation_stride_frames": 1,
+      "decision_stride_frames": 15,
+      "actual_preterminal_frames": 18021,
+      "windows_checked": 1201,
+      "both_player_views_share_split": true
+    },
+    {
+      "replay_id": "326cb16ab00eda55152b7a10a7e5433b",
+      "split": "test",
+      "history": 32,
+      "observation_stride_frames": 1,
+      "decision_stride_frames": 15,
+      "actual_preterminal_frames": 18021,
+      "windows_checked": 1200,
+      "both_player_views_share_split": true
+    },
+    {
+      "replay_id": "326cb16ab00eda55152b7a10a7e5433b",
+      "split": "test",
+      "history": 128,
+      "observation_stride_frames": 1,
+      "decision_stride_frames": 15,
+      "actual_preterminal_frames": 18021,
+      "windows_checked": 1193,
+      "both_player_views_share_split": true
+    },
+    {
+      "replay_id": "e28fb16a778090a7dc7fa6dbe4949483",
+      "split": "train",
+      "history": 1,
+      "observation_stride_frames": 1,
+      "decision_stride_frames": 15,
+      "actual_preterminal_frames": 79029,
+      "windows_checked": 5269,
+      "both_player_views_share_split": true
+    },
+    {
+      "replay_id": "e28fb16a778090a7dc7fa6dbe4949483",
+      "split": "train",
+      "history": 8,
+      "observation_stride_frames": 1,
+      "decision_stride_frames": 15,
+      "actual_preterminal_frames": 79029,
+      "windows_checked": 5269,
+      "both_player_views_share_split": true
+    },
+    {
+      "replay_id": "e28fb16a778090a7dc7fa6dbe4949483",
+      "split": "train",
+      "history": 32,
+      "observation_stride_frames": 1,
+      "decision_stride_frames": 15,
+      "actual_preterminal_frames": 79029,
+      "windows_checked": 5267,
+      "both_player_views_share_split": true
+    },
+    {
+      "replay_id": "e28fb16a778090a7dc7fa6dbe4949483",
+      "split": "train",
+      "history": 128,
+      "observation_stride_frames": 1,
+      "decision_stride_frames": 15,
+      "actual_preterminal_frames": 79029,
+      "windows_checked": 5261,
+      "both_player_views_share_split": true
+    },
+    {
+      "replay_id": "80a2b16a6d0fea5d24617f72bc47ec1e",
+      "split": "validation",
+      "history": 1,
+      "observation_stride_frames": 1,
+      "decision_stride_frames": 15,
+      "actual_preterminal_frames": 34214,
+      "windows_checked": 2281,
+      "both_player_views_share_split": true
+    },
+    {
+      "replay_id": "80a2b16a6d0fea5d24617f72bc47ec1e",
+      "split": "validation",
+      "history": 8,
+      "observation_stride_frames": 1,
+      "decision_stride_frames": 15,
+      "actual_preterminal_frames": 34214,
+      "windows_checked": 2281,
+      "both_player_views_share_split": true
+    },
+    {
+      "replay_id": "80a2b16a6d0fea5d24617f72bc47ec1e",
+      "split": "validation",
+      "history": 32,
+      "observation_stride_frames": 1,
+      "decision_stride_frames": 15,
+      "actual_preterminal_frames": 34214,
+      "windows_checked": 2279,
+      "both_player_views_share_split": true
+    },
+    {
+      "replay_id": "80a2b16a6d0fea5d24617f72bc47ec1e",
+      "split": "validation",
+      "history": 128,
+      "observation_stride_frames": 1,
+      "decision_stride_frames": 15,
+      "actual_preterminal_frames": 34214,
+      "windows_checked": 2273,
+      "both_player_views_share_split": true
+    },
+    {
+      "replay_id": "b2b2b16ae0eaaba8b65de4a93a044d40",
+      "split": "train",
+      "history": 1,
+      "observation_stride_frames": 1,
+      "decision_stride_frames": 15,
+      "actual_preterminal_frames": 13598,
+      "windows_checked": 907,
+      "both_player_views_share_split": true
+    },
+    {
+      "replay_id": "b2b2b16ae0eaaba8b65de4a93a044d40",
+      "split": "train",
+      "history": 8,
+      "observation_stride_frames": 1,
+      "decision_stride_frames": 15,
+      "actual_preterminal_frames": 13598,
+      "windows_checked": 907,
+      "both_player_views_share_split": true
+    },
+    {
+      "replay_id": "b2b2b16ae0eaaba8b65de4a93a044d40",
+      "split": "train",
+      "history": 32,
+      "observation_stride_frames": 1,
+      "decision_stride_frames": 15,
+      "actual_preterminal_frames": 13598,
+      "windows_checked": 905,
+      "both_player_views_share_split": true
+    },
+    {
+      "replay_id": "b2b2b16ae0eaaba8b65de4a93a044d40",
+      "split": "train",
+      "history": 128,
+      "observation_stride_frames": 1,
+      "decision_stride_frames": 15,
+      "actual_preterminal_frames": 13598,
+      "windows_checked": 899,
+      "both_player_views_share_split": true
+    },
+    {
+      "replay_id": "beb5b16aa654fd087da54b7ebcb973f7",
+      "split": "validation",
+      "history": 1,
+      "observation_stride_frames": 1,
+      "decision_stride_frames": 15,
+      "actual_preterminal_frames": 20570,
+      "windows_checked": 1372,
+      "both_player_views_share_split": true
+    },
+    {
+      "replay_id": "beb5b16aa654fd087da54b7ebcb973f7",
+      "split": "validation",
+      "history": 8,
+      "observation_stride_frames": 1,
+      "decision_stride_frames": 15,
+      "actual_preterminal_frames": 20570,
+      "windows_checked": 1371,
+      "both_player_views_share_split": true
+    },
+    {
+      "replay_id": "beb5b16aa654fd087da54b7ebcb973f7",
+      "split": "validation",
+      "history": 32,
+      "observation_stride_frames": 1,
+      "decision_stride_frames": 15,
+      "actual_preterminal_frames": 20570,
+      "windows_checked": 1370,
+      "both_player_views_share_split": true
+    },
+    {
+      "replay_id": "beb5b16aa654fd087da54b7ebcb973f7",
+      "split": "validation",
+      "history": 128,
+      "observation_stride_frames": 1,
+      "decision_stride_frames": 15,
+      "actual_preterminal_frames": 20570,
+      "windows_checked": 1363,
+      "both_player_views_share_split": true
+    },
+    {
+      "replay_id": "d2b6b16a453a0b1db4c263d5aa0bc683",
+      "split": "train",
+      "history": 1,
+      "observation_stride_frames": 1,
+      "decision_stride_frames": 15,
+      "actual_preterminal_frames": 21637,
+      "windows_checked": 1443,
+      "both_player_views_share_split": true
+    },
+    {
+      "replay_id": "d2b6b16a453a0b1db4c263d5aa0bc683",
+      "split": "train",
+      "history": 8,
+      "observation_stride_frames": 1,
+      "decision_stride_frames": 15,
+      "actual_preterminal_frames": 21637,
+      "windows_checked": 1442,
+      "both_player_views_share_split": true
+    },
+    {
+      "replay_id": "d2b6b16a453a0b1db4c263d5aa0bc683",
+      "split": "train",
+      "history": 32,
+      "observation_stride_frames": 1,
+      "decision_stride_frames": 15,
+      "actual_preterminal_frames": 21637,
+      "windows_checked": 1441,
+      "both_player_views_share_split": true
+    },
+    {
+      "replay_id": "d2b6b16a453a0b1db4c263d5aa0bc683",
+      "split": "train",
+      "history": 128,
+      "observation_stride_frames": 1,
+      "decision_stride_frames": 15,
+      "actual_preterminal_frames": 21637,
+      "windows_checked": 1434,
+      "both_player_views_share_split": true
+    },
+    {
+      "replay_id": "e2b6b16a5a79953532075f269ade4ab5",
+      "split": "train",
+      "history": 1,
+      "observation_stride_frames": 1,
+      "decision_stride_frames": 15,
+      "actual_preterminal_frames": 55857,
+      "windows_checked": 3724,
+      "both_player_views_share_split": true
+    },
+    {
+      "replay_id": "e2b6b16a5a79953532075f269ade4ab5",
+      "split": "train",
+      "history": 8,
+      "observation_stride_frames": 1,
+      "decision_stride_frames": 15,
+      "actual_preterminal_frames": 55857,
+      "windows_checked": 3724,
+      "both_player_views_share_split": true
+    },
+    {
+      "replay_id": "e2b6b16a5a79953532075f269ade4ab5",
+      "split": "train",
+      "history": 32,
+      "observation_stride_frames": 1,
+      "decision_stride_frames": 15,
+      "actual_preterminal_frames": 55857,
+      "windows_checked": 3722,
+      "both_player_views_share_split": true
+    },
+    {
+      "replay_id": "e2b6b16a5a79953532075f269ade4ab5",
+      "split": "train",
+      "history": 128,
+      "observation_stride_frames": 1,
+      "decision_stride_frames": 15,
+      "actual_preterminal_frames": 55857,
+      "windows_checked": 3716,
+      "both_player_views_share_split": true
+    },
+    {
+      "replay_id": "f4e1b16a2896f1b927a228e3fefdefd3",
+      "split": "test",
+      "history": 1,
+      "observation_stride_frames": 1,
+      "decision_stride_frames": 15,
+      "actual_preterminal_frames": 23263,
+      "windows_checked": 1551,
+      "both_player_views_share_split": true
+    },
+    {
+      "replay_id": "f4e1b16a2896f1b927a228e3fefdefd3",
+      "split": "test",
+      "history": 8,
+      "observation_stride_frames": 1,
+      "decision_stride_frames": 15,
+      "actual_preterminal_frames": 23263,
+      "windows_checked": 1551,
+      "both_player_views_share_split": true
+    },
+    {
+      "replay_id": "f4e1b16a2896f1b927a228e3fefdefd3",
+      "split": "test",
+      "history": 32,
+      "observation_stride_frames": 1,
+      "decision_stride_frames": 15,
+      "actual_preterminal_frames": 23263,
+      "windows_checked": 1549,
+      "both_player_views_share_split": true
+    },
+    {
+      "replay_id": "f4e1b16a2896f1b927a228e3fefdefd3",
+      "split": "test",
+      "history": 128,
+      "observation_stride_frames": 1,
+      "decision_stride_frames": 15,
+      "actual_preterminal_frames": 23263,
+      "windows_checked": 1543,
+      "both_player_views_share_split": true
+    },
+    {
+      "replay_id": "0ceab16aac10ae50c5f1d7aebfb2c0ed",
+      "split": "train",
+      "history": 1,
+      "observation_stride_frames": 1,
+      "decision_stride_frames": 15,
+      "actual_preterminal_frames": 43971,
+      "windows_checked": 2932,
+      "both_player_views_share_split": true
+    },
+    {
+      "replay_id": "0ceab16aac10ae50c5f1d7aebfb2c0ed",
+      "split": "train",
+      "history": 8,
+      "observation_stride_frames": 1,
+      "decision_stride_frames": 15,
+      "actual_preterminal_frames": 43971,
+      "windows_checked": 2931,
+      "both_player_views_share_split": true
+    },
+    {
+      "replay_id": "0ceab16aac10ae50c5f1d7aebfb2c0ed",
+      "split": "train",
+      "history": 32,
+      "observation_stride_frames": 1,
+      "decision_stride_frames": 15,
+      "actual_preterminal_frames": 43971,
+      "windows_checked": 2930,
+      "both_player_views_share_split": true
+    },
+    {
+      "replay_id": "0ceab16aac10ae50c5f1d7aebfb2c0ed",
+      "split": "train",
+      "history": 128,
+      "observation_stride_frames": 1,
+      "decision_stride_frames": 15,
+      "actual_preterminal_frames": 43971,
+      "windows_checked": 2923,
+      "both_player_views_share_split": true
+    },
+    {
+      "replay_id": "0826b26a1a437409a7511c93f6d6e253",
+      "split": "train",
+      "history": 1,
+      "observation_stride_frames": 1,
+      "decision_stride_frames": 15,
+      "actual_preterminal_frames": 14244,
+      "windows_checked": 950,
+      "both_player_views_share_split": true
+    },
+    {
+      "replay_id": "0826b26a1a437409a7511c93f6d6e253",
+      "split": "train",
+      "history": 8,
+      "observation_stride_frames": 1,
+      "decision_stride_frames": 15,
+      "actual_preterminal_frames": 14244,
+      "windows_checked": 950,
+      "both_player_views_share_split": true
+    },
+    {
+      "replay_id": "0826b26a1a437409a7511c93f6d6e253",
+      "split": "train",
+      "history": 32,
+      "observation_stride_frames": 1,
+      "decision_stride_frames": 15,
+      "actual_preterminal_frames": 14244,
+      "windows_checked": 948,
+      "both_player_views_share_split": true
+    },
+    {
+      "replay_id": "0826b26a1a437409a7511c93f6d6e253",
+      "split": "train",
+      "history": 128,
+      "observation_stride_frames": 1,
+      "decision_stride_frames": 15,
+      "actual_preterminal_frames": 14244,
+      "windows_checked": 942,
+      "both_player_views_share_split": true
+    },
+    {
+      "replay_id": "224ab26a99f11ce715416569683c5f32",
+      "split": "train",
+      "history": 1,
+      "observation_stride_frames": 1,
+      "decision_stride_frames": 15,
+      "actual_preterminal_frames": 30399,
+      "windows_checked": 2027,
+      "both_player_views_share_split": true
+    },
+    {
+      "replay_id": "224ab26a99f11ce715416569683c5f32",
+      "split": "train",
+      "history": 8,
+      "observation_stride_frames": 1,
+      "decision_stride_frames": 15,
+      "actual_preterminal_frames": 30399,
+      "windows_checked": 2027,
+      "both_player_views_share_split": true
+    },
+    {
+      "replay_id": "224ab26a99f11ce715416569683c5f32",
+      "split": "train",
+      "history": 32,
+      "observation_stride_frames": 1,
+      "decision_stride_frames": 15,
+      "actual_preterminal_frames": 30399,
+      "windows_checked": 2025,
+      "both_player_views_share_split": true
+    },
+    {
+      "replay_id": "224ab26a99f11ce715416569683c5f32",
+      "split": "train",
+      "history": 128,
+      "observation_stride_frames": 1,
+      "decision_stride_frames": 15,
+      "actual_preterminal_frames": 30399,
+      "windows_checked": 2019,
+      "both_player_views_share_split": true
+    },
+    {
+      "replay_id": "aa70b26a312b96e4167268a7d68f13fb",
+      "split": "train",
+      "history": 1,
+      "observation_stride_frames": 1,
+      "decision_stride_frames": 15,
+      "actual_preterminal_frames": 37056,
+      "windows_checked": 2471,
+      "both_player_views_share_split": true
+    },
+    {
+      "replay_id": "aa70b26a312b96e4167268a7d68f13fb",
+      "split": "train",
+      "history": 8,
+      "observation_stride_frames": 1,
+      "decision_stride_frames": 15,
+      "actual_preterminal_frames": 37056,
+      "windows_checked": 2470,
+      "both_player_views_share_split": true
+    },
+    {
+      "replay_id": "aa70b26a312b96e4167268a7d68f13fb",
+      "split": "train",
+      "history": 32,
+      "observation_stride_frames": 1,
+      "decision_stride_frames": 15,
+      "actual_preterminal_frames": 37056,
+      "windows_checked": 2469,
+      "both_player_views_share_split": true
+    },
+    {
+      "replay_id": "aa70b26a312b96e4167268a7d68f13fb",
+      "split": "train",
+      "history": 128,
+      "observation_stride_frames": 1,
+      "decision_stride_frames": 15,
+      "actual_preterminal_frames": 37056,
+      "windows_checked": 2462,
+      "both_player_views_share_split": true
+    },
+    {
+      "replay_id": "e680b26a14e52b68c49dcb3a3abce6e8",
+      "split": "train",
+      "history": 1,
+      "observation_stride_frames": 1,
+      "decision_stride_frames": 15,
+      "actual_preterminal_frames": 13904,
+      "windows_checked": 927,
+      "both_player_views_share_split": true
+    },
+    {
+      "replay_id": "e680b26a14e52b68c49dcb3a3abce6e8",
+      "split": "train",
+      "history": 8,
+      "observation_stride_frames": 1,
+      "decision_stride_frames": 15,
+      "actual_preterminal_frames": 13904,
+      "windows_checked": 927,
+      "both_player_views_share_split": true
+    },
+    {
+      "replay_id": "e680b26a14e52b68c49dcb3a3abce6e8",
+      "split": "train",
+      "history": 32,
+      "observation_stride_frames": 1,
+      "decision_stride_frames": 15,
+      "actual_preterminal_frames": 13904,
+      "windows_checked": 925,
+      "both_player_views_share_split": true
+    },
+    {
+      "replay_id": "e680b26a14e52b68c49dcb3a3abce6e8",
+      "split": "train",
+      "history": 128,
+      "observation_stride_frames": 1,
+      "decision_stride_frames": 15,
+      "actual_preterminal_frames": 13904,
+      "windows_checked": 919,
+      "both_player_views_share_split": true
+    },
+    {
+      "replay_id": "4693b26ab0bf32c982b0cb1598f8aaa6",
+      "split": "train",
+      "history": 1,
+      "observation_stride_frames": 1,
+      "decision_stride_frames": 15,
+      "actual_preterminal_frames": 52387,
+      "windows_checked": 3493,
+      "both_player_views_share_split": true
+    },
+    {
+      "replay_id": "4693b26ab0bf32c982b0cb1598f8aaa6",
+      "split": "train",
+      "history": 8,
+      "observation_stride_frames": 1,
+      "decision_stride_frames": 15,
+      "actual_preterminal_frames": 52387,
+      "windows_checked": 3492,
+      "both_player_views_share_split": true
+    },
+    {
+      "replay_id": "4693b26ab0bf32c982b0cb1598f8aaa6",
+      "split": "train",
+      "history": 32,
+      "observation_stride_frames": 1,
+      "decision_stride_frames": 15,
+      "actual_preterminal_frames": 52387,
+      "windows_checked": 3491,
+      "both_player_views_share_split": true
+    },
+    {
+      "replay_id": "4693b26ab0bf32c982b0cb1598f8aaa6",
+      "split": "train",
+      "history": 128,
+      "observation_stride_frames": 1,
+      "decision_stride_frames": 15,
+      "actual_preterminal_frames": 52387,
+      "windows_checked": 3484,
+      "both_player_views_share_split": true
+    },
+    {
+      "replay_id": "cb99b26a95bd6b6b221a22b458cbd856",
+      "split": "validation",
+      "history": 1,
+      "observation_stride_frames": 1,
+      "decision_stride_frames": 15,
+      "actual_preterminal_frames": 50255,
+      "windows_checked": 3351,
+      "both_player_views_share_split": true
+    },
+    {
+      "replay_id": "cb99b26a95bd6b6b221a22b458cbd856",
+      "split": "validation",
+      "history": 8,
+      "observation_stride_frames": 1,
+      "decision_stride_frames": 15,
+      "actual_preterminal_frames": 50255,
+      "windows_checked": 3350,
+      "both_player_views_share_split": true
+    },
+    {
+      "replay_id": "cb99b26a95bd6b6b221a22b458cbd856",
+      "split": "validation",
+      "history": 32,
+      "observation_stride_frames": 1,
+      "decision_stride_frames": 15,
+      "actual_preterminal_frames": 50255,
+      "windows_checked": 3349,
+      "both_player_views_share_split": true
+    },
+    {
+      "replay_id": "cb99b26a95bd6b6b221a22b458cbd856",
+      "split": "validation",
+      "history": 128,
+      "observation_stride_frames": 1,
+      "decision_stride_frames": 15,
+      "actual_preterminal_frames": 50255,
+      "windows_checked": 3342,
+      "both_player_views_share_split": true
+    },
+    {
+      "replay_id": "6fa1b26aec101fb7675bce62c168364c",
+      "split": "train",
+      "history": 1,
+      "observation_stride_frames": 1,
+      "decision_stride_frames": 15,
+      "actual_preterminal_frames": 30507,
+      "windows_checked": 2034,
+      "both_player_views_share_split": true
+    },
+    {
+      "replay_id": "6fa1b26aec101fb7675bce62c168364c",
+      "split": "train",
+      "history": 8,
+      "observation_stride_frames": 1,
+      "decision_stride_frames": 15,
+      "actual_preterminal_frames": 30507,
+      "windows_checked": 2034,
+      "both_player_views_share_split": true
+    },
+    {
+      "replay_id": "6fa1b26aec101fb7675bce62c168364c",
+      "split": "train",
+      "history": 32,
+      "observation_stride_frames": 1,
+      "decision_stride_frames": 15,
+      "actual_preterminal_frames": 30507,
+      "windows_checked": 2032,
+      "both_player_views_share_split": true
+    },
+    {
+      "replay_id": "6fa1b26aec101fb7675bce62c168364c",
+      "split": "train",
+      "history": 128,
+      "observation_stride_frames": 1,
+      "decision_stride_frames": 15,
+      "actual_preterminal_frames": 30507,
+      "windows_checked": 2026,
+      "both_player_views_share_split": true
+    },
+    {
+      "replay_id": "b9acb26a19d2ec97de921635eb02ae8d",
+      "split": "test",
+      "history": 1,
+      "observation_stride_frames": 1,
+      "decision_stride_frames": 15,
+      "actual_preterminal_frames": 23732,
+      "windows_checked": 1583,
+      "both_player_views_share_split": true
+    },
+    {
+      "replay_id": "b9acb26a19d2ec97de921635eb02ae8d",
+      "split": "test",
+      "history": 8,
+      "observation_stride_frames": 1,
+      "decision_stride_frames": 15,
+      "actual_preterminal_frames": 23732,
+      "windows_checked": 1582,
+      "both_player_views_share_split": true
+    },
+    {
+      "replay_id": "b9acb26a19d2ec97de921635eb02ae8d",
+      "split": "test",
+      "history": 32,
+      "observation_stride_frames": 1,
+      "decision_stride_frames": 15,
+      "actual_preterminal_frames": 23732,
+      "windows_checked": 1581,
+      "both_player_views_share_split": true
+    },
+    {
+      "replay_id": "b9acb26a19d2ec97de921635eb02ae8d",
+      "split": "test",
+      "history": 128,
+      "observation_stride_frames": 1,
+      "decision_stride_frames": 15,
+      "actual_preterminal_frames": 23732,
+      "windows_checked": 1574,
+      "both_player_views_share_split": true
+    },
+    {
+      "replay_id": "1abab26ad021944255a890ffee3cfaf8",
+      "split": "train",
+      "history": 1,
+      "observation_stride_frames": 1,
+      "decision_stride_frames": 15,
+      "actual_preterminal_frames": 25929,
+      "windows_checked": 1729,
+      "both_player_views_share_split": true
+    },
+    {
+      "replay_id": "1abab26ad021944255a890ffee3cfaf8",
+      "split": "train",
+      "history": 8,
+      "observation_stride_frames": 1,
+      "decision_stride_frames": 15,
+      "actual_preterminal_frames": 25929,
+      "windows_checked": 1729,
+      "both_player_views_share_split": true
+    },
+    {
+      "replay_id": "1abab26ad021944255a890ffee3cfaf8",
+      "split": "train",
+      "history": 32,
+      "observation_stride_frames": 1,
+      "decision_stride_frames": 15,
+      "actual_preterminal_frames": 25929,
+      "windows_checked": 1727,
+      "both_player_views_share_split": true
+    },
+    {
+      "replay_id": "1abab26ad021944255a890ffee3cfaf8",
+      "split": "train",
+      "history": 128,
+      "observation_stride_frames": 1,
+      "decision_stride_frames": 15,
+      "actual_preterminal_frames": 25929,
+      "windows_checked": 1721,
+      "both_player_views_share_split": true
+    },
+    {
+      "replay_id": "e5d8b26a7a914754152326abb16c2a9c",
+      "split": "train",
+      "history": 1,
+      "observation_stride_frames": 1,
+      "decision_stride_frames": 15,
+      "actual_preterminal_frames": 21797,
+      "windows_checked": 1454,
+      "both_player_views_share_split": true
+    },
+    {
+      "replay_id": "e5d8b26a7a914754152326abb16c2a9c",
+      "split": "train",
+      "history": 8,
+      "observation_stride_frames": 1,
+      "decision_stride_frames": 15,
+      "actual_preterminal_frames": 21797,
+      "windows_checked": 1453,
+      "both_player_views_share_split": true
+    },
+    {
+      "replay_id": "e5d8b26a7a914754152326abb16c2a9c",
+      "split": "train",
+      "history": 32,
+      "observation_stride_frames": 1,
+      "decision_stride_frames": 15,
+      "actual_preterminal_frames": 21797,
+      "windows_checked": 1452,
+      "both_player_views_share_split": true
+    },
+    {
+      "replay_id": "e5d8b26a7a914754152326abb16c2a9c",
+      "split": "train",
+      "history": 128,
+      "observation_stride_frames": 1,
+      "decision_stride_frames": 15,
+      "actual_preterminal_frames": 21797,
+      "windows_checked": 1445,
+      "both_player_views_share_split": true
+    }
+  ],
+  "observation_hz": 30,
+  "decision_stride_frames": 15,
+  "histories_are_timesteps_not_tokens": true
+}

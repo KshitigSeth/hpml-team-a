@@ -1,0 +1,420 @@
+{
+  "census_rows": 841,
+  "stage_counts": {
+    "engine_metadata_status": {
+      "passed": 838,
+      "failed": 3
+    },
+    "game_metadata_status": {
+      "failed": 452,
+      "passed": 389
+    },
+    "download_status": {
+      "not_attempted": 480,
+      "passed": 361
+    },
+    "map_asset_status": {
+      "not_attempted": 821,
+      "passed": 20
+    },
+    "engine_runtime_status": {
+      "not_attempted": 821,
+      "passed": 20
+    },
+    "game_runtime_status": {
+      "not_attempted": 821,
+      "passed": 20
+    },
+    "map_runtime_status": {
+      "not_attempted": 821,
+      "passed": 20
+    },
+    "decode_status": {
+      "not_attempted": 821,
+      "passed": 20
+    },
+    "playback_status": {
+      "not_attempted": 821,
+      "passed": 20
+    },
+    "extraction_status": {
+      "not_attempted": 821,
+      "passed": 20
+    },
+    "validation_status": {
+      "not_attempted": 821,
+      "passed": 20
+    }
+  },
+  "metadata_rejections": {
+    "game_version_mismatch": 452,
+    "shorter_than_minimum": 25,
+    "engine_version_mismatch": 3
+  },
+  "validated_matches": 20,
+  "selected_matches_replaced": 0,
+  "release_description": {
+    "matches": 20,
+    "match_hours": 6.05,
+    "player_hours": 12.1,
+    "frames": 653589,
+    "median_minutes": 15.7,
+    "distinct_maps": 14,
+    "duration_band": {
+      "long": 7,
+      "short": 5,
+      "medium": 8
+    },
+    "skill_band": {
+      "high": 5,
+      "mid": 7,
+      "low": 8
+    },
+    "faction_slots": {
+      "Cortex": 26,
+      "Armada": 14
+    },
+    "top_maps": {
+      "Feast of Hades 1.0.1": 2,
+      "Red Comet Remake 1.8": 2,
+      "Isidis crack 1.1": 2,
+      "Altair_Crossing_V4.1": 2,
+      "Full Metal Plate 1.7": 2,
+      "Comet Catcher Remake 1.8": 2,
+      "Aurelia v4.1": 1,
+      "Great Divide V1": 1
+    }
+  },
+  "candidate_description": {
+    "matches": 361,
+    "match_hours": 119.59,
+    "player_hours": 239.18,
+    "frames": 12916120,
+    "median_minutes": 15.0,
+    "distinct_maps": 81,
+    "duration_band": {
+      "short": 121,
+      "medium": 120,
+      "long": 120
+    },
+    "skill_band": {
+      "mid": 121,
+      "high": 119,
+      "low": 121
+    },
+    "faction_slots": {
+      "Cortex": 396,
+      "Armada": 268,
+      "Legion": 34,
+      "Random": 17,
+      "Unknown": 7
+    },
+    "top_maps": {
+      "Isidis crack 1.1": 39,
+      "Feast of Hades 1.0.1": 28,
+      "Comet Catcher Remake 1.8": 27,
+      "Aurelia v4.1": 23,
+      "Red Comet Remake 1.8": 22,
+      "SpeedMetal BAR V2": 20,
+      "Full Metal Plate 1.7": 15,
+      "Altair_Crossing_V4.1": 14
+    }
+  },
+  "version_composition": {
+    "screened_duels": {
+      "engine_version": {
+        "2026.07.04": 838,
+        "2026.09.01": 3
+      },
+      "game_version": {
+        "Beyond All Reason test-31357-b06bb1a": 189,
+        "Beyond All Reason test-31362-baea311": 203,
+        "Beyond All Reason test-31368-8379d65": 389,
+        "Beyond All Reason test-31383-33cc827": 60
+      }
+    },
+    "eligible_candidates": {
+      "engine_version": {
+        "2026.07.04": 361
+      },
+      "game_version": {
+        "Beyond All Reason test-31368-8379d65": 361
+      }
+    },
+    "validated_release": {
+      "engine_version": {
+        "2026.07.04": 20
+      },
+      "game_version": {
+        "Beyond All Reason test-31368-8379d65": 20
+      }
+    }
+  },
+  "actual_preterminal_match_hours": 6.049601851851851,
+  "actual_preterminal_player_hours": 12.099203703703703,
+  "phases": {
+    "opening_third": {
+      "human_rows": 435580,
+      "own_unit_occurrences": 22025540,
+      "non_own_los_unit_occurrences": 1002716,
+      "expanded_records": 39658,
+      "order_packets": 27038
+    },
+    "middle_third": {
+      "human_rows": 435574,
+      "own_unit_occurrences": 106614867,
+      "non_own_los_unit_occurrences": 3744901,
+      "expanded_records": 160729,
+      "order_packets": 104521
+    },
+    "late_third": {
+      "human_rows": 435560,
+      "own_unit_occurrences": 186018812,
+      "non_own_los_unit_occurrences": 7983491,
+      "expanded_records": 145598,
+      "order_packets": 90313
+    }
+  },
+  "action_counts": {
+    "expanded_records": 345985,
+    "original_order_packets": 221872,
+    "requested_unit_applications": 409847
+  },
+  "capture_rows": {
+    "eligible_human_rows": 1306714,
+    "own_unit_occurrences": 314659219,
+    "nonhuman_rows_excluded": 653500,
+    "own_queues_at_cap_possible_truncation": 5040037,
+    "non_own_los_unit_occurrences": 12731108,
+    "nonpositive_own_health_occurrences": 161712,
+    "terminal_rows_excluded": 286
+  },
+  "observed_definition_ids": [
+    8,
+    10,
+    11,
+    13,
+    15,
+    18,
+    25,
+    26,
+    28,
+    34,
+    35,
+    39,
+    40,
+    44,
+    45,
+    48,
+    49,
+    51,
+    52,
+    64,
+    65,
+    67,
+    69,
+    84,
+    90,
+    93,
+    96,
+    97,
+    99,
+    104,
+    105,
+    107,
+    108,
+    115,
+    117,
+    129,
+    133,
+    137,
+    138,
+    139,
+    141,
+    143,
+    145,
+    147,
+    150,
+    151,
+    155,
+    158,
+    161,
+    164,
+    165,
+    166,
+    168,
+    169,
+    174,
+    175,
+    180,
+    181,
+    182,
+    184,
+    187,
+    189,
+    190,
+    193,
+    209,
+    211,
+    212,
+    218,
+    221,
+    222,
+    225,
+    242,
+    244,
+    245,
+    246,
+    247,
+    261,
+    265,
+    266,
+    268,
+    269,
+    270,
+    271,
+    272,
+    274,
+    280,
+    282,
+    287,
+    289,
+    290,
+    291,
+    296,
+    297,
+    302,
+    303,
+    304,
+    305,
+    307,
+    309,
+    310,
+    313,
+    315,
+    317,
+    320,
+    321,
+    323,
+    326,
+    330,
+    335,
+    338,
+    339,
+    340,
+    341,
+    342,
+    343,
+    344,
+    348,
+    354,
+    355,
+    356,
+    358,
+    359,
+    360,
+    364,
+    367,
+    369,
+    370,
+    371,
+    376,
+    379,
+    380,
+    383,
+    384,
+    388,
+    389,
+    391,
+    395,
+    396,
+    397,
+    398,
+    400,
+    401,
+    403,
+    404,
+    405,
+    409,
+    412,
+    414,
+    415,
+    416,
+    417,
+    419,
+    420,
+    421,
+    423,
+    426,
+    433,
+    434,
+    435,
+    437,
+    438,
+    439,
+    440,
+    442,
+    444,
+    448,
+    451,
+    452,
+    453,
+    454,
+    456,
+    458,
+    463,
+    464,
+    468,
+    473,
+    474,
+    475,
+    476,
+    477,
+    478,
+    480,
+    481,
+    483,
+    484,
+    486,
+    487,
+    488,
+    490,
+    498,
+    499,
+    500,
+    501,
+    503,
+    504,
+    506,
+    507,
+    509,
+    511,
+    512,
+    515,
+    516,
+    527,
+    528,
+    538,
+    545,
+    557,
+    558,
+    570,
+    571,
+    572,
+    573,
+    574,
+    575,
+    577,
+    578
+  ],
+  "split_counts": {
+    "train": 14,
+    "test": 3,
+    "validation": 3
+  },
+  "extraction_failures_in_selected_set": [],
+  "stage_manifest_sha256": "486ac219d429bdd1062d3f7e3bb8aa434f822cbc4d4ee705fc0482230dc4ffb1",
+  "phase_definition": "Equal temporal thirds of each actual engine preterminal interval; these are not economic milestones.",
+  "scope": "Only the frozen first 20 were played back/extracted. Remaining candidates are explicitly not attempted, not failed or validated.",
+  "validated_manifest_sha256": "53f7f8004167748b0fcaa043627e954c5b5bd9b8ca63ba427b3b9d89bd860337"
+}
