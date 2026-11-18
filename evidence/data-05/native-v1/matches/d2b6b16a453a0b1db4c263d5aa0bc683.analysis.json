@@ -1,0 +1,470 @@
+{
+  "counts": {
+    "eligible_human_rows": 43274,
+    "own_unit_occurrences": 2123726,
+    "nonhuman_rows_excluded": 21643,
+    "own_queues_at_cap_possible_truncation": 10900,
+    "non_own_los_unit_occurrences": 169469,
+    "nonpositive_own_health_occurrences": 316,
+    "terminal_rows_excluded": 12
+  },
+  "phases": {
+    "opening_third": {
+      "human_rows": 14426,
+      "own_unit_occurrences": 230949,
+      "non_own_los_unit_occurrences": 4662
+    },
+    "middle_third": {
+      "human_rows": 14424,
+      "non_own_los_unit_occurrences": 100473,
+      "own_unit_occurrences": 784295
+    },
+    "late_third": {
+      "human_rows": 14424,
+      "own_unit_occurrences": 1108482,
+      "non_own_los_unit_occurrences": 64334
+    }
+  },
+  "observed_definition_ids": [
+    274,
+    302,
+    303,
+    320,
+    335,
+    348,
+    369,
+    391,
+    396,
+    397,
+    398,
+    404,
+    405,
+    421,
+    426,
+    435,
+    437,
+    438,
+    442,
+    480,
+    503,
+    506,
+    507
+  ],
+  "training_moments": {
+    "resource.energy.current": {
+      "count": 43274,
+      "missing": 0,
+      "mean": 770.8529102602315,
+      "m2": 10916769327.025002,
+      "population_std": 502.2657295059247,
+      "scale": 502.2657295059247,
+      "min": 0.00051116943359375,
+      "max": 1411.5
+    },
+    "resource.energy.excess": {
+      "count": 43274,
+      "missing": 0,
+      "mean": 92.29237585397908,
+      "m2": 1005504910.7810183,
+      "population_std": 152.43285281432813,
+      "scale": 152.43285281432813,
+      "min": 0.0,
+      "max": 768.3673095703125
+    },
+    "resource.energy.expense": {
+      "count": 43274,
+      "missing": 0,
+      "mean": 220.88040333320492,
+      "m2": 1099015357.06516,
+      "population_std": 159.36331683578823,
+      "scale": 159.36331683578823,
+      "min": 0.0,
+      "max": 765.06201171875
+    },
+    "resource.energy.income": {
+      "count": 43274,
+      "missing": 0,
+      "mean": 313.01383766808846,
+      "m2": 2302846448.08608,
+      "population_std": 230.68479491652093,
+      "scale": 230.68479491652093,
+      "min": 0.0,
+      "max": 905.5565795898438
+    },
+    "resource.energy.pull": {
+      "count": 43274,
+      "missing": 0,
+      "mean": 230.30883951579898,
+      "m2": 1122167682.681999,
+      "population_std": 161.03317593574513,
+      "scale": 161.03317593574513,
+      "min": 0.0,
+      "max": 1265.0634765625
+    },
+    "resource.energy.received": {
+      "count": 43274,
+      "missing": 0,
+      "mean": 0.0,
+      "m2": 0.0,
+      "population_std": 0.0,
+      "scale": 1.0,
+      "min": 0.0,
+      "max": 0.0
+    },
+    "resource.energy.sent": {
+      "count": 43274,
+      "missing": 0,
+      "mean": 0.0,
+      "m2": 0.0,
+      "population_std": 0.0,
+      "scale": 1.0,
+      "min": 0.0,
+      "max": 0.0
+    },
+    "resource.energy.share": {
+      "count": 43274,
+      "missing": 0,
+      "mean": 0.945741079781079,
+      "m2": 174.3000788164751,
+      "population_std": 0.06346514423234452,
+      "scale": 0.06346514423234452,
+      "min": 0.0,
+      "max": 0.949999988079071
+    },
+    "resource.energy.storage": {
+      "count": 43274,
+      "missing": 0,
+      "mean": 1204.95865877894,
+      "m2": 360945854.5405582,
+      "population_std": 91.32874899174037,
+      "scale": 91.32874899174037,
+      "min": 500.0,
+      "max": 1411.5
+    },
+    "resource.metal.current": {
+      "count": 43274,
+      "missing": 0,
+      "mean": 717.9611919746245,
+      "m2": 11671959019.705473,
+      "population_std": 519.3478722466422,
+      "scale": 519.3478722466422,
+      "min": 0.00011485069990158081,
+      "max": 1600.0
+    },
+    "resource.metal.excess": {
+      "count": 43274,
+      "missing": 0,
+      "mean": 1.2928258221774171,
+      "m2": 931562.9955045948,
+      "population_std": 4.639728777974558,
+      "scale": 4.639728777974558,
+      "min": 0.0,
+      "max": 108.4521484375
+    },
+    "resource.metal.expense": {
+      "count": 43274,
+      "missing": 0,
+      "mean": 18.754922312961078,
+      "m2": 6518213.349750444,
+      "population_std": 12.27300087911998,
+      "scale": 12.27300087911998,
+      "min": 0.0,
+      "max": 68.8901596069336
+    },
+    "resource.metal.income": {
+      "count": 43274,
+      "missing": 0,
+      "mean": 18.67694474009276,
+      "m2": 10129991.043363249,
+      "population_std": 15.299985185865165,
+      "scale": 15.299985185865165,
+      "min": 0.0,
+      "max": 493.9407653808594
+    },
+    "resource.metal.pull": {
+      "count": 43274,
+      "missing": 0,
+      "mean": 19.45141359326382,
+      "m2": 6461207.354220272,
+      "population_std": 12.21921535454951,
+      "scale": 12.21921535454951,
+      "min": 0.0,
+      "max": 68.8901596069336
+    },
+    "resource.metal.received": {
+      "count": 43274,
+      "missing": 0,
+      "mean": 0.0,
+      "m2": 0.0,
+      "population_std": 0.0,
+      "scale": 1.0,
+      "min": 0.0,
+      "max": 0.0
+    },
+    "resource.metal.sent": {
+      "count": 43274,
+      "missing": 0,
+      "mean": 0.0,
+      "m2": 0.0,
+      "population_std": 0.0,
+      "scale": 1.0,
+      "min": 0.0,
+      "max": 0.0
+    },
+    "resource.metal.share": {
+      "count": 43274,
+      "missing": 0,
+      "mean": 0.9855617786856522,
+      "m2": 189.286997037782,
+      "population_std": 0.06613736229862173,
+      "scale": 0.06613736229862173,
+      "min": 0.0,
+      "max": 0.9900000095367432
+    },
+    "resource.metal.storage": {
+      "count": 43274,
+      "missing": 0,
+      "mean": 1466.028100013858,
+      "m2": 1518217909.8304763,
+      "population_std": 187.30679589012922,
+      "scale": 187.30679589012922,
+      "min": 500.0,
+      "max": 1750.0
+    },
+    "state.elapsed_seconds": {
+      "count": 43274,
+      "missing": 0,
+      "mean": 360.60000000000133,
+      "m2": 1875846833.3733544,
+      "population_std": 208.20212935190443,
+      "scale": 208.20212935190443,
+      "min": 0.0,
+      "max": 721.2
+    },
+    "unit.non_own_los.position_x": {
+      "count": 169469,
+      "missing": 0,
+      "mean": 1478.4009670196797,
+      "m2": 6387966901.198545,
+      "population_std": 194.14946369116103,
+      "scale": 194.14946369116103,
+      "min": 304.0,
+      "max": 2816.0
+    },
+    "unit.non_own_los.position_y": {
+      "count": 169469,
+      "missing": 0,
+      "mean": 246.78842750670034,
+      "m2": 913783.3918606843,
+      "population_std": 2.3220763583288613,
+      "scale": 2.3220763583288613,
+      "min": 243.08038330078125,
+      "max": 257.7185363769531
+    },
+    "unit.non_own_los.position_z": {
+      "count": 169469,
+      "missing": 0,
+      "mean": 2309.639654896559,
+      "m2": 30999790070.587708,
+      "population_std": 427.69506881973984,
+      "scale": 427.69506881973984,
+      "min": 992.0,
+      "max": 4056.0
+    },
+    "unit.own.buildProgress": {
+      "count": 2123726,
+      "missing": 0,
+      "mean": 0.9756173409972521,
+      "m2": 34833.45393845423,
+      "population_std": 0.12807047719034373,
+      "scale": 0.12807047719034373,
+      "min": 0.0,
+      "max": 1.0
+    },
+    "unit.own.capture": {
+      "count": 2123726,
+      "missing": 0,
+      "mean": 0.0,
+      "m2": 0.0,
+      "population_std": 0.0,
+      "scale": 1.0,
+      "min": 0.0,
+      "max": 0.0
+    },
+    "unit.own.health": {
+      "count": 2123726,
+      "missing": 0,
+      "mean": 728.6588289194368,
+      "m2": 1564687642346.8638,
+      "population_std": 858.3503415684996,
+      "scale": 858.3503415684996,
+      "min": -52137.04296875,
+      "max": 3714.03466796875
+    },
+    "unit.own.maxHealth": {
+      "count": 2123726,
+      "missing": 0,
+      "mean": 789.3809656950303,
+      "m2": 1749005211035.7622,
+      "population_std": 907.4993229964276,
+      "scale": 907.4993229964276,
+      "min": 90.0,
+      "max": 3828.94775390625
+    },
+    "unit.own.paralyze": {
+      "count": 2123726,
+      "missing": 0,
+      "mean": 0.3237917697480739,
+      "m2": 2627910818.083716,
+      "population_std": 35.17677892515268,
+      "scale": 35.17677892515268,
+      "min": 0.0,
+      "max": 3977.5
+    },
+    "unit.own.position_x": {
+      "count": 2123726,
+      "missing": 0,
+      "mean": 1952.2690196152973,
+      "m2": 1197548135838.8735,
+      "population_std": 750.9261832188964,
+      "scale": 750.9261832188964,
+      "min": 176.0,
+      "max": 3055.41796875
+    },
+    "unit.own.position_y": {
+      "count": 2123726,
+      "missing": 0,
+      "mean": 245.33179515008362,
+      "m2": 5649693.40445088,
+      "population_std": 1.631034690543609,
+      "scale": 1.631034690543609,
+      "min": 243.08038330078125,
+      "max": 275.3014831542969
+    },
+    "unit.own.position_z": {
+      "count": 2123726,
+      "missing": 0,
+      "mean": 1934.4833136504913,
+      "m2": 4399589725681.716,
+      "population_std": 1439.318301294774,
+      "scale": 1439.318301294774,
+      "min": 24.0,
+      "max": 4056.0
+    },
+    "unit.own.queue_length": {
+      "count": 2123726,
+      "missing": 0,
+      "mean": 0.3728079799371414,
+      "m2": 4525190.2643488925,
+      "population_std": 1.459718728183582,
+      "scale": 1.459718728183582,
+      "min": 0,
+      "max": 16
+    }
+  },
+  "replay_id": "d2b6b16a453a0b1db4c263d5aa0bc683",
+  "split": "train",
+  "recipe_version": "data05-raw-numeric-v1",
+  "actual_gameover_frame": 21637,
+  "states_sha256": "686e2719d2804c255ff0d598296b1c4ecf0dd56dea3acd69f2a1c32c4cf83793",
+  "states_bytes": 39606033,
+  "commands_sha256": "3fbdd1ab5fdcc8a9a95bf3fba5c60da15cee023c52c1fac913537015dce12235",
+  "packets_sha256": "46b8791c05d3c11c4ceca1624bab89699fa866be80d3ccf08b482629f7fb4c94",
+  "actions": {
+    "expanded_records": 2802,
+    "requested_unit_applications": 2888,
+    "original_order_packets": 860,
+    "excluded": {},
+    "command_names": {
+      "BUILD_UNITDEF_405": 25,
+      "BUILD_UNITDEF_506": 245,
+      "BUILD_UNITDEF_396": 2,
+      "BUILD_UNITDEF_503": 5,
+      "BUILD_UNITDEF_437": 4,
+      "REMOVE": 123,
+      "CUSTOM_34571": 34,
+      "MOVE_STATE": 12,
+      "CUSTOM_13921": 5,
+      "BUILD_UNITDEF_302": 4,
+      "GUARD": 14,
+      "BUILD_UNITDEF_320": 2,
+      "BUILD_UNITDEF_421": 15,
+      "REPAIR": 30,
+      "FIGHT": 69,
+      "MOVE": 2115,
+      "BUILD_UNITDEF_274": 1,
+      "BUILD_UNITDEF_348": 6,
+      "BUILD_UNITDEF_398": 12,
+      "BUILD_UNITDEF_426": 2,
+      "BUILD_UNITDEF_480": 6,
+      "RECLAIM": 18,
+      "REPEAT": 4,
+      "ATTACK": 8,
+      "BUILD_UNITDEF_369": 2,
+      "BUILD_UNITDEF_335": 11,
+      "BUILD_UNITDEF_391": 3,
+      "BUILD_UNITDEF_438": 4,
+      "BUILD_UNITDEF_435": 2,
+      "BUILD_UNITDEF_442": 2,
+      "STOP": 2,
+      "BUILD_UNITDEF_507": 6,
+      "CUSTOM_34923": 1,
+      "BUILD_UNITDEF_397": 1,
+      "BUILD_UNITDEF_404": 6,
+      "MANUAL_FIRE": 1
+    },
+    "command_families": {
+      "BUILD": 366,
+      "REMOVE": 123,
+      "CUSTOM_34571": 34,
+      "MOVE_STATE": 12,
+      "CUSTOM_13921": 5,
+      "GUARD": 14,
+      "REPAIR": 30,
+      "FIGHT": 69,
+      "MOVE": 2115,
+      "RECLAIM": 18,
+      "REPEAT": 4,
+      "ATTACK": 8,
+      "STOP": 2,
+      "CUSTOM_34923": 1,
+      "MANUAL_FIRE": 1
+    },
+    "packet_network_types": {
+      "AICOMMAND": 304,
+      "COMMAND": 384,
+      "AICOMMANDS": 172
+    },
+    "packet_family_sets": {
+      "BUILD": 366,
+      "REMOVE": 123,
+      "CUSTOM_34571": 34,
+      "MOVE_STATE": 12,
+      "CUSTOM_13921": 5,
+      "GUARD": 14,
+      "REPAIR": 30,
+      "FIGHT": 14,
+      "MOVE": 228,
+      "RECLAIM": 18,
+      "REPEAT": 4,
+      "ATTACK": 8,
+      "STOP": 2,
+      "CUSTOM_34923": 1,
+      "MANUAL_FIRE": 1
+    },
+    "phases": {
+      "opening_third": {
+        "expanded_records": 279,
+        "order_packets": 221
+      },
+      "middle_third": {
+        "expanded_records": 594,
+        "order_packets": 226
+      },
+      "late_third": {
+        "expanded_records": 1929,
+        "order_packets": 413
+      }
+    }
+  }
+}
