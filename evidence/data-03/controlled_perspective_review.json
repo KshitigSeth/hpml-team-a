@@ -1,0 +1,153 @@
+{
+  "viewer_api_equivalence_passed": false,
+  "matched_frames": 1111,
+  "world_differences": 0,
+  "world_comparison_scope": "Selected scenario checkpoints only; command queues are not audited world state.",
+  "queue_only_difference_frames": [
+    60.0,
+    61.0,
+    62.0,
+    63.0,
+    64.0,
+    65.0,
+    66.0,
+    67.0,
+    68.0,
+    69.0,
+    70.0,
+    71.0,
+    72.0,
+    73.0,
+    74.0,
+    75.0,
+    76.0,
+    77.0,
+    78.0,
+    79.0,
+    80.0,
+    81.0,
+    82.0,
+    83.0,
+    84.0,
+    85.0,
+    86.0,
+    87.0,
+    88.0,
+    89.0,
+    90.0,
+    91.0,
+    92.0
+  ],
+  "other_view_difference_frames": 0,
+  "view_differences": 33,
+  "first_differences": [
+    {
+      "kind": "view",
+      "frame": 60.0,
+      "queue_only": true
+    },
+    {
+      "kind": "view",
+      "frame": 61.0,
+      "queue_only": true
+    },
+    {
+      "kind": "view",
+      "frame": 62.0,
+      "queue_only": true
+    },
+    {
+      "kind": "view",
+      "frame": 63.0,
+      "queue_only": true
+    },
+    {
+      "kind": "view",
+      "frame": 64.0,
+      "queue_only": true
+    },
+    {
+      "kind": "view",
+      "frame": 65.0,
+      "queue_only": true
+    },
+    {
+      "kind": "view",
+      "frame": 66.0,
+      "queue_only": true
+    },
+    {
+      "kind": "view",
+      "frame": 67.0,
+      "queue_only": true
+    },
+    {
+      "kind": "view",
+      "frame": 68.0,
+      "queue_only": true
+    },
+    {
+      "kind": "view",
+      "frame": 69.0,
+      "queue_only": true
+    },
+    {
+      "kind": "view",
+      "frame": 70.0,
+      "queue_only": true
+    },
+    {
+      "kind": "view",
+      "frame": 71.0,
+      "queue_only": true
+    },
+    {
+      "kind": "view",
+      "frame": 72.0,
+      "queue_only": true
+    },
+    {
+      "kind": "view",
+      "frame": 73.0,
+      "queue_only": true
+    },
+    {
+      "kind": "view",
+      "frame": 74.0,
+      "queue_only": true
+    },
+    {
+      "kind": "view",
+      "frame": 75.0,
+      "queue_only": true
+    },
+    {
+      "kind": "view",
+      "frame": 76.0,
+      "queue_only": true
+    },
+    {
+      "kind": "view",
+      "frame": 77.0,
+      "queue_only": true
+    },
+    {
+      "kind": "view",
+      "frame": 78.0,
+      "queue_only": true
+    },
+    {
+      "kind": "view",
+      "frame": 79.0,
+      "queue_only": true
+    }
+  ],
+  "interpretation": "inconclusive_queue_state_not_audited",
+  "source_probe_sha256": {
+    "restricted_spectator": "272ca8712c424338a80992879da29bed95893f4821bc5e7a28decc3dc9e04246",
+    "active_player": "84fa5f64d6d472e0806573851532fd9daebb9fff3fe27856f6bc88a334527a18"
+  },
+  "schema_v1_approved": false,
+  "human_review_required": true,
+  "limits": "Exact API-property comparison after omitting numeric unit IDs and position provenance labels for cross-run alignment. Selected privileged world checkpoints must match. Does not prove all world state identical, identity equivalence, rendered-UI parity, or archive-wide visibility correctness."
+}

@@ -1,0 +1,6 @@
+{
+  "handler_sha256": "fe1e1c6e3eb1c40d24f242217b3ebaf954c9731918f9593e36e196a914a9fc25",
+  "commands_sha256": "1d1140a8cd87e40a35491664a6e37b3b6d01f4190cf2de15af5690546227ee51",
+  "finding": "Pinned UnpackInsertParams mutates params in-place and forwards STOP with empty params, insertion position in tag, inner options and outer fromInsert options. V2 incorrectly required original 3 params.",
+  "schema_v1_approved": false
+}

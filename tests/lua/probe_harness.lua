@@ -5,17 +5,20 @@ widget={};VFS={RAW_FIRST=1,Include=function() return dofile(root..'/lua/bar_proo
 Engine={version='fixture'};Game={gameVersion='fixture'}
 Spring={
  GetConfigInt=function(name,default)
+  if name=='Data03ActivePlayer' and mode=='controlled_player' then return 1 end
   if name=='Data03ViewTeam' and (mode=='team_reset' or mode=='team_stuck') then return 1 end
   if name=='Data03MaxFrame' then return 2 end
   if name=='Data03PlaybackSpeed' then return 1 end
   return default
  end,
- IsReplay=function() return true end,
+ IsReplay=function() return mode~='controlled_player' and mode~='controlled_spectator' end,
+ GetModOptions=function()return {data03fixture='1'}end,
  SendCommands=function(cmd)
+  if mode=='controlled_player' and cmd:match('^spec') then error('active player must not receive spectator commands') end
   local requested=cmd:match('^specteam (%d+)$')
   if requested and mode~='team_stuck' then followedTeam=tonumber(requested) end
  end,
- GetSpectatingState=function() return true,mode=='fullview' end,
+ GetSpectatingState=function() return mode~='controlled_player',mode=='fullview' end,
  GetMyTeamID=function() return followedTeam end,
  GetMyAllyTeamID=function() return 10+followedTeam end,
  GetTeamInfo=function(team) return nil,nil,nil,nil,nil,10+team end,
@@ -32,7 +35,7 @@ Spring={
   return 10,100,0,1,0,0.9,0,0,0
  end,
 }
-dofile(root..'/lua/data03_visibility_probe_widget.lua')
+dofile(arg[3] or root..'/lua/data03_visibility_probe_widget.lua')
 widget:Initialize()
 if mode=='team_reset' then followedTeam=0 end
 widget:GameFrame(0)

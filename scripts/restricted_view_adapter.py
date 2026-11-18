@@ -59,7 +59,10 @@ def own_queue(value):
 
 
 class RestrictedViewAdapter:
-    def __init__(self,match_id,view_team,ally_team,allied_teams,memory_max_age_frames=None):
+    def __init__(self,match_id,view_team,ally_team,allied_teams,memory_max_age_frames=None,perspective_mode="restricted_spectator"):
+        if perspective_mode not in ('restricted_spectator','active_player'):
+            raise ValueError('unknown perspective mode')
+        self.perspective_mode=perspective_mode
         self.match_id=match_id
         self.view_team=integer(view_team,'view team')
         self.ally_team=integer(ally_team,'ally team')
@@ -74,10 +77,11 @@ class RestrictedViewAdapter:
         self.builder=PlayerObservationBuilder(self.memory_max_age_frames)
 
     def step(self,row):
-        if row.get('kind')!='restricted_probe':raise ValueError('only restricted_probe records accepted')
+        expected_kind='player_probe' if self.perspective_mode=='active_player' else 'restricted_probe'
+        if row.get('kind')!=expected_kind:raise ValueError('unexpected player-view record kind')
         frame=integer(row['frame'],'frame')
         if row.get('phase')!='GameFrame':raise ValueError('unsupported observation phase')
-        if row.get('spectating') is not True or row.get('fullView') is not False:
+        if row.get('spectating') is not (self.perspective_mode=='restricted_spectator') or row.get('fullView') is not False:
             raise ValueError('restricted viewer guard failed')
         for key,expected in [('viewTeam',self.view_team),('readTeam',self.view_team),('readAllyTeam',self.ally_team)]:
             if integer(row.get(key),key)!=expected:raise ValueError('perspective guard failed')
