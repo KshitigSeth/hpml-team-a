@@ -1,0 +1,206 @@
+{
+  "passed": true,
+  "git_commit": "6586f0d3a74b7e01cccfd9903f8c8a1a9fcecd71",
+  "git_origin": "git@github.com:Na00s/hpml.git",
+  "matches_verified": 20,
+  "files_verified": 440,
+  "original_bytes_verified": 5541282903,
+  "matches": [
+    {
+      "replay_id": "7b07b16ac57728dcb1e84dc7991fdcf0",
+      "split": "train",
+      "passed": true,
+      "files": 22,
+      "original_bytes": 313572416,
+      "pairs_verified": 16424,
+      "groups_verified": 5073
+    },
+    {
+      "replay_id": "326cb16ab00eda55152b7a10a7e5433b",
+      "split": "test",
+      "passed": true,
+      "files": 22,
+      "original_bytes": 46857235,
+      "pairs_verified": 2643,
+      "groups_verified": 1604
+    },
+    {
+      "replay_id": "e28fb16a778090a7dc7fa6dbe4949483",
+      "split": "train",
+      "passed": true,
+      "files": 22,
+      "original_bytes": 776728866,
+      "pairs_verified": 74736,
+      "groups_verified": 14130
+    },
+    {
+      "replay_id": "80a2b16a6d0fea5d24617f72bc47ec1e",
+      "split": "validation",
+      "passed": true,
+      "files": 22,
+      "original_bytes": 234557522,
+      "pairs_verified": 30334,
+      "groups_verified": 5320
+    },
+    {
+      "replay_id": "b2b2b16ae0eaaba8b65de4a93a044d40",
+      "split": "train",
+      "passed": true,
+      "files": 22,
+      "original_bytes": 59429806,
+      "pairs_verified": 6938,
+      "groups_verified": 3775
+    },
+    {
+      "replay_id": "beb5b16aa654fd087da54b7ebcb973f7",
+      "split": "validation",
+      "passed": true,
+      "files": 22,
+      "original_bytes": 57723672,
+      "pairs_verified": 3659,
+      "groups_verified": 1475
+    },
+    {
+      "replay_id": "d2b6b16a453a0b1db4c263d5aa0bc683",
+      "split": "train",
+      "passed": true,
+      "files": 22,
+      "original_bytes": 48207484,
+      "pairs_verified": 2802,
+      "groups_verified": 534
+    },
+    {
+      "replay_id": "e2b6b16a5a79953532075f269ade4ab5",
+      "split": "train",
+      "passed": true,
+      "files": 22,
+      "original_bytes": 488077780,
+      "pairs_verified": 17132,
+      "groups_verified": 3932
+    },
+    {
+      "replay_id": "f4e1b16a2896f1b927a228e3fefdefd3",
+      "split": "test",
+      "passed": true,
+      "files": 22,
+      "original_bytes": 169201772,
+      "pairs_verified": 12065,
+      "groups_verified": 2660
+    },
+    {
+      "replay_id": "0ceab16aac10ae50c5f1d7aebfb2c0ed",
+      "split": "train",
+      "passed": true,
+      "files": 22,
+      "original_bytes": 149724199,
+      "pairs_verified": 3522,
+      "groups_verified": 1742
+    },
+    {
+      "replay_id": "0826b26a1a437409a7511c93f6d6e253",
+      "split": "train",
+      "passed": true,
+      "files": 22,
+      "original_bytes": 26867419,
+      "pairs_verified": 798,
+      "groups_verified": 397
+    },
+    {
+      "replay_id": "224ab26a99f11ce715416569683c5f32",
+      "split": "train",
+      "passed": true,
+      "files": 22,
+      "original_bytes": 144087456,
+      "pairs_verified": 16404,
+      "groups_verified": 4326
+    },
+    {
+      "replay_id": "aa70b26a312b96e4167268a7d68f13fb",
+      "split": "train",
+      "passed": true,
+      "files": 22,
+      "original_bytes": 782884450,
+      "pairs_verified": 48113,
+      "groups_verified": 6711
+    },
+    {
+      "replay_id": "e680b26a14e52b68c49dcb3a3abce6e8",
+      "split": "train",
+      "passed": true,
+      "files": 22,
+      "original_bytes": 27407540,
+      "pairs_verified": 1229,
+      "groups_verified": 793
+    },
+    {
+      "replay_id": "4693b26ab0bf32c982b0cb1598f8aaa6",
+      "split": "train",
+      "passed": true,
+      "files": 22,
+      "original_bytes": 171564608,
+      "pairs_verified": 4712,
+      "groups_verified": 1435
+    },
+    {
+      "replay_id": "cb99b26a95bd6b6b221a22b458cbd856",
+      "split": "validation",
+      "passed": true,
+      "files": 22,
+      "original_bytes": 1675645344,
+      "pairs_verified": 82415,
+      "groups_verified": 9609
+    },
+    {
+      "replay_id": "6fa1b26aec101fb7675bce62c168364c",
+      "split": "train",
+      "passed": true,
+      "files": 22,
+      "original_bytes": 141594819,
+      "pairs_verified": 6662,
+      "groups_verified": 2195
+    },
+    {
+      "replay_id": "b9acb26a19d2ec97de921635eb02ae8d",
+      "split": "test",
+      "passed": true,
+      "files": 22,
+      "original_bytes": 55072482,
+      "pairs_verified": 1495,
+      "groups_verified": 802
+    },
+    {
+      "replay_id": "1abab26ad021944255a890ffee3cfaf8",
+      "split": "train",
+      "passed": true,
+      "files": 22,
+      "original_bytes": 107788209,
+      "pairs_verified": 9014,
+      "groups_verified": 3549
+    },
+    {
+      "replay_id": "e5d8b26a7a914754152326abb16c2a9c",
+      "split": "train",
+      "passed": true,
+      "files": 22,
+      "original_bytes": 64289824,
+      "pairs_verified": 4923,
+      "groups_verified": 1405
+    }
+  ],
+  "train_only_statistics_reproduced": true,
+  "actual_history_windows_verified": 174046,
+  "resource_profile": {
+    "group": "/user.slice/user-1000.slice/user@1000.service/app.slice/hpml-data05-native-v1.service",
+    "memory_max": "8589934592",
+    "swap_max": "0",
+    "cpu_max": "300000 100000",
+    "nice": 10,
+    "oom_score_adj": 500,
+    "io_priority": "idle",
+    "memory.current": "6310252544",
+    "memory.peak": "8589938688",
+    "memory.events": "low 0\nhigh 0\nmax 47053\noom 0\noom_kill 0\noom_group_kill 0",
+    "host_mem_available_bytes": 28200509440
+  },
+  "scope": "Twenty fresh full native captures restored from GitHub; no DATA03 policy certification claim."
+}
