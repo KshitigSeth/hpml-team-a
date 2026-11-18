@@ -1,0 +1,458 @@
+{
+  "status": {
+    "replay_id": "b9acb26a19d2ec97de921635eb02ae8d",
+    "split": "test",
+    "started_unix": 1794962986.9969852,
+    "stages": {
+      "download": "passed",
+      "engine": "runtime_verified",
+      "game": "runtime_verified",
+      "map": "runtime_verified",
+      "decode": "passed",
+      "playback": "passed",
+      "extraction": "passed",
+      "validation": "passed"
+    },
+    "complete": true,
+    "finished_unix": 1794963256.3688102
+  },
+  "manifest": {
+    "replay_id": "b9acb26a19d2ec97de921635eb02ae8d",
+    "split": "test",
+    "replay_sha256": "3f575398383e67c8973204f505eea8824c6de65455d15857bd5d6ca4c6f85cbb",
+    "engine": "2026.07.04",
+    "engine_executable_sha256": "651d6dca67ad99fde1a593d57eede0dfee167e200558988f154ad2bac1cfce21",
+    "game_version": "Beyond All Reason test-31368-8379d65",
+    "game_package_sha256": "2ecd498a162f288806de753b79009e26581fd91b16db00cca64521394eddd1ac",
+    "map_name": "Comet Catcher Remake 1.8",
+    "map_file": "comet_catcher_remake_1.8.sd7",
+    "map_sha256": "e5c574c268d1e4fbef01c0864b3c4857afd02f534cdb72618042c4cbbf7b37b9",
+    "expected_end_frame": 23738,
+    "player_to_team": {
+      "1": 1,
+      "0": 0
+    },
+    "observation_hz": 30,
+    "alignment": "GameFrame F-1 for command F",
+    "requested_speed": 20,
+    "base_commit": "87e2420c0a6473d58c723368f9755ba76d9cc17a",
+    "source_sha256": {
+      "scripts/run_data05_match.py": "d466dc9bcceae72843dac4ef286594f39ddbf38a243d4f176c4c22b5a829611c",
+      "scripts/run_data01.py": "40bd2f841d51edf898767c8d34727890265ea9353f103ab0fcbefc35e0587459",
+      "scripts/run_replay.sh": "c6420bd966d8ff048ceb839d495844c12b8ca9d2ae1cc92e2dfd8e22eb0a099d",
+      "scripts/prepare_runtime.py": "892aab1855fc7b29d13cdb191e951fb747cfdabe5eb1a543604294caa12a3a2e",
+      "scripts/join_state_commands.py": "6562b44bc0cc781dbe397922c0651c7256f397b3a931692936c45a3d0ffe6ed8",
+      "scripts/validate_match.py": "793ce877e689fec2cee45604824b0a7bdac22857508a9daff068c74ed133ace4",
+      "scripts/audit_engine_log.py": "65adf84e46be69262bf340f0a6855953cdef7b95abd0c8d76b139581217108c3",
+      "scripts/data05_resource_guard.py": "12c15e52e67bc99b4356a15760bb41b96ca6977c1b2e5f31c79e12f99f25b878",
+      "lua/bar_proof_common.lua": "6ecf0038b46876f02407f25973ca7a2a42d6ee2a7bd95e43e38b2c04bcc48448",
+      "lua/bar_state_command_proof_widget.lua": "d86232f437a0c546af971eea4be902a9d7d579bfbb9b5851e197b417fbc239c4",
+      "lua/bar_capture_compact.lua": "e4d87e770b957272eb0e34e423711fb2db8d93b1fe1544a2c02e23ab3ad90614",
+      "lua/bar_capture_native.lua": "3b31319f8bd40623c5ef31b0476e89e69512c50fc6836e6c6c804256bf8d9f31",
+      "scripts/state_stream.py": "561c00d075b94de203db1bac773d9a1978ae106c734855ef899dc2413e1143aa",
+      "scripts/native_state_stream.py": "b2d67f8a7b803b96d7fe7733be754e56c9fb73fe1005acce34f0bf045677e6ea",
+      "scripts/audit_native_match.py": "8d9935d0a02d746417509a9c5ed750db6f2931d581bbd5d0631e46a7342dacba"
+    },
+    "reuse": false,
+    "capture_format": "native-field",
+    "resource_profile": {
+      "group": "/user.slice/user-1000.slice/user@1000.service/app.slice/hpml-data05-native-v1.service",
+      "memory_max": "8589934592",
+      "swap_max": "0",
+      "cpu_max": "300000 100000",
+      "nice": 10,
+      "oom_score_adj": 500,
+      "io_priority": "idle",
+      "memory.current": "2325303296",
+      "memory.peak": "8589938688",
+      "memory.events": "low 0\nhigh 0\nmax 40220\noom 0\noom_kill 0\noom_group_kill 0",
+      "host_mem_available_bytes": 28292407296
+    }
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "expected_first_frame": 0,
+    "expected_last_frame": 23738,
+    "endpoint_source": "decoded first GAMEOVER packet",
+    "decoded_gameover_messages": [
+      {
+        "frame": 23738,
+        "sim_seconds": 791.2666666666667,
+        "raw_hex": "1e040100"
+      },
+      {
+        "frame": 23739,
+        "sim_seconds": 791.3,
+        "raw_hex": "1e040500"
+      },
+      {
+        "frame": 23740,
+        "sim_seconds": 791.3333333333334,
+        "raw_hex": "1e040000"
+      },
+      {
+        "frame": 23742,
+        "sim_seconds": 791.4,
+        "raw_hex": "1e040200"
+      },
+      {
+        "frame": 23742,
+        "sim_seconds": 791.4,
+        "raw_hex": "1e040300"
+      }
+    ],
+    "decoded_last_replay_frame": 23898,
+    "time_seconds_validation": "Frames authoritative; float32 relative rounding bound 2^-23, absolute floor 1e-12 for Lua serialization. Capture comparison still exact.",
+    "player_to_team": {
+      "1": 1,
+      "0": 0
+    },
+    "teams": {
+      "0.0": {
+        "human_players": [
+          0
+        ],
+        "expected_frames": 23739,
+        "observed_rows": 23739,
+        "unique_frames": 23739,
+        "first_frame": 0.0,
+        "last_frame": 23738.0,
+        "missing_frames": 0,
+        "missing_ranges": [],
+        "duplicate_frames": [],
+        "out_of_order_rows": 0,
+        "extra_ranges": []
+      },
+      "1.0": {
+        "human_players": [
+          1
+        ],
+        "expected_frames": 23739,
+        "observed_rows": 23739,
+        "unique_frames": 23739,
+        "first_frame": 0.0,
+        "last_frame": 23738.0,
+        "missing_frames": 0,
+        "missing_ranges": [],
+        "duplicate_frames": [],
+        "out_of_order_rows": 0,
+        "extra_ranges": []
+      },
+      "2.0": {
+        "human_players": [],
+        "expected_frames": 23739,
+        "observed_rows": 23739,
+        "unique_frames": 23739,
+        "first_frame": 0.0,
+        "last_frame": 23738.0,
+        "missing_frames": 0,
+        "missing_ranges": [],
+        "duplicate_frames": [],
+        "out_of_order_rows": 0,
+        "extra_ranges": []
+      }
+    },
+    "malformed_rows": [],
+    "completion": {
+      "complete": true,
+      "diagnosticEvents": 2636.0,
+      "diagnosticEventsDropped": 0.0,
+      "firstFrame": 0.0,
+      "fullMatch": true,
+      "gameOverFrame": 23732.0,
+      "gapCount": 0.0,
+      "kind": "completion",
+      "lastFrame": 23738.0,
+      "maxEvents": 10000000.0,
+      "reason": "game_over",
+      "sampledFrames": 23739.0,
+      "skippedVisibilityFrames": 0.0,
+      "winners": [
+        0.0
+      ]
+    },
+    "pairing": {
+      "player_to_team": {
+        "1": 1,
+        "0": 0
+      },
+      "state_rows_all_teams": 71217,
+      "state_rows_human_teams": 47478,
+      "state_cadence_by_team": {
+        "0.0": {
+          "count": 23739,
+          "first_frame": 0.0,
+          "last_frame": 23738.0,
+          "nonconsecutive_gaps": 0,
+          "unique_frame_steps": [
+            1.0
+          ],
+          "out_of_order_rows": 0
+        },
+        "1.0": {
+          "count": 23739,
+          "first_frame": 0.0,
+          "last_frame": 23738.0,
+          "nonconsecutive_gaps": 0,
+          "unique_frame_steps": [
+            1.0
+          ],
+          "out_of_order_rows": 0
+        },
+        "2.0": {
+          "count": 23739,
+          "first_frame": 0.0,
+          "last_frame": 23738.0,
+          "nonconsecutive_gaps": 0,
+          "unique_frame_steps": [
+            1.0
+          ],
+          "out_of_order_rows": 0
+        }
+      },
+      "paired_command_records": 1495,
+      "paired_original_order_packets": 1216,
+      "distinct_player_frame_action_groups": 802,
+      "paired_records_by_player": {
+        "1": 354,
+        "0": 1141
+      },
+      "unmatched_commands_in_exported_frame_range": 0,
+      "pair_action_first_frame": 4,
+      "pair_action_last_frame": 23627,
+      "all_states_strictly_before_actions": true,
+      "command_outcomes": {
+        "paired": 1495,
+        "after_match_endpoint": 1
+      },
+      "command_records_accounted_for": 1496,
+      "intended_end_frame": 23738,
+      "visibility": "Current LOS plus allied units; radar-only contacts and last-seen memory omitted.",
+      "limits": [
+        "State schema is a feature subset; enemy-property visibility is not fully audited.",
+        "F-1 GameFrame observations precede that frame's main simulation update.",
+        "Original orders are requests, not proof of acceptance or execution.",
+        "Unsupported packet families are not idle labels; same-frame commands remain ordered."
+      ],
+      "state_storage": {
+        "format": "state-reference-v1",
+        "source": "../data/bar_state_frames.native.bin",
+        "source_sha256": "5ccce53612ad72ec84742b2c9baeed107ef747bf63b486394c303c7e6b9fed81",
+        "key": [
+          "view_team",
+          "state_frame"
+        ]
+      }
+    }
+  },
+  "independent-audit": {
+    "passed": true,
+    "source_commands": 1496,
+    "pairs_verified": 1495,
+    "groups_verified": 802,
+    "predecessors_verified": 802,
+    "original_packet_order_preserved": true,
+    "player_to_team": {
+      "1": 1,
+      "0": 0
+    },
+    "actual_gameover_frame": 23732.0,
+    "recorded_endpoint_frame": 23738,
+    "state_source_sha256": "5ccce53612ad72ec84742b2c9baeed107ef747bf63b486394c303c7e6b9fed81",
+    "outcomes": {
+      "paired": 1495,
+      "after_match_endpoint": 1
+    }
+  },
+  "engine-audit": {
+    "compatible": true,
+    "errors": [],
+    "checksum_records": [
+      {
+        "kind": "map",
+        "server": "71a3587f479b421a996f9d3836deace6aa715ceb1dd6e47753e5e554c2852a483b076ab09614b83d231ec13d15fba6e2598168b4a1c3ed3817a7dadd25eb1fd2",
+        "client": "71a3587f479b421a996f9d3836deace6aa715ceb1dd6e47753e5e554c2852a483b076ab09614b83d231ec13d15fba6e2598168b4a1c3ed3817a7dadd25eb1fd2",
+        "match": true
+      },
+      {
+        "kind": "mod",
+        "server": "ad48ba48d49cee0007651e40334d838407c79c00dc6f76f909a4dafb18d4f64e44e6faf19938b0b290b86d46cb0e969e97eab97fa44fa7d86dbc3a97c1592c90",
+        "client": "ad48ba48d49cee0007651e40334d838407c79c00dc6f76f909a4dafb18d4f64e44e6faf19938b0b290b86d46cb0e969e97eab97fa44fa7d86dbc3a97c1592c90",
+        "match": true
+      },
+      {
+        "kind": "map",
+        "server": "71a3587f479b421a996f9d3836deace6aa715ceb1dd6e47753e5e554c2852a483b076ab09614b83d231ec13d15fba6e2598168b4a1c3ed3817a7dadd25eb1fd2",
+        "client": "71a3587f479b421a996f9d3836deace6aa715ceb1dd6e47753e5e554c2852a483b076ab09614b83d231ec13d15fba6e2598168b4a1c3ed3817a7dadd25eb1fd2",
+        "match": true
+      },
+      {
+        "kind": "mod",
+        "server": "ad48ba48d49cee0007651e40334d838407c79c00dc6f76f909a4dafb18d4f64e44e6faf19938b0b290b86d46cb0e969e97eab97fa44fa7d86dbc3a97c1592c90",
+        "client": "ad48ba48d49cee0007651e40334d838407c79c00dc6f76f909a4dafb18d4f64e44e6faf19938b0b290b86d46cb0e969e97eab97fa44fa7d86dbc3a97c1592c90",
+        "match": true
+      },
+      {
+        "kind": "map",
+        "server": "71a3587f479b421a996f9d3836deace6aa715ceb1dd6e47753e5e554c2852a483b076ab09614b83d231ec13d15fba6e2598168b4a1c3ed3817a7dadd25eb1fd2",
+        "client": "71a3587f479b421a996f9d3836deace6aa715ceb1dd6e47753e5e554c2852a483b076ab09614b83d231ec13d15fba6e2598168b4a1c3ed3817a7dadd25eb1fd2",
+        "match": true
+      },
+      {
+        "kind": "mod",
+        "server": "ad48ba48d49cee0007651e40334d838407c79c00dc6f76f909a4dafb18d4f64e44e6faf19938b0b290b86d46cb0e969e97eab97fa44fa7d86dbc3a97c1592c90",
+        "client": "ad48ba48d49cee0007651e40334d838407c79c00dc6f76f909a4dafb18d4f64e44e6faf19938b0b290b86d46cb0e969e97eab97fa44fa7d86dbc3a97c1592c90",
+        "match": true
+      },
+      {
+        "kind": "map",
+        "server": "71a3587f479b421a996f9d3836deace6aa715ceb1dd6e47753e5e554c2852a483b076ab09614b83d231ec13d15fba6e2598168b4a1c3ed3817a7dadd25eb1fd2",
+        "client": "71a3587f479b421a996f9d3836deace6aa715ceb1dd6e47753e5e554c2852a483b076ab09614b83d231ec13d15fba6e2598168b4a1c3ed3817a7dadd25eb1fd2",
+        "match": true
+      },
+      {
+        "kind": "mod",
+        "server": "ad48ba48d49cee0007651e40334d838407c79c00dc6f76f909a4dafb18d4f64e44e6faf19938b0b290b86d46cb0e969e97eab97fa44fa7d86dbc3a97c1592c90",
+        "client": "ad48ba48d49cee0007651e40334d838407c79c00dc6f76f909a4dafb18d4f64e44e6faf19938b0b290b86d46cb0e969e97eab97fa44fa7d86dbc3a97c1592c90",
+        "match": true
+      },
+      {
+        "kind": "map",
+        "server": "71a3587f479b421a996f9d3836deace6aa715ceb1dd6e47753e5e554c2852a483b076ab09614b83d231ec13d15fba6e2598168b4a1c3ed3817a7dadd25eb1fd2",
+        "client": "71a3587f479b421a996f9d3836deace6aa715ceb1dd6e47753e5e554c2852a483b076ab09614b83d231ec13d15fba6e2598168b4a1c3ed3817a7dadd25eb1fd2",
+        "match": true
+      },
+      {
+        "kind": "mod",
+        "server": "ad48ba48d49cee0007651e40334d838407c79c00dc6f76f909a4dafb18d4f64e44e6faf19938b0b290b86d46cb0e969e97eab97fa44fa7d86dbc3a97c1592c90",
+        "client": "ad48ba48d49cee0007651e40334d838407c79c00dc6f76f909a4dafb18d4f64e44e6faf19938b0b290b86d46cb0e969e97eab97fa44fa7d86dbc3a97c1592c90",
+        "match": true
+      },
+      {
+        "kind": "map",
+        "server": "71a3587f479b421a996f9d3836deace6aa715ceb1dd6e47753e5e554c2852a483b076ab09614b83d231ec13d15fba6e2598168b4a1c3ed3817a7dadd25eb1fd2",
+        "client": "71a3587f479b421a996f9d3836deace6aa715ceb1dd6e47753e5e554c2852a483b076ab09614b83d231ec13d15fba6e2598168b4a1c3ed3817a7dadd25eb1fd2",
+        "match": true
+      },
+      {
+        "kind": "mod",
+        "server": "ad48ba48d49cee0007651e40334d838407c79c00dc6f76f909a4dafb18d4f64e44e6faf19938b0b290b86d46cb0e969e97eab97fa44fa7d86dbc3a97c1592c90",
+        "client": "ad48ba48d49cee0007651e40334d838407c79c00dc6f76f909a4dafb18d4f64e44e6faf19938b0b290b86d46cb0e969e97eab97fa44fa7d86dbc3a97c1592c90",
+        "match": true
+      },
+      {
+        "kind": "map",
+        "server": "71a3587f479b421a996f9d3836deace6aa715ceb1dd6e47753e5e554c2852a483b076ab09614b83d231ec13d15fba6e2598168b4a1c3ed3817a7dadd25eb1fd2",
+        "client": "71a3587f479b421a996f9d3836deace6aa715ceb1dd6e47753e5e554c2852a483b076ab09614b83d231ec13d15fba6e2598168b4a1c3ed3817a7dadd25eb1fd2",
+        "match": true
+      },
+      {
+        "kind": "mod",
+        "server": "ad48ba48d49cee0007651e40334d838407c79c00dc6f76f909a4dafb18d4f64e44e6faf19938b0b290b86d46cb0e969e97eab97fa44fa7d86dbc3a97c1592c90",
+        "client": "ad48ba48d49cee0007651e40334d838407c79c00dc6f76f909a4dafb18d4f64e44e6faf19938b0b290b86d46cb0e969e97eab97fa44fa7d86dbc3a97c1592c90",
+        "match": true
+      }
+    ],
+    "desync_warning_count": 0,
+    "desync_frames": [],
+    "direct_warning_error_messages": {
+      "Warning: [ArchiveData] version \"2\" included in name \"SpeedMetal BAR V2\"": 1,
+      "Warning: [AS::ScanArchive] set the 'mapfile' key in mapinfo.lua of archive \"/home/david/hpml/bar/output/data-05/native-v1/runs/b9acb26a19d2ec97de921635eb02ae8d/data/maps/speedmetal_bar_v2.sd7\" for faster loading!": 1,
+      "Warning: [AS::ScanArchive] set the 'mapfile' key in mapinfo.lua of archive \"/home/david/hpml/bar/output/data-05/native-v1/runs/b9acb26a19d2ec97de921635eb02ae8d/data/maps/aurelia_v4.1.sd7\" for faster loading!": 1,
+      "Warning: [ArchiveData] version \"4.1\" included in name \"Altair_Crossing_V4.1\"": 1,
+      "Warning: [ArchiveData] version \"1\" included in name \"Great Divide V1\"": 1,
+      "Warning: [ArchiveData] version \"2.0\" included in name \"Ring Atoll Remake v2.0\"": 1,
+      "Warning: [ArchiveData] version \"1\" included in name \"Pinewood_Derby_V1\"": 1,
+      "Warning: [ArchiveData] version \"2.1\" included in name \"Supreme Isthmus v2.1\"": 1,
+      "Error: [SetConfigInt] key \"AdvSky\" is deprecated": 1,
+      "Warning: [CSMFReadMap::CreateSplatDetailTextures] Invalid SMF splatDetailTex maps/irrelevant.tga. Creating fallback texture": 1,
+      "Warning: WeaponDefs: Unknown tag \"shield.energyupkeep\" in \"armcomcon_repulsor1\"": 1,
+      "Warning: WeaponDefs: Unknown tag \"shield.energyupkeep\" in \"armfgate_sea_repulsor\"": 1,
+      "Warning: WeaponDefs: Unknown tag \"shield.energyupkeep\" in \"armgate_repulsor\"": 1,
+      "Warning: WeaponDefs: Unknown tag \"shield.energyupkeep\" in \"corcomcon_repulsor1\"": 1,
+      "Warning: WeaponDefs: Unknown tag \"shield.energyupkeep\" in \"corfgate_sea_repulsor\"": 1,
+      "Warning: WeaponDefs: Unknown tag \"shield.energyupkeep\" in \"corgate_repulsor\"": 1,
+      "Warning: WeaponDefs: Unknown tag \"comment\" in \"corjuno_juno_pulse_ghost\"": 1,
+      "Warning: [CreateYardMap] armanavaldefturret: given yardmap requires 13 extra char(s)!": 1,
+      "Warning: [CreateYardMap] armhaap: given yardmap requires 81 extra char(s)!": 1,
+      "Warning: [CreateYardMap] coranavaldefturret: given yardmap requires 13 extra char(s)!": 1,
+      "Warning: [CreateYardMap] corhasy: given yardmap requires 48 extra char(s)!": 1,
+      "Warning: [CreateYardMap] leghaap: given yardmap requires 36 extra char(s)!": 1,
+      "Error: [GetFeatureDef] could not find FeatureDef \"corfast_dead\"": 1,
+      "Error: [GetFeatureDef] could not find FeatureDef \"corhack_dead\"": 1,
+      "Error: Could not finalize groundFX texture atlas. Use fewer/smaller textures.": 1,
+      "Warning: [CCEG::Load] genericshellexplosion-small-bomb: unknown class \"groundflash_anim\"": 1,
+      "Warning: Shadows are disabled; change your configuration and restart to use them": 2,
+      "Warning: [LoadSoundFile] could not load sound \"xplolrg3\" from {Unit,Weapon}Def": 5,
+      "Warning: [LoadSoundFile] could not load sound \"xplomed1\" from {Unit,Weapon}Def": 2,
+      "Warning: [LoadSoundFile] could not load sound \"xplosml3\" from {Unit,Weapon}Def": 4,
+      "Warning: [LoadSoundFile] could not load sound \"xplomed2\" from {Unit,Weapon}Def": 2,
+      "Warning: [LoadSoundFile] could not load sound \"xplosml2\" from {Unit,Weapon}Def": 1,
+      "Warning: [LoadSoundFile] could not load sound \"tawf113a\" from {Unit,Weapon}Def": 1,
+      "Warning: [LoadSoundFile] could not load sound \"newboom\" from {Unit,Weapon}Def": 1,
+      "Warning: [LoadSoundFile] could not load sound \"xplolrg4\" from {Unit,Weapon}Def": 2
+    },
+    "interpretation": "Matching content checksums plus no reported desync are compatibility evidence, not a proof of exhaustive state/visibility semantics."
+  },
+  "metrics": {
+    "decode": {
+      "wall_seconds": 0.09,
+      "user_seconds": 0.06,
+      "system_seconds": 0.01,
+      "peak_rss_kib": 22340,
+      "exit_status": 0,
+      "command": [
+        "/home/linuxbrew/.linuxbrew/opt/python@3.13/bin/python3.13",
+        "/home/david/hpml/bar/scripts/parse_bar_demo.py",
+        "/home/david/hpml/bar/runtime/data05/demos/b9acb26a19d2ec97de921635eb02ae8d.sdfz",
+        "--out",
+        "/home/david/hpml/bar/output/data-05/native-v1/runs/b9acb26a19d2ec97de921635eb02ae8d/decoded"
+      ],
+      "started_unix": 1794962987.994449,
+      "process_returncode": 0
+    },
+    "playback": {
+      "wall_seconds": 257.28,
+      "user_seconds": 302.31,
+      "system_seconds": 120.37,
+      "peak_rss_kib": 6110020,
+      "exit_status": 0,
+      "command": [
+        "bash",
+        "/home/david/hpml/bar/scripts/run_replay.sh",
+        "/home/david/hpml/bar/runtime/engine",
+        "/home/david/hpml/bar/output/data-05/native-v1/runs/b9acb26a19d2ec97de921635eb02ae8d/data",
+        "/home/david/hpml/bar/runtime/data05/demos/b9acb26a19d2ec97de921635eb02ae8d.sdfz"
+      ],
+      "started_unix": 1794962988.142108,
+      "process_returncode": 0
+    },
+    "join": {
+      "wall_seconds": 3.7,
+      "user_seconds": 3.53,
+      "system_seconds": 0.07,
+      "peak_rss_kib": 37160,
+      "exit_status": 0,
+      "command": [
+        "/home/linuxbrew/.linuxbrew/opt/python@3.13/bin/python3.13",
+        "/home/david/hpml/bar/scripts/join_state_commands.py",
+        "--states",
+        "/home/david/hpml/bar/output/data-05/native-v1/runs/b9acb26a19d2ec97de921635eb02ae8d/data/bar_state_frames.native.bin",
+        "--commands",
+        "/home/david/hpml/bar/output/data-05/native-v1/runs/b9acb26a19d2ec97de921635eb02ae8d/decoded/commands.jsonl",
+        "--startscript",
+        "/home/david/hpml/bar/output/data-05/native-v1/runs/b9acb26a19d2ec97de921635eb02ae8d/decoded/startscript.txt",
+        "--end-frame",
+        "23738",
+        "--out",
+        "/home/david/hpml/bar/output/data-05/native-v1/runs/b9acb26a19d2ec97de921635eb02ae8d/paired",
+        "--state-mode",
+        "reference"
+      ],
+      "started_unix": 1794963245.4288194,
+      "process_returncode": 0
+    }
+  },
+  "publication_manifest": "evidence/data-05/native-v1/release/manifests/b9acb26a19d2ec97de921635eb02ae8d.json"
+}

@@ -1,0 +1,160 @@
+{
+  "counts": {
+    "eligible_human_rows": 47464,
+    "own_unit_occurrences": 2823209,
+    "nonhuman_rows_excluded": 23739,
+    "own_queues_at_cap_possible_truncation": 25878,
+    "non_own_los_unit_occurrences": 115755,
+    "nonpositive_own_health_occurrences": 349,
+    "terminal_rows_excluded": 14
+  },
+  "phases": {
+    "opening_third": {
+      "human_rows": 15822,
+      "own_unit_occurrences": 278495,
+      "non_own_los_unit_occurrences": 2197
+    },
+    "middle_third": {
+      "human_rows": 15822,
+      "own_unit_occurrences": 860156,
+      "non_own_los_unit_occurrences": 37435
+    },
+    "late_third": {
+      "human_rows": 15820,
+      "own_unit_occurrences": 1684558,
+      "non_own_los_unit_occurrences": 76123
+    }
+  },
+  "observed_definition_ids": [
+    270,
+    274,
+    280,
+    296,
+    302,
+    303,
+    341,
+    354,
+    383,
+    396,
+    398,
+    401,
+    405,
+    421,
+    437,
+    438,
+    442,
+    468,
+    473,
+    503,
+    507
+  ],
+  "training_moments": {},
+  "replay_id": "b9acb26a19d2ec97de921635eb02ae8d",
+  "split": "test",
+  "recipe_version": "data05-raw-numeric-v1",
+  "actual_gameover_frame": 23732,
+  "states_sha256": "5ccce53612ad72ec84742b2c9baeed107ef747bf63b486394c303c7e6b9fed81",
+  "states_bytes": 49220292,
+  "commands_sha256": "bfe8c390c34f60e3522655e02ea54efec994f9276deb6d0946a4dfeefb0f3dee",
+  "packets_sha256": "56b877b34d95c55c0bfcef69a60dc4b2a4a072e5587a10f732dcd673080ed41e",
+  "actions": {
+    "expanded_records": 1495,
+    "requested_unit_applications": 1888,
+    "original_order_packets": 1216,
+    "excluded": {
+      "expanded_pregame_or_terminal": 1,
+      "packets_pregame_or_terminal": 1
+    },
+    "command_names": {
+      "BUILD_UNITDEF_405": 107,
+      "BUILD_UNITDEF_468": 35,
+      "BUILD_UNITDEF_396": 2,
+      "BUILD_UNITDEF_398": 12,
+      "REMOVE": 171,
+      "BUILD_UNITDEF_437": 6,
+      "CUSTOM_34571": 62,
+      "MOVE_STATE": 22,
+      "CUSTOM_13921": 6,
+      "BUILD_UNITDEF_274": 67,
+      "BUILD_UNITDEF_302": 14,
+      "REPEAT": 4,
+      "MOVE": 509,
+      "GUARD": 29,
+      "BUILD_UNITDEF_344": 11,
+      "RECLAIM": 33,
+      "REPAIR": 87,
+      "BUILD_UNITDEF_442": 13,
+      "BUILD_UNITDEF_401": 19,
+      "BUILD_UNITDEF_383": 5,
+      "BUILD_UNITDEF_421": 18,
+      "BUILD_UNITDEF_473": 22,
+      "BUILD_UNITDEF_503": 3,
+      "BUILD_UNITDEF_438": 2,
+      "BUILD_UNITDEF_270": 107,
+      "FIGHT": 100,
+      "ATTACK": 4,
+      "SELF_DESTRUCT": 2,
+      "BUILD_UNITDEF_341": 1,
+      "WAIT": 2,
+      "INSERT": 6,
+      "BUILD_UNITDEF_296": 2,
+      "BUILD_UNITDEF_354": 2,
+      "BUILD_UNITDEF_507": 5,
+      "BUILD_UNITDEF_435": 2,
+      "BUILD_UNITDEF_400": 3
+    },
+    "command_families": {
+      "BUILD": 458,
+      "REMOVE": 171,
+      "CUSTOM_34571": 62,
+      "MOVE_STATE": 22,
+      "CUSTOM_13921": 6,
+      "REPEAT": 4,
+      "MOVE": 509,
+      "GUARD": 29,
+      "RECLAIM": 33,
+      "REPAIR": 87,
+      "FIGHT": 100,
+      "ATTACK": 4,
+      "SELF_DESTRUCT": 2,
+      "WAIT": 2,
+      "INSERT": 6
+    },
+    "packet_network_types": {
+      "AICOMMAND": 486,
+      "COMMAND": 585,
+      "AICOMMANDS": 145
+    },
+    "packet_family_sets": {
+      "BUILD": 458,
+      "REMOVE": 171,
+      "CUSTOM_34571": 62,
+      "MOVE_STATE": 22,
+      "CUSTOM_13921": 6,
+      "REPEAT": 4,
+      "MOVE": 246,
+      "GUARD": 29,
+      "RECLAIM": 33,
+      "REPAIR": 87,
+      "FIGHT": 84,
+      "ATTACK": 4,
+      "SELF_DESTRUCT": 2,
+      "WAIT": 2,
+      "INSERT": 6
+    },
+    "phases": {
+      "opening_third": {
+        "expanded_records": 365,
+        "order_packets": 344
+      },
+      "middle_third": {
+        "expanded_records": 471,
+        "order_packets": 436
+      },
+      "late_third": {
+        "expanded_records": 659,
+        "order_packets": 436
+      }
+    }
+  }
+}
