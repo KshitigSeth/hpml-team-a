@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "date": "2026-11-17",
+  "merged_data_branch_tips": {
+    "data-02-field-inventory": "7a1d26984f32364a6cf3b10fb3bec8598209166c",
+    "data-03-visibility-audit": "84781e5bea3cf26d45670d3cc065e4bc93952590",
+    "data-05-census": "b84c2b9d57ff53fa64c561c0e3fd7b31dda18632"
+  },
+  "merge_commit": "e1c93cff483404629009903d7ea7f4b5c1357b2d",
+  "tests_run": 166,
+  "tests_passed": 166,
+  "skipped": 0,
+  "test_command": "PATH=/tmp/team-a-lua-tools:$PATH python3 -m unittest discover -s tests -q",
+  "tools": "Existing extracted Lua 5.4 interpreter/compiler; temporary command-name symlinks only; no new engine runs.",
+  "integration_fix": "Test native audit rejection by ValueError contract, allowing the DATA03 adapter error-message update.",
+  "unrelated_local_edit_preserved": true,
+  "capture_release_verification": "evidence/data-05/native-v1/remote-verification.json",
+  "scope": "Branch/code integration and local tests; does not approve DATA03 schema or replace the absent raw controlled-engine bundle."
+}
