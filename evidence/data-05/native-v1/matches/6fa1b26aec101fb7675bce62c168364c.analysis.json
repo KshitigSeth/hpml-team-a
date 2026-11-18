@@ -1,0 +1,471 @@
+{
+  "counts": {
+    "eligible_human_rows": 61014,
+    "own_unit_occurrences": 3169832,
+    "nonhuman_rows_excluded": 30514,
+    "own_queues_at_cap_possible_truncation": 54666,
+    "non_own_los_unit_occurrences": 275632,
+    "nonpositive_own_health_occurrences": 205,
+    "terminal_rows_excluded": 14
+  },
+  "phases": {
+    "opening_third": {
+      "human_rows": 20338,
+      "own_unit_occurrences": 374059,
+      "non_own_los_unit_occurrences": 44692
+    },
+    "middle_third": {
+      "human_rows": 20338,
+      "own_unit_occurrences": 1073858,
+      "non_own_los_unit_occurrences": 74111
+    },
+    "late_third": {
+      "human_rows": 20338,
+      "own_unit_occurrences": 1721915,
+      "non_own_los_unit_occurrences": 156829
+    }
+  },
+  "observed_definition_ids": [
+    268,
+    287,
+    303,
+    317,
+    342,
+    358,
+    360,
+    401,
+    405,
+    423,
+    433,
+    434,
+    437,
+    440,
+    444,
+    468,
+    474,
+    476,
+    481,
+    483,
+    490,
+    506,
+    509,
+    511,
+    512
+  ],
+  "training_moments": {
+    "resource.energy.current": {
+      "count": 61014,
+      "missing": 0,
+      "mean": 2158.395136819857,
+      "m2": 530226322814.2662,
+      "population_std": 2947.9213556079167,
+      "scale": 2947.9213556079167,
+      "min": 0.0030031204223632812,
+      "max": 9603.0
+    },
+    "resource.energy.excess": {
+      "count": 61014,
+      "missing": 0,
+      "mean": 37.40800779329269,
+      "m2": 338730347.62810904,
+      "population_std": 74.50961254687844,
+      "scale": 74.50961254687844,
+      "min": 0.0,
+      "max": 455.5029296875
+    },
+    "resource.energy.expense": {
+      "count": 61014,
+      "missing": 0,
+      "mean": 280.7012436650709,
+      "m2": 4193172547.195761,
+      "population_std": 262.1540781004484,
+      "scale": 262.1540781004484,
+      "min": 0.0,
+      "max": 1365.5994873046875
+    },
+    "resource.energy.income": {
+      "count": 61014,
+      "missing": 0,
+      "mean": 320.84187245282203,
+      "m2": 4440962484.138274,
+      "population_std": 269.7887297502807,
+      "scale": 269.7887297502807,
+      "min": 0.0,
+      "max": 1063.104736328125
+    },
+    "resource.energy.pull": {
+      "count": 61014,
+      "missing": 0,
+      "mean": 290.6121486832355,
+      "m2": 4119405732.805178,
+      "population_std": 259.83792276004993,
+      "scale": 259.83792276004993,
+      "min": 0.0,
+      "max": 1365.5994873046875
+    },
+    "resource.energy.received": {
+      "count": 61014,
+      "missing": 0,
+      "mean": 0.0,
+      "m2": 0.0,
+      "population_std": 0.0,
+      "scale": 1.0,
+      "min": 0.0,
+      "max": 0.0
+    },
+    "resource.energy.sent": {
+      "count": 61014,
+      "missing": 0,
+      "mean": 0.0,
+      "m2": 0.0,
+      "population_std": 0.0,
+      "scale": 1.0,
+      "min": 0.0,
+      "max": 0.0
+    },
+    "resource.energy.share": {
+      "count": 61014,
+      "missing": 0,
+      "mean": 0.9472596334407599,
+      "m2": 158.38180872386528,
+      "population_std": 0.05094926231246441,
+      "scale": 0.05094926231246441,
+      "min": 0.0,
+      "max": 0.949999988079071
+    },
+    "resource.energy.storage": {
+      "count": 61014,
+      "missing": 0,
+      "mean": 2979.437317664798,
+      "m2": 616071367623.0232,
+      "population_std": 3177.6112448775134,
+      "scale": 3177.6112448775134,
+      "min": 500.0,
+      "max": 9853.0
+    },
+    "resource.metal.current": {
+      "count": 61014,
+      "missing": 0,
+      "mean": 733.3683348623065,
+      "m2": 14107743903.983995,
+      "population_std": 480.8548876921246,
+      "scale": 480.8548876921246,
+      "min": 8.686648652656004e-05,
+      "max": 1983.470458984375
+    },
+    "resource.metal.excess": {
+      "count": 61014,
+      "missing": 0,
+      "mean": 0.5632554278494224,
+      "m2": 11396423.393213514,
+      "population_std": 13.666884963410629,
+      "scale": 13.666884963410629,
+      "min": 0.0,
+      "max": 603.072509765625
+    },
+    "resource.metal.expense": {
+      "count": 61014,
+      "missing": 0,
+      "mean": 24.803401254140788,
+      "m2": 24738090.005287882,
+      "population_std": 20.13577426227371,
+      "scale": 20.13577426227371,
+      "min": 0.0,
+      "max": 85.44944763183594
+    },
+    "resource.metal.income": {
+      "count": 61014,
+      "missing": 0,
+      "mean": 25.11803101159051,
+      "m2": 22265665.65661325,
+      "population_std": 19.103066733626417,
+      "scale": 19.103066733626417,
+      "min": 0.0,
+      "max": 243.46109008789062
+    },
+    "resource.metal.pull": {
+      "count": 61014,
+      "missing": 0,
+      "mean": 25.896231883589714,
+      "m2": 24328039.53858165,
+      "population_std": 19.968194930306908,
+      "scale": 19.968194930306908,
+      "min": 0.0,
+      "max": 85.44944763183594
+    },
+    "resource.metal.received": {
+      "count": 61014,
+      "missing": 0,
+      "mean": 0.0,
+      "m2": 0.0,
+      "population_std": 0.0,
+      "scale": 1.0,
+      "min": 0.0,
+      "max": 0.0
+    },
+    "resource.metal.sent": {
+      "count": 61014,
+      "missing": 0,
+      "mean": 0.0,
+      "m2": 0.0,
+      "population_std": 0.0,
+      "scale": 1.0,
+      "min": 0.0,
+      "max": 0.0
+    },
+    "resource.metal.share": {
+      "count": 61014,
+      "missing": 0,
+      "mean": 0.9871442714818947,
+      "m2": 172.00001951989424,
+      "population_std": 0.05309449558754262,
+      "scale": 0.05309449558754262,
+      "min": 0.0,
+      "max": 0.9900000095367432
+    },
+    "resource.metal.storage": {
+      "count": 61014,
+      "missing": 0,
+      "mean": 1636.0384501917497,
+      "m2": 10644034353.796043,
+      "population_std": 417.6749073339337,
+      "scale": 417.6749073339337,
+      "min": 500.0,
+      "max": 2550.0
+    },
+    "state.elapsed_seconds": {
+      "count": 61014,
+      "missing": 0,
+      "mean": 508.433333333337,
+      "m2": 5257808278.39563,
+      "population_std": 293.55374421175753,
+      "scale": 293.55374421175753,
+      "min": 0.0,
+      "max": 1016.8666666666667
+    },
+    "unit.non_own_los.position_x": {
+      "count": 275632,
+      "missing": 0,
+      "mean": 4489.160764385347,
+      "m2": 1155804898005.4797,
+      "population_std": 2047.7524164546235,
+      "scale": 2047.7524164546235,
+      "min": 237.8932342529297,
+      "max": 8776.0078125
+    },
+    "unit.non_own_los.position_y": {
+      "count": 275632,
+      "missing": 0,
+      "mean": 131.39234177861914,
+      "m2": 2616023143.4303236,
+      "population_std": 97.42176034349241,
+      "scale": 97.42176034349241,
+      "min": -102.81161499023438,
+      "max": 227.1227569580078
+    },
+    "unit.non_own_los.position_z": {
+      "count": 275632,
+      "missing": 0,
+      "mean": 4085.336057029121,
+      "m2": 582593486863.9857,
+      "population_std": 1453.8446223076646,
+      "scale": 1453.8446223076646,
+      "min": 165.4096221923828,
+      "max": 8186.29833984375
+    },
+    "unit.own.buildProgress": {
+      "count": 3169832,
+      "missing": 0,
+      "mean": 0.9797231513328589,
+      "m2": 42672.86201526684,
+      "population_std": 0.11602665263019328,
+      "scale": 0.11602665263019328,
+      "min": 0.0,
+      "max": 1.0
+    },
+    "unit.own.capture": {
+      "count": 3169832,
+      "missing": 0,
+      "mean": 0.0,
+      "m2": 0.0,
+      "population_std": 0.0,
+      "scale": 1.0,
+      "min": 0.0,
+      "max": 0.0
+    },
+    "unit.own.health": {
+      "count": 3169832,
+      "missing": 0,
+      "mean": 856.6463866153723,
+      "m2": 2835971099954.2217,
+      "population_std": 945.8728890402964,
+      "scale": 945.8728890402964,
+      "min": -574.491943359375,
+      "max": 5900.0
+    },
+    "unit.own.maxHealth": {
+      "count": 3169832,
+      "missing": 0,
+      "mean": 916.4011545282062,
+      "m2": 3102441638774.9688,
+      "population_std": 989.3129354564983,
+      "scale": 989.3129354564983,
+      "min": 114.0,
+      "max": 5900.0
+    },
+    "unit.own.paralyze": {
+      "count": 3169832,
+      "missing": 0,
+      "mean": 0.21686125636942952,
+      "m2": 2626219671.9027085,
+      "population_std": 28.78375188262958,
+      "scale": 28.78375188262958,
+      "min": 0.0,
+      "max": 3977.5
+    },
+    "unit.own.position_x": {
+      "count": 3169832,
+      "missing": 0,
+      "mean": 3510.719349301159,
+      "m2": 24851394701758.035,
+      "population_std": 2799.9950325037403,
+      "scale": 2799.9950325037403,
+      "min": 152.0,
+      "max": 8995.0654296875
+    },
+    "unit.own.position_y": {
+      "count": 3169832,
+      "missing": 0,
+      "mean": 2.903997314032615,
+      "m2": 883976041.1241935,
+      "population_std": 16.699448332835743,
+      "scale": 16.699448332835743,
+      "min": -109.192626953125,
+      "max": 23.39952278137207
+    },
+    "unit.own.position_z": {
+      "count": 3169832,
+      "missing": 0,
+      "mean": 5033.604046245753,
+      "m2": 11049657635668.697,
+      "population_std": 1867.0514603894096,
+      "scale": 1867.0514603894096,
+      "min": 109.48684692382812,
+      "max": 9144.0
+    },
+    "unit.own.queue_length": {
+      "count": 3169832,
+      "missing": 0,
+      "mean": 0.8068165757679916,
+      "m2": 20858751.391522314,
+      "population_std": 2.5652283519862427,
+      "scale": 2.5652283519862427,
+      "min": 0,
+      "max": 16
+    }
+  },
+  "replay_id": "6fa1b26aec101fb7675bce62c168364c",
+  "split": "train",
+  "recipe_version": "data05-raw-numeric-v1",
+  "actual_gameover_frame": 30507,
+  "states_sha256": "988b9e07c881f570e7f089bbb1e3d2ff0a16a35dd37503fb6d6f235d3bec865e",
+  "states_bytes": 117327908,
+  "commands_sha256": "af970d97c3f04da6da7e273e63146e97769e5365bd59f99424805d991fe7b726",
+  "packets_sha256": "33712a1cba84edec672394bebde75fbec2e13468c391392fc1ca5159c5e56944",
+  "actions": {
+    "expanded_records": 6662,
+    "requested_unit_applications": 10955,
+    "original_order_packets": 2605,
+    "excluded": {},
+    "command_names": {
+      "BUILD_UNITDEF_405": 70,
+      "BUILD_UNITDEF_468": 1,
+      "BUILD_UNITDEF_506": 35,
+      "REMOVE": 205,
+      "BUILD_UNITDEF_476": 3,
+      "CUSTOM_34571": 57,
+      "MOVE_STATE": 13,
+      "CUSTOM_13921": 4,
+      "BUILD_UNITDEF_342": 3,
+      "BUILD_UNITDEF_317": 13,
+      "GUARD": 12,
+      "BUILD_UNITDEF_433": 22,
+      "MOVE": 5897,
+      "BUILD_UNITDEF_434": 21,
+      "RECLAIM": 13,
+      "BUILD_UNITDEF_483": 48,
+      "BUILD_UNITDEF_437": 9,
+      "INSERT": 2,
+      "BUILD_UNITDEF_360": 8,
+      "BUILD_UNITDEF_481": 139,
+      "BUILD_UNITDEF_440": 3,
+      "BUILD_UNITDEF_444": 8,
+      "BUILD_UNITDEF_423": 9,
+      "REPAIR": 23,
+      "FIGHT": 14,
+      "RESURRECT": 4,
+      "CUSTOM_34923": 2,
+      "ATTACK": 2,
+      "BUILD_UNITDEF_401": 2,
+      "BUILD_UNITDEF_490": 1,
+      "BUILD_UNITDEF_358": 3,
+      "BUILD_UNITDEF_474": 8,
+      "BUILD_UNITDEF_287": 1,
+      "BUILD_UNITDEF_268": 2,
+      "BUILD_UNITDEF_472": 2,
+      "BUILD_UNITDEF_363": 2,
+      "BUILD_UNITDEF_280": 1
+    },
+    "command_families": {
+      "BUILD": 414,
+      "REMOVE": 205,
+      "CUSTOM_34571": 57,
+      "MOVE_STATE": 13,
+      "CUSTOM_13921": 4,
+      "GUARD": 12,
+      "MOVE": 5897,
+      "RECLAIM": 13,
+      "INSERT": 2,
+      "REPAIR": 23,
+      "FIGHT": 14,
+      "RESURRECT": 4,
+      "CUSTOM_34923": 2,
+      "ATTACK": 2
+    },
+    "packet_network_types": {
+      "AICOMMAND": 338,
+      "COMMAND": 1797,
+      "AICOMMANDS": 470
+    },
+    "packet_family_sets": {
+      "BUILD": 414,
+      "REMOVE": 205,
+      "CUSTOM_34571": 57,
+      "MOVE_STATE": 13,
+      "CUSTOM_13921": 4,
+      "GUARD": 12,
+      "MOVE": 1840,
+      "RECLAIM": 13,
+      "INSERT": 2,
+      "REPAIR": 23,
+      "FIGHT": 14,
+      "RESURRECT": 4,
+      "CUSTOM_34923": 2,
+      "ATTACK": 2
+    },
+    "phases": {
+      "opening_third": {
+        "expanded_records": 626,
+        "order_packets": 614
+      },
+      "middle_third": {
+        "expanded_records": 2280,
+        "order_packets": 1195
+      },
+      "late_third": {
+        "expanded_records": 3756,
+        "order_packets": 796
+      }
+    }
+  }
+}
