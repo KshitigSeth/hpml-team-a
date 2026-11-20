@@ -1,0 +1,259 @@
+{
+ "demos_decoded": 1560,
+ "undecodable": 0,
+ "game_custom_commands_defined": 23,
+ "commands": [
+  {
+   "id": 10,
+   "count": 7620901,
+   "name": "MOVE",
+   "source": "engine"
+  },
+  {
+   "id": 40,
+   "count": 2625971,
+   "name": "REPAIR",
+   "source": "engine"
+  },
+  {
+   "id": 16,
+   "count": 2563744,
+   "name": "FIGHT",
+   "source": "engine"
+  },
+  {
+   "id": 2,
+   "count": 2045193,
+   "name": "REMOVE",
+   "source": "engine"
+  },
+  {
+   "id": "BUILD",
+   "count": 1532572,
+   "name": "build unit (negative unitDefID)",
+   "source": "engine"
+  },
+  {
+   "id": 34571,
+   "count": 407626,
+   "name": "PRIORITY",
+   "source": "game customcommands.lua"
+  },
+  {
+   "id": 90,
+   "count": 248886,
+   "name": "RECLAIM",
+   "source": "engine"
+  },
+  {
+   "id": 34923,
+   "count": 245705,
+   "name": "UNIT_SET_TARGET",
+   "source": "game customcommands.lua"
+  },
+  {
+   "id": 34924,
+   "count": 219403,
+   "name": "UNIT_CANCEL_TARGET",
+   "source": "game customcommands.lua"
+  },
+  {
+   "id": 1,
+   "count": 208115,
+   "name": "INSERT",
+   "source": "engine"
+  },
+  {
+   "id": 50,
+   "count": 140397,
+   "name": "MOVE_STATE",
+   "source": "engine"
+  },
+  {
+   "id": 145,
+   "count": 124670,
+   "name": "IDLE_MODE",
+   "source": "engine"
+  },
+  {
+   "id": 0,
+   "count": 124632,
+   "name": "STOP",
+   "source": "engine"
+  },
+  {
+   "id": 25,
+   "count": 72798,
+   "name": "GUARD",
+   "source": "engine"
+  },
+  {
+   "id": 20,
+   "count": 58534,
+   "name": "ATTACK",
+   "source": "engine"
+  },
+  {
+   "id": 45,
+   "count": 17642,
+   "name": "FIRE_STATE",
+   "source": "engine"
+  },
+  {
+   "id": 13921,
+   "count": 12350,
+   "name": "FACTORY_GUARD",
+   "source": "game customcommands.lua"
+  },
+  {
+   "id": 125,
+   "count": 9582,
+   "name": "RESURRECT",
+   "source": "engine"
+  },
+  {
+   "id": 37382,
+   "count": 8829,
+   "name": "WANT_CLOAK",
+   "source": "game customcommands.lua"
+  },
+  {
+   "id": 15,
+   "count": 7818,
+   "name": "PATROL",
+   "source": "engine"
+  },
+  {
+   "id": 115,
+   "count": 6254,
+   "name": "REPEAT",
+   "source": "engine"
+  },
+  {
+   "id": 5,
+   "count": 5264,
+   "name": "WAIT",
+   "source": "engine"
+  },
+  {
+   "id": 105,
+   "count": 4827,
+   "name": "MANUAL_FIRE",
+   "source": "engine"
+  },
+  {
+   "id": 13923,
+   "count": 3382,
+   "name": "STOP_PRODUCTION",
+   "source": "game customcommands.lua"
+  },
+  {
+   "id": 65,
+   "count": 1406,
+   "name": "SELF_DESTRUCT",
+   "source": "engine"
+  },
+  {
+   "id": 75,
+   "count": 584,
+   "name": "LOAD_UNITS",
+   "source": "engine"
+  },
+  {
+   "id": 34922,
+   "count": 584,
+   "name": "UNIT_SET_TARGET_NO_GROUND",
+   "source": "game customcommands.lua"
+  },
+  {
+   "id": 85,
+   "count": 537,
+   "name": "ON_OFF",
+   "source": "engine"
+  },
+  {
+   "id": 80,
+   "count": 366,
+   "name": "UNLOAD_UNITS",
+   "source": "engine"
+  },
+  {
+   "id": 81,
+   "count": 317,
+   "name": "UNLOAD_UNIT",
+   "source": "engine"
+  },
+  {
+   "id": 23000,
+   "count": 313,
+   "name": "QUOTA_BUILD_TOGGLE",
+   "source": "game customcommands.lua"
+  },
+  {
+   "id": 31300,
+   "count": 300,
+   "name": "USER_FIRESTATE",
+   "source": "game customcommands.lua"
+  },
+  {
+   "id": 130,
+   "count": 225,
+   "name": "CAPTURE",
+   "source": "engine"
+  },
+  {
+   "id": 34569,
+   "count": 194,
+   "name": "LAND_AT",
+   "source": "game customcommands.lua"
+  },
+  {
+   "id": 21,
+   "count": 87,
+   "name": "AREA_ATTACK",
+   "source": "engine"
+  },
+  {
+   "id": 100,
+   "count": 42,
+   "name": "STOCKPILE",
+   "source": "engine"
+  },
+  {
+   "id": 110,
+   "count": 24,
+   "name": "RESTORE",
+   "source": "engine"
+  },
+  {
+   "id": 32102,
+   "count": 20,
+   "name": "MANUAL_LAUNCH",
+   "source": "game customcommands.lua"
+  },
+  {
+   "id": 76,
+   "count": 18,
+   "name": "LOAD_ONTO",
+   "source": "engine"
+  },
+  {
+   "id": 39954,
+   "count": 11,
+   "name": "AREA_ATTACK_GROUND",
+   "source": "game customcommands.lua"
+  },
+  {
+   "id": 37384,
+   "count": 10,
+   "name": "SMART_TOGGLE",
+   "source": "game customcommands.lua"
+  },
+  {
+   "id": 18200,
+   "count": 5,
+   "name": "BLUEPRINT_PLACE",
+   "source": "game customcommands.lua"
+  }
+ ]
+}

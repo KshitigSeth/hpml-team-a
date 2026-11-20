@@ -1,0 +1,35 @@
+{
+ "source": "https://repos.beyondallreason.dev/byar/versions.gz and /byar/packages/<md5>.sdp, fetched 2026-11-20",
+ "versions": {
+  "test-31368-8379d65": {
+   "commit": "8379d65f1d67320dee116cf70a2c0e989c573dca",
+   "engine": "2026.07.04",
+   "rapid_package": "94e5ffea31d0f07f69e196472aeba83a.sdp",
+   "rapid_package_sha256": "2ecd498a162f288806de753b79009e26581fd91b16db00cca64521394eddd1ac",
+   "package_entries": 18518,
+   "package_bytes_uncompressed": 3386675972,
+   "unit_manifest": "evidence/version-adapt/units-test-31368-8379d65.json",
+   "unit_loader_sha256": "00285c39bbbee6651d19c5b5d42d11507c9c2a5cf60d8913bc4c4629da8cc0f4",
+   "unit_post_sha256": "00ca0f882096559a4d3913088c0285a553c109fbe0278113359995619a4b40f7",
+   "seen_live": "2026-09-21 10:11Z to 2026-09-22 21:21Z"
+  },
+  "test-31479-433a460": {
+   "commit": "433a460ac108c510374abdc9af5b44e3b9fe406f",
+   "engine": "2026.07.04",
+   "rapid_package": "21d811479d595f676f98b3f4ed5371d0.sdp",
+   "rapid_package_sha256": "c460c50c83c1af62ffe2ee93f81c0d2d5c8b1b291144e200c1f6cbc9b334d640",
+   "package_entries": 18557,
+   "package_bytes_uncompressed": 3388770846,
+   "unit_manifest": "evidence/version-adapt/units-test-31479-433a460.json",
+   "unit_loader_sha256": "00285c39bbbee6651d19c5b5d42d11507c9c2a5cf60d8913bc4c4629da8cc0f4",
+   "unit_post_sha256": "a5752c26193aa41661bc34cacd6432e8f0dab6266b175b93fd0a4955f6764544",
+   "seen_live": "2026-10-01 16:34Z to 2026-10-06 19:17Z (first and last candidate duel seen)"
+  }
+ },
+ "second_version_delta": {
+  "pool_files_not_in_pinned_package": 689,
+  "bytes_uncompressed": 19748717,
+  "paths_added_or_changed": 704,
+  "paths_removed": 15
+ }
+}

@@ -1,0 +1,135 @@
+{
+ "f4e1b16a2896f1b927a228e3fefdefd3": {
+  "flags": {
+   "legion": true,
+   "scavengers": true,
+   "raptors": false,
+   "scav_copies": false,
+   "exact": true,
+   "tweakdefs_keys": []
+  },
+  "table_units": 940,
+  "teams": {
+   "1.0": {
+    "distinct_types": 24,
+    "first_unit": {
+     "frame": 6.0,
+     "defID": 344,
+     "predicted": "corcom",
+     "plain_table": "corexp"
+    },
+    "type_prefixes_predicted": {
+     "cor": 24
+    },
+    "type_prefixes_plain_table": {
+     "cor": 21,
+     "xma": 1,
+     "nuk": 1,
+     "res": 1
+    },
+    "top_predicted": [
+     "corwin",
+     "cornanotc",
+     "corkark",
+     "cormex",
+     "corveng",
+     "corck",
+     "corfast",
+     "corraid"
+    ]
+   },
+   "0.0": {
+    "distinct_types": 28,
+    "first_unit": {
+     "frame": 13.0,
+     "defID": 344,
+     "predicted": "corcom",
+     "plain_table": "corexp"
+    },
+    "type_prefixes_predicted": {
+     "cor": 28
+    },
+    "type_prefixes_plain_table": {
+     "cor": 24,
+     "xma": 1,
+     "cri": 1,
+     "loo": 1,
+     "pbr": 1
+    },
+    "top_predicted": [
+     "corwin",
+     "cormex",
+     "cornanotc",
+     "corck",
+     "corassistdrone",
+     "cormort",
+     "cormoho",
+     "corcan"
+    ]
+   }
+  }
+ },
+ "326cb16ab00eda55152b7a10a7e5433b": {
+  "flags": {
+   "legion": false,
+   "scavengers": false,
+   "raptors": false,
+   "scav_copies": false,
+   "exact": true,
+   "tweakdefs_keys": []
+  },
+  "table_units": 587,
+  "teams": {
+   "1.0": {
+    "distinct_types": 11,
+    "first_unit": {
+     "frame": 6.0,
+     "defID": 303,
+     "predicted": "corcom",
+     "plain_table": "corcom"
+    },
+    "type_prefixes_predicted": {
+     "cor": 11
+    },
+    "type_prefixes_plain_table": {
+     "cor": 11
+    },
+    "top_predicted": [
+     "corak",
+     "cormex",
+     "corsolar",
+     "cornanotc",
+     "corrad",
+     "corck",
+     "corcom",
+     "corlab"
+    ]
+   },
+   "0.0": {
+    "distinct_types": 13,
+    "first_unit": {
+     "frame": 13.0,
+     "defID": 52,
+     "predicted": "armcom",
+     "plain_table": "armcom"
+    },
+    "type_prefixes_predicted": {
+     "arm": 13
+    },
+    "type_prefixes_plain_table": {
+     "arm": 13
+    },
+    "top_predicted": [
+     "armmex",
+     "armllt",
+     "armsolar",
+     "armcv",
+     "armflash",
+     "armrad",
+     "armfav",
+     "armjanus"
+    ]
+   }
+  }
+ }
+}

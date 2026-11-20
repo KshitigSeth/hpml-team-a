@@ -1,0 +1,21 @@
+{
+ "what": "Second-version replays scored with their own table and with the pinned version's table for the same options. A wrong table should explain fewer orders.",
+ "groups": {
+  "legion_only": {
+   "own_version_table_buildable": 48446,
+   "own_version_table_one_faction": 48431,
+   "pinned_version_table_buildable": 47592,
+   "pinned_version_table_one_faction": 48431,
+   "orders": 48446,
+   "matches": 60
+  },
+  "extra_units": {
+   "own_version_table_buildable": 177402,
+   "own_version_table_one_faction": 207515,
+   "pinned_version_table_buildable": 170407,
+   "pinned_version_table_one_faction": 207218,
+   "orders": 207516,
+   "matches": 60
+  }
+ }
+}

@@ -1,0 +1,13 @@
+{
+  "candidates": 1560,
+  "downloaded": 1560,
+  "failed": [],
+  "structurally_incomplete": [],
+  "header_engine_differs_from_archive": [],
+  "header_game_id_equals_archive_id": 1560,
+  "duplicate_compressed_files": [],
+  "duplicate_decompressed_content": [],
+  "duplicate_engine_game_ids": [],
+  "compressed_bytes_total": 693894046,
+  "content_bytes_total": 2201743554
+}

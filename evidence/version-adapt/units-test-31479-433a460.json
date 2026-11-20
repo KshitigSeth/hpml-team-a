@@ -1,0 +1,8174 @@
+{
+ "commit": "433a460ac108c510374abdc9af5b44e3b9fe406f",
+ "errors": [],
+ "game_version": "test-31479-433a460",
+ "interpreter": "lupa",
+ "loader_sha256": "00285c39bbbee6651d19c5b5d42d11507c9c2a5cf60d8913bc4c4629da8cc0f4",
+ "post_sha256": "a5752c26193aa41661bc34cacd6432e8f0dab6266b175b93fd0a4955f6764544",
+ "unit_count": 1068,
+ "unit_files": 970,
+ "units": {
+  "arm_leftshoulder_nationwars_eec": {
+   "buildoptions": [],
+   "file": "units/other/hats/commander_cosmetics.lua"
+  },
+  "arm_leftshoulder_nationwars_ger": {
+   "buildoptions": [],
+   "file": "units/other/hats/commander_cosmetics.lua"
+  },
+  "arm_leftshoulder_nationwars_us": {
+   "buildoptions": [],
+   "file": "units/other/hats/commander_cosmetics.lua"
+  },
+  "armaak": {
+   "buildoptions": [],
+   "file": "units/armbots/t2/armaak.lua"
+  },
+  "armaap": {
+   "buildoptions": [
+    "armaca",
+    "armawac",
+    "armblade",
+    "armbrawl",
+    "armdfly",
+    "armhawk",
+    "armlance",
+    "armliche",
+    "armpnix",
+    "armstil"
+   ],
+   "file": "units/armbuildings/landfactories/armaap.lua"
+  },
+  "armaas": {
+   "buildoptions": [],
+   "file": "units/armships/t2/armaas.lua"
+  },
+  "armaca": {
+   "buildoptions": [
+    "armaap",
+    "armafus",
+    "armageo",
+    "armamb",
+    "armamd",
+    "armanni",
+    "armap",
+    "armarad",
+    "armbrtha",
+    "armckfus",
+    "armdf",
+    "armemp",
+    "armflak",
+    "armfort",
+    "armfus",
+    "armgate",
+    "armgmm",
+    "armmercury",
+    "armmmkr",
+    "armmoho",
+    "armpb",
+    "armplat",
+    "armsd",
+    "armshltx",
+    "armsilo",
+    "armtarg",
+    "armuwadves",
+    "armuwadvms",
+    "armuwageo",
+    "armveil",
+    "armvulc"
+   ],
+   "file": "units/armaircraft/t2/armaca.lua"
+  },
+  "armack": {
+   "buildoptions": [
+    "armafus",
+    "armageo",
+    "armalab",
+    "armamb",
+    "armamd",
+    "armanni",
+    "armarad",
+    "armbrtha",
+    "armckfus",
+    "armdf",
+    "armemp",
+    "armflak",
+    "armfort",
+    "armfus",
+    "armgate",
+    "armgmm",
+    "armlab",
+    "armmercury",
+    "armmmkr",
+    "armmoho",
+    "armpb",
+    "armsd",
+    "armshltx",
+    "armsilo",
+    "armtarg",
+    "armuwadves",
+    "armuwadvms",
+    "armveil",
+    "armvulc"
+   ],
+   "file": "units/armbots/t2/armack.lua"
+  },
+  "armacsub": {
+   "buildoptions": [
+    "armason",
+    "armasy",
+    "armatl",
+    "armfatf",
+    "armfflak",
+    "armkraken",
+    "armshltxuw",
+    "armsy",
+    "armuwadves",
+    "armuwadvms",
+    "armuwageo",
+    "armuwfus",
+    "armuwmme",
+    "armuwmmm"
+   ],
+   "file": "units/armships/t2/armacsub.lua"
+  },
+  "armacv": {
+   "buildoptions": [
+    "armafus",
+    "armageo",
+    "armamb",
+    "armamd",
+    "armanni",
+    "armarad",
+    "armavp",
+    "armbrtha",
+    "armckfus",
+    "armdf",
+    "armemp",
+    "armflak",
+    "armfort",
+    "armfus",
+    "armgate",
+    "armgmm",
+    "armmercury",
+    "armmmkr",
+    "armmoho",
+    "armpb",
+    "armsd",
+    "armshltx",
+    "armsilo",
+    "armtarg",
+    "armuwadves",
+    "armuwadvms",
+    "armveil",
+    "armvp",
+    "armvulc"
+   ],
+   "file": "units/armvehicles/t2/armacv.lua"
+  },
+  "armadvsol": {
+   "buildoptions": [],
+   "file": "units/armbuildings/landeconomy/armadvsol.lua"
+  },
+  "armafus": {
+   "buildoptions": [],
+   "file": "units/armbuildings/landeconomy/armafus.lua"
+  },
+  "armafust3": {
+   "buildoptions": [],
+   "file": "units/scavengers/buildings/economy/armafust3.lua"
+  },
+  "armageo": {
+   "buildoptions": [],
+   "file": "units/armbuildings/landeconomy/armageo.lua"
+  },
+  "armah": {
+   "buildoptions": [],
+   "file": "units/armhovercraft/armah.lua"
+  },
+  "armalab": {
+   "buildoptions": [
+    "armaak",
+    "armack",
+    "armamph",
+    "armaser",
+    "armdecom",
+    "armfark",
+    "armfast",
+    "armfboy",
+    "armfido",
+    "armmark",
+    "armmav",
+    "armscab",
+    "armsnipe",
+    "armspid",
+    "armsptk",
+    "armspy",
+    "armvader",
+    "armzeus"
+   ],
+   "file": "units/armbuildings/landfactories/armalab.lua"
+  },
+  "armamb": {
+   "buildoptions": [],
+   "file": "units/armbuildings/landdefenceoffence/armamb.lua"
+  },
+  "armamd": {
+   "buildoptions": [],
+   "file": "units/armbuildings/landdefenceoffence/armamd.lua"
+  },
+  "armamex": {
+   "buildoptions": [],
+   "file": "units/armbuildings/landeconomy/armamex.lua"
+  },
+  "armamph": {
+   "buildoptions": [],
+   "file": "units/armbots/t2/armamph.lua"
+  },
+  "armamsub": {
+   "buildoptions": [
+    "armaak",
+    "armbeaver",
+    "armcroc",
+    "armdecom",
+    "armjeth",
+    "armpincer"
+   ],
+   "file": "units/armbuildings/seafactories/armamsub.lua"
+  },
+  "armanac": {
+   "buildoptions": [],
+   "file": "units/armhovercraft/armanac.lua"
+  },
+  "armanavaldefturret": {
+   "buildoptions": [],
+   "file": "units/armbuildings/seadefence/armanavaldefturret.lua"
+  },
+  "armanni": {
+   "buildoptions": [],
+   "file": "units/armbuildings/landdefenceoffence/armanni.lua"
+  },
+  "armannit3": {
+   "buildoptions": [],
+   "file": "units/scavengers/buildings/defenseoffense/armannit3.lua"
+  },
+  "armantiship": {
+   "buildoptions": [],
+   "file": "units/armships/t2/armantiship.lua"
+  },
+  "armap": {
+   "buildoptions": [
+    "armatlas",
+    "armca",
+    "armfig",
+    "armhvytrans",
+    "armkam",
+    "armpeep",
+    "armthund"
+   ],
+   "file": "units/armbuildings/landfactories/armap.lua"
+  },
+  "armapt3": {
+   "buildoptions": [
+    "armaca",
+    "armfepocht4",
+    "armlichet4",
+    "armthundt4"
+   ],
+   "file": "units/scavengers/buildings/factories/armapt3.lua"
+  },
+  "armarad": {
+   "buildoptions": [],
+   "file": "units/armbuildings/landutil/armarad.lua"
+  },
+  "armart": {
+   "buildoptions": [],
+   "file": "units/armvehicles/armart.lua"
+  },
+  "armaser": {
+   "buildoptions": [],
+   "file": "units/armbots/t2/armaser.lua"
+  },
+  "armason": {
+   "buildoptions": [],
+   "file": "units/armbuildings/seautil/armason.lua"
+  },
+  "armassimilator": {
+   "buildoptions": [],
+   "file": "units/scavengers/bots/armassimilator.lua"
+  },
+  "armassistdrone": {
+   "buildoptions": [
+    "armadvsol",
+    "armamex",
+    "armap",
+    "armdl",
+    "armdrag",
+    "armestor",
+    "armeyes",
+    "armfdrag",
+    "armfhp",
+    "armfmkr",
+    "armfrad",
+    "armfrt",
+    "armgeo",
+    "armhp",
+    "armlab",
+    "armllt",
+    "armmakr",
+    "armmex",
+    "armmstor",
+    "armrad",
+    "armrl",
+    "armsolar",
+    "armsy",
+    "armtide",
+    "armtl",
+    "armuwes",
+    "armuwms",
+    "armvp",
+    "armwin"
+   ],
+   "file": "units/armassistdrone.lua"
+  },
+  "armassistdrone_land": {
+   "buildoptions": [
+    "armap",
+    "armdl",
+    "armdrag",
+    "armestor",
+    "armeyes",
+    "armfdrag",
+    "armfhp",
+    "armfmkr",
+    "armfrad",
+    "armfrt",
+    "armhp",
+    "armlab",
+    "armllt",
+    "armmakr",
+    "armmex",
+    "armmstor",
+    "armrad",
+    "armrl",
+    "armsolar",
+    "armsy",
+    "armtide",
+    "armtl",
+    "armuwes",
+    "armuwms",
+    "armvp",
+    "armwin"
+   ],
+   "file": "units/armassistdrone_land.lua"
+  },
+  "armasy": {
+   "buildoptions": [
+    "armaas",
+    "armacsub",
+    "armantiship",
+    "armbats",
+    "armcrus",
+    "armepoch",
+    "armlship",
+    "armmls",
+    "armmship",
+    "armserp",
+    "armsjam",
+    "armsubk"
+   ],
+   "file": "units/armbuildings/seafactories/armasy.lua"
+  },
+  "armatl": {
+   "buildoptions": [],
+   "file": "units/armbuildings/seadefence/armatl.lua"
+  },
+  "armatlas": {
+   "buildoptions": [],
+   "file": "units/armaircraft/armatlas.lua"
+  },
+  "armavp": {
+   "buildoptions": [
+    "armacv",
+    "armbull",
+    "armconsul",
+    "armcroc",
+    "armgremlin",
+    "armjam",
+    "armlatnk",
+    "armmanni",
+    "armmart",
+    "armmerl",
+    "armseer",
+    "armyork"
+   ],
+   "file": "units/armbuildings/landfactories/armavp.lua"
+  },
+  "armawac": {
+   "buildoptions": [],
+   "file": "units/armaircraft/t2/armawac.lua"
+  },
+  "armbanth": {
+   "buildoptions": [],
+   "file": "units/armgantry/armbanth.lua"
+  },
+  "armbats": {
+   "buildoptions": [],
+   "file": "units/armships/t2/armbats.lua"
+  },
+  "armbeamer": {
+   "buildoptions": [],
+   "file": "units/armbuildings/landdefenceoffence/armbeamer.lua"
+  },
+  "armbeaver": {
+   "buildoptions": [
+    "armadvsol",
+    "armamex",
+    "armamsub",
+    "armap",
+    "armavp",
+    "armbeamer",
+    "armcir",
+    "armclaw",
+    "armdl",
+    "armdrag",
+    "armestor",
+    "armeyes",
+    "armfdrag",
+    "armferret",
+    "armfhlt",
+    "armfhp",
+    "armfmkr",
+    "armfrad",
+    "armfrt",
+    "armgeo",
+    "armguard",
+    "armhlt",
+    "armhp",
+    "armjamt",
+    "armjuno",
+    "armlab",
+    "armllt",
+    "armmakr",
+    "armmex",
+    "armmstor",
+    "armnanotc",
+    "armnanotcplat",
+    "armplat",
+    "armrad",
+    "armrl",
+    "armsolar",
+    "armsy",
+    "armtide",
+    "armtl",
+    "armuwes",
+    "armuwgeo",
+    "armuwms",
+    "armvp",
+    "armwin"
+   ],
+   "file": "units/armvehicles/armbeaver.lua"
+  },
+  "armblade": {
+   "buildoptions": [],
+   "file": "units/armaircraft/t2/armblade.lua"
+  },
+  "armbotrail": {
+   "buildoptions": [],
+   "file": "units/scavengers/buildings/defenseoffense/armbotrail.lua"
+  },
+  "armbrawl": {
+   "buildoptions": [],
+   "file": "units/armaircraft/t2/armbrawl.lua"
+  },
+  "armbrtha": {
+   "buildoptions": [],
+   "file": "units/armbuildings/landdefenceoffence/armbrtha.lua"
+  },
+  "armbull": {
+   "buildoptions": [],
+   "file": "units/armvehicles/t2/armbull.lua"
+  },
+  "armca": {
+   "buildoptions": [
+    "armaap",
+    "armadvsol",
+    "armamex",
+    "armap",
+    "armbeamer",
+    "armcir",
+    "armclaw",
+    "armdl",
+    "armdrag",
+    "armestor",
+    "armeyes",
+    "armferret",
+    "armgeo",
+    "armguard",
+    "armhlt",
+    "armhp",
+    "armjamt",
+    "armjuno",
+    "armlab",
+    "armllt",
+    "armmakr",
+    "armmex",
+    "armmstor",
+    "armnanotc",
+    "armrad",
+    "armrl",
+    "armsolar",
+    "armsy",
+    "armuwgeo",
+    "armvp",
+    "armwin"
+   ],
+   "file": "units/armaircraft/armca.lua"
+  },
+  "armcarry": {
+   "buildoptions": [],
+   "file": "units/armships/t2/armcarry.lua"
+  },
+  "armch": {
+   "buildoptions": [
+    "armadvsol",
+    "armamex",
+    "armamsub",
+    "armap",
+    "armasy",
+    "armavp",
+    "armbeamer",
+    "armcir",
+    "armclaw",
+    "armdl",
+    "armdrag",
+    "armestor",
+    "armeyes",
+    "armfdrag",
+    "armferret",
+    "armfhlt",
+    "armfhp",
+    "armfmkr",
+    "armfrad",
+    "armfrt",
+    "armgeo",
+    "armguard",
+    "armhlt",
+    "armhp",
+    "armjamt",
+    "armjuno",
+    "armlab",
+    "armllt",
+    "armmakr",
+    "armmex",
+    "armmstor",
+    "armnanotc",
+    "armnanotcplat",
+    "armplat",
+    "armrad",
+    "armrl",
+    "armsolar",
+    "armsy",
+    "armtide",
+    "armtl",
+    "armuwes",
+    "armuwgeo",
+    "armuwms",
+    "armvp",
+    "armwin"
+   ],
+   "file": "units/armhovercraft/armch.lua"
+  },
+  "armcir": {
+   "buildoptions": [],
+   "file": "units/armbuildings/landdefenceoffence/armcir.lua"
+  },
+  "armck": {
+   "buildoptions": [
+    "armadvsol",
+    "armalab",
+    "armamex",
+    "armap",
+    "armbeamer",
+    "armcir",
+    "armclaw",
+    "armdl",
+    "armdrag",
+    "armestor",
+    "armeyes",
+    "armferret",
+    "armgeo",
+    "armguard",
+    "armhlt",
+    "armhp",
+    "armjamt",
+    "armjuno",
+    "armlab",
+    "armllt",
+    "armmakr",
+    "armmex",
+    "armmstor",
+    "armnanotc",
+    "armrad",
+    "armrl",
+    "armsolar",
+    "armsy",
+    "armvp",
+    "armwin"
+   ],
+   "file": "units/armbots/armck.lua"
+  },
+  "armckfus": {
+   "buildoptions": [],
+   "file": "units/armbuildings/landeconomy/armckfus.lua"
+  },
+  "armclaw": {
+   "buildoptions": [],
+   "file": "units/armbuildings/landdefenceoffence/armclaw.lua"
+  },
+  "armcom": {
+   "buildoptions": [
+    "armap",
+    "armdl",
+    "armdrag",
+    "armestor",
+    "armeyes",
+    "armfdrag",
+    "armfhp",
+    "armfmkr",
+    "armfrad",
+    "armfrt",
+    "armhp",
+    "armlab",
+    "armllt",
+    "armmakr",
+    "armmex",
+    "armmstor",
+    "armrad",
+    "armrl",
+    "armsolar",
+    "armsy",
+    "armtide",
+    "armtl",
+    "armuwes",
+    "armuwms",
+    "armvp",
+    "armwin"
+   ],
+   "file": "units/armcom.lua"
+  },
+  "armcomboss": {
+   "buildoptions": [
+    "armbanth",
+    "corkorg"
+   ],
+   "file": "units/scavengers/boss/armcomboss.lua"
+  },
+  "armcomcon": {
+   "buildoptions": [
+    "armca",
+    "armch",
+    "armck",
+    "armcs",
+    "armcsa",
+    "armcv",
+    "armrectr"
+   ],
+   "file": "units/armcomcon.lua"
+  },
+  "armcomlvl10": {
+   "buildoptions": [
+    "armadvsol",
+    "armageo",
+    "armamb",
+    "armamex",
+    "armanni",
+    "armannit3",
+    "armap",
+    "armarad",
+    "armatl",
+    "armbeamer",
+    "armclaw",
+    "armdecom",
+    "armdl",
+    "armdrag",
+    "armeyes",
+    "armfdrag",
+    "armfflak",
+    "armfhp",
+    "armflak",
+    "armfort",
+    "armfrad",
+    "armfus",
+    "armgate",
+    "armhp",
+    "armjamt",
+    "armjuno",
+    "armlab",
+    "armlwall",
+    "armmercury",
+    "armmine1",
+    "armmine2",
+    "armmine3",
+    "armmmkr",
+    "armmoho",
+    "armnanotc",
+    "armnanotcplat",
+    "armpb",
+    "armshockwave",
+    "armsy",
+    "armtide",
+    "armuwadves",
+    "armuwadvms",
+    "armuwageo",
+    "armuwmme",
+    "armuwmmm",
+    "armvp",
+    "armwin"
+   ],
+   "file": "units/other/evocom/armcomlvl10.lua"
+  },
+  "armcomlvl2": {
+   "buildoptions": [
+    "armap",
+    "armbeamer",
+    "armdl",
+    "armdrag",
+    "armestor",
+    "armeyes",
+    "armfdrag",
+    "armferret",
+    "armfhp",
+    "armfmkr",
+    "armfrad",
+    "armfrock",
+    "armfrt",
+    "armhlt",
+    "armhp",
+    "armlab",
+    "armllt",
+    "armmakr",
+    "armmex",
+    "armmine1",
+    "armmine2",
+    "armmine3",
+    "armmstor",
+    "armrad",
+    "armrl",
+    "armsolar",
+    "armsy",
+    "armtide",
+    "armtl",
+    "armuwes",
+    "armuwms",
+    "armvp",
+    "armwin"
+   ],
+   "file": "units/other/evocom/armcomlvl2.lua"
+  },
+  "armcomlvl3": {
+   "buildoptions": [
+    "armadvsol",
+    "armamex",
+    "armap",
+    "armbeamer",
+    "armcir",
+    "armclaw",
+    "armdecom",
+    "armdl",
+    "armdrag",
+    "armestor",
+    "armeyes",
+    "armfdrag",
+    "armferret",
+    "armfhp",
+    "armfmkr",
+    "armfrad",
+    "armfrock",
+    "armfrt",
+    "armgeo",
+    "armguard",
+    "armhlt",
+    "armhp",
+    "armjamt",
+    "armjuno",
+    "armlab",
+    "armllt",
+    "armmakr",
+    "armmex",
+    "armmine1",
+    "armmine2",
+    "armmine3",
+    "armmstor",
+    "armnanotc",
+    "armnanotcplat",
+    "armrad",
+    "armrl",
+    "armsolar",
+    "armsy",
+    "armtide",
+    "armtl",
+    "armuwes",
+    "armuwgeo",
+    "armuwms",
+    "armvp",
+    "armwin"
+   ],
+   "file": "units/other/evocom/armcomlvl3.lua"
+  },
+  "armcomlvl4": {
+   "buildoptions": [
+    "armadvsol",
+    "armamb",
+    "armamex",
+    "armap",
+    "armbeamer",
+    "armcir",
+    "armclaw",
+    "armdecom",
+    "armdl",
+    "armdrag",
+    "armestor",
+    "armeyes",
+    "armfdrag",
+    "armferret",
+    "armfhp",
+    "armfmkr",
+    "armfrad",
+    "armfrock",
+    "armfrt",
+    "armgeo",
+    "armhlt",
+    "armhp",
+    "armjamt",
+    "armjuno",
+    "armlab",
+    "armmakr",
+    "armmex",
+    "armmine1",
+    "armmine2",
+    "armmine3",
+    "armmstor",
+    "armnanotc",
+    "armnanotcplat",
+    "armpb",
+    "armrad",
+    "armrl",
+    "armsolar",
+    "armsy",
+    "armtide",
+    "armtl",
+    "armuwes",
+    "armuwgeo",
+    "armuwms",
+    "armvp",
+    "armwin"
+   ],
+   "file": "units/other/evocom/armcomlvl4.lua"
+  },
+  "armcomlvl5": {
+   "buildoptions": [
+    "armadvsol",
+    "armageo",
+    "armamb",
+    "armamex",
+    "armanni",
+    "armap",
+    "armarad",
+    "armatl",
+    "armbeamer",
+    "armclaw",
+    "armdecom",
+    "armdl",
+    "armdrag",
+    "armeyes",
+    "armfdrag",
+    "armfflak",
+    "armfhp",
+    "armflak",
+    "armfort",
+    "armfrad",
+    "armfus",
+    "armhp",
+    "armjamt",
+    "armjuno",
+    "armlab",
+    "armmercury",
+    "armmine1",
+    "armmine2",
+    "armmine3",
+    "armmmkr",
+    "armmoho",
+    "armnanotc",
+    "armnanotcplat",
+    "armpb",
+    "armshockwave",
+    "armsy",
+    "armtide",
+    "armuwadves",
+    "armuwadvms",
+    "armuwageo",
+    "armuwmme",
+    "armuwmmm",
+    "armvp",
+    "armwin"
+   ],
+   "file": "units/other/evocom/armcomlvl5.lua"
+  },
+  "armcomlvl6": {
+   "buildoptions": [
+    "armadvsol",
+    "armageo",
+    "armamb",
+    "armamex",
+    "armanni",
+    "armap",
+    "armarad",
+    "armatl",
+    "armbeamer",
+    "armclaw",
+    "armdecom",
+    "armdl",
+    "armdrag",
+    "armeyes",
+    "armfdrag",
+    "armfflak",
+    "armfhp",
+    "armflak",
+    "armfort",
+    "armfrad",
+    "armfus",
+    "armhp",
+    "armjamt",
+    "armjuno",
+    "armlab",
+    "armmercury",
+    "armmine1",
+    "armmine2",
+    "armmine3",
+    "armmmkr",
+    "armmoho",
+    "armnanotc",
+    "armnanotcplat",
+    "armpb",
+    "armshockwave",
+    "armsy",
+    "armtide",
+    "armuwadves",
+    "armuwadvms",
+    "armuwageo",
+    "armuwmme",
+    "armuwmmm",
+    "armvp",
+    "armwin"
+   ],
+   "file": "units/other/evocom/armcomlvl6.lua"
+  },
+  "armcomlvl7": {
+   "buildoptions": [
+    "armadvsol",
+    "armageo",
+    "armamb",
+    "armamex",
+    "armanni",
+    "armap",
+    "armarad",
+    "armatl",
+    "armbeamer",
+    "armclaw",
+    "armdecom",
+    "armdl",
+    "armdrag",
+    "armeyes",
+    "armfdrag",
+    "armfflak",
+    "armfhp",
+    "armflak",
+    "armfort",
+    "armfrad",
+    "armfus",
+    "armhp",
+    "armjamt",
+    "armjuno",
+    "armlab",
+    "armlwall",
+    "armmercury",
+    "armmine1",
+    "armmine2",
+    "armmine3",
+    "armmmkr",
+    "armmoho",
+    "armnanotc",
+    "armnanotcplat",
+    "armpb",
+    "armshockwave",
+    "armsy",
+    "armtide",
+    "armuwadves",
+    "armuwadvms",
+    "armuwageo",
+    "armuwmme",
+    "armuwmmm",
+    "armvp",
+    "armwin"
+   ],
+   "file": "units/other/evocom/armcomlvl7.lua"
+  },
+  "armcomlvl8": {
+   "buildoptions": [
+    "armadvsol",
+    "armageo",
+    "armamb",
+    "armamex",
+    "armanni",
+    "armannit3",
+    "armap",
+    "armarad",
+    "armatl",
+    "armbeamer",
+    "armclaw",
+    "armdecom",
+    "armdl",
+    "armdrag",
+    "armeyes",
+    "armfdrag",
+    "armfflak",
+    "armfhp",
+    "armflak",
+    "armfort",
+    "armfrad",
+    "armfus",
+    "armgate",
+    "armhp",
+    "armjamt",
+    "armjuno",
+    "armlab",
+    "armlwall",
+    "armmercury",
+    "armmine1",
+    "armmine2",
+    "armmine3",
+    "armmmkr",
+    "armmoho",
+    "armnanotc",
+    "armnanotcplat",
+    "armpb",
+    "armshockwave",
+    "armsy",
+    "armtide",
+    "armuwadves",
+    "armuwadvms",
+    "armuwageo",
+    "armuwmme",
+    "armuwmmm",
+    "armvp",
+    "armwin"
+   ],
+   "file": "units/other/evocom/armcomlvl8.lua"
+  },
+  "armcomlvl9": {
+   "buildoptions": [
+    "armadvsol",
+    "armageo",
+    "armamb",
+    "armamex",
+    "armanni",
+    "armannit3",
+    "armap",
+    "armarad",
+    "armatl",
+    "armbeamer",
+    "armclaw",
+    "armdecom",
+    "armdl",
+    "armdrag",
+    "armeyes",
+    "armfdrag",
+    "armfflak",
+    "armfhp",
+    "armflak",
+    "armfort",
+    "armfrad",
+    "armfus",
+    "armgate",
+    "armhp",
+    "armjamt",
+    "armjuno",
+    "armlab",
+    "armlwall",
+    "armmercury",
+    "armmine1",
+    "armmine2",
+    "armmine3",
+    "armmmkr",
+    "armmoho",
+    "armnanotc",
+    "armnanotcplat",
+    "armpb",
+    "armshockwave",
+    "armsy",
+    "armtide",
+    "armuwadves",
+    "armuwadvms",
+    "armuwageo",
+    "armuwmme",
+    "armuwmmm",
+    "armvp",
+    "armwin"
+   ],
+   "file": "units/other/evocom/armcomlvl9.lua"
+  },
+  "armcomnew": {
+   "buildoptions": [
+    "armap",
+    "armdl",
+    "armdrag",
+    "armestor",
+    "armeyes",
+    "armfdrag",
+    "armfhp",
+    "armfmkr",
+    "armfrad",
+    "armfrt",
+    "armhp",
+    "armlab",
+    "armllt",
+    "armmakr",
+    "armmex",
+    "armmstor",
+    "armrad",
+    "armrl",
+    "armsolar",
+    "armsy",
+    "armtide",
+    "armtl",
+    "armuwes",
+    "armuwms",
+    "armvp",
+    "armwin"
+   ],
+   "file": "units/armcomnew.lua"
+  },
+  "armconsul": {
+   "buildoptions": [
+    "armamb",
+    "armamph",
+    "armarad",
+    "armbeamer",
+    "armcs",
+    "armcv",
+    "armdl",
+    "armeyes",
+    "armfast",
+    "armferret",
+    "armflak",
+    "armfort",
+    "armjeth",
+    "armmav",
+    "armmex",
+    "armmine2",
+    "armnanotc",
+    "armpw",
+    "armroy",
+    "armsolar",
+    "armspid",
+    "armveil",
+    "armvp"
+   ],
+   "file": "units/armvehicles/t2/armconsul.lua"
+  },
+  "armcroc": {
+   "buildoptions": [],
+   "file": "units/armvehicles/t2/armcroc.lua"
+  },
+  "armcrus": {
+   "buildoptions": [],
+   "file": "units/armships/t2/armcrus.lua"
+  },
+  "armcs": {
+   "buildoptions": [
+    "armamsub",
+    "armap",
+    "armasy",
+    "armclaw",
+    "armdl",
+    "armdrag",
+    "armeyes",
+    "armfdrag",
+    "armfhlt",
+    "armfhp",
+    "armfmkr",
+    "armfrad",
+    "armfrt",
+    "armgeo",
+    "armguard",
+    "armlab",
+    "armmex",
+    "armnanotcplat",
+    "armplat",
+    "armsy",
+    "armtide",
+    "armtl",
+    "armuwes",
+    "armuwgeo",
+    "armuwms",
+    "armvp"
+   ],
+   "file": "units/armships/armcs.lua"
+  },
+  "armcsa": {
+   "buildoptions": [
+    "armaap",
+    "armadvsol",
+    "armamex",
+    "armamsub",
+    "armap",
+    "armbeamer",
+    "armcir",
+    "armclaw",
+    "armdl",
+    "armdrag",
+    "armestor",
+    "armeyes",
+    "armfdrag",
+    "armferret",
+    "armfhlt",
+    "armfhp",
+    "armfmkr",
+    "armfrad",
+    "armfrt",
+    "armgeo",
+    "armguard",
+    "armhlt",
+    "armhp",
+    "armjamt",
+    "armjuno",
+    "armlab",
+    "armllt",
+    "armmakr",
+    "armmex",
+    "armmstor",
+    "armnanotc",
+    "armnanotcplat",
+    "armplat",
+    "armrad",
+    "armrl",
+    "armsolar",
+    "armsy",
+    "armtide",
+    "armtl",
+    "armuwes",
+    "armuwgeo",
+    "armuwms",
+    "armvp",
+    "armwin"
+   ],
+   "file": "units/armseaplanes/armcsa.lua"
+  },
+  "armcv": {
+   "buildoptions": [
+    "armadvsol",
+    "armamex",
+    "armap",
+    "armavp",
+    "armbeamer",
+    "armcir",
+    "armclaw",
+    "armdl",
+    "armdrag",
+    "armestor",
+    "armeyes",
+    "armferret",
+    "armgeo",
+    "armguard",
+    "armhlt",
+    "armhp",
+    "armjamt",
+    "armjuno",
+    "armlab",
+    "armllt",
+    "armmakr",
+    "armmex",
+    "armmstor",
+    "armnanotc",
+    "armrad",
+    "armrl",
+    "armsolar",
+    "armsy",
+    "armvp",
+    "armwin"
+   ],
+   "file": "units/armvehicles/armcv.lua"
+  },
+  "armdecade": {
+   "buildoptions": [],
+   "file": "units/armships/armdecade.lua"
+  },
+  "armdecadet3": {
+   "buildoptions": [],
+   "file": "units/scavengers/ships/armdecadet3.lua"
+  },
+  "armdecom": {
+   "buildoptions": [
+    "armestor",
+    "armfmkr",
+    "armllt",
+    "armmakr",
+    "armmex",
+    "armmine1",
+    "armmine2",
+    "armmine3",
+    "armmstor",
+    "armrad",
+    "armrl",
+    "armsolar",
+    "armtide",
+    "armuwes",
+    "armuwms",
+    "armwin"
+   ],
+   "file": "units/armbots/t2/armdecom.lua"
+  },
+  "armdecomlvl10": {
+   "buildoptions": [],
+   "file": "units/other/evocom/armcorevodecom.lua"
+  },
+  "armdecomlvl2": {
+   "buildoptions": [],
+   "file": "units/other/evocom/armcorevodecom.lua"
+  },
+  "armdecomlvl3": {
+   "buildoptions": [],
+   "file": "units/other/evocom/armcorevodecom.lua"
+  },
+  "armdecomlvl4": {
+   "buildoptions": [],
+   "file": "units/other/evocom/armcorevodecom.lua"
+  },
+  "armdecomlvl5": {
+   "buildoptions": [],
+   "file": "units/other/evocom/armcorevodecom.lua"
+  },
+  "armdecomlvl6": {
+   "buildoptions": [],
+   "file": "units/other/evocom/armcorevodecom.lua"
+  },
+  "armdecomlvl7": {
+   "buildoptions": [],
+   "file": "units/other/evocom/armcorevodecom.lua"
+  },
+  "armdecomlvl8": {
+   "buildoptions": [],
+   "file": "units/other/evocom/armcorevodecom.lua"
+  },
+  "armdecomlvl9": {
+   "buildoptions": [],
+   "file": "units/other/evocom/armcorevodecom.lua"
+  },
+  "armdf": {
+   "buildoptions": [],
+   "file": "units/armbuildings/landutil/armdf.lua"
+  },
+  "armdfly": {
+   "buildoptions": [],
+   "file": "units/armaircraft/t2/armdfly.lua"
+  },
+  "armdl": {
+   "buildoptions": [],
+   "file": "units/armbuildings/seadefence/armdl.lua"
+  },
+  "armdrag": {
+   "buildoptions": [],
+   "file": "units/armbuildings/landutil/armdrag.lua"
+  },
+  "armdrone": {
+   "buildoptions": [],
+   "file": "units/armaircraft/armdrone.lua"
+  },
+  "armdronecarry": {
+   "buildoptions": [],
+   "file": "units/armships/t2/armdronecarry.lua"
+  },
+  "armdronecarryland": {
+   "buildoptions": [],
+   "file": "units/scavengers/vehicles/armdronecarryland.lua"
+  },
+  "armdroneold": {
+   "buildoptions": [],
+   "file": "units/armaircraft/armdroneold.lua"
+  },
+  "armemp": {
+   "buildoptions": [],
+   "file": "units/armbuildings/landdefenceoffence/armemp.lua"
+  },
+  "armepoch": {
+   "buildoptions": [],
+   "file": "units/armships/t2/armepoch.lua"
+  },
+  "armestor": {
+   "buildoptions": [],
+   "file": "units/armbuildings/landeconomy/armestor.lua"
+  },
+  "armexcalibur": {
+   "buildoptions": [],
+   "file": "units/armships/t2/armexcalibur.lua"
+  },
+  "armeyes": {
+   "buildoptions": [],
+   "file": "units/armbuildings/landutil/armeyes.lua"
+  },
+  "armfark": {
+   "buildoptions": [
+    "armaser",
+    "armeyes",
+    "armmakr",
+    "armmark",
+    "armmex",
+    "armsolar",
+    "armwin"
+   ],
+   "file": "units/armbots/t2/armfark.lua"
+  },
+  "armfast": {
+   "buildoptions": [],
+   "file": "units/armbots/t2/armfast.lua"
+  },
+  "armfatf": {
+   "buildoptions": [],
+   "file": "units/armbuildings/seautil/armfatf.lua"
+  },
+  "armfav": {
+   "buildoptions": [],
+   "file": "units/armvehicles/armfav.lua"
+  },
+  "armfboy": {
+   "buildoptions": [],
+   "file": "units/armbots/t2/armfboy.lua"
+  },
+  "armfdrag": {
+   "buildoptions": [],
+   "file": "units/armbuildings/seautil/armfdrag.lua"
+  },
+  "armfepocht4": {
+   "buildoptions": [],
+   "file": "units/scavengers/air/armfepocht4.lua"
+  },
+  "armferret": {
+   "buildoptions": [],
+   "file": "units/armbuildings/landdefenceoffence/armferret.lua"
+  },
+  "armfflak": {
+   "buildoptions": [],
+   "file": "units/armbuildings/seadefence/armfflak.lua"
+  },
+  "armfgate": {
+   "buildoptions": [],
+   "file": "units/armbuildings/seautil/armfgate.lua"
+  },
+  "armfhlt": {
+   "buildoptions": [],
+   "file": "units/armbuildings/seadefence/armfhlt.lua"
+  },
+  "armfhp": {
+   "buildoptions": [
+    "armah",
+    "armanac",
+    "armch",
+    "armmh",
+    "armsh"
+   ],
+   "file": "units/armbuildings/seafactories/armfhp.lua"
+  },
+  "armfido": {
+   "buildoptions": [],
+   "file": "units/armbots/t2/armfido.lua"
+  },
+  "armfify": {
+   "buildoptions": [],
+   "file": "units/scavengers/air/armfify.lua"
+  },
+  "armfig": {
+   "buildoptions": [],
+   "file": "units/armaircraft/armfig.lua"
+  },
+  "armflak": {
+   "buildoptions": [],
+   "file": "units/armbuildings/landdefenceoffence/armflak.lua"
+  },
+  "armflash": {
+   "buildoptions": [],
+   "file": "units/armvehicles/armflash.lua"
+  },
+  "armflea": {
+   "buildoptions": [],
+   "file": "units/armbots/armflea.lua"
+  },
+  "armfmine3": {
+   "buildoptions": [],
+   "file": "units/armbuildings/seautil/armfmine3.lua"
+  },
+  "armfmkr": {
+   "buildoptions": [],
+   "file": "units/armbuildings/seaeconomy/armfmkr.lua"
+  },
+  "armfort": {
+   "buildoptions": [],
+   "file": "units/armbuildings/landutil/armfort.lua"
+  },
+  "armfrad": {
+   "buildoptions": [],
+   "file": "units/armbuildings/seautil/armfrad.lua"
+  },
+  "armfrock": {
+   "buildoptions": [],
+   "file": "units/armbuildings/seadefence/armfrock.lua"
+  },
+  "armfrt": {
+   "buildoptions": [],
+   "file": "units/armbuildings/seadefence/armfrt.lua"
+  },
+  "armfus": {
+   "buildoptions": [],
+   "file": "units/armbuildings/landeconomy/armfus.lua"
+  },
+  "armgate": {
+   "buildoptions": [],
+   "file": "units/armbuildings/landutil/armgate.lua"
+  },
+  "armgatet3": {
+   "buildoptions": [],
+   "file": "units/scavengers/buildings/utility/armgatet3.lua"
+  },
+  "armgeo": {
+   "buildoptions": [],
+   "file": "units/armbuildings/landeconomy/armgeo.lua"
+  },
+  "armgmm": {
+   "buildoptions": [],
+   "file": "units/armbuildings/landeconomy/armgmm.lua"
+  },
+  "armgplat": {
+   "buildoptions": [],
+   "file": "units/armbuildings/seadefence/armgplat.lua"
+  },
+  "armgremlin": {
+   "buildoptions": [],
+   "file": "units/armvehicles/t2/armgremlin.lua"
+  },
+  "armguard": {
+   "buildoptions": [],
+   "file": "units/armbuildings/landdefenceoffence/armguard.lua"
+  },
+  "armhaap": {
+   "buildoptions": [
+    "armawac",
+    "armblade",
+    "armbrawl",
+    "armdfly",
+    "armhaca",
+    "armhawk",
+    "armlance",
+    "armliche",
+    "armpnix",
+    "armstil"
+   ],
+   "file": "units/armbuildings/landfactories/armhaap.lua"
+  },
+  "armhaapuw": {
+   "buildoptions": [
+    "armaca",
+    "armhvytrans",
+    "armsaber",
+    "armsb",
+    "armseap",
+    "armsehak",
+    "armsfig"
+   ],
+   "file": "units/armbuildings/landfactories/armhaapuw.lua"
+  },
+  "armhaca": {
+   "buildoptions": [
+    "armaap",
+    "armafus",
+    "armageo",
+    "armamb",
+    "armamd",
+    "armanni",
+    "armap",
+    "armbanth",
+    "armbrtha",
+    "armckfus",
+    "armdf",
+    "armemp",
+    "armflak",
+    "armfort",
+    "armfus",
+    "armgate",
+    "armgmm",
+    "armhaap",
+    "armlab",
+    "armmercury",
+    "armmmkr",
+    "armmoho",
+    "armpb",
+    "armsd",
+    "armshltx",
+    "armsilo",
+    "armsy",
+    "armtarg",
+    "armuwadves",
+    "armuwadvms",
+    "armvp",
+    "armvulc"
+   ],
+   "file": "units/armseaplanes/armhaca.lua"
+  },
+  "armhack": {
+   "buildoptions": [
+    "armafus",
+    "armageo",
+    "armalab",
+    "armamb",
+    "armamd",
+    "armanni",
+    "armap",
+    "armbanth",
+    "armbrtha",
+    "armckfus",
+    "armdf",
+    "armemp",
+    "armflak",
+    "armfort",
+    "armfus",
+    "armgate",
+    "armgmm",
+    "armhalab",
+    "armlab",
+    "armmercury",
+    "armmmkr",
+    "armmoho",
+    "armpb",
+    "armsd",
+    "armshltx",
+    "armsilo",
+    "armsy",
+    "armtarg",
+    "armuwadves",
+    "armuwadvms",
+    "armvp",
+    "armvulc"
+   ],
+   "file": "units/armbots/t2/armhack.lua"
+  },
+  "armhacs": {
+   "buildoptions": [
+    "armafus",
+    "armanni",
+    "armap",
+    "armasy",
+    "armatl",
+    "armbanth",
+    "armbrtha",
+    "armfatf",
+    "armfdrag",
+    "armfflak",
+    "armgate",
+    "armhasy",
+    "armkraken",
+    "armlab",
+    "armmercury",
+    "armpb",
+    "armsd",
+    "armshltxuw",
+    "armsilo",
+    "armsy",
+    "armtide",
+    "armuwadves",
+    "armuwadvms",
+    "armuwageo",
+    "armuwfus",
+    "armuwmme",
+    "armuwmmm",
+    "armvp",
+    "armvulc"
+   ],
+   "file": "units/armships/t2/armhacs.lua"
+  },
+  "armhacv": {
+   "buildoptions": [
+    "armafus",
+    "armageo",
+    "armamb",
+    "armamd",
+    "armanni",
+    "armap",
+    "armavp",
+    "armbanth",
+    "armbrtha",
+    "armckfus",
+    "armdf",
+    "armemp",
+    "armflak",
+    "armfort",
+    "armfus",
+    "armgate",
+    "armgmm",
+    "armhavp",
+    "armlab",
+    "armmercury",
+    "armmmkr",
+    "armmoho",
+    "armpb",
+    "armsd",
+    "armshltx",
+    "armsilo",
+    "armsy",
+    "armtarg",
+    "armuwadves",
+    "armuwadvms",
+    "armvp",
+    "armvulc"
+   ],
+   "file": "units/armvehicles/t2/armhacv.lua"
+  },
+  "armhalab": {
+   "buildoptions": [
+    "armaak",
+    "armaser",
+    "armdecom",
+    "armfboy",
+    "armhack",
+    "armmar",
+    "armscab",
+    "armsnipe",
+    "armspy",
+    "armzeus"
+   ],
+   "file": "units/armbuildings/landfactories/armhalab.lua"
+  },
+  "armham": {
+   "buildoptions": [],
+   "file": "units/armbots/armham.lua"
+  },
+  "armhasy": {
+   "buildoptions": [
+    "armaas",
+    "armantiship",
+    "armbats",
+    "armepoch",
+    "armhacs",
+    "armlship",
+    "armlun",
+    "armmship",
+    "armserp"
+   ],
+   "file": "units/armbuildings/seafactories/armhasy.lua"
+  },
+  "armhavp": {
+   "buildoptions": [
+    "armbull",
+    "armgremlin",
+    "armhacv",
+    "armjam",
+    "armlatnk",
+    "armlun",
+    "armmanni",
+    "armmerl",
+    "armyork"
+   ],
+   "file": "units/armbuildings/landfactories/armhavp.lua"
+  },
+  "armhawk": {
+   "buildoptions": [],
+   "file": "units/armaircraft/t2/armhawk.lua"
+  },
+  "armhlt": {
+   "buildoptions": [],
+   "file": "units/armbuildings/landdefenceoffence/armhlt.lua"
+  },
+  "armhp": {
+   "buildoptions": [
+    "armah",
+    "armanac",
+    "armch",
+    "armmh",
+    "armsh"
+   ],
+   "file": "units/armbuildings/landfactories/armhp.lua"
+  },
+  "armhvytrans": {
+   "buildoptions": [],
+   "file": "units/armaircraft/armhvytrans.lua"
+  },
+  "armjam": {
+   "buildoptions": [],
+   "file": "units/armvehicles/t2/armjam.lua"
+  },
+  "armjamt": {
+   "buildoptions": [],
+   "file": "units/armbuildings/landutil/armjamt.lua"
+  },
+  "armjanus": {
+   "buildoptions": [],
+   "file": "units/armvehicles/armjanus.lua"
+  },
+  "armjeth": {
+   "buildoptions": [],
+   "file": "units/armbots/armjeth.lua"
+  },
+  "armjuno": {
+   "buildoptions": [],
+   "file": "units/armbuildings/landdefenceoffence/armjuno.lua"
+  },
+  "armkam": {
+   "buildoptions": [],
+   "file": "units/armaircraft/armkam.lua"
+  },
+  "armkraken": {
+   "buildoptions": [],
+   "file": "units/armbuildings/seadefence/armkraken.lua"
+  },
+  "armlab": {
+   "buildoptions": [
+    "armck",
+    "armflea",
+    "armham",
+    "armjeth",
+    "armpw",
+    "armrectr",
+    "armrock",
+    "armwar"
+   ],
+   "file": "units/armbuildings/landfactories/armlab.lua"
+  },
+  "armlance": {
+   "buildoptions": [],
+   "file": "units/armaircraft/t2/armlance.lua"
+  },
+  "armlatnk": {
+   "buildoptions": [],
+   "file": "units/armvehicles/t2/armlatnk.lua"
+  },
+  "armliche": {
+   "buildoptions": [],
+   "file": "units/armaircraft/t2/armliche.lua"
+  },
+  "armlichet4": {
+   "buildoptions": [],
+   "file": "units/scavengers/air/armlichet4.lua"
+  },
+  "armllt": {
+   "buildoptions": [],
+   "file": "units/armbuildings/landdefenceoffence/armllt.lua"
+  },
+  "armlship": {
+   "buildoptions": [],
+   "file": "units/armships/t2/armlship.lua"
+  },
+  "armlun": {
+   "buildoptions": [],
+   "file": "units/armgantry/armlun.lua"
+  },
+  "armlunchbox": {
+   "buildoptions": [],
+   "file": "units/scavengers/bots/armlunchbox.lua"
+  },
+  "armlwall": {
+   "buildoptions": [],
+   "file": "units/scavengers/buildings/defenseoffense/armlwall.lua"
+  },
+  "armmakr": {
+   "buildoptions": [],
+   "file": "units/armbuildings/landeconomy/armmakr.lua"
+  },
+  "armmanni": {
+   "buildoptions": [],
+   "file": "units/armvehicles/t2/armmanni.lua"
+  },
+  "armmar": {
+   "buildoptions": [],
+   "file": "units/armgantry/armmar.lua"
+  },
+  "armmark": {
+   "buildoptions": [],
+   "file": "units/armbots/t2/armmark.lua"
+  },
+  "armmart": {
+   "buildoptions": [],
+   "file": "units/armvehicles/t2/armmart.lua"
+  },
+  "armmav": {
+   "buildoptions": [],
+   "file": "units/armbots/t2/armmav.lua"
+  },
+  "armmeatball": {
+   "buildoptions": [],
+   "file": "units/scavengers/bots/armmeatball.lua"
+  },
+  "armmercury": {
+   "buildoptions": [],
+   "file": "units/armbuildings/landdefenceoffence/armmercury.lua"
+  },
+  "armmerl": {
+   "buildoptions": [],
+   "file": "units/armvehicles/t2/armmerl.lua"
+  },
+  "armmex": {
+   "buildoptions": [],
+   "file": "units/armbuildings/landeconomy/armmex.lua"
+  },
+  "armmh": {
+   "buildoptions": [],
+   "file": "units/armhovercraft/armmh.lua"
+  },
+  "armmine1": {
+   "buildoptions": [],
+   "file": "units/armbuildings/landutil/armmine1.lua"
+  },
+  "armmine2": {
+   "buildoptions": [],
+   "file": "units/armbuildings/landutil/armmine2.lua"
+  },
+  "armmine3": {
+   "buildoptions": [],
+   "file": "units/armbuildings/landutil/armmine3.lua"
+  },
+  "armminivulc": {
+   "buildoptions": [],
+   "file": "units/scavengers/buildings/defenseoffense/armminivulc.lua"
+  },
+  "armmls": {
+   "buildoptions": [
+    "armamb",
+    "armamph",
+    "armarad",
+    "armcs",
+    "armdecade",
+    "armfdrag",
+    "armfflak",
+    "armfhlt",
+    "armfmine3",
+    "armfrad",
+    "armkraken",
+    "armmex",
+    "armnanotcplat",
+    "armpt",
+    "armroy",
+    "armsy",
+    "armtide",
+    "armtl"
+   ],
+   "file": "units/armships/t2/armmls.lua"
+  },
+  "armmlv": {
+   "buildoptions": [
+    "armdrag",
+    "armeyes",
+    "armmine1",
+    "armmine2",
+    "armmine3"
+   ],
+   "file": "units/armvehicles/armmlv.lua"
+  },
+  "armmmkr": {
+   "buildoptions": [],
+   "file": "units/armbuildings/landeconomy/armmmkr.lua"
+  },
+  "armmmkrt3": {
+   "buildoptions": [],
+   "file": "units/scavengers/buildings/economy/armmmkrt3.lua"
+  },
+  "armmoho": {
+   "buildoptions": [],
+   "file": "units/armbuildings/landeconomy/armmoho.lua"
+  },
+  "armmship": {
+   "buildoptions": [],
+   "file": "units/armships/t2/armmship.lua"
+  },
+  "armmstor": {
+   "buildoptions": [],
+   "file": "units/armbuildings/landeconomy/armmstor.lua"
+  },
+  "armnanotc": {
+   "buildoptions": [],
+   "file": "units/armbuildings/landutil/armnanotc.lua"
+  },
+  "armnanotc2plat": {
+   "buildoptions": [],
+   "file": "units/armbuildings/seautil/armnanotc2plat.lua"
+  },
+  "armnanotcplat": {
+   "buildoptions": [],
+   "file": "units/armbuildings/seautil/armnanotcplat.lua"
+  },
+  "armnanotct2": {
+   "buildoptions": [],
+   "file": "units/armbuildings/landutil/armnanotct2.lua"
+  },
+  "armnavaldefturret": {
+   "buildoptions": [],
+   "file": "units/armbuildings/seadefence/armnavaldefturret.lua"
+  },
+  "armpb": {
+   "buildoptions": [],
+   "file": "units/armbuildings/landdefenceoffence/armpb.lua"
+  },
+  "armpeep": {
+   "buildoptions": [],
+   "file": "units/armaircraft/armpeep.lua"
+  },
+  "armpincer": {
+   "buildoptions": [],
+   "file": "units/armvehicles/armpincer.lua"
+  },
+  "armplat": {
+   "buildoptions": [
+    "armcsa",
+    "armsaber",
+    "armsb",
+    "armseap",
+    "armsehak",
+    "armsfig"
+   ],
+   "file": "units/armbuildings/seafactories/armplat.lua"
+  },
+  "armpnix": {
+   "buildoptions": [],
+   "file": "units/armaircraft/t2/armpnix.lua"
+  },
+  "armprowl": {
+   "buildoptions": [],
+   "file": "units/armgantry/armprowl.lua"
+  },
+  "armpship": {
+   "buildoptions": [],
+   "file": "units/armships/armpship.lua"
+  },
+  "armpshipt3": {
+   "buildoptions": [],
+   "file": "units/scavengers/ships/armpshipt3.lua"
+  },
+  "armpt": {
+   "buildoptions": [],
+   "file": "units/armships/armpt.lua"
+  },
+  "armptt2": {
+   "buildoptions": [],
+   "file": "units/scavengers/ships/armptt2.lua"
+  },
+  "armpw": {
+   "buildoptions": [],
+   "file": "units/armbots/armpw.lua"
+  },
+  "armpw_wings": {
+   "buildoptions": [],
+   "file": "units/other/armpw_wings.lua"
+  },
+  "armpwt4": {
+   "buildoptions": [],
+   "file": "units/scavengers/bots/armpwt4.lua"
+  },
+  "armrad": {
+   "buildoptions": [],
+   "file": "units/armbuildings/landutil/armrad.lua"
+  },
+  "armrattet4": {
+   "buildoptions": [],
+   "file": "units/scavengers/vehicles/armrattet4.lua"
+  },
+  "armraz": {
+   "buildoptions": [],
+   "file": "units/armgantry/armraz.lua"
+  },
+  "armrecl": {
+   "buildoptions": [],
+   "file": "units/armships/armrecl.lua"
+  },
+  "armrectr": {
+   "buildoptions": [],
+   "file": "units/armbots/armrectr.lua"
+  },
+  "armrespawn": {
+   "buildoptions": [],
+   "file": "units/other/armrespawn.lua"
+  },
+  "armrl": {
+   "buildoptions": [],
+   "file": "units/armbuildings/landdefenceoffence/armrl.lua"
+  },
+  "armrock": {
+   "buildoptions": [],
+   "file": "units/armbots/armrock.lua"
+  },
+  "armroy": {
+   "buildoptions": [],
+   "file": "units/armships/armroy.lua"
+  },
+  "armsaber": {
+   "buildoptions": [],
+   "file": "units/armseaplanes/armsaber.lua"
+  },
+  "armsam": {
+   "buildoptions": [],
+   "file": "units/armvehicles/armsam.lua"
+  },
+  "armsat": {
+   "buildoptions": [],
+   "file": "units/other/armsat.lua"
+  },
+  "armsb": {
+   "buildoptions": [],
+   "file": "units/armseaplanes/armsb.lua"
+  },
+  "armscab": {
+   "buildoptions": [],
+   "file": "units/armbots/t2/armscab.lua"
+  },
+  "armscavengerbossv2_easy": {
+   "buildoptions": [],
+   "file": "units/scavengers/boss/armscavengerbossv2.lua"
+  },
+  "armscavengerbossv2_epic": {
+   "buildoptions": [],
+   "file": "units/scavengers/boss/armscavengerbossv2.lua"
+  },
+  "armscavengerbossv2_hard": {
+   "buildoptions": [],
+   "file": "units/scavengers/boss/armscavengerbossv2.lua"
+  },
+  "armscavengerbossv2_normal": {
+   "buildoptions": [],
+   "file": "units/scavengers/boss/armscavengerbossv2.lua"
+  },
+  "armscavengerbossv2_veryeasy": {
+   "buildoptions": [],
+   "file": "units/scavengers/boss/armscavengerbossv2.lua"
+  },
+  "armscavengerbossv2_veryhard": {
+   "buildoptions": [],
+   "file": "units/scavengers/boss/armscavengerbossv2.lua"
+  },
+  "armsd": {
+   "buildoptions": [],
+   "file": "units/armbuildings/landutil/armsd.lua"
+  },
+  "armseadragon": {
+   "buildoptions": [],
+   "file": "units/armships/t2/armseadragon.lua"
+  },
+  "armseap": {
+   "buildoptions": [],
+   "file": "units/armseaplanes/armseap.lua"
+  },
+  "armseer": {
+   "buildoptions": [],
+   "file": "units/armvehicles/t2/armseer.lua"
+  },
+  "armsehak": {
+   "buildoptions": [],
+   "file": "units/armseaplanes/armsehak.lua"
+  },
+  "armserp": {
+   "buildoptions": [],
+   "file": "units/armships/t2/armserp.lua"
+  },
+  "armserpt3": {
+   "buildoptions": [],
+   "file": "units/scavengers/ships/armserpt3.lua"
+  },
+  "armsfig": {
+   "buildoptions": [],
+   "file": "units/armseaplanes/armsfig.lua"
+  },
+  "armsfig2": {
+   "buildoptions": [],
+   "file": "units/armseaplanes/armsfig2.lua"
+  },
+  "armsh": {
+   "buildoptions": [],
+   "file": "units/armhovercraft/armsh.lua"
+  },
+  "armshltx": {
+   "buildoptions": [
+    "armbanth",
+    "armlun",
+    "armmar",
+    "armraz",
+    "armthor",
+    "armvang"
+   ],
+   "file": "units/armbuildings/landfactories/armshltx.lua"
+  },
+  "armshltxuw": {
+   "buildoptions": [
+    "armbanth",
+    "armcroc",
+    "armlun",
+    "armmar"
+   ],
+   "file": "units/armbuildings/seafactories/armshltxuw.lua"
+  },
+  "armshockwave": {
+   "buildoptions": [],
+   "file": "units/armbuildings/landdefenceoffence/armshockwave.lua"
+  },
+  "armsilo": {
+   "buildoptions": [],
+   "file": "units/armbuildings/landdefenceoffence/armsilo.lua"
+  },
+  "armsjam": {
+   "buildoptions": [],
+   "file": "units/armships/t2/armsjam.lua"
+  },
+  "armsnipe": {
+   "buildoptions": [],
+   "file": "units/armbots/t2/armsnipe.lua"
+  },
+  "armsolar": {
+   "buildoptions": [],
+   "file": "units/armbuildings/landeconomy/armsolar.lua"
+  },
+  "armsonar": {
+   "buildoptions": [],
+   "file": "units/armbuildings/seautil/armsonar.lua"
+  },
+  "armspid": {
+   "buildoptions": [],
+   "file": "units/armbots/t2/armspid.lua"
+  },
+  "armsptk": {
+   "buildoptions": [],
+   "file": "units/armbots/t2/armsptk.lua"
+  },
+  "armsptkt4": {
+   "buildoptions": [],
+   "file": "units/scavengers/bots/armsptkt4.lua"
+  },
+  "armspy": {
+   "buildoptions": [],
+   "file": "units/armbots/t2/armspy.lua"
+  },
+  "armstil": {
+   "buildoptions": [],
+   "file": "units/armaircraft/t2/armstil.lua"
+  },
+  "armstump": {
+   "buildoptions": [],
+   "file": "units/armvehicles/armstump.lua"
+  },
+  "armsub": {
+   "buildoptions": [],
+   "file": "units/armships/armsub.lua"
+  },
+  "armsubk": {
+   "buildoptions": [],
+   "file": "units/armships/t2/armsubk.lua"
+  },
+  "armsy": {
+   "buildoptions": [
+    "armcs",
+    "armdecade",
+    "armpship",
+    "armpt",
+    "armrecl",
+    "armroy",
+    "armsub"
+   ],
+   "file": "units/armbuildings/seafactories/armsy.lua"
+  },
+  "armtarg": {
+   "buildoptions": [],
+   "file": "units/armbuildings/landutil/armtarg.lua"
+  },
+  "armtdrone": {
+   "buildoptions": [],
+   "file": "units/armships/t2/armtdrone.lua"
+  },
+  "armthor": {
+   "buildoptions": [],
+   "file": "units/armgantry/armthor.lua"
+  },
+  "armthund": {
+   "buildoptions": [],
+   "file": "units/armaircraft/armthund.lua"
+  },
+  "armthundt4": {
+   "buildoptions": [],
+   "file": "units/scavengers/air/armthundt4.lua"
+  },
+  "armtide": {
+   "buildoptions": [],
+   "file": "units/armbuildings/seaeconomy/armtide.lua"
+  },
+  "armtl": {
+   "buildoptions": [],
+   "file": "units/armbuildings/seadefence/armtl.lua"
+  },
+  "armtorps": {
+   "buildoptions": [],
+   "file": "units/armships/armtorps.lua"
+  },
+  "armtrident": {
+   "buildoptions": [],
+   "file": "units/armships/t2/armtrident.lua"
+  },
+  "armuwadves": {
+   "buildoptions": [],
+   "file": "units/armbuildings/seaeconomy/armuwadves.lua"
+  },
+  "armuwadvms": {
+   "buildoptions": [],
+   "file": "units/armbuildings/seaeconomy/armuwadvms.lua"
+  },
+  "armuwageo": {
+   "buildoptions": [],
+   "file": "units/armbuildings/seaeconomy/armuwageo.lua"
+  },
+  "armuwes": {
+   "buildoptions": [],
+   "file": "units/armbuildings/seaeconomy/armuwes.lua"
+  },
+  "armuwfus": {
+   "buildoptions": [],
+   "file": "units/armbuildings/seaeconomy/armuwfus.lua"
+  },
+  "armuwgeo": {
+   "buildoptions": [],
+   "file": "units/armbuildings/seaeconomy/armuwgeo.lua"
+  },
+  "armuwmme": {
+   "buildoptions": [],
+   "file": "units/armbuildings/seaeconomy/armuwmme.lua"
+  },
+  "armuwmmm": {
+   "buildoptions": [],
+   "file": "units/armbuildings/seaeconomy/armuwmmm.lua"
+  },
+  "armuwms": {
+   "buildoptions": [],
+   "file": "units/armbuildings/seaeconomy/armuwms.lua"
+  },
+  "armvader": {
+   "buildoptions": [],
+   "file": "units/armbots/t2/armvader.lua"
+  },
+  "armvadert4": {
+   "buildoptions": [],
+   "file": "units/scavengers/vehicles/armvadert4.lua"
+  },
+  "armvang": {
+   "buildoptions": [],
+   "file": "units/armgantry/armvang.lua"
+  },
+  "armveil": {
+   "buildoptions": [],
+   "file": "units/armbuildings/landutil/armveil.lua"
+  },
+  "armvp": {
+   "buildoptions": [
+    "armart",
+    "armbeaver",
+    "armcv",
+    "armfav",
+    "armflash",
+    "armjanus",
+    "armmlv",
+    "armpincer",
+    "armsam",
+    "armstump"
+   ],
+   "file": "units/armbuildings/landfactories/armvp.lua"
+  },
+  "armvulc": {
+   "buildoptions": [],
+   "file": "units/armbuildings/landdefenceoffence/armvulc.lua"
+  },
+  "armwar": {
+   "buildoptions": [],
+   "file": "units/armbots/armwar.lua"
+  },
+  "armwin": {
+   "buildoptions": [],
+   "file": "units/armbuildings/landeconomy/armwin.lua"
+  },
+  "armwint2": {
+   "buildoptions": [],
+   "file": "units/scavengers/buildings/economy/armwint2.lua"
+  },
+  "armyork": {
+   "buildoptions": [],
+   "file": "units/armvehicles/t2/armyork.lua"
+  },
+  "armzapper": {
+   "buildoptions": [],
+   "file": "units/scavengers/vehicles/armzapper.lua"
+  },
+  "armzeus": {
+   "buildoptions": [],
+   "file": "units/armbots/t2/armzeus.lua"
+  },
+  "babylegdrone": {
+   "buildoptions": [],
+   "file": "units/legion/legion evocom/legcombabyunits.lua"
+  },
+  "babyleggob": {
+   "buildoptions": [],
+   "file": "units/legion/legion evocom/legcombabyunits.lua"
+  },
+  "babylegheavydrone": {
+   "buildoptions": [],
+   "file": "units/legion/legion evocom/legcombabyunits.lua"
+  },
+  "babyleglob": {
+   "buildoptions": [],
+   "file": "units/legion/legion evocom/legcombabyunits.lua"
+  },
+  "babylegshot": {
+   "buildoptions": [],
+   "file": "units/legion/legion evocom/legcombabyunits.lua"
+  },
+  "ceg_test_projectile_unit": {
+   "buildoptions": [],
+   "file": "units/other/ceg_test_projectile.lua"
+  },
+  "chip": {
+   "buildoptions": [],
+   "file": "units/other/chip.lua"
+  },
+  "comeffigylvl1": {
+   "buildoptions": [],
+   "file": "units/other/evocom/comeffigy.lua"
+  },
+  "comeffigylvl2": {
+   "buildoptions": [],
+   "file": "units/other/evocom/comeffigy.lua"
+  },
+  "comeffigylvl3": {
+   "buildoptions": [],
+   "file": "units/other/evocom/comeffigy.lua"
+  },
+  "comeffigylvl4": {
+   "buildoptions": [],
+   "file": "units/other/evocom/comeffigy.lua"
+  },
+  "comeffigylvl5": {
+   "buildoptions": [],
+   "file": "units/other/evocom/comeffigy.lua"
+  },
+  "cor_hat_fightnight": {
+   "buildoptions": [],
+   "file": "units/other/hats/commander_cosmetics.lua"
+  },
+  "cor_hat_gnome": {
+   "buildoptions": [],
+   "file": "units/other/hats/commander_cosmetics.lua"
+  },
+  "cor_hat_hw": {
+   "buildoptions": [],
+   "file": "units/other/hats/commander_cosmetics.lua"
+  },
+  "cor_hat_legfn": {
+   "buildoptions": [],
+   "file": "units/other/hats/commander_cosmetics.lua"
+  },
+  "cor_hat_pirate": {
+   "buildoptions": [],
+   "file": "units/other/hats/commander_cosmetics.lua"
+  },
+  "cor_hat_viking": {
+   "buildoptions": [],
+   "file": "units/other/hats/commander_cosmetics.lua"
+  },
+  "cor_leftshoulder_nationwars_eec": {
+   "buildoptions": [],
+   "file": "units/other/hats/commander_cosmetics.lua"
+  },
+  "cor_leftshoulder_nationwars_ger": {
+   "buildoptions": [],
+   "file": "units/other/hats/commander_cosmetics.lua"
+  },
+  "cor_leftshoulder_nationwars_us": {
+   "buildoptions": [],
+   "file": "units/other/hats/commander_cosmetics.lua"
+  },
+  "coraak": {
+   "buildoptions": [],
+   "file": "units/corbots/t2/coraak.lua"
+  },
+  "coraap": {
+   "buildoptions": [
+    "coraca",
+    "corape",
+    "corawac",
+    "corcrwh",
+    "corhurc",
+    "corseah",
+    "cortitan",
+    "corvamp"
+   ],
+   "file": "units/corbuildings/landfactories/coraap.lua"
+  },
+  "coraca": {
+   "buildoptions": [
+    "coraap",
+    "corafus",
+    "corageo",
+    "corap",
+    "corarad",
+    "corbhmth",
+    "corbuzz",
+    "cordoom",
+    "corflak",
+    "corfmd",
+    "corfort",
+    "corfus",
+    "corgant",
+    "corgate",
+    "corint",
+    "cormexp",
+    "cormmkr",
+    "cormoho",
+    "corplat",
+    "corscreamer",
+    "corsd",
+    "corshroud",
+    "corsilo",
+    "cortarg",
+    "cortoast",
+    "cortron",
+    "coruwadves",
+    "coruwadvms",
+    "coruwageo",
+    "corvipe"
+   ],
+   "file": "units/coraircraft/t2/coraca.lua"
+  },
+  "corack": {
+   "buildoptions": [
+    "corafus",
+    "corageo",
+    "coralab",
+    "corarad",
+    "corbhmth",
+    "corbuzz",
+    "cordoom",
+    "corflak",
+    "corfmd",
+    "corfort",
+    "corfus",
+    "corgant",
+    "corgate",
+    "corint",
+    "corlab",
+    "cormexp",
+    "cormmkr",
+    "cormoho",
+    "corscreamer",
+    "corsd",
+    "corshroud",
+    "corsilo",
+    "cortarg",
+    "cortoast",
+    "cortron",
+    "coruwadves",
+    "coruwadvms",
+    "corvipe"
+   ],
+   "file": "units/corbots/t2/corack.lua"
+  },
+  "coracsub": {
+   "buildoptions": [
+    "corason",
+    "corasy",
+    "coratl",
+    "corenaa",
+    "corfatf",
+    "corfdoom",
+    "corgantuw",
+    "corsy",
+    "coruwadves",
+    "coruwadvms",
+    "coruwageo",
+    "coruwfus",
+    "coruwmme",
+    "coruwmmm"
+   ],
+   "file": "units/corships/t2/coracsub.lua"
+  },
+  "coracv": {
+   "buildoptions": [
+    "corafus",
+    "corageo",
+    "corarad",
+    "coravp",
+    "corbhmth",
+    "corbuzz",
+    "cordoom",
+    "corflak",
+    "corfmd",
+    "corfort",
+    "corfus",
+    "corgant",
+    "corgate",
+    "corint",
+    "cormexp",
+    "cormmkr",
+    "cormoho",
+    "corscreamer",
+    "corsd",
+    "corshroud",
+    "corsilo",
+    "cortarg",
+    "cortoast",
+    "cortron",
+    "coruwadves",
+    "coruwadvms",
+    "corvipe",
+    "corvp"
+   ],
+   "file": "units/corvehicles/t2/coracv.lua"
+  },
+  "coradvsol": {
+   "buildoptions": [],
+   "file": "units/corbuildings/landeconomy/coradvsol.lua"
+  },
+  "corafus": {
+   "buildoptions": [],
+   "file": "units/corbuildings/landeconomy/corafus.lua"
+  },
+  "corafust3": {
+   "buildoptions": [],
+   "file": "units/scavengers/buildings/economy/corafust3.lua"
+  },
+  "corageo": {
+   "buildoptions": [],
+   "file": "units/corbuildings/landeconomy/corageo.lua"
+  },
+  "corah": {
+   "buildoptions": [],
+   "file": "units/corhovercraft/corah.lua"
+  },
+  "corak": {
+   "buildoptions": [],
+   "file": "units/corbots/corak.lua"
+  },
+  "corakt4": {
+   "buildoptions": [],
+   "file": "units/scavengers/bots/corakt4.lua"
+  },
+  "coralab": {
+   "buildoptions": [
+    "coraak",
+    "corack",
+    "coramph",
+    "corcan",
+    "cordecom",
+    "corfast",
+    "corhrk",
+    "cormando",
+    "cormort",
+    "corpyro",
+    "corroach",
+    "corsktl",
+    "corspec",
+    "corspy",
+    "corsumo",
+    "cortermite",
+    "corvoyr"
+   ],
+   "file": "units/corbuildings/landfactories/coralab.lua"
+  },
+  "coramph": {
+   "buildoptions": [],
+   "file": "units/corbots/t2/coramph.lua"
+  },
+  "coramsub": {
+   "buildoptions": [
+    "coraak",
+    "corcrash",
+    "cordecom",
+    "corgarp",
+    "cormuskrat",
+    "corparrow",
+    "corsala"
+   ],
+   "file": "units/corbuildings/seafactories/coramsub.lua"
+  },
+  "coranavaldefturret": {
+   "buildoptions": [],
+   "file": "units/corbuildings/seadefence/coranavaldefturret.lua"
+  },
+  "corantiship": {
+   "buildoptions": [],
+   "file": "units/corships/t2/corantiship.lua"
+  },
+  "corap": {
+   "buildoptions": [
+    "corbw",
+    "corca",
+    "corfink",
+    "corhvytrans",
+    "corshad",
+    "corvalk",
+    "corveng"
+   ],
+   "file": "units/corbuildings/landfactories/corap.lua"
+  },
+  "corape": {
+   "buildoptions": [],
+   "file": "units/coraircraft/t2/corape.lua"
+  },
+  "corapt3": {
+   "buildoptions": [
+    "coraca",
+    "corcrwt4",
+    "cordronecarryair",
+    "corfblackhyt4"
+   ],
+   "file": "units/scavengers/buildings/factories/corapt3.lua"
+  },
+  "corarad": {
+   "buildoptions": [],
+   "file": "units/corbuildings/landutil/corarad.lua"
+  },
+  "corarch": {
+   "buildoptions": [],
+   "file": "units/corships/t2/corarch.lua"
+  },
+  "corason": {
+   "buildoptions": [],
+   "file": "units/corbuildings/seautil/corason.lua"
+  },
+  "corassistdrone": {
+   "buildoptions": [
+    "coradvsol",
+    "corap",
+    "cordl",
+    "cordrag",
+    "corestor",
+    "corexp",
+    "coreyes",
+    "corfdrag",
+    "corfhp",
+    "corfmkr",
+    "corfrad",
+    "corfrt",
+    "corgeo",
+    "corhp",
+    "corlab",
+    "corllt",
+    "cormakr",
+    "cormex",
+    "cormstor",
+    "corrad",
+    "corrl",
+    "corsolar",
+    "corsy",
+    "cortide",
+    "cortl",
+    "coruwes",
+    "coruwms",
+    "corvp",
+    "corwin"
+   ],
+   "file": "units/corassistdrone.lua"
+  },
+  "corassistdrone_land": {
+   "buildoptions": [
+    "corap",
+    "cordl",
+    "cordrag",
+    "corestor",
+    "coreyes",
+    "corfdrag",
+    "corfhp",
+    "corfmkr",
+    "corfrad",
+    "corfrt",
+    "corhp",
+    "corlab",
+    "corllt",
+    "cormakr",
+    "cormex",
+    "cormstor",
+    "corrad",
+    "corrl",
+    "corsolar",
+    "corsy",
+    "cortide",
+    "cortl",
+    "coruwes",
+    "coruwms",
+    "corvp",
+    "corwin"
+   ],
+   "file": "units/corassistdrone_land.lua"
+  },
+  "corasy": {
+   "buildoptions": [
+    "coracsub",
+    "corantiship",
+    "corarch",
+    "corbats",
+    "corblackhy",
+    "corcrus",
+    "corfship",
+    "cormls",
+    "cormship",
+    "corshark",
+    "corsjam",
+    "corssub"
+   ],
+   "file": "units/corbuildings/seafactories/corasy.lua"
+  },
+  "coratl": {
+   "buildoptions": [],
+   "file": "units/corbuildings/seadefence/coratl.lua"
+  },
+  "coravp": {
+   "buildoptions": [
+    "coracv",
+    "corban",
+    "coreter",
+    "corgol",
+    "cormabm",
+    "cormart",
+    "corparrow",
+    "correap",
+    "corsala",
+    "corsent",
+    "cortrem",
+    "corvrad",
+    "corvroc"
+   ],
+   "file": "units/corbuildings/landfactories/coravp.lua"
+  },
+  "corawac": {
+   "buildoptions": [],
+   "file": "units/coraircraft/t2/corawac.lua"
+  },
+  "corban": {
+   "buildoptions": [],
+   "file": "units/corvehicles/t2/corban.lua"
+  },
+  "corbats": {
+   "buildoptions": [],
+   "file": "units/corships/t2/corbats.lua"
+  },
+  "corbhmth": {
+   "buildoptions": [],
+   "file": "units/corbuildings/landdefenceoffence/corbhmth.lua"
+  },
+  "corblackhy": {
+   "buildoptions": [],
+   "file": "units/corships/t2/corblackhy.lua"
+  },
+  "corbuzz": {
+   "buildoptions": [],
+   "file": "units/corbuildings/landdefenceoffence/corbuzz.lua"
+  },
+  "corbw": {
+   "buildoptions": [],
+   "file": "units/coraircraft/corbw.lua"
+  },
+  "corca": {
+   "buildoptions": [
+    "coraap",
+    "coradvsol",
+    "corap",
+    "cordl",
+    "cordrag",
+    "corerad",
+    "corestor",
+    "corexp",
+    "coreyes",
+    "corgeo",
+    "corhllt",
+    "corhlt",
+    "corhp",
+    "corjamt",
+    "corjuno",
+    "corlab",
+    "corllt",
+    "cormadsam",
+    "cormakr",
+    "cormaw",
+    "cormex",
+    "cormstor",
+    "cornanotc",
+    "corpun",
+    "corrad",
+    "corrl",
+    "corsolar",
+    "corsy",
+    "coruwgeo",
+    "corvp",
+    "corwin"
+   ],
+   "file": "units/coraircraft/corca.lua"
+  },
+  "corcan": {
+   "buildoptions": [],
+   "file": "units/corbots/t2/corcan.lua"
+  },
+  "corcarry": {
+   "buildoptions": [],
+   "file": "units/corships/t2/corcarry.lua"
+  },
+  "corcat": {
+   "buildoptions": [],
+   "file": "units/corgantry/corcat.lua"
+  },
+  "corch": {
+   "buildoptions": [
+    "coradvsol",
+    "coramsub",
+    "corap",
+    "corasy",
+    "coravp",
+    "cordl",
+    "cordrag",
+    "corerad",
+    "corestor",
+    "corexp",
+    "coreyes",
+    "corfdrag",
+    "corfhlt",
+    "corfhp",
+    "corfmkr",
+    "corfrad",
+    "corfrt",
+    "corgeo",
+    "corhllt",
+    "corhlt",
+    "corhp",
+    "corjamt",
+    "corjuno",
+    "corlab",
+    "corllt",
+    "cormadsam",
+    "cormakr",
+    "cormaw",
+    "cormex",
+    "cormstor",
+    "cornanotc",
+    "cornanotcplat",
+    "corplat",
+    "corpun",
+    "corrad",
+    "corrl",
+    "corsolar",
+    "corsy",
+    "cortide",
+    "cortl",
+    "coruwes",
+    "coruwgeo",
+    "coruwms",
+    "corvp",
+    "corwin"
+   ],
+   "file": "units/corhovercraft/corch.lua"
+  },
+  "corck": {
+   "buildoptions": [
+    "coradvsol",
+    "coralab",
+    "corap",
+    "cordl",
+    "cordrag",
+    "corerad",
+    "corestor",
+    "corexp",
+    "coreyes",
+    "corgeo",
+    "corhllt",
+    "corhlt",
+    "corhp",
+    "corjamt",
+    "corjuno",
+    "corlab",
+    "corllt",
+    "cormadsam",
+    "cormakr",
+    "cormaw",
+    "cormex",
+    "cormstor",
+    "cornanotc",
+    "corpun",
+    "corrad",
+    "corrl",
+    "corsolar",
+    "corsy",
+    "corvp",
+    "corwin"
+   ],
+   "file": "units/corbots/corck.lua"
+  },
+  "corcom": {
+   "buildoptions": [
+    "corap",
+    "cordl",
+    "cordrag",
+    "corestor",
+    "coreyes",
+    "corfdrag",
+    "corfhp",
+    "corfmkr",
+    "corfrad",
+    "corfrt",
+    "corhp",
+    "corlab",
+    "corllt",
+    "cormakr",
+    "cormex",
+    "cormstor",
+    "corrad",
+    "corrl",
+    "corsolar",
+    "corsy",
+    "cortide",
+    "cortl",
+    "coruwes",
+    "coruwms",
+    "corvp",
+    "corwin"
+   ],
+   "file": "units/corcom.lua"
+  },
+  "corcomboss": {
+   "buildoptions": [
+    "armbanth",
+    "corkorg"
+   ],
+   "file": "units/scavengers/boss/corcomboss.lua"
+  },
+  "corcomcon": {
+   "buildoptions": [
+    "corca",
+    "corch",
+    "corck",
+    "corcs",
+    "corcsa",
+    "corcv",
+    "cornecro"
+   ],
+   "file": "units/corcomcon.lua"
+  },
+  "corcomlvl10": {
+   "buildoptions": [
+    "coradvsol",
+    "corageo",
+    "corap",
+    "corarad",
+    "coratl",
+    "cordl",
+    "cordoom",
+    "cordrag",
+    "corenaa",
+    "coreyes",
+    "corfdrag",
+    "corfhp",
+    "corflak",
+    "corfort",
+    "corfrad",
+    "corfus",
+    "corgate",
+    "corhllt",
+    "corhp",
+    "corjuno",
+    "corlab",
+    "cormaw",
+    "cormexp",
+    "cormmkr",
+    "cormoho",
+    "cornanotc",
+    "cornanotcplat",
+    "corscreamer",
+    "corshroud",
+    "corsy",
+    "cortide",
+    "cortoast",
+    "coruwadves",
+    "coruwadvms",
+    "coruwageo",
+    "coruwmme",
+    "coruwmmm",
+    "corvipe",
+    "corvp",
+    "corwin"
+   ],
+   "file": "units/other/evocom/corcomlvl10.lua"
+  },
+  "corcomlvl2": {
+   "buildoptions": [
+    "corap",
+    "cordl",
+    "cordrag",
+    "corestor",
+    "coreyes",
+    "corfdrag",
+    "corfhp",
+    "corfmkr",
+    "corfrad",
+    "corfrt",
+    "corhp",
+    "corlab",
+    "corllt",
+    "cormakr",
+    "cormex",
+    "cormstor",
+    "corrad",
+    "corrl",
+    "corsolar",
+    "corsy",
+    "cortide",
+    "cortl",
+    "coruwes",
+    "coruwms",
+    "corvp",
+    "corwin"
+   ],
+   "file": "units/other/evocom/corcomlvl2.lua"
+  },
+  "corcomlvl3": {
+   "buildoptions": [
+    "coradvsol",
+    "corap",
+    "cordl",
+    "cordrag",
+    "corerad",
+    "corestor",
+    "corexp",
+    "coreyes",
+    "corfdrag",
+    "corfhp",
+    "corfmkr",
+    "corfrad",
+    "corfrock",
+    "corfrt",
+    "corgeo",
+    "corhllt",
+    "corhlt",
+    "corhp",
+    "corjamt",
+    "corjuno",
+    "corlab",
+    "corllt",
+    "cormadsam",
+    "cormakr",
+    "cormaw",
+    "cormex",
+    "cormstor",
+    "cornanotc",
+    "cornanotcplat",
+    "corpun",
+    "corrad",
+    "corsolar",
+    "corsy",
+    "cortide",
+    "cortl",
+    "coruwes",
+    "coruwms",
+    "corvp",
+    "corwin"
+   ],
+   "file": "units/other/evocom/corcomlvl3.lua"
+  },
+  "corcomlvl4": {
+   "buildoptions": [
+    "coradvsol",
+    "corap",
+    "cordl",
+    "cordrag",
+    "corerad",
+    "corestor",
+    "corexp",
+    "coreyes",
+    "corfdrag",
+    "corfhp",
+    "corfmkr",
+    "corfrad",
+    "corfrock",
+    "corfrt",
+    "corgeo",
+    "corhllt",
+    "corhlt",
+    "corhp",
+    "corjamt",
+    "corjuno",
+    "corlab",
+    "corllt",
+    "cormadsam",
+    "cormakr",
+    "cormaw",
+    "cormex",
+    "cormstor",
+    "cornanotc",
+    "cornanotcplat",
+    "corpun",
+    "corrad",
+    "corsolar",
+    "corsy",
+    "cortide",
+    "cortl",
+    "coruwes",
+    "coruwms",
+    "corvp",
+    "corwin"
+   ],
+   "file": "units/other/evocom/corcomlvl4.lua"
+  },
+  "corcomlvl5": {
+   "buildoptions": [
+    "coradvsol",
+    "corageo",
+    "corap",
+    "corarad",
+    "coratl",
+    "cordl",
+    "cordoom",
+    "cordrag",
+    "corenaa",
+    "coreyes",
+    "corfdrag",
+    "corfhp",
+    "corflak",
+    "corfort",
+    "corfrad",
+    "corfus",
+    "corhllt",
+    "corhp",
+    "corjuno",
+    "corlab",
+    "cormaw",
+    "cormexp",
+    "cormmkr",
+    "cormoho",
+    "cornanotc",
+    "cornanotcplat",
+    "corscreamer",
+    "corshroud",
+    "corsy",
+    "cortide",
+    "cortoast",
+    "coruwadves",
+    "coruwadvms",
+    "coruwageo",
+    "coruwmme",
+    "coruwmmm",
+    "corvipe",
+    "corvp",
+    "corwin"
+   ],
+   "file": "units/other/evocom/corcomlvl5.lua"
+  },
+  "corcomlvl6": {
+   "buildoptions": [
+    "coradvsol",
+    "corageo",
+    "corap",
+    "corarad",
+    "coratl",
+    "cordl",
+    "cordoom",
+    "cordrag",
+    "corenaa",
+    "coreyes",
+    "corfdrag",
+    "corfhp",
+    "corflak",
+    "corfort",
+    "corfrad",
+    "corfus",
+    "corhllt",
+    "corhp",
+    "corjuno",
+    "corlab",
+    "cormaw",
+    "cormexp",
+    "cormmkr",
+    "cormoho",
+    "cornanotc",
+    "cornanotcplat",
+    "corscreamer",
+    "corshroud",
+    "corsy",
+    "cortide",
+    "cortoast",
+    "coruwadves",
+    "coruwadvms",
+    "coruwageo",
+    "coruwmme",
+    "coruwmmm",
+    "corvipe",
+    "corvp",
+    "corwin"
+   ],
+   "file": "units/other/evocom/corcomlvl6.lua"
+  },
+  "corcomlvl7": {
+   "buildoptions": [
+    "coradvsol",
+    "corageo",
+    "corap",
+    "corarad",
+    "coratl",
+    "cordl",
+    "cordoom",
+    "cordrag",
+    "corenaa",
+    "coreyes",
+    "corfdrag",
+    "corfhp",
+    "corflak",
+    "corfort",
+    "corfrad",
+    "corfus",
+    "corhllt",
+    "corhp",
+    "corjuno",
+    "corlab",
+    "cormaw",
+    "cormexp",
+    "cormmkr",
+    "cormoho",
+    "cornanotc",
+    "cornanotcplat",
+    "corscreamer",
+    "corshroud",
+    "corsy",
+    "cortide",
+    "cortoast",
+    "coruwadves",
+    "coruwadvms",
+    "coruwageo",
+    "coruwmme",
+    "coruwmmm",
+    "corvipe",
+    "corvp",
+    "corwin"
+   ],
+   "file": "units/other/evocom/corcomlvl7.lua"
+  },
+  "corcomlvl8": {
+   "buildoptions": [
+    "coradvsol",
+    "corageo",
+    "corap",
+    "corarad",
+    "coratl",
+    "cordl",
+    "cordoom",
+    "cordrag",
+    "corenaa",
+    "coreyes",
+    "corfdrag",
+    "corfhp",
+    "corflak",
+    "corfort",
+    "corfrad",
+    "corfus",
+    "corgate",
+    "corhllt",
+    "corhp",
+    "corjuno",
+    "corlab",
+    "cormaw",
+    "cormexp",
+    "cormmkr",
+    "cormoho",
+    "cornanotc",
+    "cornanotcplat",
+    "corscreamer",
+    "corshroud",
+    "corsy",
+    "cortide",
+    "cortoast",
+    "coruwadves",
+    "coruwadvms",
+    "coruwageo",
+    "coruwmme",
+    "coruwmmm",
+    "corvipe",
+    "corvp",
+    "corwin"
+   ],
+   "file": "units/other/evocom/corcomlvl8.lua"
+  },
+  "corcomlvl9": {
+   "buildoptions": [
+    "coradvsol",
+    "corageo",
+    "corap",
+    "corarad",
+    "coratl",
+    "cordl",
+    "cordoom",
+    "cordrag",
+    "corenaa",
+    "coreyes",
+    "corfdrag",
+    "corfhp",
+    "corflak",
+    "corfort",
+    "corfrad",
+    "corfus",
+    "corgate",
+    "corhllt",
+    "corhp",
+    "corjuno",
+    "corlab",
+    "cormaw",
+    "cormexp",
+    "cormmkr",
+    "cormoho",
+    "cornanotc",
+    "cornanotcplat",
+    "corscreamer",
+    "corshroud",
+    "corsy",
+    "cortide",
+    "cortoast",
+    "coruwadves",
+    "coruwadvms",
+    "coruwageo",
+    "coruwmme",
+    "coruwmmm",
+    "corvipe",
+    "corvp",
+    "corwin"
+   ],
+   "file": "units/other/evocom/corcomlvl9.lua"
+  },
+  "corcrash": {
+   "buildoptions": [],
+   "file": "units/corbots/corcrash.lua"
+  },
+  "corcrus": {
+   "buildoptions": [],
+   "file": "units/corships/t2/corcrus.lua"
+  },
+  "corcrw": {
+   "buildoptions": [],
+   "file": "units/scavengers/air/corcrw.lua"
+  },
+  "corcrwh": {
+   "buildoptions": [],
+   "file": "units/coraircraft/t2/corcrwh.lua"
+  },
+  "corcrwt4": {
+   "buildoptions": [],
+   "file": "units/scavengers/air/corcrwt4.lua"
+  },
+  "corcs": {
+   "buildoptions": [
+    "coramsub",
+    "corap",
+    "corasy",
+    "cordl",
+    "cordrag",
+    "coreyes",
+    "corfdrag",
+    "corfhlt",
+    "corfhp",
+    "corfmkr",
+    "corfrad",
+    "corfrt",
+    "corgeo",
+    "corlab",
+    "cormaw",
+    "cormex",
+    "cornanotcplat",
+    "corplat",
+    "corpun",
+    "corsy",
+    "cortide",
+    "cortl",
+    "coruwes",
+    "coruwgeo",
+    "coruwms",
+    "corvp"
+   ],
+   "file": "units/corships/corcs.lua"
+  },
+  "corcsa": {
+   "buildoptions": [
+    "coraap",
+    "coradvsol",
+    "coramsub",
+    "corap",
+    "cordl",
+    "cordrag",
+    "corerad",
+    "corestor",
+    "corexp",
+    "coreyes",
+    "corfdrag",
+    "corfhlt",
+    "corfhp",
+    "corfmkr",
+    "corfrad",
+    "corfrt",
+    "corgeo",
+    "corhllt",
+    "corhlt",
+    "corhp",
+    "corjamt",
+    "corjuno",
+    "corlab",
+    "corllt",
+    "cormadsam",
+    "cormakr",
+    "cormaw",
+    "cormex",
+    "cormstor",
+    "cornanotc",
+    "cornanotcplat",
+    "corplat",
+    "corpun",
+    "corrad",
+    "corrl",
+    "corsolar",
+    "corsy",
+    "cortide",
+    "cortl",
+    "coruwes",
+    "coruwgeo",
+    "coruwms",
+    "corvp",
+    "corwin"
+   ],
+   "file": "units/corseaplanes/corcsa.lua"
+  },
+  "corcut": {
+   "buildoptions": [],
+   "file": "units/corseaplanes/corcut.lua"
+  },
+  "corcv": {
+   "buildoptions": [
+    "coradvsol",
+    "corap",
+    "coravp",
+    "cordl",
+    "cordrag",
+    "corerad",
+    "corestor",
+    "corexp",
+    "coreyes",
+    "corgeo",
+    "corhllt",
+    "corhlt",
+    "corhp",
+    "corjamt",
+    "corjuno",
+    "corlab",
+    "corllt",
+    "cormadsam",
+    "cormakr",
+    "cormaw",
+    "cormex",
+    "cormstor",
+    "cornanotc",
+    "corpun",
+    "corrad",
+    "corrl",
+    "corsolar",
+    "corsy",
+    "corvp",
+    "corwin"
+   ],
+   "file": "units/corvehicles/corcv.lua"
+  },
+  "cordeadeye": {
+   "buildoptions": [],
+   "file": "units/scavengers/bots/cordeadeye.lua"
+  },
+  "cordecom": {
+   "buildoptions": [
+    "corestor",
+    "corfmkr",
+    "corllt",
+    "cormakr",
+    "cormex",
+    "cormine1",
+    "cormine2",
+    "cormine3",
+    "cormstor",
+    "corrad",
+    "corrl",
+    "corsolar",
+    "cortide",
+    "coruwes",
+    "coruwms",
+    "corwin"
+   ],
+   "file": "units/corbots/t2/cordecom.lua"
+  },
+  "cordecomlvl10": {
+   "buildoptions": [],
+   "file": "units/other/evocom/armcorevodecom.lua"
+  },
+  "cordecomlvl2": {
+   "buildoptions": [],
+   "file": "units/other/evocom/armcorevodecom.lua"
+  },
+  "cordecomlvl3": {
+   "buildoptions": [],
+   "file": "units/other/evocom/armcorevodecom.lua"
+  },
+  "cordecomlvl4": {
+   "buildoptions": [],
+   "file": "units/other/evocom/armcorevodecom.lua"
+  },
+  "cordecomlvl5": {
+   "buildoptions": [],
+   "file": "units/other/evocom/armcorevodecom.lua"
+  },
+  "cordecomlvl6": {
+   "buildoptions": [],
+   "file": "units/other/evocom/armcorevodecom.lua"
+  },
+  "cordecomlvl7": {
+   "buildoptions": [],
+   "file": "units/other/evocom/armcorevodecom.lua"
+  },
+  "cordecomlvl8": {
+   "buildoptions": [],
+   "file": "units/other/evocom/armcorevodecom.lua"
+  },
+  "cordecomlvl9": {
+   "buildoptions": [],
+   "file": "units/other/evocom/armcorevodecom.lua"
+  },
+  "cordemon": {
+   "buildoptions": [],
+   "file": "units/corgantry/cordemon.lua"
+  },
+  "cordesolator": {
+   "buildoptions": [],
+   "file": "units/corships/t2/cordesolator.lua"
+  },
+  "cordl": {
+   "buildoptions": [],
+   "file": "units/corbuildings/seadefence/cordl.lua"
+  },
+  "cordoom": {
+   "buildoptions": [],
+   "file": "units/corbuildings/landdefenceoffence/cordoom.lua"
+  },
+  "cordoomt3": {
+   "buildoptions": [],
+   "file": "units/scavengers/buildings/defenseoffense/cordoomt3.lua"
+  },
+  "cordrag": {
+   "buildoptions": [],
+   "file": "units/corbuildings/landutil/cordrag.lua"
+  },
+  "cordrone": {
+   "buildoptions": [],
+   "file": "units/coraircraft/cordrone.lua"
+  },
+  "cordronecarry": {
+   "buildoptions": [],
+   "file": "units/corships/t2/cordronecarry.lua"
+  },
+  "cordronecarryair": {
+   "buildoptions": [],
+   "file": "units/scavengers/air/cordronecarryair.lua"
+  },
+  "cordroneold": {
+   "buildoptions": [],
+   "file": "units/coraircraft/cordroneold.lua"
+  },
+  "cords": {
+   "buildoptions": [],
+   "file": "units/scavengers/air/cords.lua"
+  },
+  "corenaa": {
+   "buildoptions": [],
+   "file": "units/corbuildings/seadefence/corenaa.lua"
+  },
+  "corerad": {
+   "buildoptions": [],
+   "file": "units/corbuildings/landdefenceoffence/corerad.lua"
+  },
+  "corestor": {
+   "buildoptions": [],
+   "file": "units/corbuildings/landeconomy/corestor.lua"
+  },
+  "coresupp": {
+   "buildoptions": [],
+   "file": "units/corships/coresupp.lua"
+  },
+  "coresuppt3": {
+   "buildoptions": [],
+   "file": "units/scavengers/ships/coresuppt3.lua"
+  },
+  "coreter": {
+   "buildoptions": [],
+   "file": "units/corvehicles/t2/coreter.lua"
+  },
+  "corexp": {
+   "buildoptions": [],
+   "file": "units/corbuildings/landdefenceoffence/corexp.lua"
+  },
+  "coreyes": {
+   "buildoptions": [],
+   "file": "units/corbuildings/landutil/coreyes.lua"
+  },
+  "corfast": {
+   "buildoptions": [
+    "corak",
+    "coramph",
+    "corarad",
+    "corck",
+    "corcrash",
+    "corcs",
+    "cordl",
+    "coreyes",
+    "corflak",
+    "corfort",
+    "corhllt",
+    "corlab",
+    "cormadsam",
+    "cormando",
+    "cormex",
+    "cormine2",
+    "cornanotc",
+    "corpyro",
+    "corroy",
+    "corshroud",
+    "corsolar",
+    "cortermite",
+    "cortoast"
+   ],
+   "file": "units/corbots/t2/corfast.lua"
+  },
+  "corfatf": {
+   "buildoptions": [],
+   "file": "units/corbuildings/seautil/corfatf.lua"
+  },
+  "corfav": {
+   "buildoptions": [],
+   "file": "units/corvehicles/corfav.lua"
+  },
+  "corfblackhyt4": {
+   "buildoptions": [],
+   "file": "units/scavengers/air/corfblackhyt4.lua"
+  },
+  "corfdoom": {
+   "buildoptions": [],
+   "file": "units/corbuildings/seadefence/corfdoom.lua"
+  },
+  "corfdrag": {
+   "buildoptions": [],
+   "file": "units/corbuildings/seautil/corfdrag.lua"
+  },
+  "corfgate": {
+   "buildoptions": [],
+   "file": "units/corbuildings/seautil/corfgate.lua"
+  },
+  "corfhlt": {
+   "buildoptions": [],
+   "file": "units/corbuildings/seadefence/corfhlt.lua"
+  },
+  "corfhp": {
+   "buildoptions": [
+    "corah",
+    "corch",
+    "corhal",
+    "cormh",
+    "corsh",
+    "corsnap"
+   ],
+   "file": "units/corbuildings/seafactories/corfhp.lua"
+  },
+  "corfink": {
+   "buildoptions": [],
+   "file": "units/coraircraft/corfink.lua"
+  },
+  "corflak": {
+   "buildoptions": [],
+   "file": "units/corbuildings/landdefenceoffence/corflak.lua"
+  },
+  "corfmd": {
+   "buildoptions": [],
+   "file": "units/corbuildings/landdefenceoffence/corfmd.lua"
+  },
+  "corfmine3": {
+   "buildoptions": [],
+   "file": "units/corbuildings/seautil/corfmine3.lua"
+  },
+  "corfmkr": {
+   "buildoptions": [],
+   "file": "units/corbuildings/seaeconomy/corfmkr.lua"
+  },
+  "corforge": {
+   "buildoptions": [
+    "coreyes",
+    "cormakr",
+    "cormex",
+    "corsolar",
+    "corspec",
+    "corvoyr",
+    "corwin"
+   ],
+   "file": "units/scavengers/vehicles/corforge.lua"
+  },
+  "corfort": {
+   "buildoptions": [],
+   "file": "units/corbuildings/landutil/corfort.lua"
+  },
+  "corfrad": {
+   "buildoptions": [],
+   "file": "units/corbuildings/seautil/corfrad.lua"
+  },
+  "corfrock": {
+   "buildoptions": [],
+   "file": "units/corbuildings/seadefence/corfrock.lua"
+  },
+  "corfrt": {
+   "buildoptions": [],
+   "file": "units/corbuildings/seadefence/corfrt.lua"
+  },
+  "corfship": {
+   "buildoptions": [],
+   "file": "units/corships/t2/corfship.lua"
+  },
+  "corftiger": {
+   "buildoptions": [],
+   "file": "units/scavengers/vehicles/corftiger.lua"
+  },
+  "corfus": {
+   "buildoptions": [],
+   "file": "units/corbuildings/landeconomy/corfus.lua"
+  },
+  "corgant": {
+   "buildoptions": [
+    "corcat",
+    "cordemon",
+    "corjugg",
+    "corkarg",
+    "corkorg",
+    "corshiva",
+    "corsok"
+   ],
+   "file": "units/corbuildings/landfactories/corgant.lua"
+  },
+  "corgantuw": {
+   "buildoptions": [
+    "corkorg",
+    "corparrow",
+    "corsala",
+    "corshiva",
+    "corsok"
+   ],
+   "file": "units/corbuildings/seafactories/corgantuw.lua"
+  },
+  "corgarp": {
+   "buildoptions": [],
+   "file": "units/corvehicles/corgarp.lua"
+  },
+  "corgate": {
+   "buildoptions": [],
+   "file": "units/corbuildings/landutil/corgate.lua"
+  },
+  "corgatet3": {
+   "buildoptions": [],
+   "file": "units/scavengers/buildings/utility/corgatet3.lua"
+  },
+  "corgator": {
+   "buildoptions": [],
+   "file": "units/corvehicles/corgator.lua"
+  },
+  "corgatreap": {
+   "buildoptions": [],
+   "file": "units/scavengers/vehicles/corgatreap.lua"
+  },
+  "corgeo": {
+   "buildoptions": [],
+   "file": "units/corbuildings/landeconomy/corgeo.lua"
+  },
+  "corgol": {
+   "buildoptions": [],
+   "file": "units/corvehicles/t2/corgol.lua"
+  },
+  "corgolt4": {
+   "buildoptions": [],
+   "file": "units/scavengers/vehicles/corgolt4.lua"
+  },
+  "corgplat": {
+   "buildoptions": [],
+   "file": "units/corbuildings/seadefence/corgplat.lua"
+  },
+  "corhaap": {
+   "buildoptions": [
+    "corape",
+    "corawac",
+    "corcrwh",
+    "corhaca",
+    "corhurc",
+    "corseah",
+    "cortitan",
+    "corvamp"
+   ],
+   "file": "units/corbuildings/landfactories/corhaap.lua"
+  },
+  "corhaapuw": {
+   "buildoptions": [
+    "coraca",
+    "corcut",
+    "corhunt",
+    "corhvytrans",
+    "corsb",
+    "corseap",
+    "corsfig"
+   ],
+   "file": "units/corbuildings/landfactories/corhaapuw.lua"
+  },
+  "corhaca": {
+   "buildoptions": [
+    "coraap",
+    "corafus",
+    "corageo",
+    "corap",
+    "corbhmth",
+    "corbuzz",
+    "cordoom",
+    "corflak",
+    "corfmd",
+    "corfort",
+    "corfus",
+    "corgant",
+    "corgate",
+    "corhaap",
+    "corint",
+    "corjugg",
+    "corkorg",
+    "corlab",
+    "cormexp",
+    "cormmkr",
+    "cormoho",
+    "corscreamer",
+    "corsd",
+    "corsilo",
+    "corsy",
+    "cortarg",
+    "cortoast",
+    "cortron",
+    "coruwadves",
+    "coruwadvms",
+    "corvipe",
+    "corvp"
+   ],
+   "file": "units/corseaplanes/corhaca.lua"
+  },
+  "corhack": {
+   "buildoptions": [
+    "corafus",
+    "corageo",
+    "coralab",
+    "corap",
+    "corbhmth",
+    "corbuzz",
+    "cordoom",
+    "corflak",
+    "corfmd",
+    "corfort",
+    "corfus",
+    "corgant",
+    "corgate",
+    "corhalab",
+    "corint",
+    "corjugg",
+    "corkorg",
+    "corlab",
+    "cormexp",
+    "cormmkr",
+    "cormoho",
+    "corscreamer",
+    "corsd",
+    "corsilo",
+    "corsy",
+    "cortarg",
+    "cortoast",
+    "cortron",
+    "coruwadves",
+    "coruwadvms",
+    "corvipe",
+    "corvp"
+   ],
+   "file": "units/corbots/t2/corhack.lua"
+  },
+  "corhacs": {
+   "buildoptions": [
+    "corafus",
+    "corap",
+    "corasy",
+    "coratl",
+    "corbuzz",
+    "corenaa",
+    "corfatf",
+    "corfdoom",
+    "corfdrag",
+    "corgantuw",
+    "corgate",
+    "corhasy",
+    "corint",
+    "corjugg",
+    "corkorg",
+    "corlab",
+    "corscreamer",
+    "corsd",
+    "corsilo",
+    "corsy",
+    "cortide",
+    "coruwadves",
+    "coruwadvms",
+    "coruwageo",
+    "coruwfus",
+    "coruwmme",
+    "coruwmmm",
+    "corvipe",
+    "corvp"
+   ],
+   "file": "units/corships/t2/corhacs.lua"
+  },
+  "corhacv": {
+   "buildoptions": [
+    "corafus",
+    "corageo",
+    "corap",
+    "coravp",
+    "corbhmth",
+    "corbuzz",
+    "cordoom",
+    "corflak",
+    "corfmd",
+    "corfort",
+    "corfus",
+    "corgant",
+    "corgate",
+    "corhavp",
+    "corint",
+    "corjugg",
+    "corkorg",
+    "corlab",
+    "cormexp",
+    "cormmkr",
+    "cormoho",
+    "corscreamer",
+    "corsd",
+    "corsilo",
+    "corsy",
+    "cortarg",
+    "cortoast",
+    "cortron",
+    "coruwadves",
+    "coruwadvms",
+    "corvipe",
+    "corvp"
+   ],
+   "file": "units/corvehicles/t2/corhacv.lua"
+  },
+  "corhal": {
+   "buildoptions": [],
+   "file": "units/corhovercraft/corhal.lua"
+  },
+  "corhalab": {
+   "buildoptions": [
+    "coraak",
+    "cordecom",
+    "corhack",
+    "corpyro",
+    "corshiva",
+    "corsktl",
+    "corspec",
+    "corsumo"
+   ],
+   "file": "units/corbuildings/landfactories/corhalab.lua"
+  },
+  "corhasy": {
+   "buildoptions": [
+    "corantiship",
+    "corarch",
+    "corbats",
+    "corblackhy",
+    "corfship",
+    "corhacs",
+    "cormship",
+    "corsok",
+    "corssub"
+   ],
+   "file": "units/corbuildings/seafactories/corhasy.lua"
+  },
+  "corhavp": {
+   "buildoptions": [
+    "coreter",
+    "corgol",
+    "corhacv",
+    "cormabm",
+    "corparrow",
+    "corsala",
+    "corsent",
+    "corsok",
+    "cortrem",
+    "corvroc"
+   ],
+   "file": "units/corbuildings/landfactories/corhavp.lua"
+  },
+  "corhllllt": {
+   "buildoptions": [],
+   "file": "units/scavengers/buildings/defenseoffense/corhllllt.lua"
+  },
+  "corhllt": {
+   "buildoptions": [],
+   "file": "units/corbuildings/landdefenceoffence/corhllt.lua"
+  },
+  "corhlt": {
+   "buildoptions": [],
+   "file": "units/corbuildings/landdefenceoffence/corhlt.lua"
+  },
+  "corhp": {
+   "buildoptions": [
+    "corah",
+    "corch",
+    "corhal",
+    "cormh",
+    "corsh",
+    "corsnap"
+   ],
+   "file": "units/corbuildings/landfactories/corhp.lua"
+  },
+  "corhrk": {
+   "buildoptions": [],
+   "file": "units/corbots/t2/corhrk.lua"
+  },
+  "corhunt": {
+   "buildoptions": [],
+   "file": "units/corseaplanes/corhunt.lua"
+  },
+  "corhurc": {
+   "buildoptions": [],
+   "file": "units/coraircraft/t2/corhurc.lua"
+  },
+  "corhvytrans": {
+   "buildoptions": [],
+   "file": "units/coraircraft/corhvytrans.lua"
+  },
+  "corint": {
+   "buildoptions": [],
+   "file": "units/corbuildings/landdefenceoffence/corint.lua"
+  },
+  "corjamt": {
+   "buildoptions": [],
+   "file": "units/corbuildings/landutil/corjamt.lua"
+  },
+  "corjugg": {
+   "buildoptions": [],
+   "file": "units/corgantry/corjugg.lua"
+  },
+  "corjuno": {
+   "buildoptions": [],
+   "file": "units/corbuildings/landdefenceoffence/corjuno.lua"
+  },
+  "corkarg": {
+   "buildoptions": [],
+   "file": "units/corgantry/corkarg.lua"
+  },
+  "corkarganetht4": {
+   "buildoptions": [],
+   "file": "units/scavengers/bots/corkarganetht4.lua"
+  },
+  "corkark": {
+   "buildoptions": [],
+   "file": "units/scavengers/bots/corkark.lua"
+  },
+  "corkorg": {
+   "buildoptions": [],
+   "file": "units/corgantry/corkorg.lua"
+  },
+  "corlab": {
+   "buildoptions": [
+    "corak",
+    "corck",
+    "corcrash",
+    "cornecro",
+    "corstorm",
+    "corthud"
+   ],
+   "file": "units/corbuildings/landfactories/corlab.lua"
+  },
+  "corlevlr": {
+   "buildoptions": [],
+   "file": "units/corvehicles/corlevlr.lua"
+  },
+  "corllt": {
+   "buildoptions": [],
+   "file": "units/corbuildings/landdefenceoffence/corllt.lua"
+  },
+  "cormabm": {
+   "buildoptions": [],
+   "file": "units/corvehicles/t2/cormabm.lua"
+  },
+  "cormadsam": {
+   "buildoptions": [],
+   "file": "units/corbuildings/landdefenceoffence/cormadsam.lua"
+  },
+  "cormakr": {
+   "buildoptions": [],
+   "file": "units/corbuildings/landeconomy/cormakr.lua"
+  },
+  "cormando": {
+   "buildoptions": [
+    "cordrag",
+    "coreyes",
+    "corfink",
+    "corjamt",
+    "cormaw",
+    "cormine2",
+    "corvalk"
+   ],
+   "file": "units/corbots/t2/cormando.lua"
+  },
+  "cormandot4": {
+   "buildoptions": [
+    "corape",
+    "corfort",
+    "cormine3",
+    "cormwall",
+    "cortron"
+   ],
+   "file": "units/scavengers/bots/cormandot4.lua"
+  },
+  "cormart": {
+   "buildoptions": [],
+   "file": "units/corvehicles/t2/cormart.lua"
+  },
+  "cormaw": {
+   "buildoptions": [],
+   "file": "units/corbuildings/landdefenceoffence/cormaw.lua"
+  },
+  "cormex": {
+   "buildoptions": [],
+   "file": "units/corbuildings/landeconomy/cormex.lua"
+  },
+  "cormexp": {
+   "buildoptions": [],
+   "file": "units/corbuildings/landdefenceoffence/cormexp.lua"
+  },
+  "cormh": {
+   "buildoptions": [],
+   "file": "units/corhovercraft/cormh.lua"
+  },
+  "cormine1": {
+   "buildoptions": [],
+   "file": "units/corbuildings/landutil/cormine1.lua"
+  },
+  "cormine2": {
+   "buildoptions": [],
+   "file": "units/corbuildings/landutil/cormine2.lua"
+  },
+  "cormine3": {
+   "buildoptions": [],
+   "file": "units/corbuildings/landutil/cormine3.lua"
+  },
+  "cormine4": {
+   "buildoptions": [],
+   "file": "units/corbuildings/landutil/cormine4.lua"
+  },
+  "corminibuzz": {
+   "buildoptions": [],
+   "file": "units/scavengers/buildings/defenseoffense/corminibuzz.lua"
+  },
+  "cormist": {
+   "buildoptions": [],
+   "file": "units/corvehicles/cormist.lua"
+  },
+  "cormls": {
+   "buildoptions": [
+    "corarad",
+    "corcs",
+    "corenaa",
+    "coresupp",
+    "corfdoom",
+    "corfdrag",
+    "corfhlt",
+    "corfmine3",
+    "corfrad",
+    "cormex",
+    "cornanotcplat",
+    "corpt",
+    "corroy",
+    "corsy",
+    "cortide",
+    "cortl",
+    "cortoast"
+   ],
+   "file": "units/corships/t2/cormls.lua"
+  },
+  "cormlv": {
+   "buildoptions": [
+    "cordrag",
+    "coreyes",
+    "cormine1",
+    "cormine2",
+    "cormine3"
+   ],
+   "file": "units/corvehicles/cormlv.lua"
+  },
+  "cormmkr": {
+   "buildoptions": [],
+   "file": "units/corbuildings/landeconomy/cormmkr.lua"
+  },
+  "cormmkrt3": {
+   "buildoptions": [],
+   "file": "units/scavengers/buildings/economy/cormmkrt3.lua"
+  },
+  "cormoho": {
+   "buildoptions": [],
+   "file": "units/corbuildings/landeconomy/cormoho.lua"
+  },
+  "cormort": {
+   "buildoptions": [],
+   "file": "units/corbots/t2/cormort.lua"
+  },
+  "cormship": {
+   "buildoptions": [],
+   "file": "units/corships/t2/cormship.lua"
+  },
+  "cormstor": {
+   "buildoptions": [],
+   "file": "units/corbuildings/landeconomy/cormstor.lua"
+  },
+  "cormuskrat": {
+   "buildoptions": [
+    "coradvsol",
+    "coramsub",
+    "corap",
+    "coravp",
+    "cordl",
+    "cordrag",
+    "corerad",
+    "corestor",
+    "corexp",
+    "coreyes",
+    "corfdrag",
+    "corfhlt",
+    "corfhp",
+    "corfmkr",
+    "corfrad",
+    "corfrt",
+    "corgeo",
+    "corhllt",
+    "corhlt",
+    "corhp",
+    "corjamt",
+    "corjuno",
+    "corlab",
+    "corllt",
+    "cormadsam",
+    "cormakr",
+    "cormaw",
+    "cormex",
+    "cormstor",
+    "cornanotc",
+    "cornanotcplat",
+    "corplat",
+    "corpun",
+    "corrad",
+    "corrl",
+    "corsolar",
+    "corsy",
+    "cortide",
+    "cortl",
+    "coruwes",
+    "coruwgeo",
+    "coruwms",
+    "corvp",
+    "corwin"
+   ],
+   "file": "units/corvehicles/cormuskrat.lua"
+  },
+  "cormwall": {
+   "buildoptions": [],
+   "file": "units/scavengers/buildings/defenseoffense/cormwall.lua"
+  },
+  "cornanotc": {
+   "buildoptions": [],
+   "file": "units/corbuildings/landutil/cornanotc.lua"
+  },
+  "cornanotc2plat": {
+   "buildoptions": [],
+   "file": "units/corbuildings/seautil/cornanotc2plat.lua"
+  },
+  "cornanotcplat": {
+   "buildoptions": [],
+   "file": "units/corbuildings/seautil/cornanotcplat.lua"
+  },
+  "cornanotct2": {
+   "buildoptions": [],
+   "file": "units/corbuildings/landutil/cornanotct2.lua"
+  },
+  "cornavaldefturret": {
+   "buildoptions": [],
+   "file": "units/corbuildings/seadefence/cornavaldefturret.lua"
+  },
+  "cornecro": {
+   "buildoptions": [],
+   "file": "units/corbots/cornecro.lua"
+  },
+  "corobligator": {
+   "buildoptions": [],
+   "file": "units/scavengers/buildings/defenseoffense/corobligator.lua"
+  },
+  "coronager": {
+   "buildoptions": [],
+   "file": "units/corships/t2/coronager.lua"
+  },
+  "corparrow": {
+   "buildoptions": [],
+   "file": "units/corvehicles/t2/corparrow.lua"
+  },
+  "corphantom": {
+   "buildoptions": [],
+   "file": "units/corvehicles/t2/corphantom.lua"
+  },
+  "corplat": {
+   "buildoptions": [
+    "corcsa",
+    "corcut",
+    "corhunt",
+    "corsb",
+    "corseap",
+    "corsfig"
+   ],
+   "file": "units/corbuildings/seafactories/corplat.lua"
+  },
+  "corprince": {
+   "buildoptions": [],
+   "file": "units/corships/t2/corprince.lua"
+  },
+  "corprinter": {
+   "buildoptions": [
+    "corfort",
+    "cormex",
+    "corrad",
+    "corsolar"
+   ],
+   "file": "units/corvehicles/t2/corprinter.lua"
+  },
+  "corpship": {
+   "buildoptions": [],
+   "file": "units/corships/corpship.lua"
+  },
+  "corpt": {
+   "buildoptions": [],
+   "file": "units/corships/corpt.lua"
+  },
+  "corpun": {
+   "buildoptions": [],
+   "file": "units/corbuildings/landdefenceoffence/corpun.lua"
+  },
+  "corpyro": {
+   "buildoptions": [],
+   "file": "units/corbots/t2/corpyro.lua"
+  },
+  "corrad": {
+   "buildoptions": [],
+   "file": "units/corbuildings/landutil/corrad.lua"
+  },
+  "corraid": {
+   "buildoptions": [],
+   "file": "units/corvehicles/corraid.lua"
+  },
+  "correap": {
+   "buildoptions": [],
+   "file": "units/corvehicles/t2/correap.lua"
+  },
+  "correcl": {
+   "buildoptions": [],
+   "file": "units/corships/correcl.lua"
+  },
+  "correspawn": {
+   "buildoptions": [],
+   "file": "units/other/correspawn.lua"
+  },
+  "corrl": {
+   "buildoptions": [],
+   "file": "units/corbuildings/landdefenceoffence/corrl.lua"
+  },
+  "corroach": {
+   "buildoptions": [],
+   "file": "units/corbots/t2/corroach.lua"
+  },
+  "corroy": {
+   "buildoptions": [],
+   "file": "units/corships/corroy.lua"
+  },
+  "corsala": {
+   "buildoptions": [],
+   "file": "units/corvehicles/t2/corsala.lua"
+  },
+  "corsat": {
+   "buildoptions": [],
+   "file": "units/other/corsat.lua"
+  },
+  "corsb": {
+   "buildoptions": [],
+   "file": "units/corseaplanes/corsb.lua"
+  },
+  "corscavdrag": {
+   "buildoptions": [],
+   "file": "units/scavengers/buildings/defenseoffense/corscavdrag.lua"
+  },
+  "corscavdtf": {
+   "buildoptions": [],
+   "file": "units/scavengers/buildings/defenseoffense/corscavdtf.lua"
+  },
+  "corscavdtl": {
+   "buildoptions": [],
+   "file": "units/scavengers/buildings/defenseoffense/corscavdtl.lua"
+  },
+  "corscavdtm": {
+   "buildoptions": [],
+   "file": "units/scavengers/buildings/defenseoffense/corscavdtm.lua"
+  },
+  "corscavfort": {
+   "buildoptions": [],
+   "file": "units/scavengers/buildings/defenseoffense/corscavfort.lua"
+  },
+  "corscreamer": {
+   "buildoptions": [],
+   "file": "units/corbuildings/landdefenceoffence/corscreamer.lua"
+  },
+  "corsd": {
+   "buildoptions": [],
+   "file": "units/corbuildings/landutil/corsd.lua"
+  },
+  "corseah": {
+   "buildoptions": [],
+   "file": "units/coraircraft/t2/corseah.lua"
+  },
+  "corseal": {
+   "buildoptions": [],
+   "file": "units/corvehicles/t2/corseal.lua"
+  },
+  "corseap": {
+   "buildoptions": [],
+   "file": "units/corseaplanes/corseap.lua"
+  },
+  "corsent": {
+   "buildoptions": [],
+   "file": "units/corvehicles/t2/corsent.lua"
+  },
+  "corsentinel": {
+   "buildoptions": [],
+   "file": "units/corships/t2/corsentinel.lua"
+  },
+  "corsfig": {
+   "buildoptions": [],
+   "file": "units/corseaplanes/corsfig.lua"
+  },
+  "corsfig2": {
+   "buildoptions": [],
+   "file": "units/corseaplanes/corsfig2.lua"
+  },
+  "corsh": {
+   "buildoptions": [],
+   "file": "units/corhovercraft/corsh.lua"
+  },
+  "corshad": {
+   "buildoptions": [],
+   "file": "units/coraircraft/corshad.lua"
+  },
+  "corshark": {
+   "buildoptions": [],
+   "file": "units/corships/t2/corshark.lua"
+  },
+  "corshiva": {
+   "buildoptions": [],
+   "file": "units/corgantry/corshiva.lua"
+  },
+  "corshroud": {
+   "buildoptions": [],
+   "file": "units/corbuildings/landutil/corshroud.lua"
+  },
+  "corsiegebreaker": {
+   "buildoptions": [],
+   "file": "units/corvehicles/t2/corsiegebreaker.lua"
+  },
+  "corsilo": {
+   "buildoptions": [],
+   "file": "units/corbuildings/landdefenceoffence/corsilo.lua"
+  },
+  "corsjam": {
+   "buildoptions": [],
+   "file": "units/corships/t2/corsjam.lua"
+  },
+  "corsktl": {
+   "buildoptions": [],
+   "file": "units/corbots/t2/corsktl.lua"
+  },
+  "corslrpc": {
+   "buildoptions": [],
+   "file": "units/scavengers/ships/corslrpc.lua"
+  },
+  "corsnap": {
+   "buildoptions": [],
+   "file": "units/corhovercraft/corsnap.lua"
+  },
+  "corsok": {
+   "buildoptions": [],
+   "file": "units/corgantry/corsok.lua"
+  },
+  "corsolar": {
+   "buildoptions": [],
+   "file": "units/corbuildings/landeconomy/corsolar.lua"
+  },
+  "corsonar": {
+   "buildoptions": [],
+   "file": "units/corbuildings/seautil/corsonar.lua"
+  },
+  "corspec": {
+   "buildoptions": [],
+   "file": "units/corbots/t2/corspec.lua"
+  },
+  "corspy": {
+   "buildoptions": [],
+   "file": "units/corbots/t2/corspy.lua"
+  },
+  "corssub": {
+   "buildoptions": [],
+   "file": "units/corships/t2/corssub.lua"
+  },
+  "corstorm": {
+   "buildoptions": [],
+   "file": "units/corbots/corstorm.lua"
+  },
+  "corsub": {
+   "buildoptions": [],
+   "file": "units/corships/corsub.lua"
+  },
+  "corsumo": {
+   "buildoptions": [],
+   "file": "units/corbots/t2/corsumo.lua"
+  },
+  "corsy": {
+   "buildoptions": [
+    "corcs",
+    "coresupp",
+    "corpship",
+    "corpt",
+    "correcl",
+    "corroy",
+    "corsub"
+   ],
+   "file": "units/corbuildings/seafactories/corsy.lua"
+  },
+  "cortarg": {
+   "buildoptions": [],
+   "file": "units/corbuildings/landutil/cortarg.lua"
+  },
+  "cortdrone": {
+   "buildoptions": [],
+   "file": "units/corships/t2/cortdrone.lua"
+  },
+  "cortermite": {
+   "buildoptions": [],
+   "file": "units/corbots/t2/cortermite.lua"
+  },
+  "corthermite": {
+   "buildoptions": [],
+   "file": "units/scavengers/bots/corthermite.lua"
+  },
+  "corthud": {
+   "buildoptions": [],
+   "file": "units/corbots/corthud.lua"
+  },
+  "cortide": {
+   "buildoptions": [],
+   "file": "units/corbuildings/seaeconomy/cortide.lua"
+  },
+  "cortitan": {
+   "buildoptions": [],
+   "file": "units/coraircraft/t2/cortitan.lua"
+  },
+  "cortl": {
+   "buildoptions": [],
+   "file": "units/corbuildings/seadefence/cortl.lua"
+  },
+  "cortoast": {
+   "buildoptions": [],
+   "file": "units/corbuildings/landdefenceoffence/cortoast.lua"
+  },
+  "cortorch": {
+   "buildoptions": [],
+   "file": "units/scavengers/vehicles/cortorch.lua"
+  },
+  "cortrem": {
+   "buildoptions": [],
+   "file": "units/corvehicles/t2/cortrem.lua"
+  },
+  "cortron": {
+   "buildoptions": [],
+   "file": "units/corbuildings/landdefenceoffence/cortron.lua"
+  },
+  "coruwadves": {
+   "buildoptions": [],
+   "file": "units/corbuildings/seaeconomy/coruwadves.lua"
+  },
+  "coruwadvms": {
+   "buildoptions": [],
+   "file": "units/corbuildings/seaeconomy/coruwadvms.lua"
+  },
+  "coruwageo": {
+   "buildoptions": [],
+   "file": "units/corbuildings/seaeconomy/coruwageo.lua"
+  },
+  "coruwes": {
+   "buildoptions": [],
+   "file": "units/corbuildings/seaeconomy/coruwes.lua"
+  },
+  "coruwfus": {
+   "buildoptions": [],
+   "file": "units/corbuildings/seaeconomy/coruwfus.lua"
+  },
+  "coruwgeo": {
+   "buildoptions": [],
+   "file": "units/corbuildings/seaeconomy/coruwgeo.lua"
+  },
+  "coruwmme": {
+   "buildoptions": [],
+   "file": "units/corbuildings/seaeconomy/coruwmme.lua"
+  },
+  "coruwmmm": {
+   "buildoptions": [],
+   "file": "units/corbuildings/seaeconomy/coruwmmm.lua"
+  },
+  "coruwms": {
+   "buildoptions": [],
+   "file": "units/corbuildings/seaeconomy/coruwms.lua"
+  },
+  "corvac": {
+   "buildoptions": [
+    "corfort",
+    "cormex",
+    "corrad",
+    "corsolar"
+   ],
+   "file": "units/corvehicles/t2/corvac.lua"
+  },
+  "corvacct": {
+   "buildoptions": [
+    "corfort",
+    "cormex",
+    "corrad",
+    "corsolar"
+   ],
+   "file": "units/corvehicles/t2/corvacct.lua"
+  },
+  "corvalk": {
+   "buildoptions": [],
+   "file": "units/coraircraft/corvalk.lua"
+  },
+  "corvamp": {
+   "buildoptions": [],
+   "file": "units/coraircraft/t2/corvamp.lua"
+  },
+  "corveng": {
+   "buildoptions": [],
+   "file": "units/coraircraft/corveng.lua"
+  },
+  "corves": {
+   "buildoptions": [],
+   "file": "units/scavengers/vehicles/corves.lua"
+  },
+  "corvipe": {
+   "buildoptions": [],
+   "file": "units/corbuildings/landdefenceoffence/corvipe.lua"
+  },
+  "corvoyr": {
+   "buildoptions": [],
+   "file": "units/corbots/t2/corvoyr.lua"
+  },
+  "corvp": {
+   "buildoptions": [
+    "corcv",
+    "corfav",
+    "corgarp",
+    "corgator",
+    "corlevlr",
+    "cormist",
+    "cormlv",
+    "cormuskrat",
+    "corraid",
+    "corwolv"
+   ],
+   "file": "units/corbuildings/landfactories/corvp.lua"
+  },
+  "corvrad": {
+   "buildoptions": [],
+   "file": "units/corvehicles/t2/corvrad.lua"
+  },
+  "corvroc": {
+   "buildoptions": [],
+   "file": "units/corvehicles/t2/corvroc.lua"
+  },
+  "corwin": {
+   "buildoptions": [],
+   "file": "units/corbuildings/landeconomy/corwin.lua"
+  },
+  "corwint2": {
+   "buildoptions": [],
+   "file": "units/scavengers/buildings/economy/corwint2.lua"
+  },
+  "corwolv": {
+   "buildoptions": [],
+   "file": "units/corvehicles/corwolv.lua"
+  },
+  "critter_ant": {
+   "buildoptions": [],
+   "file": "units/other/critters/critter_ant.lua"
+  },
+  "critter_crab": {
+   "buildoptions": [],
+   "file": "units/other/critters/critter_crab.lua"
+  },
+  "critter_duck": {
+   "buildoptions": [],
+   "file": "units/other/critters/critter_duck.lua"
+  },
+  "critter_goldfish": {
+   "buildoptions": [],
+   "file": "units/other/critters/critter_goldfish.lua"
+  },
+  "critter_gull": {
+   "buildoptions": [],
+   "file": "units/other/critters/critter_gull.lua"
+  },
+  "critter_penguin": {
+   "buildoptions": [],
+   "file": "units/other/critters/critter_penguin.lua"
+  },
+  "critter_penguinbro": {
+   "buildoptions": [],
+   "file": "units/other/critters/critter_penguinbro.lua"
+  },
+  "critter_penguinking": {
+   "buildoptions": [],
+   "file": "units/other/critters/critter_penguinking.lua"
+  },
+  "dbg_sphere": {
+   "buildoptions": [],
+   "file": "units/other/dbg_sphere.lua"
+  },
+  "dbg_sphere_fullmetal": {
+   "buildoptions": [],
+   "file": "units/other/dbg_sphere_fullmetal.lua"
+  },
+  "dice": {
+   "buildoptions": [],
+   "file": "units/other/dice.lua"
+  },
+  "dummycom": {
+   "buildoptions": [],
+   "file": "units/other/dummycom.lua"
+  },
+  "freefusion": {
+   "buildoptions": [],
+   "file": "units/other/freefusion.lua"
+  },
+  "leegmech": {
+   "buildoptions": [],
+   "file": "units/legion/t3/leegmech.lua"
+  },
+  "legaabot": {
+   "buildoptions": [],
+   "file": "units/legion/bots/legaabot.lua"
+  },
+  "legaap": {
+   "buildoptions": [
+    "legaca",
+    "legafigdef",
+    "legatorpbomber",
+    "legfort",
+    "legmineb",
+    "legphoenix",
+    "legstronghold",
+    "legvenator",
+    "legwhisper"
+   ],
+   "file": "units/legion/labs/legaap.lua"
+  },
+  "legabm": {
+   "buildoptions": [],
+   "file": "units/legion/defenses/legabm.lua"
+  },
+  "legaca": {
+   "buildoptions": [
+    "legaap",
+    "legabm",
+    "legacluster",
+    "legadveconv",
+    "legadvestore",
+    "legafus",
+    "legageo",
+    "legajam",
+    "legamstor",
+    "leganavaladvgeo",
+    "legap",
+    "legapopupdef",
+    "legarad",
+    "legbastion",
+    "legdeflector",
+    "legflak",
+    "legforti",
+    "legfus",
+    "leggant",
+    "leglraa",
+    "leglrpc",
+    "legmoho",
+    "legmohocon",
+    "legperdition",
+    "legrampart",
+    "legsd",
+    "legsilo",
+    "legsplab",
+    "legstarfall",
+    "legtarg"
+   ],
+   "file": "units/legion/constructors/legaca.lua"
+  },
+  "legaceb": {
+   "buildoptions": [
+    "legaabot",
+    "legacluster",
+    "legajam",
+    "legamph",
+    "legarad",
+    "legck",
+    "legctl",
+    "legdtr",
+    "legeyes",
+    "legflak",
+    "legforti",
+    "leggob",
+    "leglab",
+    "legmex",
+    "legnanotc",
+    "legnavyconship",
+    "legnavyfrigate",
+    "legsolar",
+    "legstr"
+   ],
+   "file": "units/legion/constructors/legaceb.lua"
+  },
+  "legack": {
+   "buildoptions": [
+    "legabm",
+    "legacluster",
+    "legadveconv",
+    "legadvestore",
+    "legafus",
+    "legageo",
+    "legajam",
+    "legalab",
+    "legamstor",
+    "legapopupdef",
+    "legarad",
+    "legbastion",
+    "legdeflector",
+    "legflak",
+    "legforti",
+    "legfus",
+    "leggant",
+    "leglab",
+    "leglraa",
+    "leglrpc",
+    "legmoho",
+    "legmohocon",
+    "legperdition",
+    "legrampart",
+    "legsd",
+    "legsilo",
+    "legstarfall",
+    "legtarg"
+   ],
+   "file": "units/legion/constructors/legack.lua"
+  },
+  "legacluster": {
+   "buildoptions": [],
+   "file": "units/legion/defenses/legacluster.lua"
+  },
+  "legacv": {
+   "buildoptions": [
+    "legabm",
+    "legacluster",
+    "legadveconv",
+    "legadvestore",
+    "legafus",
+    "legageo",
+    "legajam",
+    "legamstor",
+    "legapopupdef",
+    "legarad",
+    "legavp",
+    "legbastion",
+    "legdeflector",
+    "legflak",
+    "legforti",
+    "legfus",
+    "leggant",
+    "leglraa",
+    "leglrpc",
+    "legmoho",
+    "legmohocon",
+    "legperdition",
+    "legrampart",
+    "legsd",
+    "legsilo",
+    "legstarfall",
+    "legtarg",
+    "legvp"
+   ],
+   "file": "units/legion/constructors/legacv.lua"
+  },
+  "legadvaabot": {
+   "buildoptions": [],
+   "file": "units/legion/bots/t2 bots/legadvaabot.lua"
+  },
+  "legadveconv": {
+   "buildoptions": [],
+   "file": "units/legion/economy/legadveconv.lua"
+  },
+  "legadveconvt3": {
+   "buildoptions": [],
+   "file": "units/scavengers/buildings/economy/legadveconvt3.lua"
+  },
+  "legadvestore": {
+   "buildoptions": [],
+   "file": "units/legion/economy/legadvestore.lua"
+  },
+  "legadvshipyard": {
+   "buildoptions": [
+    "leganavyaaship",
+    "leganavyantinukecarrier",
+    "leganavyantiswarm",
+    "leganavyartyship",
+    "leganavybattleship",
+    "leganavybattlesub",
+    "leganavyconsub",
+    "leganavycruiser",
+    "leganavyengineer",
+    "leganavyflagship",
+    "leganavyheavysub",
+    "leganavymissileship",
+    "leganavyradjamship"
+   ],
+   "file": "units/legion/labs/legadvshipyard.lua"
+  },
+  "legadvsol": {
+   "buildoptions": [],
+   "file": "units/legion/economy/legadvsol.lua"
+  },
+  "legafcv": {
+   "buildoptions": [
+    "legdrag",
+    "leglht",
+    "legmex",
+    "legrad",
+    "legsolar",
+    "legwin"
+   ],
+   "file": "units/legion/constructors/legafcv.lua"
+  },
+  "legafigdef": {
+   "buildoptions": [],
+   "file": "units/legion/air/t2 air/legafigdef.lua"
+  },
+  "legafus": {
+   "buildoptions": [],
+   "file": "units/legion/economy/legafus.lua"
+  },
+  "legafust3": {
+   "buildoptions": [],
+   "file": "units/scavengers/buildings/economy/legafust3.lua"
+  },
+  "legageo": {
+   "buildoptions": [],
+   "file": "units/legion/economy/legageo.lua"
+  },
+  "legah": {
+   "buildoptions": [],
+   "file": "units/legion/hovercraft/legah.lua"
+  },
+  "legaheattank": {
+   "buildoptions": [],
+   "file": "units/legion/vehicles/t2 vehicles/legaheattank.lua"
+  },
+  "legajam": {
+   "buildoptions": [],
+   "file": "units/legion/utilities/legajam.lua"
+  },
+  "legajamk": {
+   "buildoptions": [],
+   "file": "units/legion/bots/t2 bots/legajamk.lua"
+  },
+  "legalab": {
+   "buildoptions": [
+    "legaceb",
+    "legack",
+    "legadvaabot",
+    "legajamk",
+    "legamph",
+    "legaradk",
+    "legaspy",
+    "legbart",
+    "legdecom",
+    "leghrk",
+    "leginc",
+    "leginfestor",
+    "legshot",
+    "legsnapper",
+    "legsrail",
+    "legstr"
+   ],
+   "file": "units/legion/labs/legalab.lua"
+  },
+  "legamcluster": {
+   "buildoptions": [],
+   "file": "units/legion/vehicles/t2 vehicles/legamcluster.lua"
+  },
+  "legamph": {
+   "buildoptions": [],
+   "file": "units/legion/bots/t2 bots/legamph.lua"
+  },
+  "legamphlab": {
+   "buildoptions": [
+    "legaabot",
+    "legadvaabot",
+    "legamph",
+    "legamphtank",
+    "legdecom",
+    "legfloat",
+    "legotter"
+   ],
+   "file": "units/legion/labs/legamphlab.lua"
+  },
+  "legamphtank": {
+   "buildoptions": [],
+   "file": "units/legion/vehicles/legamphtank.lua"
+  },
+  "legamstor": {
+   "buildoptions": [],
+   "file": "units/legion/economy/legamstor.lua"
+  },
+  "leganavalaaturret": {
+   "buildoptions": [],
+   "file": "units/legion/seadefenses/t2/leganavalaaturret.lua"
+  },
+  "leganavaladvgeo": {
+   "buildoptions": [],
+   "file": "units/legion/seaeconomy/t2/leganavaladvgeo.lua"
+  },
+  "leganavaldefturret": {
+   "buildoptions": [],
+   "file": "units/legion/seadefenses/t2/leganavaldefturret.lua"
+  },
+  "leganavaleconv": {
+   "buildoptions": [],
+   "file": "units/legion/seaeconomy/t2/leganavaleconv.lua"
+  },
+  "leganavalfusion": {
+   "buildoptions": [],
+   "file": "units/legion/seaeconomy/t2/leganavalfusion.lua"
+  },
+  "leganavalmex": {
+   "buildoptions": [],
+   "file": "units/legion/seaeconomy/t2/leganavalmex.lua"
+  },
+  "leganavalpinpointer": {
+   "buildoptions": [],
+   "file": "units/legion/seautility/t2/leganavalpinpointer.lua"
+  },
+  "leganavalsonarstation": {
+   "buildoptions": [],
+   "file": "units/legion/seautility/t2/leganavalsonarstation.lua"
+  },
+  "leganavaltorpturret": {
+   "buildoptions": [],
+   "file": "units/legion/seadefenses/t2/leganavaltorpturret.lua"
+  },
+  "leganavyaaship": {
+   "buildoptions": [],
+   "file": "units/legion/ships/t2/leganavyaaship.lua"
+  },
+  "leganavyantinukecarrier": {
+   "buildoptions": [],
+   "file": "units/legion/ships/t2/leganavyantinukecarrier.lua"
+  },
+  "leganavyantiswarm": {
+   "buildoptions": [],
+   "file": "units/legion/ships/t2/leganavyantiswarm.lua"
+  },
+  "leganavyartyship": {
+   "buildoptions": [],
+   "file": "units/legion/ships/t2/leganavyartyship.lua"
+  },
+  "leganavybattleship": {
+   "buildoptions": [],
+   "file": "units/legion/ships/t2/leganavybattleship.lua"
+  },
+  "leganavybattlesub": {
+   "buildoptions": [],
+   "file": "units/legion/ships/t2/leganavybattlesub.lua"
+  },
+  "leganavyconsub": {
+   "buildoptions": [
+    "legadvestore",
+    "legadvshipyard",
+    "legamstor",
+    "leganavalaaturret",
+    "leganavaladvgeo",
+    "leganavaldefturret",
+    "leganavaleconv",
+    "leganavalfusion",
+    "leganavalmex",
+    "leganavalpinpointer",
+    "leganavalsonarstation",
+    "leganavaltorpturret",
+    "leggantuw",
+    "legsy"
+   ],
+   "file": "units/legion/constructors/leganavyconsub.lua"
+  },
+  "leganavycruiser": {
+   "buildoptions": [],
+   "file": "units/legion/ships/t2/leganavycruiser.lua"
+  },
+  "leganavyengineer": {
+   "buildoptions": [
+    "corfmine3",
+    "legacluster",
+    "leganavalaaturret",
+    "leganavaldefturret",
+    "legarad",
+    "legfdrag",
+    "legfhive",
+    "legfmg",
+    "legfrad",
+    "legmex",
+    "legnanotcplat",
+    "legnavyaaship",
+    "legnavyconship",
+    "legnavydestro",
+    "legnavyscout",
+    "legsy",
+    "legtide",
+    "legtl"
+   ],
+   "file": "units/legion/constructors/leganavyengineer.lua"
+  },
+  "leganavyflagship": {
+   "buildoptions": [],
+   "file": "units/legion/ships/t2/leganavyflagship.lua"
+  },
+  "leganavyheavysub": {
+   "buildoptions": [],
+   "file": "units/legion/ships/t2/leganavyheavysub.lua"
+  },
+  "leganavymissileship": {
+   "buildoptions": [],
+   "file": "units/legion/ships/t2/leganavymissileship.lua"
+  },
+  "leganavyradjamship": {
+   "buildoptions": [],
+   "file": "units/legion/ships/t2/leganavyradjamship.lua"
+  },
+  "legap": {
+   "buildoptions": [
+    "legatrans",
+    "legca",
+    "legcib",
+    "legfig",
+    "legkam",
+    "leglts",
+    "legmos"
+   ],
+   "file": "units/legion/labs/legap.lua"
+  },
+  "legapollyon": {
+   "buildoptions": [],
+   "file": "units/scavengers/vehicles/legapollyon.lua"
+  },
+  "legapopupdef": {
+   "buildoptions": [],
+   "file": "units/legion/defenses/legapopupdef.lua"
+  },
+  "legapt3": {
+   "buildoptions": [
+    "legaca",
+    "legfortt4",
+    "legmost3"
+   ],
+   "file": "units/scavengers/buildings/factories/legapt3.lua"
+  },
+  "legarad": {
+   "buildoptions": [],
+   "file": "units/legion/utilities/legarad.lua"
+  },
+  "legaradk": {
+   "buildoptions": [],
+   "file": "units/legion/bots/t2 bots/legaradk.lua"
+  },
+  "legaskirmtank": {
+   "buildoptions": [],
+   "file": "units/legion/vehicles/t2 vehicles/legaskirmtank.lua"
+  },
+  "legaspy": {
+   "buildoptions": [],
+   "file": "units/legion/bots/t2 bots/legaspy.lua"
+  },
+  "legassistdrone": {
+   "buildoptions": [
+    "legadvsol",
+    "legap",
+    "legctl",
+    "legdrag",
+    "legeconv",
+    "legestor",
+    "legeyes",
+    "legfdrag",
+    "legfeconv",
+    "legfhp",
+    "legfrad",
+    "legfrl",
+    "leggeo",
+    "leghp",
+    "leglab",
+    "leglht",
+    "legmex",
+    "legmstor",
+    "legrad",
+    "legrl",
+    "legsolar",
+    "legsy",
+    "legtide",
+    "legtl",
+    "leguwestore",
+    "leguwmstore",
+    "legvp",
+    "legwin"
+   ],
+   "file": "units/legassistdrone.lua"
+  },
+  "legassistdrone_land": {
+   "buildoptions": [
+    "legap",
+    "legctl",
+    "legdrag",
+    "legeconv",
+    "legestor",
+    "legeyes",
+    "legfdrag",
+    "legfeconv",
+    "legfhp",
+    "legfrad",
+    "legfrl",
+    "leghp",
+    "leglab",
+    "leglht",
+    "legmex",
+    "legmstor",
+    "legrad",
+    "legrl",
+    "legsolar",
+    "legsy",
+    "legtide",
+    "legtl",
+    "leguwestore",
+    "leguwmstore",
+    "legvp",
+    "legwin"
+   ],
+   "file": "units/legassistdrone_land.lua"
+  },
+  "legatorpbomber": {
+   "buildoptions": [],
+   "file": "units/legion/air/t2 air/legatorpbomber.lua"
+  },
+  "legatrans": {
+   "buildoptions": [],
+   "file": "units/legion/air/legatrans.lua"
+  },
+  "legavantinuke": {
+   "buildoptions": [],
+   "file": "units/legion/vehicles/t2 vehicles/legavantinuke.lua"
+  },
+  "legavjam": {
+   "buildoptions": [],
+   "file": "units/legion/vehicles/t2 vehicles/legavjam.lua"
+  },
+  "legavp": {
+   "buildoptions": [
+    "legacv",
+    "legafcv",
+    "legaheattank",
+    "legamcluster",
+    "legaskirmtank",
+    "legavantinuke",
+    "legavjam",
+    "legavrad",
+    "legavroc",
+    "legfloat",
+    "leginf",
+    "legmed",
+    "legmrv",
+    "legvcarry",
+    "legvflak"
+   ],
+   "file": "units/legion/labs/legavp.lua"
+  },
+  "legavrad": {
+   "buildoptions": [],
+   "file": "units/legion/vehicles/t2 vehicles/legavrad.lua"
+  },
+  "legavroc": {
+   "buildoptions": [],
+   "file": "units/legion/vehicles/t2 vehicles/legavroc.lua"
+  },
+  "legbal": {
+   "buildoptions": [],
+   "file": "units/legion/bots/legbal.lua"
+  },
+  "legbar": {
+   "buildoptions": [],
+   "file": "units/legion/vehicles/legbar.lua"
+  },
+  "legbart": {
+   "buildoptions": [],
+   "file": "units/legion/bots/t2 bots/legbart.lua"
+  },
+  "legbastion": {
+   "buildoptions": [],
+   "file": "units/legion/defenses/legbastion.lua"
+  },
+  "legbombard": {
+   "buildoptions": [],
+   "file": "units/legion/defenses/legbombard.lua"
+  },
+  "legbunk": {
+   "buildoptions": [],
+   "file": "units/legion/t3/legbunk.lua"
+  },
+  "legca": {
+   "buildoptions": [
+    "legaap",
+    "legadvsol",
+    "legap",
+    "legcluster",
+    "legctl",
+    "legdrag",
+    "legdtr",
+    "legeconv",
+    "legestor",
+    "legeyes",
+    "leggeo",
+    "leghive",
+    "leghp",
+    "legjam",
+    "legjuno",
+    "leglab",
+    "leglht",
+    "leglupara",
+    "legmex",
+    "legmg",
+    "legmstor",
+    "legnanotc",
+    "legrad",
+    "legrhapsis",
+    "legrl",
+    "legsolar",
+    "legsy",
+    "leguwgeo",
+    "legvp",
+    "legwin"
+   ],
+   "file": "units/legion/constructors/legca.lua"
+  },
+  "legcar": {
+   "buildoptions": [],
+   "file": "units/legion/hovercraft/legcar.lua"
+  },
+  "legcen": {
+   "buildoptions": [],
+   "file": "units/legion/bots/legcen.lua"
+  },
+  "legch": {
+   "buildoptions": [
+    "legadvshipyard",
+    "legadvsol",
+    "legamphlab",
+    "legap",
+    "legavp",
+    "legcluster",
+    "legctl",
+    "legdrag",
+    "legdtr",
+    "legeconv",
+    "legestor",
+    "legeyes",
+    "legfdrag",
+    "legfeconv",
+    "legfhive",
+    "legfhp",
+    "legfmg",
+    "legfrad",
+    "legfrl",
+    "leggeo",
+    "leghive",
+    "leghp",
+    "legjam",
+    "legjuno",
+    "leglab",
+    "leglht",
+    "leglupara",
+    "legmex",
+    "legmg",
+    "legmstor",
+    "legnanotc",
+    "legnanotcplat",
+    "legrad",
+    "legrhapsis",
+    "legrl",
+    "legsolar",
+    "legsplab",
+    "legsy",
+    "legtide",
+    "legtl",
+    "leguwestore",
+    "leguwgeo",
+    "leguwmstore",
+    "legvp",
+    "legwin"
+   ],
+   "file": "units/legion/constructors/legch.lua"
+  },
+  "legcib": {
+   "buildoptions": [],
+   "file": "units/legion/air/legcib.lua"
+  },
+  "legck": {
+   "buildoptions": [
+    "legadvsol",
+    "legalab",
+    "legap",
+    "legcluster",
+    "legctl",
+    "legdrag",
+    "legdtr",
+    "legeconv",
+    "legestor",
+    "legeyes",
+    "leggeo",
+    "leghive",
+    "leghp",
+    "legjam",
+    "legjuno",
+    "leglab",
+    "leglht",
+    "leglupara",
+    "legmex",
+    "legmg",
+    "legmstor",
+    "legnanotc",
+    "legrad",
+    "legrhapsis",
+    "legrl",
+    "legsolar",
+    "legsy",
+    "legvp",
+    "legwin"
+   ],
+   "file": "units/legion/constructors/legck.lua"
+  },
+  "legcluster": {
+   "buildoptions": [],
+   "file": "units/legion/defenses/legcluster.lua"
+  },
+  "legcom": {
+   "buildoptions": [
+    "legap",
+    "legctl",
+    "legdrag",
+    "legeconv",
+    "legestor",
+    "legeyes",
+    "legfdrag",
+    "legfeconv",
+    "legfhp",
+    "legfrad",
+    "legfrl",
+    "leghp",
+    "leglab",
+    "leglht",
+    "legmex",
+    "legmstor",
+    "legrad",
+    "legrl",
+    "legsolar",
+    "legsy",
+    "legtide",
+    "legtl",
+    "leguwestore",
+    "leguwmstore",
+    "legvp",
+    "legwin"
+   ],
+   "file": "units/legion/legcom.lua"
+  },
+  "legcomecon": {
+   "buildoptions": [
+    "armadvsol",
+    "armap",
+    "armdl",
+    "armdrag",
+    "armestor",
+    "armeyes",
+    "armfdrag",
+    "armferret",
+    "armfhp",
+    "armfmkr",
+    "armfrad",
+    "armfrt",
+    "armgeo",
+    "armhp",
+    "armllt",
+    "armmakr",
+    "armmstor",
+    "armnanotc",
+    "armrad",
+    "armrl",
+    "armsolar",
+    "armsy",
+    "armtide",
+    "armtl",
+    "armuwes",
+    "armuwms",
+    "armwin",
+    "leglab",
+    "legmex",
+    "legvp"
+   ],
+   "file": "units/legion/other/commanders/legcomecon.lua"
+  },
+  "legcomlvl10": {
+   "buildoptions": [
+    "legadveconv",
+    "legadvestore",
+    "legadvsol",
+    "legaheattank",
+    "legamstor",
+    "leganavalaaturret",
+    "leganavaladvgeo",
+    "leganavaleconv",
+    "leganavalmex",
+    "leganavaltorpturret",
+    "legap",
+    "legarad",
+    "legavantinuke",
+    "legavjam",
+    "legavrad",
+    "legbastion",
+    "legctl",
+    "legdeflector",
+    "legdrag",
+    "legdtr",
+    "legeshotgunmech",
+    "legeyes",
+    "legfdrag",
+    "legfhp",
+    "legflak",
+    "legforti",
+    "legfrad",
+    "legfus",
+    "leggeo",
+    "leghp",
+    "leginf",
+    "leginfestor",
+    "legjuno",
+    "legkeres",
+    "leglab",
+    "legmed",
+    "legmg",
+    "legmoho",
+    "legmrv",
+    "legnanotc",
+    "legnanotcplat",
+    "legshot",
+    "legstronghold",
+    "legsy",
+    "legtide",
+    "legvcarry",
+    "legvflak",
+    "legvp",
+    "legwin"
+   ],
+   "file": "units/legion/legion evocom/legcomlvl10.lua"
+  },
+  "legcomlvl2": {
+   "buildoptions": [
+    "legap",
+    "legctl",
+    "legdrag",
+    "legeconv",
+    "legestor",
+    "legeyes",
+    "legfdrag",
+    "legfeconv",
+    "legfhp",
+    "legfrad",
+    "legfrl",
+    "leggob",
+    "leghades",
+    "leghelios",
+    "leghp",
+    "leglab",
+    "leglht",
+    "leglob",
+    "legmex",
+    "legmstor",
+    "legrad",
+    "legrl",
+    "legsolar",
+    "legsy",
+    "legtide",
+    "legtl",
+    "leguwestore",
+    "leguwmstore",
+    "legvp",
+    "legwin"
+   ],
+   "file": "units/legion/legion evocom/legcomlvl2.lua"
+  },
+  "legcomlvl3": {
+   "buildoptions": [
+    "legadvsol",
+    "legap",
+    "legavjam",
+    "legavrad",
+    "legbar",
+    "legcen",
+    "legctl",
+    "legdrag",
+    "legdtr",
+    "legeconv",
+    "legestor",
+    "legeyes",
+    "legfdrag",
+    "legfeconv",
+    "legfhp",
+    "legfrad",
+    "legfrl",
+    "leggat",
+    "leggeo",
+    "leghive",
+    "leghp",
+    "leginfestor",
+    "legjuno",
+    "legkark",
+    "leglab",
+    "legmex",
+    "legmg",
+    "legmstor",
+    "legnanotc",
+    "legnanotcplat",
+    "legrad",
+    "legrail",
+    "legrl",
+    "legsolar",
+    "legstronghold",
+    "legsy",
+    "legtide",
+    "legtl",
+    "leguwestore",
+    "leguwgeo",
+    "leguwmstore",
+    "legvp",
+    "legwin"
+   ],
+   "file": "units/legion/legion evocom/legcomlvl3.lua"
+  },
+  "legcomlvl4": {
+   "buildoptions": [
+    "legadvsol",
+    "leganavalaaturret",
+    "leganavaltorpturret",
+    "legap",
+    "legarad",
+    "legavantinuke",
+    "legavjam",
+    "legavrad",
+    "legbart",
+    "legctl",
+    "legdrag",
+    "legdtr",
+    "legeconv",
+    "legestor",
+    "legeyes",
+    "legfdrag",
+    "legfeconv",
+    "legfhp",
+    "legflak",
+    "legforti",
+    "legfrad",
+    "leggat",
+    "leggeo",
+    "leghp",
+    "leginfestor",
+    "legjuno",
+    "leglab",
+    "legmed",
+    "legmex",
+    "legmg",
+    "legmstor",
+    "legnanotc",
+    "legnanotcplat",
+    "legshot",
+    "legsolar",
+    "legstr",
+    "legstronghold",
+    "legsy",
+    "legtide",
+    "leguwestore",
+    "leguwgeo",
+    "leguwmstore",
+    "legvcarry",
+    "legvflak",
+    "legvp",
+    "legwin"
+   ],
+   "file": "units/legion/legion evocom/legcomlvl4.lua"
+  },
+  "legcomlvl5": {
+   "buildoptions": [
+    "legadveconv",
+    "legadvestore",
+    "legadvsol",
+    "legaheattank",
+    "legamstor",
+    "leganavalaaturret",
+    "leganavaladvgeo",
+    "leganavaleconv",
+    "leganavalmex",
+    "leganavaltorpturret",
+    "legap",
+    "legarad",
+    "legavantinuke",
+    "legavjam",
+    "legavrad",
+    "legctl",
+    "legdrag",
+    "legdtr",
+    "legeyes",
+    "legfdrag",
+    "legfhp",
+    "legflak",
+    "legforti",
+    "legfrad",
+    "legfus",
+    "leggeo",
+    "leghp",
+    "leginf",
+    "leginfestor",
+    "legjuno",
+    "leglab",
+    "legmed",
+    "legmg",
+    "legmoho",
+    "legnanotc",
+    "legnanotcplat",
+    "legshot",
+    "legsolar",
+    "legstr",
+    "legstronghold",
+    "legsy",
+    "legtide",
+    "legvcarry",
+    "legvflak",
+    "legvp",
+    "legwin"
+   ],
+   "file": "units/legion/legion evocom/legcomlvl5.lua"
+  },
+  "legcomlvl6": {
+   "buildoptions": [
+    "legadveconv",
+    "legadvestore",
+    "legadvsol",
+    "legaheattank",
+    "legamstor",
+    "leganavalaaturret",
+    "leganavaladvgeo",
+    "leganavaleconv",
+    "leganavalmex",
+    "leganavaltorpturret",
+    "legap",
+    "legarad",
+    "legavantinuke",
+    "legavjam",
+    "legavrad",
+    "legbastion",
+    "legctl",
+    "legdrag",
+    "legdtr",
+    "legeyes",
+    "legfdrag",
+    "legfhp",
+    "legflak",
+    "legforti",
+    "legfrad",
+    "legfus",
+    "leggeo",
+    "leghp",
+    "leginf",
+    "leginfestor",
+    "legjuno",
+    "legkeres",
+    "leglab",
+    "legmed",
+    "legmg",
+    "legmoho",
+    "legmrv",
+    "legnanotc",
+    "legnanotcplat",
+    "legshot",
+    "legstronghold",
+    "legsy",
+    "legtide",
+    "legvcarry",
+    "legvflak",
+    "legvp",
+    "legwin"
+   ],
+   "file": "units/legion/legion evocom/legcomlvl6.lua"
+  },
+  "legcomlvl7": {
+   "buildoptions": [
+    "legadveconv",
+    "legadvestore",
+    "legadvsol",
+    "legaheattank",
+    "legamstor",
+    "leganavalaaturret",
+    "leganavaladvgeo",
+    "leganavaleconv",
+    "leganavalmex",
+    "leganavaltorpturret",
+    "legap",
+    "legarad",
+    "legavantinuke",
+    "legavjam",
+    "legavrad",
+    "legbastion",
+    "legctl",
+    "legdrag",
+    "legdtr",
+    "legeyes",
+    "legfdrag",
+    "legfhp",
+    "legflak",
+    "legforti",
+    "legfrad",
+    "legfus",
+    "leggeo",
+    "leghp",
+    "leginf",
+    "leginfestor",
+    "legjuno",
+    "legkeres",
+    "leglab",
+    "legmed",
+    "legmg",
+    "legmoho",
+    "legmrv",
+    "legnanotc",
+    "legnanotcplat",
+    "legshot",
+    "legstronghold",
+    "legsy",
+    "legtide",
+    "legvcarry",
+    "legvflak",
+    "legvp",
+    "legwin"
+   ],
+   "file": "units/legion/legion evocom/legcomlvl7.lua"
+  },
+  "legcomlvl8": {
+   "buildoptions": [
+    "legadveconv",
+    "legadvestore",
+    "legadvsol",
+    "legaheattank",
+    "legamstor",
+    "leganavalaaturret",
+    "leganavaladvgeo",
+    "leganavaleconv",
+    "leganavalmex",
+    "leganavaltorpturret",
+    "legap",
+    "legarad",
+    "legavantinuke",
+    "legavjam",
+    "legavrad",
+    "legbastion",
+    "legctl",
+    "legdeflector",
+    "legdrag",
+    "legdtr",
+    "legeyes",
+    "legfdrag",
+    "legfhp",
+    "legflak",
+    "legforti",
+    "legfrad",
+    "legfus",
+    "leggeo",
+    "leghp",
+    "leginf",
+    "leginfestor",
+    "legjuno",
+    "legkeres",
+    "leglab",
+    "legmed",
+    "legmg",
+    "legmoho",
+    "legmrv",
+    "legnanotc",
+    "legnanotcplat",
+    "legshot",
+    "legstronghold",
+    "legsy",
+    "legtide",
+    "legvcarry",
+    "legvflak",
+    "legvp",
+    "legwin"
+   ],
+   "file": "units/legion/legion evocom/legcomlvl8.lua"
+  },
+  "legcomlvl9": {
+   "buildoptions": [
+    "legadveconv",
+    "legadvestore",
+    "legadvsol",
+    "legaheattank",
+    "legamstor",
+    "leganavalaaturret",
+    "leganavaladvgeo",
+    "leganavaleconv",
+    "leganavalmex",
+    "leganavaltorpturret",
+    "legap",
+    "legarad",
+    "legavantinuke",
+    "legavjam",
+    "legavrad",
+    "legbastion",
+    "legctl",
+    "legdeflector",
+    "legdrag",
+    "legdtr",
+    "legeshotgunmech",
+    "legeyes",
+    "legfdrag",
+    "legfhp",
+    "legflak",
+    "legforti",
+    "legfrad",
+    "legfus",
+    "leggeo",
+    "leghp",
+    "leginf",
+    "leginfestor",
+    "legjuno",
+    "legkeres",
+    "leglab",
+    "legmed",
+    "legmg",
+    "legmoho",
+    "legmrv",
+    "legnanotc",
+    "legnanotcplat",
+    "legshot",
+    "legstronghold",
+    "legsy",
+    "legtide",
+    "legvcarry",
+    "legvflak",
+    "legvp",
+    "legwin"
+   ],
+   "file": "units/legion/legion evocom/legcomlvl9.lua"
+  },
+  "legcomoff": {
+   "buildoptions": [
+    "armap",
+    "armdl",
+    "armdrag",
+    "armestor",
+    "armeyes",
+    "armfdrag",
+    "armfhp",
+    "armfmkr",
+    "armfrad",
+    "armfrt",
+    "armhp",
+    "armllt",
+    "armmakr",
+    "armmstor",
+    "armrad",
+    "armrl",
+    "armsolar",
+    "armsy",
+    "armtide",
+    "armtl",
+    "armuwes",
+    "armuwms",
+    "armwin",
+    "corjamt",
+    "leggob",
+    "leglab",
+    "legmex",
+    "legvp"
+   ],
+   "file": "units/legion/other/commanders/legcomoff.lua"
+  },
+  "legcomt2com": {
+   "buildoptions": [
+    "armap",
+    "armdl",
+    "armdrag",
+    "armestor",
+    "armeyes",
+    "armfdrag",
+    "armferret",
+    "armfhp",
+    "armfmkr",
+    "armfrad",
+    "armfrt",
+    "armhp",
+    "armllt",
+    "armmakr",
+    "armmstor",
+    "armnanotc",
+    "armrad",
+    "armrl",
+    "armsolar",
+    "armsy",
+    "armtide",
+    "armtl",
+    "armuwes",
+    "armuwms",
+    "armwin",
+    "corjamt",
+    "leggob",
+    "leglab",
+    "legmex",
+    "legmg",
+    "legvp"
+   ],
+   "file": "units/legion/other/commanders/legcomt2com.lua"
+  },
+  "legcomt2def": {
+   "buildoptions": [
+    "armap",
+    "armcir",
+    "armclaw",
+    "armdl",
+    "armdrag",
+    "armestor",
+    "armeyes",
+    "armfdrag",
+    "armferret",
+    "armfhp",
+    "armfmkr",
+    "armfrad",
+    "armfrt",
+    "armguard",
+    "armhp",
+    "armllt",
+    "armmakr",
+    "armmstor",
+    "armrad",
+    "armrl",
+    "armsolar",
+    "armsy",
+    "armtide",
+    "armtl",
+    "armuwes",
+    "armuwms",
+    "armwin",
+    "corjamt",
+    "leglab",
+    "legmex",
+    "legmg",
+    "legvp"
+   ],
+   "file": "units/legion/other/commanders/legcomt2def.lua"
+  },
+  "legcomt2off": {
+   "buildoptions": [
+    "armadvsol",
+    "armap",
+    "armatlas",
+    "armdl",
+    "armdrag",
+    "armestor",
+    "armeyes",
+    "armfdrag",
+    "armferret",
+    "armfhp",
+    "armfmkr",
+    "armfrad",
+    "armfrt",
+    "armgeo",
+    "armhp",
+    "armllt",
+    "armmakr",
+    "armmine1",
+    "armmstor",
+    "armnanotc",
+    "armpeep",
+    "armrad",
+    "armrl",
+    "armsolar",
+    "armsy",
+    "armtide",
+    "armtl",
+    "armuwes",
+    "armuwms",
+    "armwin",
+    "corjamt",
+    "legbal",
+    "leggat",
+    "leggob",
+    "leglab",
+    "legmex",
+    "legmg",
+    "legvp"
+   ],
+   "file": "units/legion/other/commanders/legcomt2off.lua"
+  },
+  "legctl": {
+   "buildoptions": [],
+   "file": "units/legion/seadefenses/legctl.lua"
+  },
+  "legcv": {
+   "buildoptions": [
+    "legadvsol",
+    "legap",
+    "legavp",
+    "legcluster",
+    "legctl",
+    "legdrag",
+    "legdtr",
+    "legeconv",
+    "legestor",
+    "legeyes",
+    "leggeo",
+    "leghive",
+    "leghp",
+    "legjam",
+    "legjuno",
+    "leglab",
+    "leglht",
+    "leglupara",
+    "legmex",
+    "legmg",
+    "legmstor",
+    "legnanotc",
+    "legrad",
+    "legrhapsis",
+    "legrl",
+    "legsolar",
+    "legsy",
+    "legvp",
+    "legwin"
+   ],
+   "file": "units/legion/constructors/legcv.lua"
+  },
+  "legdecom": {
+   "buildoptions": [
+    "legeconv",
+    "legestor",
+    "legfeconv",
+    "leglht",
+    "legmex",
+    "legmine1",
+    "legmine2",
+    "legmine3",
+    "legmstor",
+    "legrad",
+    "legrl",
+    "legsolar",
+    "legtide",
+    "leguwestore",
+    "leguwmstore",
+    "legwin"
+   ],
+   "file": "units/legion/bots/t2 bots/legdecom.lua"
+  },
+  "legdecomlvl10": {
+   "buildoptions": [],
+   "file": "units/legion/legion evocom/legevodecom.lua"
+  },
+  "legdecomlvl2": {
+   "buildoptions": [],
+   "file": "units/legion/legion evocom/legevodecom.lua"
+  },
+  "legdecomlvl3": {
+   "buildoptions": [],
+   "file": "units/legion/legion evocom/legevodecom.lua"
+  },
+  "legdecomlvl4": {
+   "buildoptions": [],
+   "file": "units/legion/legion evocom/legevodecom.lua"
+  },
+  "legdecomlvl5": {
+   "buildoptions": [],
+   "file": "units/legion/legion evocom/legevodecom.lua"
+  },
+  "legdecomlvl6": {
+   "buildoptions": [],
+   "file": "units/legion/legion evocom/legevodecom.lua"
+  },
+  "legdecomlvl7": {
+   "buildoptions": [],
+   "file": "units/legion/legion evocom/legevodecom.lua"
+  },
+  "legdecomlvl8": {
+   "buildoptions": [],
+   "file": "units/legion/legion evocom/legevodecom.lua"
+  },
+  "legdecomlvl9": {
+   "buildoptions": [],
+   "file": "units/legion/legion evocom/legevodecom.lua"
+  },
+  "legdeflector": {
+   "buildoptions": [],
+   "file": "units/legion/utilities/legdeflector.lua"
+  },
+  "legdrag": {
+   "buildoptions": [],
+   "file": "units/legion/defenses/legdrag.lua"
+  },
+  "legdrone": {
+   "buildoptions": [],
+   "file": "units/legion/air/legdrone.lua"
+  },
+  "legdtf": {
+   "buildoptions": [],
+   "file": "units/scavengers/buildings/defenseoffense/legdtf.lua"
+  },
+  "legdtl": {
+   "buildoptions": [],
+   "file": "units/scavengers/buildings/defenseoffense/legdtl.lua"
+  },
+  "legdtm": {
+   "buildoptions": [],
+   "file": "units/scavengers/buildings/defenseoffense/legdtm.lua"
+  },
+  "legdtr": {
+   "buildoptions": [],
+   "file": "units/legion/defenses/legdtr.lua"
+  },
+  "legeallterrainmech": {
+   "buildoptions": [],
+   "file": "units/legion/t3/legeallterrainmech.lua"
+  },
+  "legeconv": {
+   "buildoptions": [],
+   "file": "units/legion/economy/legeconv.lua"
+  },
+  "legeheatraymech": {
+   "buildoptions": [],
+   "file": "units/legion/t3/legeheatraymech.lua"
+  },
+  "legeheatraymech_old": {
+   "buildoptions": [],
+   "file": "units/legion/t3/legeheatraymech_old.lua"
+  },
+  "legehovertank": {
+   "buildoptions": [],
+   "file": "units/legion/t3/legehovertank.lua"
+  },
+  "legelrpcmech": {
+   "buildoptions": [],
+   "file": "units/legion/t3/legelrpcmech.lua"
+  },
+  "legerailtank": {
+   "buildoptions": [],
+   "file": "units/legion/t3/legerailtank.lua"
+  },
+  "legeshotgunmech": {
+   "buildoptions": [],
+   "file": "units/legion/t3/legeshotgunmech.lua"
+  },
+  "legestor": {
+   "buildoptions": [],
+   "file": "units/legion/economy/legestor.lua"
+  },
+  "legeyes": {
+   "buildoptions": [],
+   "file": "units/legion/utilities/legeyes.lua"
+  },
+  "legfdrag": {
+   "buildoptions": [],
+   "file": "units/legion/seadefenses/legfdrag.lua"
+  },
+  "legfeconv": {
+   "buildoptions": [],
+   "file": "units/legion/seaeconomy/legfeconv.lua"
+  },
+  "legfhive": {
+   "buildoptions": [],
+   "file": "units/legion/seadefenses/legfhive.lua"
+  },
+  "legfhp": {
+   "buildoptions": [
+    "legah",
+    "legcar",
+    "legch",
+    "legmh",
+    "legner",
+    "legsh"
+   ],
+   "file": "units/legion/labs/legfhp.lua"
+  },
+  "legfig": {
+   "buildoptions": [],
+   "file": "units/legion/air/legfig.lua"
+  },
+  "legflak": {
+   "buildoptions": [],
+   "file": "units/legion/defenses/legflak.lua"
+  },
+  "legfloat": {
+   "buildoptions": [],
+   "file": "units/legion/vehicles/t2 vehicles/legfloat.lua"
+  },
+  "legfmg": {
+   "buildoptions": [],
+   "file": "units/legion/seadefenses/legfmg.lua"
+  },
+  "legfort": {
+   "buildoptions": [],
+   "file": "units/legion/air/t2 air/legfort.lua"
+  },
+  "legforti": {
+   "buildoptions": [],
+   "file": "units/legion/defenses/legforti.lua"
+  },
+  "legfortt4": {
+   "buildoptions": [],
+   "file": "units/scavengers/air/legfortt4.lua"
+  },
+  "legfrad": {
+   "buildoptions": [],
+   "file": "units/legion/seautility/legfrad.lua"
+  },
+  "legfrl": {
+   "buildoptions": [],
+   "file": "units/legion/seadefenses/legfrl.lua"
+  },
+  "legfus": {
+   "buildoptions": [],
+   "file": "units/legion/economy/legfus.lua"
+  },
+  "leggant": {
+   "buildoptions": [
+    "legeallterrainmech",
+    "legeheatraymech",
+    "legehovertank",
+    "legelrpcmech",
+    "legerailtank",
+    "legeshotgunmech",
+    "legjav",
+    "legkeres"
+   ],
+   "file": "units/legion/labs/leggant.lua"
+  },
+  "leggantuw": {
+   "buildoptions": [
+    "legamph",
+    "leganavybattleship",
+    "legeheatraymech",
+    "legehovertank",
+    "legfloat",
+    "legjav"
+   ],
+   "file": "units/legion/labs/leggantuw.lua"
+  },
+  "leggat": {
+   "buildoptions": [],
+   "file": "units/legion/vehicles/leggat.lua"
+  },
+  "leggatet3": {
+   "buildoptions": [],
+   "file": "units/legion/defenses/leggatet3.lua"
+  },
+  "leggeo": {
+   "buildoptions": [],
+   "file": "units/legion/economy/leggeo.lua"
+  },
+  "leggob": {
+   "buildoptions": [],
+   "file": "units/legion/bots/leggob.lua"
+  },
+  "leggobt3": {
+   "buildoptions": [],
+   "file": "units/scavengers/bots/leggobt3.lua"
+  },
+  "leghaap": {
+   "buildoptions": [
+    "legafigdef",
+    "legatorpbomber",
+    "legfort",
+    "leghaca",
+    "legmineb",
+    "legphoenix",
+    "legstronghold",
+    "legvenator",
+    "legwhisper"
+   ],
+   "file": "units/corbuildings/landfactories/leghaap.lua"
+  },
+  "leghaca": {
+   "buildoptions": [
+    "corsy",
+    "legaap",
+    "legabm",
+    "legacluster",
+    "legadveconv",
+    "legadvestore",
+    "legafus",
+    "legageo",
+    "legamstor",
+    "legap",
+    "legapopupdef",
+    "legbastion",
+    "legdeflector",
+    "legeheatraymech",
+    "legelrpcmech",
+    "legflak",
+    "legforti",
+    "legfus",
+    "leggant",
+    "leghaap",
+    "leglab",
+    "leglraa",
+    "leglrpc",
+    "legmoho",
+    "legnanotc",
+    "legperdition",
+    "legrampart",
+    "legsd",
+    "legsilo",
+    "legstarfall",
+    "legtarg",
+    "legvp"
+   ],
+   "file": "units/corseaplanes/leghaca.lua"
+  },
+  "leghack": {
+   "buildoptions": [
+    "legabm",
+    "legacluster",
+    "legadveconv",
+    "legadvestore",
+    "legafus",
+    "legageo",
+    "legalab",
+    "legamstor",
+    "legap",
+    "legapopupdef",
+    "legbastion",
+    "legdeflector",
+    "legeheatraymech",
+    "legelrpcmech",
+    "legflak",
+    "legforti",
+    "legfus",
+    "leggant",
+    "leghalab",
+    "leglab",
+    "leglraa",
+    "leglrpc",
+    "legmoho",
+    "legnanotc",
+    "legperdition",
+    "legrampart",
+    "legsd",
+    "legsilo",
+    "legstarfall",
+    "legsy",
+    "legtarg",
+    "legvp"
+   ],
+   "file": "units/legion/constructors/leghack.lua"
+  },
+  "leghacv": {
+   "buildoptions": [
+    "legabm",
+    "legacluster",
+    "legadveconv",
+    "legadvestore",
+    "legafus",
+    "legageo",
+    "legamstor",
+    "legap",
+    "legapopupdef",
+    "legavp",
+    "legbastion",
+    "legdeflector",
+    "legeheatraymech",
+    "legelrpcmech",
+    "legflak",
+    "legforti",
+    "legfus",
+    "leggant",
+    "leghavp",
+    "leglab",
+    "leglraa",
+    "leglrpc",
+    "legmoho",
+    "legnanotc",
+    "legperdition",
+    "legrampart",
+    "legsd",
+    "legsilo",
+    "legstarfall",
+    "legsy",
+    "legtarg",
+    "legvp"
+   ],
+   "file": "units/legion/constructors/leghacv.lua"
+  },
+  "leghades": {
+   "buildoptions": [],
+   "file": "units/legion/vehicles/leghades.lua"
+  },
+  "leghalab": {
+   "buildoptions": [
+    "legadvaabot",
+    "legajamk",
+    "legamph",
+    "legaspy",
+    "legdecom",
+    "leghack",
+    "leginc",
+    "legjav",
+    "legshot",
+    "legsrail"
+   ],
+   "file": "units/legion/labs/leghalab.lua"
+  },
+  "leghavp": {
+   "buildoptions": [
+    "legaheattank",
+    "legavantinuke",
+    "legavjam",
+    "legavroc",
+    "legehovertank",
+    "leghacv",
+    "leginf",
+    "legmed",
+    "legmrv",
+    "legvflak"
+   ],
+   "file": "units/legion/labs/leghavp.lua"
+  },
+  "legheavydrone": {
+   "buildoptions": [],
+   "file": "units/legion/air/t2 air/legheavydrone.lua"
+  },
+  "legheavydronesmall": {
+   "buildoptions": [],
+   "file": "units/legion/air/t2 air/legheavydronesmall.lua"
+  },
+  "leghelios": {
+   "buildoptions": [],
+   "file": "units/legion/vehicles/leghelios.lua"
+  },
+  "leghive": {
+   "buildoptions": [],
+   "file": "units/legion/defenses/leghive.lua"
+  },
+  "leghp": {
+   "buildoptions": [
+    "legah",
+    "legcar",
+    "legch",
+    "legmh",
+    "legner",
+    "legsh"
+   ],
+   "file": "units/legion/labs/leghp.lua"
+  },
+  "leghrk": {
+   "buildoptions": [],
+   "file": "units/legion/bots/t2 bots/leghrk.lua"
+  },
+  "leginc": {
+   "buildoptions": [],
+   "file": "units/legion/bots/t2 bots/leginc.lua"
+  },
+  "leginf": {
+   "buildoptions": [],
+   "file": "units/legion/vehicles/t2 vehicles/leginf.lua"
+  },
+  "leginfestor": {
+   "buildoptions": [
+    "leginfestor"
+   ],
+   "file": "units/legion/bots/t2 bots/leginfestor.lua"
+  },
+  "legionnaire": {
+   "buildoptions": [],
+   "file": "units/legion/air/t2 air/legionnaire.lua"
+  },
+  "legjam": {
+   "buildoptions": [],
+   "file": "units/legion/utilities/legjam.lua"
+  },
+  "legjav": {
+   "buildoptions": [],
+   "file": "units/legion/t3/legjav.lua"
+  },
+  "legjuno": {
+   "buildoptions": [],
+   "file": "units/legion/utilities/legjuno.lua"
+  },
+  "legkam": {
+   "buildoptions": [],
+   "file": "units/legion/air/legkam.lua"
+  },
+  "legkark": {
+   "buildoptions": [],
+   "file": "units/legion/bots/legkark.lua"
+  },
+  "legkeres": {
+   "buildoptions": [],
+   "file": "units/legion/t3/legkeres.lua"
+  },
+  "leglab": {
+   "buildoptions": [
+    "legaabot",
+    "legbal",
+    "legcen",
+    "legck",
+    "leggob",
+    "legkark",
+    "leglob",
+    "legrezbot"
+   ],
+   "file": "units/legion/labs/leglab.lua"
+  },
+  "leglht": {
+   "buildoptions": [],
+   "file": "units/legion/defenses/leglht.lua"
+  },
+  "leglob": {
+   "buildoptions": [],
+   "file": "units/legion/bots/leglob.lua"
+  },
+  "leglraa": {
+   "buildoptions": [],
+   "file": "units/legion/defenses/leglraa.lua"
+  },
+  "leglrpc": {
+   "buildoptions": [],
+   "file": "units/legion/defenses/leglrpc.lua"
+  },
+  "leglts": {
+   "buildoptions": [],
+   "file": "units/legion/air/leglts.lua"
+  },
+  "leglupara": {
+   "buildoptions": [],
+   "file": "units/legion/defenses/leglupara.lua"
+  },
+  "legmed": {
+   "buildoptions": [],
+   "file": "units/legion/vehicles/t2 vehicles/legmed.lua"
+  },
+  "legmex": {
+   "buildoptions": [],
+   "file": "units/legion/economy/legmex.lua"
+  },
+  "legmext15": {
+   "buildoptions": [],
+   "file": "units/scavengers/buildings/economy/legmext15.lua"
+  },
+  "legmg": {
+   "buildoptions": [],
+   "file": "units/legion/defenses/legmg.lua"
+  },
+  "legmh": {
+   "buildoptions": [],
+   "file": "units/legion/hovercraft/legmh.lua"
+  },
+  "legmine1": {
+   "buildoptions": [],
+   "file": "units/legion/utilities/legmine1.lua"
+  },
+  "legmine2": {
+   "buildoptions": [],
+   "file": "units/legion/utilities/legmine2.lua"
+  },
+  "legmine3": {
+   "buildoptions": [],
+   "file": "units/legion/utilities/legmine3.lua"
+  },
+  "legmineb": {
+   "buildoptions": [],
+   "file": "units/legion/air/t2 air/legmineb.lua"
+  },
+  "legministarfall": {
+   "buildoptions": [],
+   "file": "units/scavengers/buildings/defenseoffense/legministarfall.lua"
+  },
+  "legmlv": {
+   "buildoptions": [
+    "legdrag",
+    "legeyes",
+    "legmine1",
+    "legmine2",
+    "legmine3"
+   ],
+   "file": "units/legion/vehicles/legmlv.lua"
+  },
+  "legmoho": {
+   "buildoptions": [],
+   "file": "units/legion/economy/legmoho.lua"
+  },
+  "legmohobp": {
+   "buildoptions": [],
+   "file": "units/legion/economy/legmohobp.lua"
+  },
+  "legmohobpct": {
+   "buildoptions": [],
+   "file": "units/legion/economy/legmohobpct.lua"
+  },
+  "legmohocon": {
+   "buildoptions": [],
+   "file": "units/legion/economy/legmohocon.lua"
+  },
+  "legmohoconct": {
+   "buildoptions": [],
+   "file": "units/legion/economy/legmohoconct.lua"
+  },
+  "legmohoconin": {
+   "buildoptions": [],
+   "file": "units/legion/economy/legmohoconin.lua"
+  },
+  "legmos": {
+   "buildoptions": [],
+   "file": "units/legion/air/legmos.lua"
+  },
+  "legmost3": {
+   "buildoptions": [],
+   "file": "units/scavengers/air/legmost3.lua"
+  },
+  "legmrv": {
+   "buildoptions": [],
+   "file": "units/legion/vehicles/t2 vehicles/legmrv.lua"
+  },
+  "legmstor": {
+   "buildoptions": [],
+   "file": "units/legion/economy/legmstor.lua"
+  },
+  "legnanotc": {
+   "buildoptions": [],
+   "file": "units/legion/utilities/legnanotc.lua"
+  },
+  "legnanotcbase": {
+   "buildoptions": [],
+   "file": "units/other/legnanotcbase.lua"
+  },
+  "legnanotcplat": {
+   "buildoptions": [],
+   "file": "units/legion/utilities/legnanotcplat.lua"
+  },
+  "legnanotct2": {
+   "buildoptions": [],
+   "file": "units/legion/utilities/legnanotct2.lua"
+  },
+  "legnanotct2plat": {
+   "buildoptions": [],
+   "file": "units/legion/utilities/legnanotct2plat.lua"
+  },
+  "legnap": {
+   "buildoptions": [],
+   "file": "units/legion/air/t2 air/legnap.lua"
+  },
+  "legnavaldefturret": {
+   "buildoptions": [],
+   "file": "units/legion/seadefenses/legnavaldefturret.lua"
+  },
+  "legnavyaaship": {
+   "buildoptions": [],
+   "file": "units/legion/ships/legnavyaaship.lua"
+  },
+  "legnavyartyship": {
+   "buildoptions": [],
+   "file": "units/legion/ships/legnavyartyship.lua"
+  },
+  "legnavyconship": {
+   "buildoptions": [
+    "legadvshipyard",
+    "legamphlab",
+    "legap",
+    "legcluster",
+    "legctl",
+    "legdrag",
+    "legdtr",
+    "legeyes",
+    "legfdrag",
+    "legfeconv",
+    "legfhive",
+    "legfhp",
+    "legfmg",
+    "legfrad",
+    "legfrl",
+    "leggeo",
+    "leglab",
+    "legmex",
+    "legnanotcplat",
+    "legsplab",
+    "legsy",
+    "legtide",
+    "legtl",
+    "leguwestore",
+    "leguwgeo",
+    "leguwmstore",
+    "legvp"
+   ],
+   "file": "units/legion/constructors/legnavyconship.lua"
+  },
+  "legnavydestro": {
+   "buildoptions": [],
+   "file": "units/legion/ships/legnavydestro.lua"
+  },
+  "legnavyfrigate": {
+   "buildoptions": [],
+   "file": "units/legion/ships/legnavyfrigate.lua"
+  },
+  "legnavyrezsub": {
+   "buildoptions": [],
+   "file": "units/legion/ships/legnavyrezsub.lua"
+  },
+  "legnavyscout": {
+   "buildoptions": [],
+   "file": "units/legion/ships/legnavyscout.lua"
+  },
+  "legnavysub": {
+   "buildoptions": [],
+   "file": "units/legion/ships/legnavysub.lua"
+  },
+  "legner": {
+   "buildoptions": [],
+   "file": "units/legion/hovercraft/legner.lua"
+  },
+  "legotter": {
+   "buildoptions": [
+    "legadvsol",
+    "legamphlab",
+    "legap",
+    "legavp",
+    "legcluster",
+    "legctl",
+    "legdrag",
+    "legdtr",
+    "legeconv",
+    "legestor",
+    "legeyes",
+    "legfdrag",
+    "legfeconv",
+    "legfhive",
+    "legfhp",
+    "legfmg",
+    "legfrad",
+    "legfrl",
+    "leggeo",
+    "leghive",
+    "leghp",
+    "legjam",
+    "legjuno",
+    "leglab",
+    "leglht",
+    "leglupara",
+    "legmex",
+    "legmg",
+    "legmstor",
+    "legnanotc",
+    "legnanotcplat",
+    "legrad",
+    "legrhapsis",
+    "legrl",
+    "legsolar",
+    "legsplab",
+    "legsy",
+    "legtide",
+    "legtl",
+    "leguwestore",
+    "leguwgeo",
+    "leguwmstore",
+    "legvp",
+    "legwin"
+   ],
+   "file": "units/legion/constructors/legotter.lua"
+  },
+  "legpede": {
+   "buildoptions": [],
+   "file": "units/scavengers/bots/legpede.lua"
+  },
+  "legperdition": {
+   "buildoptions": [],
+   "file": "units/legion/defenses/legperdition.lua"
+  },
+  "legphoenix": {
+   "buildoptions": [],
+   "file": "units/legion/air/t2 air/legphoenix.lua"
+  },
+  "legrad": {
+   "buildoptions": [],
+   "file": "units/legion/utilities/legrad.lua"
+  },
+  "legrail": {
+   "buildoptions": [],
+   "file": "units/legion/vehicles/legrail.lua"
+  },
+  "legrampart": {
+   "buildoptions": [],
+   "file": "units/legion/economy/legrampart.lua"
+  },
+  "legrezbot": {
+   "buildoptions": [],
+   "file": "units/legion/bots/legrezbot.lua"
+  },
+  "legrhapsis": {
+   "buildoptions": [],
+   "file": "units/legion/defenses/legrhapsis.lua"
+  },
+  "legrl": {
+   "buildoptions": [],
+   "file": "units/legion/defenses/legrl.lua"
+  },
+  "legrwall": {
+   "buildoptions": [],
+   "file": "units/scavengers/buildings/defenseoffense/legrwall.lua"
+  },
+  "legscout": {
+   "buildoptions": [],
+   "file": "units/legion/vehicles/legscout.lua"
+  },
+  "legsd": {
+   "buildoptions": [],
+   "file": "units/legion/utilities/legsd.lua"
+  },
+  "legsh": {
+   "buildoptions": [],
+   "file": "units/legion/hovercraft/legsh.lua"
+  },
+  "legshot": {
+   "buildoptions": [],
+   "file": "units/legion/bots/t2 bots/legshot.lua"
+  },
+  "legsilo": {
+   "buildoptions": [],
+   "file": "units/legion/defenses/legsilo.lua"
+  },
+  "legsnapper": {
+   "buildoptions": [],
+   "file": "units/legion/bots/t2 bots/legsnapper.lua"
+  },
+  "legsolar": {
+   "buildoptions": [],
+   "file": "units/legion/economy/legsolar.lua"
+  },
+  "legspbomber": {
+   "buildoptions": [],
+   "file": "units/legion/seaplanes/legspbomber.lua"
+  },
+  "legspcarrier": {
+   "buildoptions": [],
+   "file": "units/legion/seaplanes/legspcarrier.lua"
+  },
+  "legspcon": {
+   "buildoptions": [
+    "legaap",
+    "legadvsol",
+    "legamphlab",
+    "legap",
+    "legcluster",
+    "legctl",
+    "legdrag",
+    "legdtr",
+    "legeconv",
+    "legestor",
+    "legeyes",
+    "legfdrag",
+    "legfeconv",
+    "legfhive",
+    "legfhp",
+    "legfmg",
+    "legfrad",
+    "legfrl",
+    "leggeo",
+    "leghive",
+    "leghp",
+    "legjam",
+    "legjuno",
+    "leglab",
+    "leglht",
+    "leglupara",
+    "legmex",
+    "legmg",
+    "legmstor",
+    "legnanotc",
+    "legnanotcplat",
+    "legrad",
+    "legrhapsis",
+    "legrl",
+    "legsolar",
+    "legsplab",
+    "legsy",
+    "legtide",
+    "legtl",
+    "leguwestore",
+    "leguwgeo",
+    "leguwmstore",
+    "legvp",
+    "legwin"
+   ],
+   "file": "units/legion/constructors/legspcon.lua"
+  },
+  "legspfighter": {
+   "buildoptions": [],
+   "file": "units/legion/seaplanes/legspfighter.lua"
+  },
+  "legsplab": {
+   "buildoptions": [
+    "legspbomber",
+    "legspcarrier",
+    "legspcon",
+    "legspfighter",
+    "legspradarsonarplane",
+    "legspsurfacegunship",
+    "legsptorpgunship"
+   ],
+   "file": "units/legion/labs/legsplab.lua"
+  },
+  "legspradarsonarplane": {
+   "buildoptions": [],
+   "file": "units/legion/seaplanes/legspradarsonarplane.lua"
+  },
+  "legspsurfacegunship": {
+   "buildoptions": [],
+   "file": "units/legion/seaplanes/legspsurfacegunship.lua"
+  },
+  "legsptorpgunship": {
+   "buildoptions": [],
+   "file": "units/legion/seaplanes/legsptorpgunship.lua"
+  },
+  "legsrail": {
+   "buildoptions": [],
+   "file": "units/legion/bots/t2 bots/legsrail.lua"
+  },
+  "legsrailt4": {
+   "buildoptions": [],
+   "file": "units/scavengers/bots/legsrailt4.lua"
+  },
+  "legstarfall": {
+   "buildoptions": [],
+   "file": "units/legion/defenses/legstarfall.lua"
+  },
+  "legstr": {
+   "buildoptions": [],
+   "file": "units/legion/bots/t2 bots/legstr.lua"
+  },
+  "legstronghold": {
+   "buildoptions": [],
+   "file": "units/legion/air/t2 air/legstronghold.lua"
+  },
+  "legsy": {
+   "buildoptions": [
+    "legnavyaaship",
+    "legnavyartyship",
+    "legnavyconship",
+    "legnavydestro",
+    "legnavyfrigate",
+    "legnavyrezsub",
+    "legnavyscout",
+    "legnavysub"
+   ],
+   "file": "units/legion/labs/legsy.lua"
+  },
+  "legtarg": {
+   "buildoptions": [],
+   "file": "units/legion/utilities/legtarg.lua"
+  },
+  "legtide": {
+   "buildoptions": [],
+   "file": "units/legion/seaeconomy/legtide.lua"
+  },
+  "legtl": {
+   "buildoptions": [],
+   "file": "units/legion/seadefenses/legtl.lua"
+  },
+  "leguwestore": {
+   "buildoptions": [],
+   "file": "units/legion/seaeconomy/leguwestore.lua"
+  },
+  "leguwgeo": {
+   "buildoptions": [],
+   "file": "units/legion/seaeconomy/leguwgeo.lua"
+  },
+  "leguwmstore": {
+   "buildoptions": [],
+   "file": "units/legion/seaeconomy/leguwmstore.lua"
+  },
+  "legvcarry": {
+   "buildoptions": [],
+   "file": "units/legion/vehicles/t2 vehicles/legvcarry.lua"
+  },
+  "legvenator": {
+   "buildoptions": [],
+   "file": "units/legion/air/t2 air/legvenator.lua"
+  },
+  "legvflak": {
+   "buildoptions": [],
+   "file": "units/legion/vehicles/t2 vehicles/legvflak.lua"
+  },
+  "legvision": {
+   "buildoptions": [],
+   "file": "units/legion/other/legvision.lua"
+  },
+  "legvp": {
+   "buildoptions": [
+    "legamphtank",
+    "legbar",
+    "legcv",
+    "leggat",
+    "leghades",
+    "leghelios",
+    "legmlv",
+    "legotter",
+    "legrail",
+    "legscout"
+   ],
+   "file": "units/legion/labs/legvp.lua"
+  },
+  "legwhisper": {
+   "buildoptions": [],
+   "file": "units/legion/air/t2 air/legwhisper.lua"
+  },
+  "legwin": {
+   "buildoptions": [],
+   "file": "units/legion/economy/legwin.lua"
+  },
+  "legwint2": {
+   "buildoptions": [],
+   "file": "units/scavengers/buildings/economy/legwint2.lua"
+  },
+  "lootboxbronze": {
+   "buildoptions": [],
+   "file": "units/other/lootboxes/lootboxbronze.lua"
+  },
+  "lootboxgold": {
+   "buildoptions": [],
+   "file": "units/other/lootboxes/lootboxgold.lua"
+  },
+  "lootboxnano_t1_var1": {
+   "buildoptions": [],
+   "file": "units/other/lootboxes/lootboxnano.lua"
+  },
+  "lootboxnano_t1_var2": {
+   "buildoptions": [],
+   "file": "units/other/lootboxes/lootboxnano.lua"
+  },
+  "lootboxnano_t1_var3": {
+   "buildoptions": [],
+   "file": "units/other/lootboxes/lootboxnano.lua"
+  },
+  "lootboxnano_t1_var4": {
+   "buildoptions": [],
+   "file": "units/other/lootboxes/lootboxnano.lua"
+  },
+  "lootboxnano_t1_var5": {
+   "buildoptions": [],
+   "file": "units/other/lootboxes/lootboxnano.lua"
+  },
+  "lootboxnano_t1_var6": {
+   "buildoptions": [],
+   "file": "units/other/lootboxes/lootboxnano.lua"
+  },
+  "lootboxnano_t1_var7": {
+   "buildoptions": [],
+   "file": "units/other/lootboxes/lootboxnano.lua"
+  },
+  "lootboxnano_t1_var8": {
+   "buildoptions": [],
+   "file": "units/other/lootboxes/lootboxnano.lua"
+  },
+  "lootboxnano_t1_var9": {
+   "buildoptions": [],
+   "file": "units/other/lootboxes/lootboxnano.lua"
+  },
+  "lootboxnano_t2_var1": {
+   "buildoptions": [],
+   "file": "units/other/lootboxes/lootboxnano.lua"
+  },
+  "lootboxnano_t2_var2": {
+   "buildoptions": [],
+   "file": "units/other/lootboxes/lootboxnano.lua"
+  },
+  "lootboxnano_t2_var3": {
+   "buildoptions": [],
+   "file": "units/other/lootboxes/lootboxnano.lua"
+  },
+  "lootboxnano_t2_var4": {
+   "buildoptions": [],
+   "file": "units/other/lootboxes/lootboxnano.lua"
+  },
+  "lootboxnano_t2_var5": {
+   "buildoptions": [],
+   "file": "units/other/lootboxes/lootboxnano.lua"
+  },
+  "lootboxnano_t2_var6": {
+   "buildoptions": [],
+   "file": "units/other/lootboxes/lootboxnano.lua"
+  },
+  "lootboxnano_t2_var7": {
+   "buildoptions": [],
+   "file": "units/other/lootboxes/lootboxnano.lua"
+  },
+  "lootboxnano_t2_var8": {
+   "buildoptions": [],
+   "file": "units/other/lootboxes/lootboxnano.lua"
+  },
+  "lootboxnano_t2_var9": {
+   "buildoptions": [],
+   "file": "units/other/lootboxes/lootboxnano.lua"
+  },
+  "lootboxnano_t3_var1": {
+   "buildoptions": [],
+   "file": "units/other/lootboxes/lootboxnano.lua"
+  },
+  "lootboxnano_t3_var2": {
+   "buildoptions": [],
+   "file": "units/other/lootboxes/lootboxnano.lua"
+  },
+  "lootboxnano_t3_var3": {
+   "buildoptions": [],
+   "file": "units/other/lootboxes/lootboxnano.lua"
+  },
+  "lootboxnano_t3_var4": {
+   "buildoptions": [],
+   "file": "units/other/lootboxes/lootboxnano.lua"
+  },
+  "lootboxnano_t3_var5": {
+   "buildoptions": [],
+   "file": "units/other/lootboxes/lootboxnano.lua"
+  },
+  "lootboxnano_t3_var6": {
+   "buildoptions": [],
+   "file": "units/other/lootboxes/lootboxnano.lua"
+  },
+  "lootboxnano_t3_var7": {
+   "buildoptions": [],
+   "file": "units/other/lootboxes/lootboxnano.lua"
+  },
+  "lootboxnano_t3_var8": {
+   "buildoptions": [],
+   "file": "units/other/lootboxes/lootboxnano.lua"
+  },
+  "lootboxnano_t3_var9": {
+   "buildoptions": [],
+   "file": "units/other/lootboxes/lootboxnano.lua"
+  },
+  "lootboxnano_t4_var1": {
+   "buildoptions": [],
+   "file": "units/other/lootboxes/lootboxnano.lua"
+  },
+  "lootboxnano_t4_var2": {
+   "buildoptions": [],
+   "file": "units/other/lootboxes/lootboxnano.lua"
+  },
+  "lootboxnano_t4_var3": {
+   "buildoptions": [],
+   "file": "units/other/lootboxes/lootboxnano.lua"
+  },
+  "lootboxnano_t4_var4": {
+   "buildoptions": [],
+   "file": "units/other/lootboxes/lootboxnano.lua"
+  },
+  "lootboxnano_t4_var5": {
+   "buildoptions": [],
+   "file": "units/other/lootboxes/lootboxnano.lua"
+  },
+  "lootboxnano_t4_var6": {
+   "buildoptions": [],
+   "file": "units/other/lootboxes/lootboxnano.lua"
+  },
+  "lootboxnano_t4_var7": {
+   "buildoptions": [],
+   "file": "units/other/lootboxes/lootboxnano.lua"
+  },
+  "lootboxnano_t4_var8": {
+   "buildoptions": [],
+   "file": "units/other/lootboxes/lootboxnano.lua"
+  },
+  "lootboxnano_t4_var9": {
+   "buildoptions": [],
+   "file": "units/other/lootboxes/lootboxnano.lua"
+  },
+  "lootboxplatinum": {
+   "buildoptions": [],
+   "file": "units/other/lootboxes/lootboxplatinum.lua"
+  },
+  "lootboxsilver": {
+   "buildoptions": [],
+   "file": "units/other/lootboxes/lootboxsilver.lua"
+  },
+  "lootdroppod_gold": {
+   "buildoptions": [],
+   "file": "units/other/lootboxes/lootdroppod_gold.lua"
+  },
+  "lootdroppod_printer": {
+   "buildoptions": [],
+   "file": "units/other/lootboxes/lootdroppod_printer.lua"
+  },
+  "meteor": {
+   "buildoptions": [],
+   "file": "units/other/meteor.lua"
+  },
+  "mission_command_tower": {
+   "buildoptions": [],
+   "file": "units/other/mission_command_tower.lua"
+  },
+  "nuketest": {
+   "buildoptions": [],
+   "file": "units/other/nuketest.lua"
+  },
+  "nuketestcor": {
+   "buildoptions": [],
+   "file": "units/other/nuketestcor.lua"
+  },
+  "nuketestorg": {
+   "buildoptions": [],
+   "file": "units/other/nuketestorg.lua"
+  },
+  "pbr_cube": {
+   "buildoptions": [],
+   "file": "units/other/pbr_cube.lua"
+  },
+  "raptor_6legged_l": {
+   "buildoptions": [],
+   "file": "units/other/raptors/swarmer/allterrain/raptor_6legged_l.lua"
+  },
+  "raptor_air_bomber_acid_t2_v1": {
+   "buildoptions": [],
+   "file": "units/other/raptors/acid/raptor_air_bomber_acid_t2_v1.lua"
+  },
+  "raptor_air_bomber_basic_t1_v1": {
+   "buildoptions": [],
+   "file": "units/other/raptors/bomber/raptor_air_bomber_basic_t1_v1.lua"
+  },
+  "raptor_air_bomber_basic_t2_v1": {
+   "buildoptions": [],
+   "file": "units/other/raptors/bomber/raptor_air_bomber_basic_t2_v1.lua"
+  },
+  "raptor_air_bomber_basic_t2_v2": {
+   "buildoptions": [],
+   "file": "units/other/raptors/bomber/raptor_air_bomber_basic_t2_v2.lua"
+  },
+  "raptor_air_bomber_basic_t4_v1": {
+   "buildoptions": [],
+   "file": "units/other/raptors/bomber/raptor_air_bomber_basic_t4_v1.lua"
+  },
+  "raptor_air_bomber_basic_t4_v2": {
+   "buildoptions": [],
+   "file": "units/other/raptors/bomber/raptor_air_bomber_basic_t4_v2.lua"
+  },
+  "raptor_air_bomber_brood_t4_v2": {
+   "buildoptions": [],
+   "file": "units/other/raptors/brood/raptor_air_bomber_brood_t4_v2.lua"
+  },
+  "raptor_air_bomber_brood_t4_v3": {
+   "buildoptions": [],
+   "file": "units/other/raptors/brood/raptor_air_bomber_brood_t4_v3.lua"
+  },
+  "raptor_air_bomber_brood_t4_v4": {
+   "buildoptions": [],
+   "file": "units/other/raptors/brood/raptor_air_bomber_brood_t4_v4.lua"
+  },
+  "raptor_air_bomber_emp_t2_v1": {
+   "buildoptions": [],
+   "file": "units/other/raptors/electric/raptor_air_bomber_emp_t2_v1.lua"
+  },
+  "raptor_air_fighter_basic_t1_v1": {
+   "buildoptions": [],
+   "file": "units/other/raptors/fighter/raptor_air_fighter_basic_t1_v1.lua"
+  },
+  "raptor_air_fighter_basic_t2_v1": {
+   "buildoptions": [],
+   "file": "units/other/raptors/fighter/raptor_air_fighter_basic_t2_v1.lua"
+  },
+  "raptor_air_fighter_basic_t2_v2": {
+   "buildoptions": [],
+   "file": "units/other/raptors/fighter/raptor_air_fighter_basic_t2_v2.lua"
+  },
+  "raptor_air_fighter_basic_t2_v3": {
+   "buildoptions": [],
+   "file": "units/other/raptors/fighter/raptor_air_fighter_basic_t2_v3.lua"
+  },
+  "raptor_air_fighter_basic_t2_v4": {
+   "buildoptions": [],
+   "file": "units/other/raptors/fighter/raptor_air_fighter_basic_t2_v4.lua"
+  },
+  "raptor_air_fighter_basic_t4_v1": {
+   "buildoptions": [],
+   "file": "units/other/raptors/fighter/raptor_air_fighter_basic_t4_v1.lua"
+  },
+  "raptor_air_gunship_acid_t2_v1": {
+   "buildoptions": [],
+   "file": "units/other/raptors/raptor_air_gunship_acid_t2_v1.lua"
+  },
+  "raptor_air_gunship_antiair_t2_v1": {
+   "buildoptions": [],
+   "file": "units/other/raptors/raptor_air_gunship_antiair_t2_v1.lua"
+  },
+  "raptor_air_gunship_basic_t2_v1": {
+   "buildoptions": [],
+   "file": "units/other/raptors/raptor_air_gunship_basic_t2_v1.lua"
+  },
+  "raptor_air_gunship_emp_t2_v1": {
+   "buildoptions": [],
+   "file": "units/other/raptors/raptor_air_gunship_emp_t2_v1.lua"
+  },
+  "raptor_air_gunship_fire_t2_v1": {
+   "buildoptions": [],
+   "file": "units/other/raptors/raptor_air_gunship_fire_t2_v1.lua"
+  },
+  "raptor_air_kamikaze_basic_t2_v1": {
+   "buildoptions": [],
+   "file": "units/other/raptors/kamikaze/raptor_air_kamikaze_basic_t2_v1.lua"
+  },
+  "raptor_air_scout_basic_t2_v1": {
+   "buildoptions": [],
+   "file": "units/other/raptors/scout/raptor_air_scout_basic_t2_v1.lua"
+  },
+  "raptor_air_scout_basic_t3_v1": {
+   "buildoptions": [],
+   "file": "units/other/raptors/scout/raptor_air_scout_basic_t3_v1.lua"
+  },
+  "raptor_air_scout_basic_t4_v1": {
+   "buildoptions": [],
+   "file": "units/other/raptors/scout/raptor_air_scout_basic_t4_v1.lua"
+  },
+  "raptor_allterrain_arty_acid_t2_v1": {
+   "buildoptions": [],
+   "file": "units/other/raptors/acid/raptor_allterrain_arty_acid_t2_v1.lua"
+  },
+  "raptor_allterrain_arty_acid_t4_v1": {
+   "buildoptions": [],
+   "file": "units/other/raptors/acid/raptor_allterrain_arty_acid_t4_v1.lua"
+  },
+  "raptor_allterrain_arty_basic_t2_v1": {
+   "buildoptions": [],
+   "file": "units/other/raptors/arty/raptor_allterrain_arty_basic_t2_v1.lua"
+  },
+  "raptor_allterrain_arty_basic_t4_v1": {
+   "buildoptions": [],
+   "file": "units/other/raptors/arty/raptor_allterrain_arty_basic_t4_v1.lua"
+  },
+  "raptor_allterrain_arty_brood_t2_v1": {
+   "buildoptions": [],
+   "file": "units/other/raptors/brood/raptor_allterrain_arty_brood_t2_v1.lua"
+  },
+  "raptor_allterrain_arty_brood_t4_v1": {
+   "buildoptions": [],
+   "file": "units/other/raptors/brood/raptor_allterrain_arty_brood_t4_v1.lua"
+  },
+  "raptor_allterrain_arty_emp_t2_v1": {
+   "buildoptions": [],
+   "file": "units/other/raptors/electric/raptor_allterrain_arty_emp_t2_v1.lua"
+  },
+  "raptor_allterrain_arty_emp_t4_v1": {
+   "buildoptions": [],
+   "file": "units/other/raptors/electric/raptor_allterrain_arty_emp_t4_v1.lua"
+  },
+  "raptor_allterrain_assault_acid_t2_v1": {
+   "buildoptions": [],
+   "file": "units/other/raptors/acid/raptor_allterrain_assault_acid_t2_v1.lua"
+  },
+  "raptor_allterrain_assault_basic_t2_v1": {
+   "buildoptions": [],
+   "file": "units/other/raptors/assault/allterrain/raptor_allterrain_assault_basic_t2_v1.lua"
+  },
+  "raptor_allterrain_assault_basic_t2_v2": {
+   "buildoptions": [],
+   "file": "units/other/raptors/assault/allterrain/raptor_allterrain_assault_basic_t2_v2.lua"
+  },
+  "raptor_allterrain_assault_basic_t2_v3": {
+   "buildoptions": [],
+   "file": "units/other/raptors/assault/allterrain/raptor_allterrain_assault_basic_t2_v3.lua"
+  },
+  "raptor_allterrain_assault_basic_t4_v1": {
+   "buildoptions": [],
+   "file": "units/other/raptors/assault/advanced/allterrain/raptor_allterrain_assault_basic_t4_v1.lua"
+  },
+  "raptor_allterrain_assault_basic_t4_v2": {
+   "buildoptions": [],
+   "file": "units/other/raptors/assault/advanced/allterrain/raptor_allterrain_assault_basic_t4_v2.lua"
+  },
+  "raptor_allterrain_assault_emp_t2_v1": {
+   "buildoptions": [],
+   "file": "units/other/raptors/electric/raptor_allterrain_assault_emp_t2_v1.lua"
+  },
+  "raptor_allterrain_swarmer_acid_t2_v1": {
+   "buildoptions": [],
+   "file": "units/other/raptors/acid/raptor_allterrain_swarmer_acid_t2_v1.lua"
+  },
+  "raptor_allterrain_swarmer_basic_t2_v1": {
+   "buildoptions": [],
+   "file": "units/other/raptors/swarmer/allterrain/raptor_allterrain_swarmer_basic_t2_v1.lua"
+  },
+  "raptor_allterrain_swarmer_basic_t3_v1": {
+   "buildoptions": [],
+   "file": "units/other/raptors/swarmer/allterrain/raptor_allterrain_swarmer_basic_t3_v1.lua"
+  },
+  "raptor_allterrain_swarmer_basic_t4_v1": {
+   "buildoptions": [],
+   "file": "units/other/raptors/swarmer/allterrain/raptor_allterrain_swarmer_basic_t4_v1.lua"
+  },
+  "raptor_allterrain_swarmer_emp_t2_v1": {
+   "buildoptions": [],
+   "file": "units/other/raptors/electric/raptor_allterrain_swarmer_emp_t2_v1.lua"
+  },
+  "raptor_allterrain_swarmer_fire_t2_v1": {
+   "buildoptions": [],
+   "file": "units/other/raptors/flamer/raptor_allterrain_swarmer_fire_t2_v1.lua"
+  },
+  "raptor_antinuke": {
+   "buildoptions": [],
+   "file": "units/other/raptors/structures/raptor_antinuke.lua"
+  },
+  "raptor_hive": {
+   "buildoptions": [],
+   "file": "units/other/raptors/structures/raptor_hive.lua"
+  },
+  "raptor_land_assault_acid_t2_v1": {
+   "buildoptions": [],
+   "file": "units/other/raptors/acid/raptor_land_assault_acid_t2_v1.lua"
+  },
+  "raptor_land_assault_basic_t2_v1": {
+   "buildoptions": [],
+   "file": "units/other/raptors/assault/raptor_land_assault_basic_t2_v1.lua"
+  },
+  "raptor_land_assault_basic_t2_v2": {
+   "buildoptions": [],
+   "file": "units/other/raptors/assault/raptor_land_assault_basic_t2_v2.lua"
+  },
+  "raptor_land_assault_basic_t2_v3": {
+   "buildoptions": [],
+   "file": "units/other/raptors/assault/raptor_land_assault_basic_t2_v3.lua"
+  },
+  "raptor_land_assault_basic_t4_v1": {
+   "buildoptions": [],
+   "file": "units/other/raptors/assault/advanced/raptor_land_assault_basic_t4_v1.lua"
+  },
+  "raptor_land_assault_basic_t4_v2": {
+   "buildoptions": [],
+   "file": "units/other/raptors/assault/advanced/raptor_land_assault_basic_t4_v2.lua"
+  },
+  "raptor_land_assault_emp_t2_v1": {
+   "buildoptions": [],
+   "file": "units/other/raptors/electric/raptor_land_assault_emp_t2_v1.lua"
+  },
+  "raptor_land_assault_spectre_t2_v1": {
+   "buildoptions": [],
+   "file": "units/other/raptors/spectre/raptor_land_assault_spectre_t2_v1.lua"
+  },
+  "raptor_land_assault_spectre_t4_v1": {
+   "buildoptions": [],
+   "file": "units/other/raptors/spectre/raptor_land_assault_spectre_t4_v1.lua"
+  },
+  "raptor_land_kamikaze_basic_t2_v1": {
+   "buildoptions": [],
+   "file": "units/other/raptors/kamikaze/raptor_land_kamikaze_basic_t2_v1.lua"
+  },
+  "raptor_land_kamikaze_basic_t4_v1": {
+   "buildoptions": [],
+   "file": "units/other/raptors/kamikaze/raptor_land_kamikaze_basic_t4_v1.lua"
+  },
+  "raptor_land_kamikaze_emp_t2_v1": {
+   "buildoptions": [],
+   "file": "units/other/raptors/electric/raptor_land_kamikaze_emp_t2_v1.lua"
+  },
+  "raptor_land_kamikaze_emp_t4_v1": {
+   "buildoptions": [],
+   "file": "units/other/raptors/electric/raptor_land_kamikaze_emp_t4_v1.lua"
+  },
+  "raptor_land_spiker_basic_t2_v1": {
+   "buildoptions": [],
+   "file": "units/other/raptors/spiker/raptor_land_spiker_basic_t2_v1.lua"
+  },
+  "raptor_land_spiker_basic_t4_v1": {
+   "buildoptions": [],
+   "file": "units/other/raptors/spiker/raptor_land_spiker_basic_t4_v1.lua"
+  },
+  "raptor_land_spiker_spectre_t4_v1": {
+   "buildoptions": [],
+   "file": "units/other/raptors/spectre/raptor_land_spiker_spectre_t4_v1.lua"
+  },
+  "raptor_land_swarmer_acids_t2_v1": {
+   "buildoptions": [],
+   "file": "units/other/raptors/acid/raptor_land_swarmer_acids_t2_v1.lua"
+  },
+  "raptor_land_swarmer_basic_t1_v1": {
+   "buildoptions": [],
+   "file": "units/other/raptors/swarmer/raptor_land_swarmer_basic_t1_v1.lua"
+  },
+  "raptor_land_swarmer_basic_t2_v1": {
+   "buildoptions": [],
+   "file": "units/other/raptors/swarmer/raptor_land_swarmer_basic_t2_v1.lua"
+  },
+  "raptor_land_swarmer_basic_t2_v2": {
+   "buildoptions": [],
+   "file": "units/other/raptors/swarmer/raptor_land_swarmer_basic_t2_v2.lua"
+  },
+  "raptor_land_swarmer_basic_t2_v3": {
+   "buildoptions": [],
+   "file": "units/other/raptors/swarmer/raptor_land_swarmer_basic_t2_v3.lua"
+  },
+  "raptor_land_swarmer_basic_t2_v4": {
+   "buildoptions": [],
+   "file": "units/other/raptors/swarmer/raptor_land_swarmer_basic_t2_v4.lua"
+  },
+  "raptor_land_swarmer_basic_t3_v1": {
+   "buildoptions": [],
+   "file": "units/other/raptors/swarmer/raptor_land_swarmer_basic_t3_v1.lua"
+  },
+  "raptor_land_swarmer_basic_t3_v2": {
+   "buildoptions": [],
+   "file": "units/other/raptors/swarmer/raptor_land_swarmer_basic_t3_v2.lua"
+  },
+  "raptor_land_swarmer_basic_t3_v3": {
+   "buildoptions": [],
+   "file": "units/other/raptors/swarmer/raptor_land_swarmer_basic_t3_v3.lua"
+  },
+  "raptor_land_swarmer_basic_t4_v1": {
+   "buildoptions": [],
+   "file": "units/other/raptors/swarmer/advanced/raptor_land_swarmer_basic_t4_v1.lua"
+  },
+  "raptor_land_swarmer_basic_t4_v2": {
+   "buildoptions": [],
+   "file": "units/other/raptors/swarmer/advanced/raptor_land_swarmer_basic_t4_v2.lua"
+  },
+  "raptor_land_swarmer_brood_t2_v1": {
+   "buildoptions": [],
+   "file": "units/other/raptors/brood/raptor_land_swarmer_brood_t2_v1.lua"
+  },
+  "raptor_land_swarmer_brood_t3_v1": {
+   "buildoptions": [],
+   "file": "units/other/raptors/brood/raptor_land_swarmer_brood_t3_v1.lua"
+  },
+  "raptor_land_swarmer_brood_t4_v1": {
+   "buildoptions": [],
+   "file": "units/other/raptors/brood/raptor_land_swarmer_brood_t4_v1.lua"
+  },
+  "raptor_land_swarmer_emp_t2_v1": {
+   "buildoptions": [],
+   "file": "units/other/raptors/electric/raptor_land_swarmer_emp_t2_v1.lua"
+  },
+  "raptor_land_swarmer_fire_t2_v1": {
+   "buildoptions": [],
+   "file": "units/other/raptors/flamer/raptor_land_swarmer_fire_t2_v1.lua"
+  },
+  "raptor_land_swarmer_fire_t4_v1": {
+   "buildoptions": [],
+   "file": "units/other/raptors/flamer/raptor_land_swarmer_fire_t4_v1.lua"
+  },
+  "raptor_land_swarmer_heal_t1_v1": {
+   "buildoptions": [
+    "raptor_turret_antiair_t2_v1",
+    "raptor_turret_basic_t2_v1"
+   ],
+   "file": "units/other/raptors/healer/raptor_land_swarmer_heal_t1_v1.lua"
+  },
+  "raptor_land_swarmer_heal_t2_v1": {
+   "buildoptions": [
+    "raptor_turret_acid_t2_v1",
+    "raptor_turret_antiair_t2_v1",
+    "raptor_turret_basic_t2_v1",
+    "raptor_turret_emp_t2_v1"
+   ],
+   "file": "units/other/raptors/healer/raptor_land_swarmer_heal_t2_v1.lua"
+  },
+  "raptor_land_swarmer_heal_t3_v1": {
+   "buildoptions": [
+    "raptor_turret_acid_t2_v1",
+    "raptor_turret_antiair_t3_v1",
+    "raptor_turret_basic_t3_v1",
+    "raptor_turret_emp_t2_v1"
+   ],
+   "file": "units/other/raptors/healer/raptor_land_swarmer_heal_t3_v1.lua"
+  },
+  "raptor_land_swarmer_heal_t4_v1": {
+   "buildoptions": [
+    "raptor_turret_acid_t3_v1",
+    "raptor_turret_antiair_t3_v1",
+    "raptor_turret_basic_t3_v1",
+    "raptor_turret_emp_t3_v1"
+   ],
+   "file": "units/other/raptors/healer/raptor_land_swarmer_heal_t4_v1.lua"
+  },
+  "raptor_land_swarmer_spectre_t3_v1": {
+   "buildoptions": [],
+   "file": "units/other/raptors/spectre/raptor_land_swarmer_spectre_t3_v1.lua"
+  },
+  "raptor_land_swarmer_spectre_t4_v1": {
+   "buildoptions": [],
+   "file": "units/other/raptors/spectre/raptor_land_swarmer_spectre_t4_v1.lua"
+  },
+  "raptor_matriarch_acid": {
+   "buildoptions": [],
+   "file": "units/other/raptors/miniqueen/raptor_matriarch_acid.lua"
+  },
+  "raptor_matriarch_basic": {
+   "buildoptions": [],
+   "file": "units/other/raptors/miniqueen/raptor_matriarch_basic.lua"
+  },
+  "raptor_matriarch_electric": {
+   "buildoptions": [],
+   "file": "units/other/raptors/miniqueen/raptor_matriarch_electric.lua"
+  },
+  "raptor_matriarch_fire": {
+   "buildoptions": [],
+   "file": "units/other/raptors/miniqueen/raptor_matriarch_fire.lua"
+  },
+  "raptor_matriarch_healer": {
+   "buildoptions": [
+    "raptor_turret_acid_t4_v1",
+    "raptor_turret_antiair_t4_v1",
+    "raptor_turret_basic_t4_v1",
+    "raptor_turret_emp_t4_v1",
+    "raptor_turret_meteor_t4_v1"
+   ],
+   "file": "units/other/raptors/miniqueen/raptor_matriarch_healer.lua"
+  },
+  "raptor_matriarch_spectre": {
+   "buildoptions": [],
+   "file": "units/other/raptors/miniqueen/raptor_matriarch_spectre.lua"
+  },
+  "raptor_queen_easy": {
+   "buildoptions": [],
+   "file": "units/other/raptors/queens/raptor_queen_easy.lua"
+  },
+  "raptor_queen_epic": {
+   "buildoptions": [],
+   "file": "units/other/raptors/queens/raptor_queen_epic.lua"
+  },
+  "raptor_queen_hard": {
+   "buildoptions": [],
+   "file": "units/other/raptors/queens/raptor_queen_hard.lua"
+  },
+  "raptor_queen_normal": {
+   "buildoptions": [],
+   "file": "units/other/raptors/queens/raptor_queen_normal.lua"
+  },
+  "raptor_queen_veryeasy": {
+   "buildoptions": [],
+   "file": "units/other/raptors/queens/raptor_queen_veryeasy.lua"
+  },
+  "raptor_queen_veryhard": {
+   "buildoptions": [],
+   "file": "units/other/raptors/queens/raptor_queen_veryhard.lua"
+  },
+  "raptor_turret_acid_t2_v1": {
+   "buildoptions": [],
+   "file": "units/other/raptors/structures/raptor_turret_acid_t2_v1.lua"
+  },
+  "raptor_turret_acid_t3_v1": {
+   "buildoptions": [],
+   "file": "units/other/raptors/structures/raptor_turret_acid_t3_v1.lua"
+  },
+  "raptor_turret_acid_t4_v1": {
+   "buildoptions": [],
+   "file": "units/other/raptors/structures/raptor_turret_acid_t4_v1.lua"
+  },
+  "raptor_turret_acid_t4_v2": {
+   "buildoptions": [],
+   "file": "units/other/raptors/structures/raptor_turret_acid_t4_v2.lua"
+  },
+  "raptor_turret_antiair_t2_v1": {
+   "buildoptions": [],
+   "file": "units/other/raptors/structures/raptor_turret_antiair_t2_v1.lua"
+  },
+  "raptor_turret_antiair_t3_v1": {
+   "buildoptions": [],
+   "file": "units/other/raptors/structures/raptor_turret_antiair_t3_v1.lua"
+  },
+  "raptor_turret_antiair_t4_v1": {
+   "buildoptions": [],
+   "file": "units/other/raptors/structures/raptor_turret_antiair_t4_v1.lua"
+  },
+  "raptor_turret_antinuke_t2_v1": {
+   "buildoptions": [],
+   "file": "units/other/raptors/structures/raptor_turret_antinuke_t2_v1.lua"
+  },
+  "raptor_turret_antinuke_t3_v1": {
+   "buildoptions": [],
+   "file": "units/other/raptors/structures/raptor_turret_antinuke_t3_v1.lua"
+  },
+  "raptor_turret_basic_t2_v1": {
+   "buildoptions": [],
+   "file": "units/other/raptors/structures/raptor_turret_basic_t2_v1.lua"
+  },
+  "raptor_turret_basic_t3_v1": {
+   "buildoptions": [],
+   "file": "units/other/raptors/structures/raptor_turret_basic_t3_v1.lua"
+  },
+  "raptor_turret_basic_t4_v1": {
+   "buildoptions": [],
+   "file": "units/other/raptors/structures/raptor_turret_basic_t4_v1.lua"
+  },
+  "raptor_turret_basic_t4_v2": {
+   "buildoptions": [],
+   "file": "units/other/raptors/structures/raptor_turret_basic_t4_v2.lua"
+  },
+  "raptor_turret_brood_t2_v1": {
+   "buildoptions": [],
+   "file": "units/other/raptors/structures/raptor_turret_brood_t2_v1.lua"
+  },
+  "raptor_turret_brood_t3_v1": {
+   "buildoptions": [],
+   "file": "units/other/raptors/structures/raptor_turret_brood_t3_v1.lua"
+  },
+  "raptor_turret_brood_t4_v1": {
+   "buildoptions": [],
+   "file": "units/other/raptors/structures/raptor_turret_brood_t4_v1.lua"
+  },
+  "raptor_turret_brood_t4_v2": {
+   "buildoptions": [],
+   "file": "units/other/raptors/structures/raptor_turret_brood_t4_v2.lua"
+  },
+  "raptor_turret_burrow_t2_v1": {
+   "buildoptions": [],
+   "file": "units/other/raptors/structures/raptor_turret_burrow_t2_v1.lua"
+  },
+  "raptor_turret_emp_t2_v1": {
+   "buildoptions": [],
+   "file": "units/other/raptors/structures/raptor_turret_emp_t2_v1.lua"
+  },
+  "raptor_turret_emp_t3_v1": {
+   "buildoptions": [],
+   "file": "units/other/raptors/structures/raptor_turret_emp_t3_v1.lua"
+  },
+  "raptor_turret_emp_t4_v1": {
+   "buildoptions": [],
+   "file": "units/other/raptors/structures/raptor_turret_emp_t4_v1.lua"
+  },
+  "raptor_turret_emp_t4_v2": {
+   "buildoptions": [],
+   "file": "units/other/raptors/structures/raptor_turret_emp_t4_v2.lua"
+  },
+  "raptor_turret_meteor_t4_v1": {
+   "buildoptions": [],
+   "file": "units/other/raptors/structures/raptor_turret_meteor_t4_v1.lua"
+  },
+  "raptor_worm_green": {
+   "buildoptions": [],
+   "file": "units/other/raptors/structures/raptor_worm_green.lua"
+  },
+  "raptorartillery": {
+   "buildoptions": [],
+   "file": "units/other/raptors/arty/raptorartillery.lua"
+  },
+  "raptorh1b": {
+   "buildoptions": [],
+   "file": "units/other/raptors/healer/raptorh1b.lua"
+  },
+  "raptorh5": {
+   "buildoptions": [],
+   "file": "units/other/raptors/overseer/raptorh5.lua"
+  },
+  "resourcecheat": {
+   "buildoptions": [],
+   "file": "units/other/resourcecheat.lua"
+  },
+  "scavbeacon_t1": {
+   "buildoptions": [],
+   "file": "units/scavengers/buildings/utility/scavbeacon_t1.lua"
+  },
+  "scavbeacon_t2": {
+   "buildoptions": [],
+   "file": "units/scavengers/buildings/utility/scavbeacon_t2.lua"
+  },
+  "scavbeacon_t3": {
+   "buildoptions": [],
+   "file": "units/scavengers/buildings/utility/scavbeacon_t3.lua"
+  },
+  "scavbeacon_t4": {
+   "buildoptions": [],
+   "file": "units/scavengers/buildings/utility/scavbeacon_t4.lua"
+  },
+  "scavempspawner": {
+   "buildoptions": [],
+   "file": "units/scavengers/other/scavempspawner.lua"
+  },
+  "scavengerbossv4_easy": {
+   "buildoptions": [],
+   "file": "units/scavengers/boss/scavengerbossv4.lua"
+  },
+  "scavengerbossv4_epic": {
+   "buildoptions": [],
+   "file": "units/scavengers/boss/scavengerbossv4.lua"
+  },
+  "scavengerbossv4_hard": {
+   "buildoptions": [],
+   "file": "units/scavengers/boss/scavengerbossv4.lua"
+  },
+  "scavengerbossv4_normal": {
+   "buildoptions": [],
+   "file": "units/scavengers/boss/scavengerbossv4.lua"
+  },
+  "scavengerbossv4_veryeasy": {
+   "buildoptions": [],
+   "file": "units/scavengers/boss/scavengerbossv4.lua"
+  },
+  "scavengerbossv4_veryhard": {
+   "buildoptions": [],
+   "file": "units/scavengers/boss/scavengerbossv4.lua"
+  },
+  "scavengerdroppod": {
+   "buildoptions": [],
+   "file": "units/scavengers/other/scavengerdroppod.lua"
+  },
+  "scavengerdroppodfriendly": {
+   "buildoptions": [],
+   "file": "units/scavengers/other/scavengerdroppodfriendly.lua"
+  },
+  "scavmist": {
+   "buildoptions": [],
+   "file": "units/scavengers/other/scavmists.lua"
+  },
+  "scavmistxl": {
+   "buildoptions": [],
+   "file": "units/scavengers/other/scavmists.lua"
+  },
+  "scavmistxxl": {
+   "buildoptions": [],
+   "file": "units/scavengers/other/scavmists.lua"
+  },
+  "scavsafeareabeacon": {
+   "buildoptions": [],
+   "file": "units/scavengers/buildings/utility/scavsafeareabeacon.lua"
+  },
+  "scavtacnukespawner": {
+   "buildoptions": [],
+   "file": "units/scavengers/other/scavtacnukespawner.lua"
+  },
+  "squadarmpw": {
+   "buildoptions": [],
+   "file": "units/scavengers/boss/babyscavbossunits.lua"
+  },
+  "squadarmpwt4": {
+   "buildoptions": [],
+   "file": "units/scavengers/boss/babyscavbossunits.lua"
+  },
+  "squadarmsptk": {
+   "buildoptions": [],
+   "file": "units/scavengers/boss/babyscavbossunits.lua"
+  },
+  "squadarmsptkt4": {
+   "buildoptions": [],
+   "file": "units/scavengers/boss/babyscavbossunits.lua"
+  },
+  "squadcorak": {
+   "buildoptions": [],
+   "file": "units/scavengers/boss/babyscavbossunits.lua"
+  },
+  "squadcorakt4": {
+   "buildoptions": [],
+   "file": "units/scavengers/boss/babyscavbossunits.lua"
+  },
+  "squadcorkarg": {
+   "buildoptions": [],
+   "file": "units/scavengers/boss/babyscavbossunits.lua"
+  },
+  "squadcorkarganetht4": {
+   "buildoptions": [],
+   "file": "units/scavengers/boss/babyscavbossunits.lua"
+  },
+  "volcano_projectile_unit": {
+   "buildoptions": [],
+   "file": "units/other/volcano_projectile_unit.lua"
+  },
+  "xmasball1_1": {
+   "buildoptions": [],
+   "file": "units/other/xmasball1_1.lua"
+  },
+  "xmasball1_2": {
+   "buildoptions": [],
+   "file": "units/other/xmasball1_2.lua"
+  },
+  "xmasball1_3": {
+   "buildoptions": [],
+   "file": "units/other/xmasball1_3.lua"
+  },
+  "xmasball1_4": {
+   "buildoptions": [],
+   "file": "units/other/xmasball1_4.lua"
+  },
+  "xmasball1_5": {
+   "buildoptions": [],
+   "file": "units/other/xmasball1_5.lua"
+  },
+  "xmasball1_6": {
+   "buildoptions": [],
+   "file": "units/other/xmasball1_6.lua"
+  },
+  "xmasball2_1": {
+   "buildoptions": [],
+   "file": "units/other/xmasball2_1.lua"
+  },
+  "xmasball2_2": {
+   "buildoptions": [],
+   "file": "units/other/xmasball2_2.lua"
+  },
+  "xmasball2_3": {
+   "buildoptions": [],
+   "file": "units/other/xmasball2_3.lua"
+  },
+  "xmasball2_4": {
+   "buildoptions": [],
+   "file": "units/other/xmasball2_4.lua"
+  },
+  "xmasball2_5": {
+   "buildoptions": [],
+   "file": "units/other/xmasball2_5.lua"
+  },
+  "xmasball2_6": {
+   "buildoptions": [],
+   "file": "units/other/xmasball2_6.lua"
+  }
+ }
+}

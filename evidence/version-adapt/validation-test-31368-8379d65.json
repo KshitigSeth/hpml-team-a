@@ -1,0 +1,8037 @@
+{
+ "game_version": "test-31368-8379d65",
+ "totals": {
+  "matches": 361
+ },
+ "groups": {
+  "legion=0 scavengers=0 copies=0 exact": {
+   "matches": 279,
+   "orders": 248143,
+   "buildable": 248143,
+   "one_faction": 248130,
+   "predicted_is_best": 279
+  },
+  "legion=0 scavengers=0 copies=0 tweakdefs": {
+   "matches": 13,
+   "orders": 5271,
+   "buildable": 5271,
+   "one_faction": 5241,
+   "predicted_is_best": 13
+  },
+  "legion=1 scavengers=0 copies=0 exact": {
+   "matches": 31,
+   "orders": 19478,
+   "buildable": 19478,
+   "one_faction": 19449,
+   "predicted_is_best": 31
+  },
+  "legion=1 scavengers=1 copies=0 exact": {
+   "matches": 32,
+   "orders": 274330,
+   "buildable": 247361,
+   "one_faction": 274325,
+   "predicted_is_best": 29
+  },
+  "legion=1 scavengers=1 copies=0 tweakdefs": {
+   "matches": 4,
+   "orders": 4521,
+   "buildable": 4405,
+   "one_faction": 4519,
+   "predicted_is_best": 4
+  },
+  "legion=1 scavengers=1 copies=1 exact": {
+   "matches": 1,
+   "orders": 867,
+   "buildable": 867,
+   "one_faction": 867,
+   "predicted_is_best": 1
+  },
+  "legion=1 scavengers=1 copies=1 tweakdefs": {
+   "matches": 1,
+   "orders": 174,
+   "buildable": 168,
+   "one_faction": 174,
+   "predicted_is_best": 1
+  }
+ },
+ "matches": [
+  {
+   "replay": "0069b26a75e8c224cd877e61c81badba",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 199,
+    "buildable": 199,
+    "one_faction": 199
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 199,
+    "legion=1 scavengers=0": 198,
+    "legion=1 scavengers=1": 171
+   }
+  },
+  {
+   "replay": "008fb26a6b1ed94f27f665b5c26c5460",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 738,
+    "buildable": 738,
+    "one_faction": 738
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 738,
+    "legion=1 scavengers=0": 679,
+    "legion=1 scavengers=1": 649
+   }
+  },
+  {
+   "replay": "014eb26a415c94efb25269f3f1ec815e",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 366,
+    "buildable": 366,
+    "one_faction": 366
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 366,
+    "legion=1 scavengers=0": 353,
+    "legion=1 scavengers=1": 299
+   }
+  },
+  {
+   "replay": "02bdb16aa5ed8ab92635aa50d3ff80ff",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 301,
+    "buildable": 301,
+    "one_faction": 301
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 301,
+    "legion=1 scavengers=0": 296,
+    "legion=1 scavengers=1": 226
+   }
+  },
+  {
+   "replay": "0386b16a99135f71cda49299f87d080d",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 1027,
+    "buildable": 1027,
+    "one_faction": 1027
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 1027,
+    "legion=1 scavengers=0": 927,
+    "legion=1 scavengers=1": 936
+   }
+  },
+  {
+   "replay": "046bb26af3bbcde85b62760a5350a7f0",
+   "flags": {
+    "legion": true,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 832,
+   "predicted": {
+    "orders": 344,
+    "buildable": 344,
+    "one_faction": 344
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 85,
+    "legion=1 scavengers=0": 344,
+    "legion=1 scavengers=1": 222
+   }
+  },
+  {
+   "replay": "04cfb26af9e19cfa001678b0cf17b72f",
+   "flags": {
+    "legion": true,
+    "scavengers": true,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 940,
+   "predicted": {
+    "orders": 683,
+    "buildable": 683,
+    "one_faction": 683
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 158,
+    "legion=1 scavengers=0": 474,
+    "legion=1 scavengers=1": 683
+   }
+  },
+  {
+   "replay": "0588b16ab193e37fd133941ba957d513",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 766,
+    "buildable": 766,
+    "one_faction": 766
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 766,
+    "legion=1 scavengers=0": 663,
+    "legion=1 scavengers=1": 621
+   }
+  },
+  {
+   "replay": "05c4b26a54303a26a284e717060ce0a4",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 44,
+    "buildable": 44,
+    "one_faction": 44
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 44,
+    "legion=1 scavengers=0": 43,
+    "legion=1 scavengers=1": 41
+   }
+  },
+  {
+   "replay": "06e3b16a9db9fe70de8bb3b44caead49",
+   "flags": {
+    "legion": true,
+    "scavengers": true,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 940,
+   "predicted": {
+    "orders": 1799,
+    "buildable": 1729,
+    "one_faction": 1799
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 460,
+    "legion=1 scavengers=0": 800,
+    "legion=1 scavengers=1": 1729
+   }
+  },
+  {
+   "replay": "0760b16a05ca7914f4714a9b79b7fced",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 1533,
+    "buildable": 1533,
+    "one_faction": 1533
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 1533,
+    "legion=1 scavengers=0": 1408,
+    "legion=1 scavengers=1": 638
+   }
+  },
+  {
+   "replay": "07adb16ade4e495badf16231dbaa7d7a",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 183,
+    "buildable": 183,
+    "one_faction": 183
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 183,
+    "legion=1 scavengers=0": 182,
+    "legion=1 scavengers=1": 154
+   }
+  },
+  {
+   "replay": "0826b26a1a437409a7511c93f6d6e253",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 149,
+    "buildable": 149,
+    "one_faction": 149
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 149,
+    "legion=1 scavengers=0": 146,
+    "legion=1 scavengers=1": 132
+   }
+  },
+  {
+   "replay": "088fb26ab6c1375763a63b808cb7497c",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 1620,
+    "buildable": 1620,
+    "one_faction": 1620
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 1620,
+    "legion=1 scavengers=0": 1450,
+    "legion=1 scavengers=1": 1348
+   }
+  },
+  {
+   "replay": "0955b26af332f59c8822b86348fb4564",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 127,
+    "buildable": 127,
+    "one_faction": 127
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 127,
+    "legion=1 scavengers=0": 122,
+    "legion=1 scavengers=1": 111
+   }
+  },
+  {
+   "replay": "0b80b26a85cb997800c6b5220956c885",
+   "flags": {
+    "legion": true,
+    "scavengers": true,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 940,
+   "predicted": {
+    "orders": 919,
+    "buildable": 902,
+    "one_faction": 915
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 259,
+    "legion=1 scavengers=0": 632,
+    "legion=1 scavengers=1": 902
+   }
+  },
+  {
+   "replay": "0ceab16aac10ae50c5f1d7aebfb2c0ed",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 734,
+    "buildable": 734,
+    "one_faction": 734
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 734,
+    "legion=1 scavengers=0": 734,
+    "legion=1 scavengers=1": 665
+   }
+  },
+  {
+   "replay": "0d59b26ae056659bc32c83f8ca512090",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 710,
+    "buildable": 710,
+    "one_faction": 710
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 710,
+    "legion=1 scavengers=0": 659,
+    "legion=1 scavengers=1": 617
+   }
+  },
+  {
+   "replay": "0e80b16af50af40226cd4cea3bbca663",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 876,
+    "buildable": 876,
+    "one_faction": 876
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 876,
+    "legion=1 scavengers=0": 819,
+    "legion=1 scavengers=1": 736
+   }
+  },
+  {
+   "replay": "0f20b16a45a486740a60277e88f05955",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 252,
+    "buildable": 252,
+    "one_faction": 252
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 252,
+    "legion=1 scavengers=0": 250,
+    "legion=1 scavengers=1": 227
+   }
+  },
+  {
+   "replay": "0fa6b26ad408527e448e2ca6bbae136a",
+   "flags": {
+    "legion": true,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 832,
+   "predicted": {
+    "orders": 307,
+    "buildable": 307,
+    "one_faction": 307
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 167,
+    "legion=1 scavengers=0": 307,
+    "legion=1 scavengers=1": 215
+   }
+  },
+  {
+   "replay": "110ab26ae9f653369199a0d47ce508f8",
+   "flags": {
+    "legion": true,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 832,
+   "predicted": {
+    "orders": 1978,
+    "buildable": 1978,
+    "one_faction": 1978
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 0,
+    "legion=1 scavengers=0": 1978,
+    "legion=1 scavengers=1": 1429
+   }
+  },
+  {
+   "replay": "116db16a6b06f133aeb96dfe2537bae6",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": false,
+    "tweakdefs_keys": [
+     "tweakdefs"
+    ]
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 459,
+    "buildable": 459,
+    "one_faction": 459
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 459,
+    "legion=1 scavengers=0": 455,
+    "legion=1 scavengers=1": 439
+   }
+  },
+  {
+   "replay": "117eb16aa73fc03df1a9c9edfb3f80bd",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 338,
+    "buildable": 338,
+    "one_faction": 338
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 338,
+    "legion=1 scavengers=0": 305,
+    "legion=1 scavengers=1": 306
+   }
+  },
+  {
+   "replay": "1671b16ae58ca661275cf4d3ce0d4bc3",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 161,
+    "buildable": 161,
+    "one_faction": 161
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 161,
+    "legion=1 scavengers=0": 160,
+    "legion=1 scavengers=1": 150
+   }
+  },
+  {
+   "replay": "168db16ab2b78c7cde3dc006184df49e",
+   "flags": {
+    "legion": true,
+    "scavengers": true,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 940,
+   "predicted": {
+    "orders": 323,
+    "buildable": 306,
+    "one_faction": 323
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 249,
+    "legion=1 scavengers=0": 211,
+    "legion=1 scavengers=1": 306
+   }
+  },
+  {
+   "replay": "1771b26a41b9511609d16f5b3fe43383",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 205,
+    "buildable": 205,
+    "one_faction": 205
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 205,
+    "legion=1 scavengers=0": 200,
+    "legion=1 scavengers=1": 171
+   }
+  },
+  {
+   "replay": "17c9b26aebb2301d97c86728aa03ec47",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 389,
+    "buildable": 389,
+    "one_faction": 389
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 389,
+    "legion=1 scavengers=0": 378,
+    "legion=1 scavengers=1": 311
+   }
+  },
+  {
+   "replay": "1866b16a23e2ef002513c7551d93ccde",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 366,
+    "buildable": 366,
+    "one_faction": 366
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 366,
+    "legion=1 scavengers=0": 354,
+    "legion=1 scavengers=1": 344
+   }
+  },
+  {
+   "replay": "18cab26ae4a5358e7f46c6bdc42946a5",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 399,
+    "buildable": 399,
+    "one_faction": 399
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 399,
+    "legion=1 scavengers=0": 398,
+    "legion=1 scavengers=1": 391
+   }
+  },
+  {
+   "replay": "19e2b26ad59a8deff02f12dcd6f18b02",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 303,
+    "buildable": 303,
+    "one_faction": 303
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 303,
+    "legion=1 scavengers=0": 303,
+    "legion=1 scavengers=1": 240
+   }
+  },
+  {
+   "replay": "1abab26ad021944255a890ffee3cfaf8",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 519,
+    "buildable": 519,
+    "one_faction": 519
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 519,
+    "legion=1 scavengers=0": 519,
+    "legion=1 scavengers=1": 457
+   }
+  },
+  {
+   "replay": "1b59b16a8a4f38c5e470ffb0c362aaa1",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 393,
+    "buildable": 393,
+    "one_faction": 393
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 393,
+    "legion=1 scavengers=0": 389,
+    "legion=1 scavengers=1": 375
+   }
+  },
+  {
+   "replay": "1fbab16a81c056f39e7dd956c09853db",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 159,
+    "buildable": 159,
+    "one_faction": 159
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 159,
+    "legion=1 scavengers=0": 152,
+    "legion=1 scavengers=1": 140
+   }
+  },
+  {
+   "replay": "1fc8b16af0fb9afeb59b89eb829e6ad8",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 319,
+    "buildable": 319,
+    "one_faction": 319
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 319,
+    "legion=1 scavengers=0": 292,
+    "legion=1 scavengers=1": 240
+   }
+  },
+  {
+   "replay": "1fddb26a0e7654e77fec825d390e2f0e",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 1332,
+    "buildable": 1332,
+    "one_faction": 1332
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 1332,
+    "legion=1 scavengers=0": 1293,
+    "legion=1 scavengers=1": 1141
+   }
+  },
+  {
+   "replay": "224ab26a99f11ce715416569683c5f32",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 657,
+    "buildable": 657,
+    "one_faction": 657
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 657,
+    "legion=1 scavengers=0": 563,
+    "legion=1 scavengers=1": 499
+   }
+  },
+  {
+   "replay": "22ecb16ab12fcbeffe57c4ded5a4d523",
+   "flags": {
+    "legion": true,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 832,
+   "predicted": {
+    "orders": 157,
+    "buildable": 157,
+    "one_faction": 157
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 53,
+    "legion=1 scavengers=0": 157,
+    "legion=1 scavengers=1": 79
+   }
+  },
+  {
+   "replay": "2358b16aecc4860ffaac0efbfc5f8512",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 349,
+    "buildable": 349,
+    "one_faction": 349
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 349,
+    "legion=1 scavengers=0": 346,
+    "legion=1 scavengers=1": 292
+   }
+  },
+  {
+   "replay": "236cb16a5098b7e10f061ebb7860090a",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 1018,
+    "buildable": 1018,
+    "one_faction": 1018
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 1018,
+    "legion=1 scavengers=0": 996,
+    "legion=1 scavengers=1": 888
+   }
+  },
+  {
+   "replay": "237ab16abd1b858e7227714a3d97a3b0",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": false,
+    "tweakdefs_keys": [
+     "tweakdefs"
+    ]
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 315,
+    "buildable": 315,
+    "one_faction": 315
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 315,
+    "legion=1 scavengers=0": 314,
+    "legion=1 scavengers=1": 291
+   }
+  },
+  {
+   "replay": "2463b16a9c02dcb9efd01951affb9378",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 280,
+    "buildable": 280,
+    "one_faction": 280
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 280,
+    "legion=1 scavengers=0": 276,
+    "legion=1 scavengers=1": 202
+   }
+  },
+  {
+   "replay": "24c7b16aed6361d1da4385eb6cf5ff3a",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 155,
+    "buildable": 155,
+    "one_faction": 155
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 155,
+    "legion=1 scavengers=0": 154,
+    "legion=1 scavengers=1": 147
+   }
+  },
+  {
+   "replay": "24d1b16af51c560d354d407bcea8bb5a",
+   "flags": {
+    "legion": true,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 832,
+   "predicted": {
+    "orders": 312,
+    "buildable": 312,
+    "one_faction": 312
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 213,
+    "legion=1 scavengers=0": 312,
+    "legion=1 scavengers=1": 162
+   }
+  },
+  {
+   "replay": "2511b26a0f908c7903825ad391cb4286",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 1320,
+    "buildable": 1320,
+    "one_faction": 1320
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 1320,
+    "legion=1 scavengers=0": 1157,
+    "legion=1 scavengers=1": 1115
+   }
+  },
+  {
+   "replay": "2592b16a563c60032cdd569f7d2ccf2c",
+   "flags": {
+    "legion": true,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 832,
+   "predicted": {
+    "orders": 937,
+    "buildable": 937,
+    "one_faction": 937
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 289,
+    "legion=1 scavengers=0": 937,
+    "legion=1 scavengers=1": 629
+   }
+  },
+  {
+   "replay": "259cb16ad9ca00551f6ba4982bf30d3b",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 242,
+    "buildable": 242,
+    "one_faction": 242
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 242,
+    "legion=1 scavengers=0": 240,
+    "legion=1 scavengers=1": 220
+   }
+  },
+  {
+   "replay": "25a8b26aa5b043e6eaa017e192554696",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 331,
+    "buildable": 331,
+    "one_faction": 331
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 331,
+    "legion=1 scavengers=0": 323,
+    "legion=1 scavengers=1": 307
+   }
+  },
+  {
+   "replay": "25e2b26a0ca652a85ae574d70c1335ae",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 196,
+    "buildable": 196,
+    "one_faction": 196
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 196,
+    "legion=1 scavengers=0": 196,
+    "legion=1 scavengers=1": 187
+   }
+  },
+  {
+   "replay": "27b1b16a7911a0facd314b8e4ae240a3",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 516,
+    "buildable": 516,
+    "one_faction": 516
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 516,
+    "legion=1 scavengers=0": 512,
+    "legion=1 scavengers=1": 417
+   }
+  },
+  {
+   "replay": "286bb16a1abb2808f016f01a6052c937",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 938,
+    "buildable": 938,
+    "one_faction": 938
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 938,
+    "legion=1 scavengers=0": 843,
+    "legion=1 scavengers=1": 816
+   }
+  },
+  {
+   "replay": "2977b26ab4debc158a0b9ae13c52d8ef",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 108,
+    "buildable": 108,
+    "one_faction": 108
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 108,
+    "legion=1 scavengers=0": 104,
+    "legion=1 scavengers=1": 93
+   }
+  },
+  {
+   "replay": "2983b26afa0c52bacfac8d50f9dce6c4",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 1730,
+    "buildable": 1730,
+    "one_faction": 1730
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 1730,
+    "legion=1 scavengers=0": 1669,
+    "legion=1 scavengers=1": 937
+   }
+  },
+  {
+   "replay": "2a20b26ad7cc5057444ef4810bdd2b3f",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 1421,
+    "buildable": 1421,
+    "one_faction": 1421
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 1421,
+    "legion=1 scavengers=0": 1417,
+    "legion=1 scavengers=1": 1273
+   }
+  },
+  {
+   "replay": "2aacb26a5411d74fecd3aefb8b8e3659",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 390,
+    "buildable": 390,
+    "one_faction": 390
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 390,
+    "legion=1 scavengers=0": 386,
+    "legion=1 scavengers=1": 342
+   }
+  },
+  {
+   "replay": "2b60b16ab9974f6e59262f1e18d58295",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 331,
+    "buildable": 331,
+    "one_faction": 331
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 331,
+    "legion=1 scavengers=0": 331,
+    "legion=1 scavengers=1": 284
+   }
+  },
+  {
+   "replay": "2b7ab26a1f60a1d4c8c1a3a51a0de574",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 222,
+    "buildable": 222,
+    "one_faction": 222
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 222,
+    "legion=1 scavengers=0": 217,
+    "legion=1 scavengers=1": 138
+   }
+  },
+  {
+   "replay": "2bc1b26ad4780914751bd1c8b886a64f",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 905,
+    "buildable": 905,
+    "one_faction": 905
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 905,
+    "legion=1 scavengers=0": 793,
+    "legion=1 scavengers=1": 359
+   }
+  },
+  {
+   "replay": "2c81b16a64dc96200f98880adab41ea2",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 348,
+    "buildable": 348,
+    "one_faction": 348
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 348,
+    "legion=1 scavengers=0": 348,
+    "legion=1 scavengers=1": 312
+   }
+  },
+  {
+   "replay": "2ddbb16ae7b938227ad47137fbf09537",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 220,
+    "buildable": 220,
+    "one_faction": 220
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 220,
+    "legion=1 scavengers=0": 219,
+    "legion=1 scavengers=1": 182
+   }
+  },
+  {
+   "replay": "2e03b26adf43ef031608a045ca6e7ea1",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 1339,
+    "buildable": 1339,
+    "one_faction": 1339
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 1339,
+    "legion=1 scavengers=0": 1196,
+    "legion=1 scavengers=1": 1023
+   }
+  },
+  {
+   "replay": "2e4cb26a6fc47417e13def8b2bb4eaca",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 524,
+    "buildable": 524,
+    "one_faction": 524
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 524,
+    "legion=1 scavengers=0": 520,
+    "legion=1 scavengers=1": 393
+   }
+  },
+  {
+   "replay": "31bbb16a81cc38b3de0b946f73723f9b",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 228,
+    "buildable": 228,
+    "one_faction": 228
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 228,
+    "legion=1 scavengers=0": 224,
+    "legion=1 scavengers=1": 198
+   }
+  },
+  {
+   "replay": "326cb16ab00eda55152b7a10a7e5433b",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 204,
+    "buildable": 204,
+    "one_faction": 204
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 204,
+    "legion=1 scavengers=0": 199,
+    "legion=1 scavengers=1": 189
+   }
+  },
+  {
+   "replay": "32f8b16aba6c9fec666bf7caeb27308a",
+   "flags": {
+    "legion": true,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 832,
+   "predicted": {
+    "orders": 370,
+    "buildable": 370,
+    "one_faction": 370
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 93,
+    "legion=1 scavengers=0": 370,
+    "legion=1 scavengers=1": 276
+   }
+  },
+  {
+   "replay": "337eb26afc904d016819e4e7e12c47c5",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 651,
+    "buildable": 651,
+    "one_faction": 651
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 651,
+    "legion=1 scavengers=0": 619,
+    "legion=1 scavengers=1": 593
+   }
+  },
+  {
+   "replay": "33d4b26a7755e97c2524cef912c3766d",
+   "flags": {
+    "legion": true,
+    "scavengers": true,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 940,
+   "predicted": {
+    "orders": 2606,
+    "buildable": 2368,
+    "one_faction": 2606
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 1603,
+    "legion=1 scavengers=0": 1828,
+    "legion=1 scavengers=1": 2368
+   }
+  },
+  {
+   "replay": "34d5b26ae626919e8652cf4090b45bb2",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 446,
+    "buildable": 446,
+    "one_faction": 446
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 446,
+    "legion=1 scavengers=0": 439,
+    "legion=1 scavengers=1": 405
+   }
+  },
+  {
+   "replay": "34e4b26a49e860e2f5b9c3bc9e6a75e1",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 772,
+    "buildable": 772,
+    "one_faction": 772
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 772,
+    "legion=1 scavengers=0": 772,
+    "legion=1 scavengers=1": 695
+   }
+  },
+  {
+   "replay": "35ceb26ac0b10b6c6376e2c657ce6350",
+   "flags": {
+    "legion": true,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 832,
+   "predicted": {
+    "orders": 404,
+    "buildable": 404,
+    "one_faction": 385
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 142,
+    "legion=1 scavengers=0": 404,
+    "legion=1 scavengers=1": 257
+   }
+  },
+  {
+   "replay": "35e5b16ac38da60bd64215e87ea873e4",
+   "flags": {
+    "legion": true,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 832,
+   "predicted": {
+    "orders": 255,
+    "buildable": 255,
+    "one_faction": 248
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 105,
+    "legion=1 scavengers=0": 255,
+    "legion=1 scavengers=1": 229
+   }
+  },
+  {
+   "replay": "3663b26a01855c64207c714743d8489e",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 266,
+    "buildable": 266,
+    "one_faction": 266
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 266,
+    "legion=1 scavengers=0": 260,
+    "legion=1 scavengers=1": 234
+   }
+  },
+  {
+   "replay": "38b6b16a9a9a2ef2a238a7d71cf6b4c6",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 903,
+    "buildable": 903,
+    "one_faction": 903
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 903,
+    "legion=1 scavengers=0": 842,
+    "legion=1 scavengers=1": 686
+   }
+  },
+  {
+   "replay": "39cab16a6f9be06876e340de7e057764",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 695,
+    "buildable": 695,
+    "one_faction": 695
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 695,
+    "legion=1 scavengers=0": 651,
+    "legion=1 scavengers=1": 590
+   }
+  },
+  {
+   "replay": "3a43b16abb77391adbf11acfa2f1f01e",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 612,
+    "buildable": 612,
+    "one_faction": 612
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 612,
+    "legion=1 scavengers=0": 612,
+    "legion=1 scavengers=1": 590
+   }
+  },
+  {
+   "replay": "3bc3b26afebaf414967c141d2878a2bc",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 368,
+    "buildable": 368,
+    "one_faction": 368
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 368,
+    "legion=1 scavengers=0": 360,
+    "legion=1 scavengers=1": 351
+   }
+  },
+  {
+   "replay": "3c7db16a0171d31e730b617de6f0b839",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 416,
+    "buildable": 416,
+    "one_faction": 416
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 416,
+    "legion=1 scavengers=0": 412,
+    "legion=1 scavengers=1": 350
+   }
+  },
+  {
+   "replay": "3d6fb16aaaa414036ad92fb2b74f60b3",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 207,
+    "buildable": 207,
+    "one_faction": 207
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 207,
+    "legion=1 scavengers=0": 203,
+    "legion=1 scavengers=1": 169
+   }
+  },
+  {
+   "replay": "3e40b16a739a509da7749d1bbb472f38",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 402,
+    "buildable": 402,
+    "one_faction": 402
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 402,
+    "legion=1 scavengers=0": 392,
+    "legion=1 scavengers=1": 320
+   }
+  },
+  {
+   "replay": "3e49b16a1269c8696c70842941477eaf",
+   "flags": {
+    "legion": true,
+    "scavengers": true,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 940,
+   "predicted": {
+    "orders": 70894,
+    "buildable": 59194,
+    "one_faction": 70894
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 28735,
+    "legion=1 scavengers=0": 28805,
+    "legion=1 scavengers=1": 59194
+   }
+  },
+  {
+   "replay": "407bb26a117e5d4aca0c1c1423ce02b3",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 1442,
+    "buildable": 1442,
+    "one_faction": 1442
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 1442,
+    "legion=1 scavengers=0": 1291,
+    "legion=1 scavengers=1": 986
+   }
+  },
+  {
+   "replay": "4186b16a1854e9e75cd72d64cd991af5",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 1042,
+    "buildable": 1042,
+    "one_faction": 1042
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 1042,
+    "legion=1 scavengers=0": 929,
+    "legion=1 scavengers=1": 791
+   }
+  },
+  {
+   "replay": "41b8b16a766960f471797b588a26919e",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 130,
+    "buildable": 130,
+    "one_faction": 130
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 130,
+    "legion=1 scavengers=0": 129,
+    "legion=1 scavengers=1": 117
+   }
+  },
+  {
+   "replay": "41beb26a0130277357229afd9f0bf1ae",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 266,
+    "buildable": 266,
+    "one_faction": 266
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 266,
+    "legion=1 scavengers=0": 263,
+    "legion=1 scavengers=1": 254
+   }
+  },
+  {
+   "replay": "427ab16a0925954404c9817363207781",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 110,
+    "buildable": 110,
+    "one_faction": 110
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 110,
+    "legion=1 scavengers=0": 110,
+    "legion=1 scavengers=1": 106
+   }
+  },
+  {
+   "replay": "4321b16ae405cc6d82b21ebbe95d46ff",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": false,
+    "tweakdefs_keys": [
+     "tweakdefs"
+    ]
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 463,
+    "buildable": 463,
+    "one_faction": 463
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 463,
+    "legion=1 scavengers=0": 399,
+    "legion=1 scavengers=1": 361
+   }
+  },
+  {
+   "replay": "445cb16afe640f8bdd3c7a8ec6fad16e",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 296,
+    "buildable": 296,
+    "one_faction": 296
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 296,
+    "legion=1 scavengers=0": 287,
+    "legion=1 scavengers=1": 267
+   }
+  },
+  {
+   "replay": "453db16ad0e9ed2922a092d137d20b95",
+   "flags": {
+    "legion": true,
+    "scavengers": true,
+    "raptors": true,
+    "scav_copies": true,
+    "exact": false,
+    "tweakdefs_keys": [
+     "tweakdefs"
+    ]
+   },
+   "units": 1999,
+   "predicted": {
+    "orders": 174,
+    "buildable": 168,
+    "one_faction": 174
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 135,
+    "legion=1 scavengers=0": 155,
+    "legion=1 scavengers=1": 147
+   }
+  },
+  {
+   "replay": "4595b16ad1008f3d19cf69e5f3c045fe",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 1717,
+    "buildable": 1717,
+    "one_faction": 1717
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 1717,
+    "legion=1 scavengers=0": 1706,
+    "legion=1 scavengers=1": 1619
+   }
+  },
+  {
+   "replay": "4693b26ab0bf32c982b0cb1598f8aaa6",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 306,
+    "buildable": 306,
+    "one_faction": 306
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 306,
+    "legion=1 scavengers=0": 291,
+    "legion=1 scavengers=1": 225
+   }
+  },
+  {
+   "replay": "46acb16a3e43a1e33e28057c6eb30054",
+   "flags": {
+    "legion": true,
+    "scavengers": true,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": false,
+    "tweakdefs_keys": [
+     "tweakdefs"
+    ]
+   },
+   "units": 940,
+   "predicted": {
+    "orders": 592,
+    "buildable": 591,
+    "one_faction": 592
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 277,
+    "legion=1 scavengers=0": 419,
+    "legion=1 scavengers=1": 591
+   }
+  },
+  {
+   "replay": "481bb16a63bec06f26387bd0710dbffd",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 279,
+    "buildable": 279,
+    "one_faction": 279
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 279,
+    "legion=1 scavengers=0": 274,
+    "legion=1 scavengers=1": 221
+   }
+  },
+  {
+   "replay": "4870b16acad77eb66801422006fcd3f1",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 144,
+    "buildable": 144,
+    "one_faction": 144
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 144,
+    "legion=1 scavengers=0": 125,
+    "legion=1 scavengers=1": 122
+   }
+  },
+  {
+   "replay": "48c1b26a7c9ea7e15ec5c826f6149fcb",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 368,
+    "buildable": 368,
+    "one_faction": 368
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 368,
+    "legion=1 scavengers=0": 359,
+    "legion=1 scavengers=1": 362
+   }
+  },
+  {
+   "replay": "4a49b26ae99701107972334020f495f0",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 344,
+    "buildable": 344,
+    "one_faction": 344
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 344,
+    "legion=1 scavengers=0": 330,
+    "legion=1 scavengers=1": 284
+   }
+  },
+  {
+   "replay": "4a7fb26a138dfd6974c411fae50c6901",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 385,
+    "buildable": 385,
+    "one_faction": 385
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 385,
+    "legion=1 scavengers=0": 375,
+    "legion=1 scavengers=1": 347
+   }
+  },
+  {
+   "replay": "4b52b16acf8fafbbe38da8fdd9169ad2",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 656,
+    "buildable": 656,
+    "one_faction": 656
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 656,
+    "legion=1 scavengers=0": 612,
+    "legion=1 scavengers=1": 585
+   }
+  },
+  {
+   "replay": "4c73b16a0b0146899408a124e2f5152c",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 80280,
+    "buildable": 80280,
+    "one_faction": 80280
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 80280,
+    "legion=1 scavengers=0": 80280,
+    "legion=1 scavengers=1": 80243
+   }
+  },
+  {
+   "replay": "4cd3b26aa01d3e662584b7eb078d10c5",
+   "flags": {
+    "legion": true,
+    "scavengers": true,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 940,
+   "predicted": {
+    "orders": 304,
+    "buildable": 304,
+    "one_faction": 304
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 211,
+    "legion=1 scavengers=0": 139,
+    "legion=1 scavengers=1": 304
+   }
+  },
+  {
+   "replay": "4cf1b26afb917b8c2d2d208ff4cf569c",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 864,
+    "buildable": 864,
+    "one_faction": 864
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 864,
+    "legion=1 scavengers=0": 791,
+    "legion=1 scavengers=1": 697
+   }
+  },
+  {
+   "replay": "525fb16acb90f1ad3fab9b84a998ae3e",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 437,
+    "buildable": 437,
+    "one_faction": 437
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 437,
+    "legion=1 scavengers=0": 420,
+    "legion=1 scavengers=1": 403
+   }
+  },
+  {
+   "replay": "525fb26ab635257702bb93e3350e4f8c",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 331,
+    "buildable": 331,
+    "one_faction": 331
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 331,
+    "legion=1 scavengers=0": 327,
+    "legion=1 scavengers=1": 288
+   }
+  },
+  {
+   "replay": "53abb26a041e49972e781e128f34c880",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 496,
+    "buildable": 496,
+    "one_faction": 496
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 496,
+    "legion=1 scavengers=0": 485,
+    "legion=1 scavengers=1": 439
+   }
+  },
+  {
+   "replay": "53b8b26a23e40908c44844daffa60f95",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 1137,
+    "buildable": 1137,
+    "one_faction": 1137
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 1137,
+    "legion=1 scavengers=0": 1137,
+    "legion=1 scavengers=1": 1050
+   }
+  },
+  {
+   "replay": "54e6b26a97d83e1eb354b39fe255bbc7",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 225,
+    "buildable": 225,
+    "one_faction": 225
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 225,
+    "legion=1 scavengers=0": 225,
+    "legion=1 scavengers=1": 188
+   }
+  },
+  {
+   "replay": "55c3b16aa49bc8dc07319a0c0f7e1a7c",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 586,
+    "buildable": 586,
+    "one_faction": 586
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 586,
+    "legion=1 scavengers=0": 519,
+    "legion=1 scavengers=1": 552
+   }
+  },
+  {
+   "replay": "56d1b26a6cc4fa187e2264ec4ee1c039",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 971,
+    "buildable": 971,
+    "one_faction": 971
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 971,
+    "legion=1 scavengers=0": 949,
+    "legion=1 scavengers=1": 851
+   }
+  },
+  {
+   "replay": "5a10b16ab0cb29adc27caa9fd9276bc9",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 712,
+    "buildable": 712,
+    "one_faction": 712
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 712,
+    "legion=1 scavengers=0": 661,
+    "legion=1 scavengers=1": 468
+   }
+  },
+  {
+   "replay": "5a48b26acbdb5b34f1504eb580573205",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 1144,
+    "buildable": 1144,
+    "one_faction": 1144
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 1144,
+    "legion=1 scavengers=0": 981,
+    "legion=1 scavengers=1": 639
+   }
+  },
+  {
+   "replay": "5a6db16abdec0635d5482fd52af90fad",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 102,
+    "buildable": 102,
+    "one_faction": 102
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 102,
+    "legion=1 scavengers=0": 98,
+    "legion=1 scavengers=1": 83
+   }
+  },
+  {
+   "replay": "5d49b16a68f6e8421b2b5666e0c55db2",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 142,
+    "buildable": 142,
+    "one_faction": 142
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 142,
+    "legion=1 scavengers=0": 130,
+    "legion=1 scavengers=1": 118
+   }
+  },
+  {
+   "replay": "5d52b16a579537f9603e21492f7bbfcb",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 320,
+    "buildable": 320,
+    "one_faction": 320
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 320,
+    "legion=1 scavengers=0": 301,
+    "legion=1 scavengers=1": 269
+   }
+  },
+  {
+   "replay": "5f68b16acfcea2f4439b55d10e0483e7",
+   "flags": {
+    "legion": true,
+    "scavengers": true,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 940,
+   "predicted": {
+    "orders": 278,
+    "buildable": 278,
+    "one_faction": 278
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 197,
+    "legion=1 scavengers=0": 197,
+    "legion=1 scavengers=1": 278
+   }
+  },
+  {
+   "replay": "5f72b16af279c064860336cfd285039b",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 146,
+    "buildable": 146,
+    "one_faction": 146
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 146,
+    "legion=1 scavengers=0": 142,
+    "legion=1 scavengers=1": 130
+   }
+  },
+  {
+   "replay": "618cb16a745f2dd5ff1d164503bb233b",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 502,
+    "buildable": 502,
+    "one_faction": 502
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 502,
+    "legion=1 scavengers=0": 502,
+    "legion=1 scavengers=1": 463
+   }
+  },
+  {
+   "replay": "61dfb16a71f31aa077cf2f71b3192628",
+   "flags": {
+    "legion": true,
+    "scavengers": true,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 940,
+   "predicted": {
+    "orders": 2954,
+    "buildable": 2080,
+    "one_faction": 2954
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 2363,
+    "legion=1 scavengers=0": 2535,
+    "legion=1 scavengers=1": 2080
+   }
+  },
+  {
+   "replay": "61e9b16ad9b318647db7d32e97480bee",
+   "flags": {
+    "legion": true,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 832,
+   "predicted": {
+    "orders": 204,
+    "buildable": 204,
+    "one_faction": 204
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 76,
+    "legion=1 scavengers=0": 204,
+    "legion=1 scavengers=1": 160
+   }
+  },
+  {
+   "replay": "6206b16afa651e072ed6773aad81fd16",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 534,
+    "buildable": 534,
+    "one_faction": 534
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 534,
+    "legion=1 scavengers=0": 519,
+    "legion=1 scavengers=1": 447
+   }
+  },
+  {
+   "replay": "623fb26aa5e884592489f203a6f6891e",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 456,
+    "buildable": 456,
+    "one_faction": 456
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 456,
+    "legion=1 scavengers=0": 448,
+    "legion=1 scavengers=1": 430
+   }
+  },
+  {
+   "replay": "636ab16aae5330dcc6f4bb79f0ce7386",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 793,
+    "buildable": 793,
+    "one_faction": 792
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 793,
+    "legion=1 scavengers=0": 749,
+    "legion=1 scavengers=1": 711
+   }
+  },
+  {
+   "replay": "6379b16afb4783ace5eadad817f7c5a0",
+   "flags": {
+    "legion": true,
+    "scavengers": true,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 940,
+   "predicted": {
+    "orders": 1523,
+    "buildable": 1523,
+    "one_faction": 1523
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 907,
+    "legion=1 scavengers=0": 1229,
+    "legion=1 scavengers=1": 1523
+   }
+  },
+  {
+   "replay": "6440b26a45ef5aa58aa36d53eff432a5",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 220,
+    "buildable": 220,
+    "one_faction": 220
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 220,
+    "legion=1 scavengers=0": 212,
+    "legion=1 scavengers=1": 175
+   }
+  },
+  {
+   "replay": "64f6b16acbee82c5b416b1b5f8ebbf8b",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 361,
+    "buildable": 361,
+    "one_faction": 361
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 361,
+    "legion=1 scavengers=0": 342,
+    "legion=1 scavengers=1": 276
+   }
+  },
+  {
+   "replay": "65a1b26a97e4a1bfd08726ddbd487115",
+   "flags": {
+    "legion": true,
+    "scavengers": true,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 940,
+   "predicted": {
+    "orders": 22215,
+    "buildable": 21061,
+    "one_faction": 22215
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 16606,
+    "legion=1 scavengers=0": 17135,
+    "legion=1 scavengers=1": 21061
+   }
+  },
+  {
+   "replay": "667ab16a1f04065f2db2697172b0a176",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 566,
+    "buildable": 566,
+    "one_faction": 566
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 566,
+    "legion=1 scavengers=0": 555,
+    "legion=1 scavengers=1": 486
+   }
+  },
+  {
+   "replay": "66bfb16a57c6308c0d0fc63aa1029b7a",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 1136,
+    "buildable": 1136,
+    "one_faction": 1136
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 1136,
+    "legion=1 scavengers=0": 1115,
+    "legion=1 scavengers=1": 1028
+   }
+  },
+  {
+   "replay": "6bcfb26acec3c3c0bf2d7f339c1fcbcb",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 753,
+    "buildable": 753,
+    "one_faction": 753
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 753,
+    "legion=1 scavengers=0": 704,
+    "legion=1 scavengers=1": 549
+   }
+  },
+  {
+   "replay": "6cc7b26a5b9109ae98bf184ca60769fb",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 631,
+    "buildable": 631,
+    "one_faction": 631
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 631,
+    "legion=1 scavengers=0": 624,
+    "legion=1 scavengers=1": 541
+   }
+  },
+  {
+   "replay": "6e3cb26a9fe4602dd8c8bcb26a7225d0",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 329,
+    "buildable": 329,
+    "one_faction": 329
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 329,
+    "legion=1 scavengers=0": 328,
+    "legion=1 scavengers=1": 309
+   }
+  },
+  {
+   "replay": "6e93b16ac982a1c1ec2f93104ae8a5ff",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 899,
+    "buildable": 899,
+    "one_faction": 899
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 899,
+    "legion=1 scavengers=0": 869,
+    "legion=1 scavengers=1": 755
+   }
+  },
+  {
+   "replay": "6ea6b16a7937d24dc4b78089d78f2f21",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 283,
+    "buildable": 283,
+    "one_faction": 283
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 283,
+    "legion=1 scavengers=0": 283,
+    "legion=1 scavengers=1": 245
+   }
+  },
+  {
+   "replay": "6fa1b26aec101fb7675bce62c168364c",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 414,
+    "buildable": 414,
+    "one_faction": 414
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 414,
+    "legion=1 scavengers=0": 310,
+    "legion=1 scavengers=1": 396
+   }
+  },
+  {
+   "replay": "6fb7b16a4cfbc634648df2b7686ebf8a",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 319,
+    "buildable": 319,
+    "one_faction": 319
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 319,
+    "legion=1 scavengers=0": 310,
+    "legion=1 scavengers=1": 271
+   }
+  },
+  {
+   "replay": "709fb16a16bac583c4f1ad23a5cdcded",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 233,
+    "buildable": 233,
+    "one_faction": 233
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 233,
+    "legion=1 scavengers=0": 231,
+    "legion=1 scavengers=1": 217
+   }
+  },
+  {
+   "replay": "70bdb26a186c6a575f2c7355134c5d7e",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 238,
+    "buildable": 238,
+    "one_faction": 238
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 238,
+    "legion=1 scavengers=0": 235,
+    "legion=1 scavengers=1": 192
+   }
+  },
+  {
+   "replay": "70d6b16afe1c617409a3d8c434292704",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 630,
+    "buildable": 630,
+    "one_faction": 630
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 630,
+    "legion=1 scavengers=0": 605,
+    "legion=1 scavengers=1": 477
+   }
+  },
+  {
+   "replay": "711db16abc3fd75f4a765f79d4980b88",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 256,
+    "buildable": 256,
+    "one_faction": 256
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 256,
+    "legion=1 scavengers=0": 253,
+    "legion=1 scavengers=1": 232
+   }
+  },
+  {
+   "replay": "718db16a5d8eec7c3060ca75dfed0062",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 1924,
+    "buildable": 1924,
+    "one_faction": 1924
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 1924,
+    "legion=1 scavengers=0": 1924,
+    "legion=1 scavengers=1": 1825
+   }
+  },
+  {
+   "replay": "7240b26a7fbed390e665411bb892b0cf",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 331,
+    "buildable": 331,
+    "one_faction": 331
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 331,
+    "legion=1 scavengers=0": 321,
+    "legion=1 scavengers=1": 276
+   }
+  },
+  {
+   "replay": "7417b26a6df12969adf814d48085a6dc",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 474,
+    "buildable": 474,
+    "one_faction": 474
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 474,
+    "legion=1 scavengers=0": 450,
+    "legion=1 scavengers=1": 410
+   }
+  },
+  {
+   "replay": "7445b16a920217cc8687829e633b04f2",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 262,
+    "buildable": 262,
+    "one_faction": 262
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 262,
+    "legion=1 scavengers=0": 261,
+    "legion=1 scavengers=1": 249
+   }
+  },
+  {
+   "replay": "7475b16a204e9902a95502e5e16dfeca",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 187,
+    "buildable": 187,
+    "one_faction": 187
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 187,
+    "legion=1 scavengers=0": 181,
+    "legion=1 scavengers=1": 133
+   }
+  },
+  {
+   "replay": "7539b16a3436c7b9091ed7c8b599c312",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 1343,
+    "buildable": 1343,
+    "one_faction": 1343
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 1343,
+    "legion=1 scavengers=0": 1282,
+    "legion=1 scavengers=1": 950
+   }
+  },
+  {
+   "replay": "754fb16a9e19ccca656b7fffb567f157",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": false,
+    "tweakdefs_keys": [
+     "tweakdefs"
+    ]
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 288,
+    "buildable": 288,
+    "one_faction": 288
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 288,
+    "legion=1 scavengers=0": 286,
+    "legion=1 scavengers=1": 279
+   }
+  },
+  {
+   "replay": "762db26ad4cf3c26e4d8472214700cce",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 423,
+    "buildable": 423,
+    "one_faction": 423
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 423,
+    "legion=1 scavengers=0": 390,
+    "legion=1 scavengers=1": 387
+   }
+  },
+  {
+   "replay": "7684b16ae0d614965d998a9b39f074c5",
+   "flags": {
+    "legion": true,
+    "scavengers": true,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 940,
+   "predicted": {
+    "orders": 599,
+    "buildable": 560,
+    "one_faction": 599
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 437,
+    "legion=1 scavengers=0": 386,
+    "legion=1 scavengers=1": 560
+   }
+  },
+  {
+   "replay": "76afb16a3026a4517cb16d900f5dd861",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 462,
+    "buildable": 462,
+    "one_faction": 462
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 462,
+    "legion=1 scavengers=0": 462,
+    "legion=1 scavengers=1": 447
+   }
+  },
+  {
+   "replay": "76deb16adf9b4056297e8f734595af30",
+   "flags": {
+    "legion": true,
+    "scavengers": true,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 940,
+   "predicted": {
+    "orders": 1250,
+    "buildable": 1230,
+    "one_faction": 1250
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 552,
+    "legion=1 scavengers=0": 905,
+    "legion=1 scavengers=1": 1230
+   }
+  },
+  {
+   "replay": "76deb16ae30987b32b26c3f4692a1291",
+   "flags": {
+    "legion": true,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 832,
+   "predicted": {
+    "orders": 322,
+    "buildable": 322,
+    "one_faction": 322
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 125,
+    "legion=1 scavengers=0": 322,
+    "legion=1 scavengers=1": 235
+   }
+  },
+  {
+   "replay": "77afb26adc9975e1c6ac6cb541f68784",
+   "flags": {
+    "legion": true,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 832,
+   "predicted": {
+    "orders": 137,
+    "buildable": 137,
+    "one_faction": 137
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 77,
+    "legion=1 scavengers=0": 137,
+    "legion=1 scavengers=1": 89
+   }
+  },
+  {
+   "replay": "77c1b16aae254c3828e41af2948cb0a8",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 324,
+    "buildable": 324,
+    "one_faction": 324
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 324,
+    "legion=1 scavengers=0": 303,
+    "legion=1 scavengers=1": 223
+   }
+  },
+  {
+   "replay": "78bcb26a9ec808f812841e90e9a55bd1",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 875,
+    "buildable": 875,
+    "one_faction": 875
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 875,
+    "legion=1 scavengers=0": 861,
+    "legion=1 scavengers=1": 736
+   }
+  },
+  {
+   "replay": "7accb26a38adfdb143e9d7c018c8060b",
+   "flags": {
+    "legion": true,
+    "scavengers": true,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 940,
+   "predicted": {
+    "orders": 2699,
+    "buildable": 2387,
+    "one_faction": 2699
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 1785,
+    "legion=1 scavengers=0": 2317,
+    "legion=1 scavengers=1": 2387
+   }
+  },
+  {
+   "replay": "7ae1b16aa8bbdefb9d9b02959de4f581",
+   "flags": {
+    "legion": true,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 832,
+   "predicted": {
+    "orders": 413,
+    "buildable": 413,
+    "one_faction": 413
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 184,
+    "legion=1 scavengers=0": 413,
+    "legion=1 scavengers=1": 347
+   }
+  },
+  {
+   "replay": "7ae6b26a53dded500c14be4a7120d2ca",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 877,
+    "buildable": 877,
+    "one_faction": 877
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 877,
+    "legion=1 scavengers=0": 866,
+    "legion=1 scavengers=1": 749
+   }
+  },
+  {
+   "replay": "7b07b16ac57728dcb1e84dc7991fdcf0",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 1274,
+    "buildable": 1274,
+    "one_faction": 1264
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 1274,
+    "legion=1 scavengers=0": 1221,
+    "legion=1 scavengers=1": 1038
+   }
+  },
+  {
+   "replay": "7b6ab16a2a4495752b19cdc39d8dcec3",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": false,
+    "tweakdefs_keys": [
+     "tweakdefs"
+    ]
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 296,
+    "buildable": 296,
+    "one_faction": 296
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 296,
+    "legion=1 scavengers=0": 296,
+    "legion=1 scavengers=1": 211
+   }
+  },
+  {
+   "replay": "7becb16a3885fef77a2c936d1b3bdd15",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 719,
+    "buildable": 719,
+    "one_faction": 719
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 719,
+    "legion=1 scavengers=0": 719,
+    "legion=1 scavengers=1": 563
+   }
+  },
+  {
+   "replay": "7c10b16ae71824299978d5ae51c4ca1c",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 995,
+    "buildable": 995,
+    "one_faction": 995
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 995,
+    "legion=1 scavengers=0": 943,
+    "legion=1 scavengers=1": 846
+   }
+  },
+  {
+   "replay": "7dd7b26aa45293b93bdb66178169e14f",
+   "flags": {
+    "legion": true,
+    "scavengers": true,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 940,
+   "predicted": {
+    "orders": 770,
+    "buildable": 702,
+    "one_faction": 770
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 589,
+    "legion=1 scavengers=0": 498,
+    "legion=1 scavengers=1": 702
+   }
+  },
+  {
+   "replay": "7fa2b26a71c0cfe4bf78e42b6932bd57",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 375,
+    "buildable": 375,
+    "one_faction": 375
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 375,
+    "legion=1 scavengers=0": 370,
+    "legion=1 scavengers=1": 323
+   }
+  },
+  {
+   "replay": "8050b26a93ab51a261b3262cdf75a9c6",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 481,
+    "buildable": 481,
+    "one_faction": 481
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 481,
+    "legion=1 scavengers=0": 468,
+    "legion=1 scavengers=1": 442
+   }
+  },
+  {
+   "replay": "8054b16af8561237ae562dcbb3b65c38",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 472,
+    "buildable": 472,
+    "one_faction": 472
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 472,
+    "legion=1 scavengers=0": 469,
+    "legion=1 scavengers=1": 429
+   }
+  },
+  {
+   "replay": "80a2b16a6d0fea5d24617f72bc47ec1e",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 1018,
+    "buildable": 1018,
+    "one_faction": 1018
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 1018,
+    "legion=1 scavengers=0": 1007,
+    "legion=1 scavengers=1": 816
+   }
+  },
+  {
+   "replay": "813eb16af6c7b1666af4c924f1c5a61f",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 838,
+    "buildable": 838,
+    "one_faction": 838
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 838,
+    "legion=1 scavengers=0": 838,
+    "legion=1 scavengers=1": 776
+   }
+  },
+  {
+   "replay": "8160b16aac9324b30c29e49ba8e4aeef",
+   "flags": {
+    "legion": true,
+    "scavengers": true,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 940,
+   "predicted": {
+    "orders": 290,
+    "buildable": 280,
+    "one_faction": 290
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 111,
+    "legion=1 scavengers=0": 134,
+    "legion=1 scavengers=1": 280
+   }
+  },
+  {
+   "replay": "81a0b16ac74ff5cf80fbd5e5fda220f6",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 441,
+    "buildable": 441,
+    "one_faction": 441
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 441,
+    "legion=1 scavengers=0": 429,
+    "legion=1 scavengers=1": 417
+   }
+  },
+  {
+   "replay": "81d6b26ae58f67522ebf8cb98e6e4d57",
+   "flags": {
+    "legion": true,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 832,
+   "predicted": {
+    "orders": 476,
+    "buildable": 476,
+    "one_faction": 476
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 184,
+    "legion=1 scavengers=0": 476,
+    "legion=1 scavengers=1": 321
+   }
+  },
+  {
+   "replay": "81dab26ab4545ab07980f492a5e7f512",
+   "flags": {
+    "legion": true,
+    "scavengers": true,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 940,
+   "predicted": {
+    "orders": 10074,
+    "buildable": 9224,
+    "one_faction": 10074
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 6256,
+    "legion=1 scavengers=0": 8942,
+    "legion=1 scavengers=1": 9224
+   }
+  },
+  {
+   "replay": "82c0b26a34028e0b1d0b089206949186",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 310,
+    "buildable": 310,
+    "one_faction": 310
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 310,
+    "legion=1 scavengers=0": 305,
+    "legion=1 scavengers=1": 191
+   }
+  },
+  {
+   "replay": "82deb16a461aba145b125185ab2ebcd8",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 208,
+    "buildable": 208,
+    "one_faction": 208
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 208,
+    "legion=1 scavengers=0": 204,
+    "legion=1 scavengers=1": 152
+   }
+  },
+  {
+   "replay": "82deb26a1f35044197db51e8ccad9826",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 207,
+    "buildable": 207,
+    "one_faction": 207
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 207,
+    "legion=1 scavengers=0": 207,
+    "legion=1 scavengers=1": 147
+   }
+  },
+  {
+   "replay": "8626b26a6d59359100da9458e61b8d35",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 845,
+    "buildable": 845,
+    "one_faction": 845
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 845,
+    "legion=1 scavengers=0": 765,
+    "legion=1 scavengers=1": 676
+   }
+  },
+  {
+   "replay": "8631b26afc700aabef984fd6984bf60d",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 1197,
+    "buildable": 1197,
+    "one_faction": 1197
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 1197,
+    "legion=1 scavengers=0": 942,
+    "legion=1 scavengers=1": 906
+   }
+  },
+  {
+   "replay": "870db16ad54adfe9bd37c8e573a64179",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 1416,
+    "buildable": 1416,
+    "one_faction": 1416
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 1416,
+    "legion=1 scavengers=0": 1416,
+    "legion=1 scavengers=1": 1400
+   }
+  },
+  {
+   "replay": "88b3b26a5c3f003d80d99fd2bc908b19",
+   "flags": {
+    "legion": true,
+    "scavengers": true,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 940,
+   "predicted": {
+    "orders": 1250,
+    "buildable": 1028,
+    "one_faction": 1250
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 1079,
+    "legion=1 scavengers=0": 1079,
+    "legion=1 scavengers=1": 1028
+   }
+  },
+  {
+   "replay": "89b5b16a8ceee4086be39d5b7da5303a",
+   "flags": {
+    "legion": true,
+    "scavengers": true,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": false,
+    "tweakdefs_keys": [
+     "tweakdefs"
+    ]
+   },
+   "units": 940,
+   "predicted": {
+    "orders": 1269,
+    "buildable": 1256,
+    "one_faction": 1267
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 746,
+    "legion=1 scavengers=0": 1015,
+    "legion=1 scavengers=1": 1256
+   }
+  },
+  {
+   "replay": "8ab1b16ade373a81104fe441581fa6b4",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 183,
+    "buildable": 183,
+    "one_faction": 183
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 183,
+    "legion=1 scavengers=0": 182,
+    "legion=1 scavengers=1": 112
+   }
+  },
+  {
+   "replay": "8b2ab16a1f3ac1cc5ce493cb4887665d",
+   "flags": {
+    "legion": true,
+    "scavengers": true,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 940,
+   "predicted": {
+    "orders": 1786,
+    "buildable": 1567,
+    "one_faction": 1786
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 609,
+    "legion=1 scavengers=0": 841,
+    "legion=1 scavengers=1": 1567
+   }
+  },
+  {
+   "replay": "8c44b26a12c80922babee49beb026d86",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 424,
+    "buildable": 424,
+    "one_faction": 424
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 424,
+    "legion=1 scavengers=0": 406,
+    "legion=1 scavengers=1": 345
+   }
+  },
+  {
+   "replay": "8c62b16af6e87635503958277c972835",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 111,
+    "buildable": 111,
+    "one_faction": 111
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 111,
+    "legion=1 scavengers=0": 111,
+    "legion=1 scavengers=1": 78
+   }
+  },
+  {
+   "replay": "8f76b16aae12ee4a99be7d49ef18f6b6",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": false,
+    "tweakdefs_keys": [
+     "tweakdefs"
+    ]
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 301,
+    "buildable": 301,
+    "one_faction": 301
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 301,
+    "legion=1 scavengers=0": 237,
+    "legion=1 scavengers=1": 246
+   }
+  },
+  {
+   "replay": "8fa4b16a347b22a212283e9e9de312d7",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 233,
+    "buildable": 233,
+    "one_faction": 233
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 233,
+    "legion=1 scavengers=0": 232,
+    "legion=1 scavengers=1": 199
+   }
+  },
+  {
+   "replay": "8fefb16abb1174b3e6bcfcef06f54422",
+   "flags": {
+    "legion": true,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 832,
+   "predicted": {
+    "orders": 682,
+    "buildable": 682,
+    "one_faction": 682
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 273,
+    "legion=1 scavengers=0": 682,
+    "legion=1 scavengers=1": 585
+   }
+  },
+  {
+   "replay": "9047b16a7736ec3124c643aa40b9d923",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 1571,
+    "buildable": 1571,
+    "one_faction": 1571
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 1571,
+    "legion=1 scavengers=0": 1392,
+    "legion=1 scavengers=1": 1169
+   }
+  },
+  {
+   "replay": "91a6b16ab5533a65a744823c37cb70ca",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 872,
+    "buildable": 872,
+    "one_faction": 872
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 872,
+    "legion=1 scavengers=0": 771,
+    "legion=1 scavengers=1": 631
+   }
+  },
+  {
+   "replay": "9205b16aeb85317046dc967e266218da",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 802,
+    "buildable": 802,
+    "one_faction": 802
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 802,
+    "legion=1 scavengers=0": 802,
+    "legion=1 scavengers=1": 762
+   }
+  },
+  {
+   "replay": "9321b26af52b4beefbed524b8e521a91",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 412,
+    "buildable": 412,
+    "one_faction": 412
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 412,
+    "legion=1 scavengers=0": 381,
+    "legion=1 scavengers=1": 364
+   }
+  },
+  {
+   "replay": "934ab16a55dbe7a4ed8d33a783ce0c08",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 1705,
+    "buildable": 1705,
+    "one_faction": 1705
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 1705,
+    "legion=1 scavengers=0": 1553,
+    "legion=1 scavengers=1": 1006
+   }
+  },
+  {
+   "replay": "945cb16aef2c18c9e1ba8d1f5db9419a",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 882,
+    "buildable": 882,
+    "one_faction": 882
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 882,
+    "legion=1 scavengers=0": 855,
+    "legion=1 scavengers=1": 711
+   }
+  },
+  {
+   "replay": "94b2b16ace47a3f950ba146d730b2fe1",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 173,
+    "buildable": 173,
+    "one_faction": 173
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 173,
+    "legion=1 scavengers=0": 172,
+    "legion=1 scavengers=1": 145
+   }
+  },
+  {
+   "replay": "9586b26a8af03009633068ab39d8ee93",
+   "flags": {
+    "legion": true,
+    "scavengers": true,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": false,
+    "tweakdefs_keys": [
+     "tweakdefs"
+    ]
+   },
+   "units": 940,
+   "predicted": {
+    "orders": 2132,
+    "buildable": 2031,
+    "one_faction": 2132
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 1474,
+    "legion=1 scavengers=0": 1744,
+    "legion=1 scavengers=1": 2031
+   }
+  },
+  {
+   "replay": "95b2b16af52dbe7a621ce58819864af3",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 409,
+    "buildable": 409,
+    "one_faction": 409
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 409,
+    "legion=1 scavengers=0": 401,
+    "legion=1 scavengers=1": 346
+   }
+  },
+  {
+   "replay": "969eb16ade98052f541836a181ab8297",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 783,
+    "buildable": 783,
+    "one_faction": 783
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 783,
+    "legion=1 scavengers=0": 777,
+    "legion=1 scavengers=1": 726
+   }
+  },
+  {
+   "replay": "970ab16ad6a715e9579e4b86b8d55017",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 412,
+    "buildable": 412,
+    "one_faction": 412
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 412,
+    "legion=1 scavengers=0": 412,
+    "legion=1 scavengers=1": 384
+   }
+  },
+  {
+   "replay": "9718b16af1d8d17cb6824409248453a0",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 825,
+    "buildable": 825,
+    "one_faction": 825
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 825,
+    "legion=1 scavengers=0": 736,
+    "legion=1 scavengers=1": 423
+   }
+  },
+  {
+   "replay": "978db16aa0f3fe0edb8b7c1b321ea576",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 108,
+    "buildable": 108,
+    "one_faction": 108
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 108,
+    "legion=1 scavengers=0": 108,
+    "legion=1 scavengers=1": 90
+   }
+  },
+  {
+   "replay": "99eeb16a2ff073f5a91f805442475563",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 469,
+    "buildable": 469,
+    "one_faction": 469
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 469,
+    "legion=1 scavengers=0": 469,
+    "legion=1 scavengers=1": 425
+   }
+  },
+  {
+   "replay": "9b68b16a1ff9efc89da63630fd6ffcbf",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 469,
+    "buildable": 469,
+    "one_faction": 469
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 469,
+    "legion=1 scavengers=0": 466,
+    "legion=1 scavengers=1": 403
+   }
+  },
+  {
+   "replay": "9bb4b26a7a2b55ea413fed5f3bd82758",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 870,
+    "buildable": 870,
+    "one_faction": 870
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 870,
+    "legion=1 scavengers=0": 860,
+    "legion=1 scavengers=1": 671
+   }
+  },
+  {
+   "replay": "9c72b16a385f1f88e2bea64b5ed50134",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": false,
+    "tweakdefs_keys": [
+     "tweakdefs"
+    ]
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 264,
+    "buildable": 264,
+    "one_faction": 264
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 264,
+    "legion=1 scavengers=0": 264,
+    "legion=1 scavengers=1": 238
+   }
+  },
+  {
+   "replay": "9c9db16a8dfb72852ec08ad575a02370",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 1079,
+    "buildable": 1079,
+    "one_faction": 1079
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 1079,
+    "legion=1 scavengers=0": 933,
+    "legion=1 scavengers=1": 869
+   }
+  },
+  {
+   "replay": "9caeb16a0f8642f485410b179f2f649f",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 225,
+    "buildable": 225,
+    "one_faction": 225
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 225,
+    "legion=1 scavengers=0": 223,
+    "legion=1 scavengers=1": 179
+   }
+  },
+  {
+   "replay": "9d95b16a8a480e1095d61d394fd1a36b",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 932,
+    "buildable": 932,
+    "one_faction": 932
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 932,
+    "legion=1 scavengers=0": 867,
+    "legion=1 scavengers=1": 813
+   }
+  },
+  {
+   "replay": "9eaab26adba743a98e90e54b8d128216",
+   "flags": {
+    "legion": true,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 832,
+   "predicted": {
+    "orders": 497,
+    "buildable": 497,
+    "one_faction": 497
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 317,
+    "legion=1 scavengers=0": 497,
+    "legion=1 scavengers=1": 424
+   }
+  },
+  {
+   "replay": "9ecab26aa940b88a3dfc70bc048906b1",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 720,
+    "buildable": 720,
+    "one_faction": 720
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 720,
+    "legion=1 scavengers=0": 641,
+    "legion=1 scavengers=1": 603
+   }
+  },
+  {
+   "replay": "9f8eb16a7fe64087bf4f3633798f4e15",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 602,
+    "buildable": 602,
+    "one_faction": 602
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 602,
+    "legion=1 scavengers=0": 539,
+    "legion=1 scavengers=1": 471
+   }
+  },
+  {
+   "replay": "9f97b26a3b8374c2bd2169ce7140bc22",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 324,
+    "buildable": 324,
+    "one_faction": 324
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 324,
+    "legion=1 scavengers=0": 312,
+    "legion=1 scavengers=1": 273
+   }
+  },
+  {
+   "replay": "a07cb16adde0307a6562bd463c6e24de",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 80,
+    "buildable": 80,
+    "one_faction": 80
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 80,
+    "legion=1 scavengers=0": 77,
+    "legion=1 scavengers=1": 72
+   }
+  },
+  {
+   "replay": "a151b16af34eba7e86ed3052409a7126",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 619,
+    "buildable": 619,
+    "one_faction": 619
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 619,
+    "legion=1 scavengers=0": 614,
+    "legion=1 scavengers=1": 576
+   }
+  },
+  {
+   "replay": "a1cab16aaa52b414d0b5879d0734c571",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 815,
+    "buildable": 815,
+    "one_faction": 815
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 815,
+    "legion=1 scavengers=0": 742,
+    "legion=1 scavengers=1": 609
+   }
+  },
+  {
+   "replay": "a2beb16ab7312aeed27db0dccd9e9276",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 272,
+    "buildable": 272,
+    "one_faction": 272
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 272,
+    "legion=1 scavengers=0": 246,
+    "legion=1 scavengers=1": 236
+   }
+  },
+  {
+   "replay": "a544b26a0a6b749551c2fc694a7d7c52",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 819,
+    "buildable": 819,
+    "one_faction": 819
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 819,
+    "legion=1 scavengers=0": 743,
+    "legion=1 scavengers=1": 675
+   }
+  },
+  {
+   "replay": "a6b0b26afebc29c4c1140288a6e24143",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 451,
+    "buildable": 451,
+    "one_faction": 451
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 451,
+    "legion=1 scavengers=0": 451,
+    "legion=1 scavengers=1": 430
+   }
+  },
+  {
+   "replay": "a6f2b16aa465558481ff6fe38fa3c6ae",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 371,
+    "buildable": 371,
+    "one_faction": 371
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 371,
+    "legion=1 scavengers=0": 362,
+    "legion=1 scavengers=1": 293
+   }
+  },
+  {
+   "replay": "a7f0b26aa974264322b5672f735d2883",
+   "flags": {
+    "legion": true,
+    "scavengers": true,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 940,
+   "predicted": {
+    "orders": 6422,
+    "buildable": 5599,
+    "one_faction": 6422
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 4936,
+    "legion=1 scavengers=0": 5673,
+    "legion=1 scavengers=1": 5599
+   }
+  },
+  {
+   "replay": "a814b16aa9c46fa1176cd175f520a434",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 1116,
+    "buildable": 1116,
+    "one_faction": 1116
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 1116,
+    "legion=1 scavengers=0": 1064,
+    "legion=1 scavengers=1": 921
+   }
+  },
+  {
+   "replay": "a87bb16a3cace4907fcadcb6469b8708",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 884,
+    "buildable": 884,
+    "one_faction": 884
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 884,
+    "legion=1 scavengers=0": 845,
+    "legion=1 scavengers=1": 719
+   }
+  },
+  {
+   "replay": "a8b4b26a9dd1019d12b6865403395ce0",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 1634,
+    "buildable": 1634,
+    "one_faction": 1634
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 1634,
+    "legion=1 scavengers=0": 1609,
+    "legion=1 scavengers=1": 1466
+   }
+  },
+  {
+   "replay": "aa70b26a312b96e4167268a7d68f13fb",
+   "flags": {
+    "legion": true,
+    "scavengers": true,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 940,
+   "predicted": {
+    "orders": 11952,
+    "buildable": 11084,
+    "one_faction": 11952
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 11067,
+    "legion=1 scavengers=0": 7486,
+    "legion=1 scavengers=1": 11084
+   }
+  },
+  {
+   "replay": "ab7bb26aed39f13edfd787fbd44850c9",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 576,
+    "buildable": 576,
+    "one_faction": 576
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 576,
+    "legion=1 scavengers=0": 559,
+    "legion=1 scavengers=1": 490
+   }
+  },
+  {
+   "replay": "abd8b26a1c7cbce05dcc6b4381465da0",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 262,
+    "buildable": 262,
+    "one_faction": 262
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 262,
+    "legion=1 scavengers=0": 255,
+    "legion=1 scavengers=1": 206
+   }
+  },
+  {
+   "replay": "ac54b16a812e7ac5d193ca5f223367ca",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 898,
+    "buildable": 898,
+    "one_faction": 898
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 898,
+    "legion=1 scavengers=0": 813,
+    "legion=1 scavengers=1": 736
+   }
+  },
+  {
+   "replay": "ad8eb26a46bd2fcffee6515e48640800",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 1031,
+    "buildable": 1031,
+    "one_faction": 1031
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 1031,
+    "legion=1 scavengers=0": 950,
+    "legion=1 scavengers=1": 785
+   }
+  },
+  {
+   "replay": "ada6b26a826f40c7d6c88983edb949b9",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 422,
+    "buildable": 422,
+    "one_faction": 422
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 422,
+    "legion=1 scavengers=0": 403,
+    "legion=1 scavengers=1": 359
+   }
+  },
+  {
+   "replay": "adabb16a6662ae3d359730d304638d3c",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 1152,
+    "buildable": 1152,
+    "one_faction": 1152
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 1152,
+    "legion=1 scavengers=0": 1107,
+    "legion=1 scavengers=1": 936
+   }
+  },
+  {
+   "replay": "ae4eb26a0e69d05a16f080dd676d9b9d",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 781,
+    "buildable": 781,
+    "one_faction": 781
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 781,
+    "legion=1 scavengers=0": 734,
+    "legion=1 scavengers=1": 658
+   }
+  },
+  {
+   "replay": "ae71b16a84b3cbe42229611322d26947",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 829,
+    "buildable": 829,
+    "one_faction": 829
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 829,
+    "legion=1 scavengers=0": 650,
+    "legion=1 scavengers=1": 652
+   }
+  },
+  {
+   "replay": "aea5b16ada5db98bee2b319fa34f8ec1",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 242,
+    "buildable": 242,
+    "one_faction": 242
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 242,
+    "legion=1 scavengers=0": 227,
+    "legion=1 scavengers=1": 189
+   }
+  },
+  {
+   "replay": "afd2b26a6b447444d317c8308ee8cedb",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 130,
+    "buildable": 130,
+    "one_faction": 130
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 130,
+    "legion=1 scavengers=0": 128,
+    "legion=1 scavengers=1": 112
+   }
+  },
+  {
+   "replay": "b2b2b16ae0eaaba8b65de4a93a044d40",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 202,
+    "buildable": 202,
+    "one_faction": 202
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 202,
+    "legion=1 scavengers=0": 202,
+    "legion=1 scavengers=1": 159
+   }
+  },
+  {
+   "replay": "b443b16abca10e7a6a141bbeaa025022",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 157,
+    "buildable": 157,
+    "one_faction": 157
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 157,
+    "legion=1 scavengers=0": 153,
+    "legion=1 scavengers=1": 135
+   }
+  },
+  {
+   "replay": "b4b5b16a420ba6e15642236134cd1f07",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 206,
+    "buildable": 206,
+    "one_faction": 206
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 206,
+    "legion=1 scavengers=0": 204,
+    "legion=1 scavengers=1": 175
+   }
+  },
+  {
+   "replay": "b5bbb26a0fe3334bc45724c55ac77774",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 189,
+    "buildable": 189,
+    "one_faction": 189
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 189,
+    "legion=1 scavengers=0": 182,
+    "legion=1 scavengers=1": 174
+   }
+  },
+  {
+   "replay": "b755b16abf786ba0dd121a40d0dda63a",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": false,
+    "tweakdefs_keys": [
+     "tweakdefs"
+    ]
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 1095,
+    "buildable": 1095,
+    "one_faction": 1065
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 1095,
+    "legion=1 scavengers=0": 961,
+    "legion=1 scavengers=1": 876
+   }
+  },
+  {
+   "replay": "b9acb26a19d2ec97de921635eb02ae8d",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 458,
+    "buildable": 458,
+    "one_faction": 458
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 458,
+    "legion=1 scavengers=0": 451,
+    "legion=1 scavengers=1": 289
+   }
+  },
+  {
+   "replay": "b9bdb16ab4cd8fc834687b8633503108",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 824,
+    "buildable": 824,
+    "one_faction": 824
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 824,
+    "legion=1 scavengers=0": 612,
+    "legion=1 scavengers=1": 577
+   }
+  },
+  {
+   "replay": "bb71b16a96b5833323dd20522af05b75",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 784,
+    "buildable": 784,
+    "one_faction": 784
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 784,
+    "legion=1 scavengers=0": 784,
+    "legion=1 scavengers=1": 624
+   }
+  },
+  {
+   "replay": "bbd4b16aeb58ff90be2f6ec343ce4ccd",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 723,
+    "buildable": 723,
+    "one_faction": 723
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 723,
+    "legion=1 scavengers=0": 683,
+    "legion=1 scavengers=1": 530
+   }
+  },
+  {
+   "replay": "bc64b16af490376b19061b6e838dcb97",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 1065,
+    "buildable": 1065,
+    "one_faction": 1065
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 1065,
+    "legion=1 scavengers=0": 1065,
+    "legion=1 scavengers=1": 993
+   }
+  },
+  {
+   "replay": "bcaeb16a38fe69a4b9575cffbfd459e8",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 299,
+    "buildable": 299,
+    "one_faction": 299
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 299,
+    "legion=1 scavengers=0": 294,
+    "legion=1 scavengers=1": 229
+   }
+  },
+  {
+   "replay": "bcd1b26aff34b626dcf4b023fef5a954",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 506,
+    "buildable": 506,
+    "one_faction": 506
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 506,
+    "legion=1 scavengers=0": 506,
+    "legion=1 scavengers=1": 437
+   }
+  },
+  {
+   "replay": "bd65b16ad56af61b823180f8ee5ba924",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 444,
+    "buildable": 444,
+    "one_faction": 444
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 444,
+    "legion=1 scavengers=0": 381,
+    "legion=1 scavengers=1": 397
+   }
+  },
+  {
+   "replay": "bd81b16ab85c5581dc8aae01281813fb",
+   "flags": {
+    "legion": true,
+    "scavengers": true,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 940,
+   "predicted": {
+    "orders": 1065,
+    "buildable": 998,
+    "one_faction": 1065
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 892,
+    "legion=1 scavengers=0": 946,
+    "legion=1 scavengers=1": 998
+   }
+  },
+  {
+   "replay": "bd85b26a59c257f5ada337669d1056c0",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 397,
+    "buildable": 397,
+    "one_faction": 397
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 397,
+    "legion=1 scavengers=0": 391,
+    "legion=1 scavengers=1": 350
+   }
+  },
+  {
+   "replay": "bde0b16a11ab7a31796b1713ce345c37",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 1626,
+    "buildable": 1626,
+    "one_faction": 1626
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 1626,
+    "legion=1 scavengers=0": 1527,
+    "legion=1 scavengers=1": 868
+   }
+  },
+  {
+   "replay": "beb5b16aa654fd087da54b7ebcb973f7",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 328,
+    "buildable": 328,
+    "one_faction": 328
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 328,
+    "legion=1 scavengers=0": 325,
+    "legion=1 scavengers=1": 262
+   }
+  },
+  {
+   "replay": "c03eb16acb877a8b4b52229a8dcfd9b9",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 720,
+    "buildable": 720,
+    "one_faction": 720
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 720,
+    "legion=1 scavengers=0": 714,
+    "legion=1 scavengers=1": 687
+   }
+  },
+  {
+   "replay": "c05bb26ae1c12e5e5b90843001a767bc",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 1111,
+    "buildable": 1111,
+    "one_faction": 1111
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 1111,
+    "legion=1 scavengers=0": 1092,
+    "legion=1 scavengers=1": 803
+   }
+  },
+  {
+   "replay": "c071b16ac2cd21cc3d345f7eddaa46a4",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 795,
+    "buildable": 795,
+    "one_faction": 795
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 795,
+    "legion=1 scavengers=0": 666,
+    "legion=1 scavengers=1": 687
+   }
+  },
+  {
+   "replay": "c0bbb16a51c5c44b23d3772a8e491f5e",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 662,
+    "buildable": 662,
+    "one_faction": 662
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 662,
+    "legion=1 scavengers=0": 644,
+    "legion=1 scavengers=1": 627
+   }
+  },
+  {
+   "replay": "c178b16adb52a7c696a867df2b24b777",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 326,
+    "buildable": 326,
+    "one_faction": 326
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 326,
+    "legion=1 scavengers=0": 321,
+    "legion=1 scavengers=1": 225
+   }
+  },
+  {
+   "replay": "c1a8b16ab0eb594d150d22496bbbf989",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 395,
+    "buildable": 395,
+    "one_faction": 395
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 395,
+    "legion=1 scavengers=0": 392,
+    "legion=1 scavengers=1": 367
+   }
+  },
+  {
+   "replay": "c243b26aecadca12e8387409de666075",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 937,
+    "buildable": 937,
+    "one_faction": 937
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 937,
+    "legion=1 scavengers=0": 842,
+    "legion=1 scavengers=1": 612
+   }
+  },
+  {
+   "replay": "c268b16a48e2bc1b92c6eaaf08870c49",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 328,
+    "buildable": 328,
+    "one_faction": 328
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 328,
+    "legion=1 scavengers=0": 319,
+    "legion=1 scavengers=1": 310
+   }
+  },
+  {
+   "replay": "c371b16a56b4868ad83463da8f20034b",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 895,
+    "buildable": 895,
+    "one_faction": 895
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 895,
+    "legion=1 scavengers=0": 874,
+    "legion=1 scavengers=1": 754
+   }
+  },
+  {
+   "replay": "c3abb26a2a3fc820e0dfb3b6fbfd9166",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 818,
+    "buildable": 818,
+    "one_faction": 818
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 818,
+    "legion=1 scavengers=0": 653,
+    "legion=1 scavengers=1": 658
+   }
+  },
+  {
+   "replay": "c4afb16a770467eaac8a7c1f05522008",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 544,
+    "buildable": 544,
+    "one_faction": 544
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 544,
+    "legion=1 scavengers=0": 540,
+    "legion=1 scavengers=1": 496
+   }
+  },
+  {
+   "replay": "c65eb16a9bb489f98fb50e2c506a379a",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 467,
+    "buildable": 467,
+    "one_faction": 467
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 467,
+    "legion=1 scavengers=0": 398,
+    "legion=1 scavengers=1": 311
+   }
+  },
+  {
+   "replay": "c69eb16ab7285591b50a6843d6d8aa18",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 225,
+    "buildable": 225,
+    "one_faction": 225
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 225,
+    "legion=1 scavengers=0": 225,
+    "legion=1 scavengers=1": 191
+   }
+  },
+  {
+   "replay": "c6c9b26a3ed45b811c9f9860e5407c3e",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 274,
+    "buildable": 274,
+    "one_faction": 274
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 274,
+    "legion=1 scavengers=0": 271,
+    "legion=1 scavengers=1": 248
+   }
+  },
+  {
+   "replay": "c74eb16a7263983fd26734947da2d76c",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 276,
+    "buildable": 276,
+    "one_faction": 276
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 276,
+    "legion=1 scavengers=0": 276,
+    "legion=1 scavengers=1": 256
+   }
+  },
+  {
+   "replay": "c7cdb26a4b1df8b514830edf7240fadf",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 836,
+    "buildable": 836,
+    "one_faction": 836
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 836,
+    "legion=1 scavengers=0": 829,
+    "legion=1 scavengers=1": 784
+   }
+  },
+  {
+   "replay": "c7d3b26aa2af12e4e5725c1030a9609f",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 402,
+    "buildable": 402,
+    "one_faction": 402
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 402,
+    "legion=1 scavengers=0": 390,
+    "legion=1 scavengers=1": 315
+   }
+  },
+  {
+   "replay": "c9e7b26a5471b1e62ada12b90ad9378b",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 958,
+    "buildable": 958,
+    "one_faction": 958
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 958,
+    "legion=1 scavengers=0": 958,
+    "legion=1 scavengers=1": 905
+   }
+  },
+  {
+   "replay": "cad7b26ae4594b8e4a2431365f1f7cfb",
+   "flags": {
+    "legion": true,
+    "scavengers": true,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 940,
+   "predicted": {
+    "orders": 2651,
+    "buildable": 2511,
+    "one_faction": 2650
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 815,
+    "legion=1 scavengers=0": 1804,
+    "legion=1 scavengers=1": 2511
+   }
+  },
+  {
+   "replay": "caddb26aacbf1134776b8c7388718e63",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 363,
+    "buildable": 363,
+    "one_faction": 363
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 363,
+    "legion=1 scavengers=0": 361,
+    "legion=1 scavengers=1": 334
+   }
+  },
+  {
+   "replay": "cb2ab26a394fa4f5f3726da120cdee47",
+   "flags": {
+    "legion": true,
+    "scavengers": true,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 940,
+   "predicted": {
+    "orders": 1899,
+    "buildable": 1660,
+    "one_faction": 1899
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 895,
+    "legion=1 scavengers=0": 968,
+    "legion=1 scavengers=1": 1660
+   }
+  },
+  {
+   "replay": "cb99b26a95bd6b6b221a22b458cbd856",
+   "flags": {
+    "legion": true,
+    "scavengers": true,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 940,
+   "predicted": {
+    "orders": 17754,
+    "buildable": 16148,
+    "one_faction": 17754
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 14656,
+    "legion=1 scavengers=0": 14711,
+    "legion=1 scavengers=1": 16148
+   }
+  },
+  {
+   "replay": "cb9bb26a9f40d51bf5ab139c3b744160",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 535,
+    "buildable": 535,
+    "one_faction": 535
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 535,
+    "legion=1 scavengers=0": 474,
+    "legion=1 scavengers=1": 437
+   }
+  },
+  {
+   "replay": "cbbbb26a41e6ac32304d134ff9a3183a",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 486,
+    "buildable": 486,
+    "one_faction": 486
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 486,
+    "legion=1 scavengers=0": 422,
+    "legion=1 scavengers=1": 241
+   }
+  },
+  {
+   "replay": "cc4ab16a82086fcd9422e9eeb9e10339",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": false,
+    "tweakdefs_keys": [
+     "tweakdefs"
+    ]
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 405,
+    "buildable": 405,
+    "one_faction": 405
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 405,
+    "legion=1 scavengers=0": 390,
+    "legion=1 scavengers=1": 353
+   }
+  },
+  {
+   "replay": "cc83b16a451d92cadbcea53cce7a477f",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 134,
+    "buildable": 134,
+    "one_faction": 134
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 134,
+    "legion=1 scavengers=0": 133,
+    "legion=1 scavengers=1": 130
+   }
+  },
+  {
+   "replay": "cd42b16ad9dcdf08277c5375758e880d",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 972,
+    "buildable": 972,
+    "one_faction": 972
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 972,
+    "legion=1 scavengers=0": 736,
+    "legion=1 scavengers=1": 687
+   }
+  },
+  {
+   "replay": "cfc3b26a7e57a1b32699fbdef36963f4",
+   "flags": {
+    "legion": true,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 832,
+   "predicted": {
+    "orders": 984,
+    "buildable": 984,
+    "one_faction": 984
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 114,
+    "legion=1 scavengers=0": 984,
+    "legion=1 scavengers=1": 493
+   }
+  },
+  {
+   "replay": "d009b26a6e248f2ced7a4f5eb323447a",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 2076,
+    "buildable": 2076,
+    "one_faction": 2076
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 2076,
+    "legion=1 scavengers=0": 1850,
+    "legion=1 scavengers=1": 1654
+   }
+  },
+  {
+   "replay": "d0d3b26a770dc5e2e5d633437bb4ed2c",
+   "flags": {
+    "legion": true,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 832,
+   "predicted": {
+    "orders": 1066,
+    "buildable": 1066,
+    "one_faction": 1066
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 803,
+    "legion=1 scavengers=0": 1066,
+    "legion=1 scavengers=1": 883
+   }
+  },
+  {
+   "replay": "d27db16a08e4fe8ac4743f11069af86a",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": false,
+    "tweakdefs_keys": [
+     "tweakdefs"
+    ]
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 718,
+    "buildable": 718,
+    "one_faction": 718
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 718,
+    "legion=1 scavengers=0": 713,
+    "legion=1 scavengers=1": 655
+   }
+  },
+  {
+   "replay": "d2b3b16aa0d6d74d571e4a5e273e75d2",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 735,
+    "buildable": 735,
+    "one_faction": 735
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 735,
+    "legion=1 scavengers=0": 735,
+    "legion=1 scavengers=1": 697
+   }
+  },
+  {
+   "replay": "d2b6b16a453a0b1db4c263d5aa0bc683",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 366,
+    "buildable": 366,
+    "one_faction": 366
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 366,
+    "legion=1 scavengers=0": 351,
+    "legion=1 scavengers=1": 329
+   }
+  },
+  {
+   "replay": "d34fb16a93644b7df7aad3cc2239875b",
+   "flags": {
+    "legion": true,
+    "scavengers": true,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 940,
+   "predicted": {
+    "orders": 9263,
+    "buildable": 8816,
+    "one_faction": 9263
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 8587,
+    "legion=1 scavengers=0": 5636,
+    "legion=1 scavengers=1": 8816
+   }
+  },
+  {
+   "replay": "d3d0b16a957867bb21e35973e1379bfe",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 607,
+    "buildable": 607,
+    "one_faction": 607
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 607,
+    "legion=1 scavengers=0": 586,
+    "legion=1 scavengers=1": 501
+   }
+  },
+  {
+   "replay": "d456b16a9ef70959bbcde4ecda83bbaa",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 509,
+    "buildable": 509,
+    "one_faction": 509
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 509,
+    "legion=1 scavengers=0": 500,
+    "legion=1 scavengers=1": 417
+   }
+  },
+  {
+   "replay": "d4c5b26a0c5f699e662b7e75c1ca55db",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 232,
+    "buildable": 232,
+    "one_faction": 232
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 232,
+    "legion=1 scavengers=0": 225,
+    "legion=1 scavengers=1": 173
+   }
+  },
+  {
+   "replay": "d54cb26a22b94ed332d6aadb37311206",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 436,
+    "buildable": 436,
+    "one_faction": 436
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 436,
+    "legion=1 scavengers=0": 436,
+    "legion=1 scavengers=1": 380
+   }
+  },
+  {
+   "replay": "d555b16a477774e54199b3a0e665d30a",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 258,
+    "buildable": 258,
+    "one_faction": 258
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 258,
+    "legion=1 scavengers=0": 248,
+    "legion=1 scavengers=1": 229
+   }
+  },
+  {
+   "replay": "d646b16a5c08ece648010ba7822bc6b7",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 175,
+    "buildable": 175,
+    "one_faction": 175
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 175,
+    "legion=1 scavengers=0": 175,
+    "legion=1 scavengers=1": 166
+   }
+  },
+  {
+   "replay": "d668b26ab1b776c791e590cc3556e7c4",
+   "flags": {
+    "legion": true,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 832,
+   "predicted": {
+    "orders": 133,
+    "buildable": 133,
+    "one_faction": 133
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 0,
+    "legion=1 scavengers=0": 133,
+    "legion=1 scavengers=1": 57
+   }
+  },
+  {
+   "replay": "d702b16aabf1a8720cc6e71be1cf344e",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 458,
+    "buildable": 458,
+    "one_faction": 458
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 458,
+    "legion=1 scavengers=0": 451,
+    "legion=1 scavengers=1": 402
+   }
+  },
+  {
+   "replay": "d7a7b16ab0e5e842a8d3181204f3b87d",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 462,
+    "buildable": 462,
+    "one_faction": 462
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 462,
+    "legion=1 scavengers=0": 413,
+    "legion=1 scavengers=1": 340
+   }
+  },
+  {
+   "replay": "d7bab16a4f9de363ca3273b291c8e88f",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 870,
+    "buildable": 870,
+    "one_faction": 870
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 870,
+    "legion=1 scavengers=0": 848,
+    "legion=1 scavengers=1": 739
+   }
+  },
+  {
+   "replay": "d93ab16a6133f49e6ff1d159db44bada",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 383,
+    "buildable": 383,
+    "one_faction": 383
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 383,
+    "legion=1 scavengers=0": 368,
+    "legion=1 scavengers=1": 294
+   }
+  },
+  {
+   "replay": "d95bb16a90db35a83c40f9b8bf3a3909",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 315,
+    "buildable": 315,
+    "one_faction": 315
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 315,
+    "legion=1 scavengers=0": 313,
+    "legion=1 scavengers=1": 270
+   }
+  },
+  {
+   "replay": "da74b16ae8a32cbd68b0aff780815e34",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 220,
+    "buildable": 220,
+    "one_faction": 220
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 220,
+    "legion=1 scavengers=0": 210,
+    "legion=1 scavengers=1": 205
+   }
+  },
+  {
+   "replay": "db95b26a75c4266972146c44ff71d8e8",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 2809,
+    "buildable": 2809,
+    "one_faction": 2809
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 2809,
+    "legion=1 scavengers=0": 2349,
+    "legion=1 scavengers=1": 2131
+   }
+  },
+  {
+   "replay": "dc53b16afa9e0c5e41f5bb82700d840e",
+   "flags": {
+    "legion": true,
+    "scavengers": true,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 940,
+   "predicted": {
+    "orders": 52259,
+    "buildable": 46173,
+    "one_faction": 52259
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 27342,
+    "legion=1 scavengers=0": 27424,
+    "legion=1 scavengers=1": 46173
+   }
+  },
+  {
+   "replay": "dcc7b26a072a275f02637876c70f3524",
+   "flags": {
+    "legion": true,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 832,
+   "predicted": {
+    "orders": 1970,
+    "buildable": 1970,
+    "one_faction": 1970
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 1810,
+    "legion=1 scavengers=0": 1970,
+    "legion=1 scavengers=1": 1413
+   }
+  },
+  {
+   "replay": "dd99b26ae0c1b59e4a0a4216f9d13eac",
+   "flags": {
+    "legion": true,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 832,
+   "predicted": {
+    "orders": 2204,
+    "buildable": 2204,
+    "one_faction": 2204
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 1190,
+    "legion=1 scavengers=0": 2204,
+    "legion=1 scavengers=1": 1541
+   }
+  },
+  {
+   "replay": "ddb4b16a09ab747f82e93f49eb6548e6",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 415,
+    "buildable": 415,
+    "one_faction": 415
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 415,
+    "legion=1 scavengers=0": 412,
+    "legion=1 scavengers=1": 348
+   }
+  },
+  {
+   "replay": "ddd5b26ab214d493b449ca397998298c",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 302,
+    "buildable": 302,
+    "one_faction": 302
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 302,
+    "legion=1 scavengers=0": 296,
+    "legion=1 scavengers=1": 241
+   }
+  },
+  {
+   "replay": "de4fb16aae47773d3e029e855d63e578",
+   "flags": {
+    "legion": true,
+    "scavengers": true,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 940,
+   "predicted": {
+    "orders": 26539,
+    "buildable": 26539,
+    "one_faction": 26539
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 20937,
+    "legion=1 scavengers=0": 21055,
+    "legion=1 scavengers=1": 26539
+   }
+  },
+  {
+   "replay": "de6cb16ac71115a3514dd0f8766e7a43",
+   "flags": {
+    "legion": true,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 832,
+   "predicted": {
+    "orders": 340,
+    "buildable": 340,
+    "one_faction": 340
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 340,
+    "legion=1 scavengers=0": 340,
+    "legion=1 scavengers=1": 307
+   }
+  },
+  {
+   "replay": "df4cb16a05512ff92296c149a3012717",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 167,
+    "buildable": 167,
+    "one_faction": 167
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 167,
+    "legion=1 scavengers=0": 167,
+    "legion=1 scavengers=1": 155
+   }
+  },
+  {
+   "replay": "df9ab16a9b11c59933211116d729aea1",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 1043,
+    "buildable": 1043,
+    "one_faction": 1043
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 1043,
+    "legion=1 scavengers=0": 1003,
+    "legion=1 scavengers=1": 825
+   }
+  },
+  {
+   "replay": "e0cbb26ae13e4940b84ea9bc7456b4c7",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 664,
+    "buildable": 664,
+    "one_faction": 664
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 664,
+    "legion=1 scavengers=0": 646,
+    "legion=1 scavengers=1": 508
+   }
+  },
+  {
+   "replay": "e28fb16a778090a7dc7fa6dbe4949483",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 1611,
+    "buildable": 1611,
+    "one_faction": 1609
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 1611,
+    "legion=1 scavengers=0": 1577,
+    "legion=1 scavengers=1": 1381
+   }
+  },
+  {
+   "replay": "e2b1b16a89d1ccc775b1056b184fe4a9",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 538,
+    "buildable": 538,
+    "one_faction": 538
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 538,
+    "legion=1 scavengers=0": 518,
+    "legion=1 scavengers=1": 460
+   }
+  },
+  {
+   "replay": "e2b6b16a5a79953532075f269ade4ab5",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 1340,
+    "buildable": 1340,
+    "one_faction": 1340
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 1340,
+    "legion=1 scavengers=0": 1252,
+    "legion=1 scavengers=1": 830
+   }
+  },
+  {
+   "replay": "e2d8b26aaf30938eced418fd74505a43",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 297,
+    "buildable": 297,
+    "one_faction": 297
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 297,
+    "legion=1 scavengers=0": 293,
+    "legion=1 scavengers=1": 229
+   }
+  },
+  {
+   "replay": "e366b26a6ce745cb1eca1faeb13b21e1",
+   "flags": {
+    "legion": true,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 832,
+   "predicted": {
+    "orders": 214,
+    "buildable": 214,
+    "one_faction": 214
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 87,
+    "legion=1 scavengers=0": 214,
+    "legion=1 scavengers=1": 123
+   }
+  },
+  {
+   "replay": "e3d7b16a07e8147f42f860445e09860b",
+   "flags": {
+    "legion": true,
+    "scavengers": true,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 940,
+   "predicted": {
+    "orders": 967,
+    "buildable": 921,
+    "one_faction": 967
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 493,
+    "legion=1 scavengers=0": 805,
+    "legion=1 scavengers=1": 921
+   }
+  },
+  {
+   "replay": "e3dab26a287fbfb1c149fcaf82179003",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 316,
+    "buildable": 316,
+    "one_faction": 316
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 316,
+    "legion=1 scavengers=0": 316,
+    "legion=1 scavengers=1": 304
+   }
+  },
+  {
+   "replay": "e453b26a8c17b86a17b760c7bbce784f",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 248,
+    "buildable": 248,
+    "one_faction": 248
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 248,
+    "legion=1 scavengers=0": 244,
+    "legion=1 scavengers=1": 238
+   }
+  },
+  {
+   "replay": "e45bb16a1911ce9222f897c1ddec1d30",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 1139,
+    "buildable": 1139,
+    "one_faction": 1139
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 1139,
+    "legion=1 scavengers=0": 970,
+    "legion=1 scavengers=1": 860
+   }
+  },
+  {
+   "replay": "e48fb16a2bd83b3a99fff8edc253d668",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 310,
+    "buildable": 310,
+    "one_faction": 310
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 310,
+    "legion=1 scavengers=0": 310,
+    "legion=1 scavengers=1": 285
+   }
+  },
+  {
+   "replay": "e5d8b26a7a914754152326abb16c2a9c",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 166,
+    "buildable": 166,
+    "one_faction": 166
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 166,
+    "legion=1 scavengers=0": 163,
+    "legion=1 scavengers=1": 116
+   }
+  },
+  {
+   "replay": "e671b16a6c40a3feea2da83d90b6fcd6",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 1163,
+    "buildable": 1163,
+    "one_faction": 1163
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 1163,
+    "legion=1 scavengers=0": 957,
+    "legion=1 scavengers=1": 756
+   }
+  },
+  {
+   "replay": "e680b26a14e52b68c49dcb3a3abce6e8",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 81,
+    "buildable": 81,
+    "one_faction": 81
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 81,
+    "legion=1 scavengers=0": 81,
+    "legion=1 scavengers=1": 71
+   }
+  },
+  {
+   "replay": "e739b16ae995ada4ee73dfe199f79c5a",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 1150,
+    "buildable": 1150,
+    "one_faction": 1150
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 1150,
+    "legion=1 scavengers=0": 1144,
+    "legion=1 scavengers=1": 1018
+   }
+  },
+  {
+   "replay": "e74db16a702a2a382df1ab00a9a4fa6e",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 712,
+    "buildable": 712,
+    "one_faction": 712
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 712,
+    "legion=1 scavengers=0": 698,
+    "legion=1 scavengers=1": 667
+   }
+  },
+  {
+   "replay": "e798b16af7098b68cccc503ef30506c4",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 492,
+    "buildable": 492,
+    "one_faction": 492
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 492,
+    "legion=1 scavengers=0": 426,
+    "legion=1 scavengers=1": 412
+   }
+  },
+  {
+   "replay": "e7abb16a46e9a36d9a1616ed1d886394",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 403,
+    "buildable": 403,
+    "one_faction": 403
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 403,
+    "legion=1 scavengers=0": 395,
+    "legion=1 scavengers=1": 330
+   }
+  },
+  {
+   "replay": "e897b26a38ab30bd59207f4ba71d379b",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 472,
+    "buildable": 472,
+    "one_faction": 472
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 472,
+    "legion=1 scavengers=0": 472,
+    "legion=1 scavengers=1": 453
+   }
+  },
+  {
+   "replay": "e8c4b26a84103ef69b61cb1274cf1727",
+   "flags": {
+    "legion": true,
+    "scavengers": true,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 940,
+   "predicted": {
+    "orders": 654,
+    "buildable": 641,
+    "one_faction": 654
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 124,
+    "legion=1 scavengers=0": 435,
+    "legion=1 scavengers=1": 641
+   }
+  },
+  {
+   "replay": "e95eb16abfbaaaffe47d2ff2f7b39a4b",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 264,
+    "buildable": 264,
+    "one_faction": 264
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 264,
+    "legion=1 scavengers=0": 262,
+    "legion=1 scavengers=1": 244
+   }
+  },
+  {
+   "replay": "e9ebb16a3a7bbd0ad9dba0e9f15786a4",
+   "flags": {
+    "legion": true,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 832,
+   "predicted": {
+    "orders": 176,
+    "buildable": 176,
+    "one_faction": 176
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 44,
+    "legion=1 scavengers=0": 176,
+    "legion=1 scavengers=1": 128
+   }
+  },
+  {
+   "replay": "ea07b16acc4220b480edd8388699cfe1",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 2138,
+    "buildable": 2138,
+    "one_faction": 2138
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 2138,
+    "legion=1 scavengers=0": 1993,
+    "legion=1 scavengers=1": 1113
+   }
+  },
+  {
+   "replay": "eb6eb16a52e7dc03254d3e7759a5fe5e",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 1290,
+    "buildable": 1290,
+    "one_faction": 1290
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 1290,
+    "legion=1 scavengers=0": 1205,
+    "legion=1 scavengers=1": 1149
+   }
+  },
+  {
+   "replay": "eb82b16a4ec6781d8e4e50480600311e",
+   "flags": {
+    "legion": true,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 832,
+   "predicted": {
+    "orders": 1029,
+    "buildable": 1029,
+    "one_faction": 1029
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 418,
+    "legion=1 scavengers=0": 1029,
+    "legion=1 scavengers=1": 664
+   }
+  },
+  {
+   "replay": "ec26b26a208590c782f82cce3c968d35",
+   "flags": {
+    "legion": true,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 832,
+   "predicted": {
+    "orders": 740,
+    "buildable": 740,
+    "one_faction": 740
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 441,
+    "legion=1 scavengers=0": 740,
+    "legion=1 scavengers=1": 683
+   }
+  },
+  {
+   "replay": "ed4eb16ad972fe26e4799ebb4844d28a",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 290,
+    "buildable": 290,
+    "one_faction": 290
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 290,
+    "legion=1 scavengers=0": 290,
+    "legion=1 scavengers=1": 261
+   }
+  },
+  {
+   "replay": "ed69b16a9096356b74b9a41944368948",
+   "flags": {
+    "legion": true,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 832,
+   "predicted": {
+    "orders": 284,
+    "buildable": 284,
+    "one_faction": 284
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 264,
+    "legion=1 scavengers=0": 284,
+    "legion=1 scavengers=1": 250
+   }
+  },
+  {
+   "replay": "edb6b26abc5fe2ceb62934f7367230b7",
+   "flags": {
+    "legion": true,
+    "scavengers": true,
+    "raptors": false,
+    "scav_copies": true,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 1872,
+   "predicted": {
+    "orders": 867,
+    "buildable": 867,
+    "one_faction": 867
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 421,
+    "legion=1 scavengers=0": 447,
+    "legion=1 scavengers=1": 517
+   }
+  },
+  {
+   "replay": "f070b16a7734914e416ea0b5472b3e01",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": false,
+    "tweakdefs_keys": [
+     "tweakdefs"
+    ]
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 101,
+    "buildable": 101,
+    "one_faction": 101
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 101,
+    "legion=1 scavengers=0": 101,
+    "legion=1 scavengers=1": 98
+   }
+  },
+  {
+   "replay": "f0abb26a8f123eddc8ddb229a182f029",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 1320,
+    "buildable": 1320,
+    "one_faction": 1320
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 1320,
+    "legion=1 scavengers=0": 1246,
+    "legion=1 scavengers=1": 940
+   }
+  },
+  {
+   "replay": "f182b16ab3c8478ad6ac3caa2d2f670e",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 217,
+    "buildable": 217,
+    "one_faction": 217
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 217,
+    "legion=1 scavengers=0": 217,
+    "legion=1 scavengers=1": 196
+   }
+  },
+  {
+   "replay": "f278b26a5bd9a58caffd7182bf4a728b",
+   "flags": {
+    "legion": true,
+    "scavengers": true,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": false,
+    "tweakdefs_keys": [
+     "tweakdefs"
+    ]
+   },
+   "units": 940,
+   "predicted": {
+    "orders": 528,
+    "buildable": 527,
+    "one_faction": 528
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 298,
+    "legion=1 scavengers=0": 460,
+    "legion=1 scavengers=1": 527
+   }
+  },
+  {
+   "replay": "f2ebb26abb760579ae85f07b5672c99a",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 770,
+    "buildable": 770,
+    "one_faction": 770
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 770,
+    "legion=1 scavengers=0": 760,
+    "legion=1 scavengers=1": 641
+   }
+  },
+  {
+   "replay": "f31bb16a9e3e7023e6993826653524c3",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 467,
+    "buildable": 467,
+    "one_faction": 467
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 467,
+    "legion=1 scavengers=0": 402,
+    "legion=1 scavengers=1": 354
+   }
+  },
+  {
+   "replay": "f3b5b26a298bdd451723dfd67e736c4a",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 263,
+    "buildable": 263,
+    "one_faction": 263
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 263,
+    "legion=1 scavengers=0": 263,
+    "legion=1 scavengers=1": 224
+   }
+  },
+  {
+   "replay": "f466b16a204eef00ae6242e4529328d4",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": false,
+    "tweakdefs_keys": [
+     "tweakdefs"
+    ]
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 370,
+    "buildable": 370,
+    "one_faction": 370
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 370,
+    "legion=1 scavengers=0": 363,
+    "legion=1 scavengers=1": 308
+   }
+  },
+  {
+   "replay": "f4b7b26a8490fca87159341175aee019",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 1852,
+    "buildable": 1852,
+    "one_faction": 1852
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 1852,
+    "legion=1 scavengers=0": 1391,
+    "legion=1 scavengers=1": 1360
+   }
+  },
+  {
+   "replay": "f4e1b16a2896f1b927a228e3fefdefd3",
+   "flags": {
+    "legion": true,
+    "scavengers": true,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 940,
+   "predicted": {
+    "orders": 1390,
+    "buildable": 1302,
+    "one_faction": 1390
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 907,
+    "legion=1 scavengers=0": 1134,
+    "legion=1 scavengers=1": 1302
+   }
+  },
+  {
+   "replay": "f579b16a880d0a5033c55d3bdc4e5a66",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 276,
+    "buildable": 276,
+    "one_faction": 276
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 276,
+    "legion=1 scavengers=0": 251,
+    "legion=1 scavengers=1": 245
+   }
+  },
+  {
+   "replay": "f638b26aa65535dc46a9b3b3bba1c1ca",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 770,
+    "buildable": 770,
+    "one_faction": 770
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 770,
+    "legion=1 scavengers=0": 715,
+    "legion=1 scavengers=1": 596
+   }
+  },
+  {
+   "replay": "f6ceb26a3429b7d62a0c0d3cdf76725a",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 154,
+    "buildable": 154,
+    "one_faction": 154
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 154,
+    "legion=1 scavengers=0": 149,
+    "legion=1 scavengers=1": 146
+   }
+  },
+  {
+   "replay": "f774b16a62e69fd0031322d08cf2beba",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 278,
+    "buildable": 278,
+    "one_faction": 278
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 278,
+    "legion=1 scavengers=0": 272,
+    "legion=1 scavengers=1": 246
+   }
+  },
+  {
+   "replay": "f849b16ac742d61de69485d589d657da",
+   "flags": {
+    "legion": true,
+    "scavengers": true,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 940,
+   "predicted": {
+    "orders": 18299,
+    "buildable": 17563,
+    "one_faction": 18299
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 17490,
+    "legion=1 scavengers=0": 15713,
+    "legion=1 scavengers=1": 17563
+   }
+  },
+  {
+   "replay": "f853b26ad5856650d50366a612e00323",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 676,
+    "buildable": 676,
+    "one_faction": 676
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 676,
+    "legion=1 scavengers=0": 603,
+    "legion=1 scavengers=1": 452
+   }
+  },
+  {
+   "replay": "f8b2b16af6cf770790833b3b97eee5bb",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 281,
+    "buildable": 281,
+    "one_faction": 281
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 281,
+    "legion=1 scavengers=0": 281,
+    "legion=1 scavengers=1": 265
+   }
+  },
+  {
+   "replay": "f8d7b26a4a1882a701cb7f41de676d18",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 866,
+    "buildable": 866,
+    "one_faction": 866
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 866,
+    "legion=1 scavengers=0": 856,
+    "legion=1 scavengers=1": 779
+   }
+  },
+  {
+   "replay": "f90fb16a91666bb12032cce6e7dba818",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 353,
+    "buildable": 353,
+    "one_faction": 353
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 353,
+    "legion=1 scavengers=0": 323,
+    "legion=1 scavengers=1": 312
+   }
+  },
+  {
+   "replay": "f952b16a85b075aa4887b1c2b4eeea1d",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": false,
+    "tweakdefs_keys": [
+     "tweakdefs"
+    ]
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 196,
+    "buildable": 196,
+    "one_faction": 196
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 196,
+    "legion=1 scavengers=0": 196,
+    "legion=1 scavengers=1": 188
+   }
+  },
+  {
+   "replay": "f95ab16a7bde708356af833f99120498",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 663,
+    "buildable": 663,
+    "one_faction": 663
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 663,
+    "legion=1 scavengers=0": 650,
+    "legion=1 scavengers=1": 595
+   }
+  },
+  {
+   "replay": "f976b26aea169f8a51712696f453b54e",
+   "flags": {
+    "legion": true,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 832,
+   "predicted": {
+    "orders": 576,
+    "buildable": 576,
+    "one_faction": 576
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 513,
+    "legion=1 scavengers=0": 576,
+    "legion=1 scavengers=1": 438
+   }
+  },
+  {
+   "replay": "fb1bb26ac59ebb810929a8e86c575b19",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 430,
+    "buildable": 430,
+    "one_faction": 430
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 430,
+    "legion=1 scavengers=0": 420,
+    "legion=1 scavengers=1": 338
+   }
+  },
+  {
+   "replay": "fb6ab26ab10f318ae73c2dbbbdce2c44",
+   "flags": {
+    "legion": true,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 832,
+   "predicted": {
+    "orders": 322,
+    "buildable": 322,
+    "one_faction": 319
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 304,
+    "legion=1 scavengers=0": 322,
+    "legion=1 scavengers=1": 237
+   }
+  },
+  {
+   "replay": "fbfdb16a3b98e685118c3a8a330a8977",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 1209,
+    "buildable": 1209,
+    "one_faction": 1209
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 1209,
+    "legion=1 scavengers=0": 1209,
+    "legion=1 scavengers=1": 1134
+   }
+  },
+  {
+   "replay": "fd73b26a4bc1c4654053443f3de78c78",
+   "flags": {
+    "legion": false,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 587,
+   "predicted": {
+    "orders": 1303,
+    "buildable": 1303,
+    "one_faction": 1303
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 1303,
+    "legion=1 scavengers=0": 1190,
+    "legion=1 scavengers=1": 865
+   }
+  },
+  {
+   "replay": "ff6eb26a02c4a4359995a097350ad9c3",
+   "flags": {
+    "legion": true,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 832,
+   "predicted": {
+    "orders": 738,
+    "buildable": 738,
+    "one_faction": 738
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 358,
+    "legion=1 scavengers=0": 738,
+    "legion=1 scavengers=1": 402
+   }
+  },
+  {
+   "replay": "ff78b16abc354e847c325eaf364da760",
+   "flags": {
+    "legion": true,
+    "scavengers": false,
+    "raptors": false,
+    "scav_copies": false,
+    "exact": true,
+    "tweakdefs_keys": []
+   },
+   "units": 832,
+   "predicted": {
+    "orders": 907,
+    "buildable": 907,
+    "one_faction": 907
+   },
+   "alternatives": {
+    "legion=0 scavengers=0": 907,
+    "legion=1 scavengers=0": 907,
+    "legion=1 scavengers=1": 806
+   }
+  }
+ ]
+}
