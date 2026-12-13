@@ -16,6 +16,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--engine',type=Path,required=True);p.add_argument('--assets',type=Path,required=True);p.add_argument('--out',type=Path,required=True)
     p.add_argument('--perspective',choices=['restricted_spectator','active_player'],default='restricted_spectator');p.add_argument('--prepare-only',action='store_true');p.add_argument('--seed',type=int,default=1701);p.add_argument('--port',type=int,default=8452);p.add_argument('--timeout',type=int,default=1200)
+    p.add_argument('--production-fixture', action='store_true', help='Also record the opt-in DATA-02 production experiment')
     a=p.parse_args()
     if a.timeout<1:p.error('timeout must be positive')
     if not a.prepare_only and (platform.system()!='Linux' or platform.machine() not in ('x86_64','AMD64')):
@@ -24,7 +25,7 @@ def main():
     if not a.prepare_only:
         version=subprocess.check_output([str(engine/'spring-headless'),'--sync-version'],text=True).strip()
         if version!='2026.07.04':raise ValueError('engine version mismatch')
-    manifest=prepare(engine,assets,out,a.seed,a.port,a.perspective)
+    manifest=prepare(engine,assets,out,a.seed,a.port,a.perspective,a.production_fixture)
     if a.prepare_only:
         print('Prepared only:',out,'No engine scenario has passed.');return
     stage='pool_verification'

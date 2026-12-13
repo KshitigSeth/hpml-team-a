@@ -1,0 +1,42 @@
+{
+  "baseline_commit": "e332f05",
+  "engine": "Recoil 2026.07.04",
+  "game_version": "test-31368-8379d65",
+  "capture_replay_id": "d2b6b16a453a0b1db4c263d5aa0bc683",
+  "capture_sha256": "37c6346d9d020e1d6e66875c8069278e92438cb440ffee931d7c33f1144d72a6",
+  "capture_bytes": 1095904500,
+  "terminal_start_frame": 21637,
+  "human_preterminal_rows": 43274,
+  "human_preterminal_unit_occurrences": 2293195,
+  "scene_checks_reproduced": 47,
+  "coverage_equal_except": [
+    "source",
+    "profiling_wall_seconds"
+  ],
+  "scene_report_equal": true,
+  "baseline_tests_passed": 185,
+  "host": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "cpu": "AMD Ryzen 7 7700X",
+  "python": "3.13.7",
+  "baseline_measurements": {
+    "field_coverage": {
+      "gnu_time": {
+        "User time (seconds)": "52.71",
+        "System time (seconds)": "0.46",
+        "Percent of CPU this job got": "100%",
+        "Elapsed (wall clock) time (h:mm:ss or m:ss)": "0:52.66",
+        "Maximum resident set size (kbytes)": "18432"
+      }
+    },
+    "gameplay_checks": {
+      "gnu_time": {
+        "User time (seconds)": "6.91",
+        "System time (seconds)": "0.25",
+        "Percent of CPU this job got": "97%",
+        "Elapsed (wall clock) time (h:mm:ss or m:ss)": "0:07.33",
+        "Maximum resident set size (kbytes)": "17664"
+      }
+    }
+  },
+  "cache_regime": "Not controlled for this single baseline reproduction; record and control before any performance comparison."
+}

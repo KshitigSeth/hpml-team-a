@@ -18,13 +18,15 @@ NULL_INTERFACE='AI/Interfaces/C/0.1/libAIInterface.so'
 ARCHIVE_NAME='bar-data03-controlled-0.2.sdz'
 
 
-def startscript(archive=ARCHIVE_NAME,seed=1701,port=8452,perspective="restricted_spectator"):
+def startscript(archive=ARCHIVE_NAME,seed=1701,port=8452,perspective="restricted_spectator",production=False):
     if not archive or any(c in archive for c in ';{}\n\r') or '/' in archive or '\\' in archive:
         raise ValueError('archive must be a simple filename')
     if isinstance(seed,bool) or not isinstance(seed,int) or not 0<seed<=4294967295:raise ValueError('seed must be positive uint32')
     if isinstance(port,bool) or not isinstance(port,int) or not 1024<=port<=65535:raise ValueError('invalid loopback port')
     if perspective not in ('restricted_spectator','active_player'):raise ValueError('unknown perspective')
+    if production and perspective != 'active_player':raise ValueError('production fixture requires the active-player view')
     spectator=int(perspective=='restricted_spectator')
+    production_option = ' data02production=1;' if production else ''
     parts=[f'''[GAME]
 {{
  MapName=Great Divide V1;
@@ -41,7 +43,7 @@ def startscript(archive=ARCHIVE_NAME,seed=1701,port=8452,perspective="restricted
  GameStartDelay=0;
  RecordDemo=1;
  [PLAYER0] {{Name=DATA03Observer; Spectator={spectator}; Team=0;}}
- [MODOPTIONS] {{data03fixture=1;}}
+ [MODOPTIONS] {{data03fixture=1;{production_option}}}
  [ALLYTEAM0] {{NumAllies=0;}}
  [ALLYTEAM1] {{NumAllies=0;}}
 ''']
@@ -54,7 +56,7 @@ def startscript(archive=ARCHIVE_NAME,seed=1701,port=8452,perspective="restricted
     return ''.join(parts)+'}\n'
 
 
-def prepare(engine,assets,out,seed=1701,port=8452,perspective="restricted_spectator"):
+def prepare(engine,assets,out,seed=1701,port=8452,perspective="restricted_spectator",production=False):
     engine,assets,out=(p.resolve() for p in (engine,assets,out))
     if out.exists():raise ValueError('output exists; choose a new isolated sandbox directory')
     for relative in ('spring-headless',NULL_AI,NULL_INTERFACE):
@@ -67,14 +69,15 @@ def prepare(engine,assets,out,seed=1701,port=8452,perspective="restricted_specta
     files={'great_divide_v1.sd7':assets/'maps/great_divide_v1.sd7','game_package.sdp':assets/'packages/94e5ffea31d0f07f69e196472aeba83a.sdp'}
     for key,path in files.items():
         if sha256(path)!=pins[key]['sha256']:raise ValueError(f'input pin mismatch: {key}')
-    script=startscript(seed=seed,port=port,perspective=perspective)
+    script=startscript(seed=seed,port=port,perspective=perspective,production=production)
     out.mkdir(parents=True,exist_ok=False)
     data=out/'data';(data/'games').mkdir(parents=True);(data/'LuaUI/Config').mkdir(parents=True)
     for directory in ('base','fonts','AI'):(data/directory).symlink_to(engine/directory,target_is_directory=True)
     for directory in ('maps','pool','packages'):(data/directory).symlink_to(assets/directory,target_is_directory=True)
-    overlay=data/'games'/ARCHIVE_NAME;overlay_manifest=package(overlay)
+    overlay=data/'games'/ARCHIVE_NAME;overlay_manifest=package(overlay,production=production)
     (data/'springsettings.cfg').write_text(f'Data03ViewTeam = 0\nData03ActivePlayer = {int(perspective=="active_player")}\nData03MaxFrame = {END_FRAME}\nData03PlaybackSpeed = 20\nHangTimeout = 120\n')
-    (data/'LuaUI/Config/BYAR.lua').write_text("return {allowUserWidgets=true,order={['DATA03 Restricted Visibility Probe']=1},data={}}\n")
+    widget_order = ",['DATA02 Production Probe']=2" if production else ''
+    (data/'LuaUI/Config/BYAR.lua').write_text("return {allowUserWidgets=true,order={['DATA03 Restricted Visibility Probe']=1"+widget_order+"},data={}}\n")
     (out/'startscript.txt').write_text(script)
     sources=['scripts/prepare_controlled_visibility.py','scripts/package_controlled_visibility.py','scripts/controlled_visibility_spec.py','lua/data03/controlled_scenarios.lua','lua/data03/controlled_visibility_gadget.lua','lua/data03_visibility_probe_widget.lua','lua/bar_proof_common.lua']
     manifest={'status':'prepared_not_executed','artificial':True,'training_data':False,'schema_v1_approved':False,
@@ -85,6 +88,8 @@ def prepare(engine,assets,out,seed=1701,port=8452,perspective="restricted_specta
       'overlay_sha256':sha256(overlay),'startscript_sha256':sha256(out/'startscript.txt'),
       'source_sha256':{name:sha256(ROOT/name) for name in sources},'overlay_files':overlay_manifest['file_sha256'],
       'checkpoints':[dict(phase=name,frame=frame,expected=expected) for name,frame,expected in CHECKPOINTS]}
+    if production:
+        manifest['production_fixture'] = True
     (out/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
     return manifest
 

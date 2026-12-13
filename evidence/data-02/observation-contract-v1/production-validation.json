@@ -1,0 +1,63 @@
+{
+  "passed": true,
+  "source_log_sha256": "b4b4bf6d8c48f4095e322fbc43e4e32fe7cd098aea305412d035d7ab0004986e",
+  "fixture": "data02-own-factory-v1",
+  "checkpoints": {
+    "idle": {
+      "frame": 150,
+      "factory_count": 0,
+      "capped_factory_count": 0,
+      "generic_count": 0,
+      "stunned": false,
+      "build_progress": null
+    },
+    "active_start": {
+      "frame": 270,
+      "factory_count": 3,
+      "capped_factory_count": 3,
+      "generic_count": 0,
+      "stunned": false,
+      "build_progress": 0.144278571009636
+    },
+    "active_end": {
+      "frame": 300,
+      "factory_count": 3,
+      "capped_factory_count": 3,
+      "generic_count": 0,
+      "stunned": false,
+      "build_progress": 0.218905225396156
+    },
+    "blocked_start": {
+      "frame": 390,
+      "factory_count": 3,
+      "capped_factory_count": 3,
+      "generic_count": 0,
+      "stunned": true,
+      "build_progress": 0.343283534049988
+    },
+    "blocked_end": {
+      "frame": 420,
+      "factory_count": 3,
+      "capped_factory_count": 3,
+      "generic_count": 0,
+      "stunned": true,
+      "build_progress": 0.343283534049988
+    },
+    "exact_cap": {
+      "frame": 480,
+      "factory_count": 16,
+      "capped_factory_count": 16,
+      "generic_count": 0,
+      "stunned": true,
+      "build_progress": 0.343283534049988
+    },
+    "over_cap": {
+      "frame": 540,
+      "factory_count": 20,
+      "capped_factory_count": 16,
+      "generic_count": 0,
+      "stunned": true,
+      "build_progress": 0.343283534049988
+    }
+  }
+}

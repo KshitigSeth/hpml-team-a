@@ -1,0 +1,15 @@
+{
+  "archive_sha256": "7992b4089cfba770cc58736b5a305f767321ac6c1b053281c48bcda0f6929a57",
+  "indexed_files_verified": 26,
+  "checkpoints_passed": {
+    "spectator": 11,
+    "player": 11
+  },
+  "matched_frames": 1111,
+  "source_probe_sha256": {
+    "restricted_spectator": "272ca8712c424338a80992879da29bed95893f4821bc5e7a28decc3dc9e04246",
+    "active_player": "3d043bbb43aaecec8f0873e56a782e01617ef5a0243334e5540b6fbc0de099c0"
+  },
+  "queue_diagnostic_reproduced": true,
+  "schema_v1_approved": false
+}
