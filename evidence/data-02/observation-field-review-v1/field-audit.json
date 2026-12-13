@@ -1,0 +1,636 @@
+{
+  "legacy_coverage_denominators": {
+    "catalog_version": "0.2.0",
+    "scopes": {
+      "all_perspectives": {
+        "non_own_queue_intentionally_omitted": 169469,
+        "non_own_unit_occurrences": 169469,
+        "own_queue_applicable": 2124284,
+        "own_queue_empty": 1750943,
+        "own_queue_invalid": 0,
+        "own_queue_nonempty": 373341,
+        "own_queue_null": 0,
+        "own_queue_unexpected_missing": 0,
+        "own_unit_occurrences": 2124284,
+        "queue_entry_opportunities": 791916,
+        "queues_at_cap_unknown_total": 10906,
+        "state_rows": 64929
+      },
+      "human": {
+        "non_own_queue_intentionally_omitted": 169469,
+        "non_own_unit_occurrences": 169469,
+        "own_queue_applicable": 2124284,
+        "own_queue_empty": 1750943,
+        "own_queue_invalid": 0,
+        "own_queue_nonempty": 373341,
+        "own_queue_null": 0,
+        "own_queue_unexpected_missing": 0,
+        "own_unit_occurrences": 2124284,
+        "queue_entry_opportunities": 791916,
+        "queues_at_cap_unknown_total": 10906,
+        "state_rows": 43286
+      },
+      "human_preterminal": {
+        "non_own_queue_intentionally_omitted": 169469,
+        "non_own_unit_occurrences": 169469,
+        "own_queue_applicable": 2123726,
+        "own_queue_empty": 1750427,
+        "own_queue_invalid": 0,
+        "own_queue_nonempty": 373299,
+        "own_queue_null": 0,
+        "own_queue_unexpected_missing": 0,
+        "own_unit_occurrences": 2123726,
+        "queue_entry_opportunities": 791742,
+        "queues_at_cap_unknown_total": 10900,
+        "state_rows": 43274
+      },
+      "human_terminal_context": {
+        "non_own_queue_intentionally_omitted": 0,
+        "non_own_unit_occurrences": 0,
+        "own_queue_applicable": 558,
+        "own_queue_empty": 516,
+        "own_queue_invalid": 0,
+        "own_queue_nonempty": 42,
+        "own_queue_null": 0,
+        "own_queue_unexpected_missing": 0,
+        "own_unit_occurrences": 558,
+        "queue_entry_opportunities": 174,
+        "queues_at_cap_unknown_total": 6,
+        "state_rows": 12
+      },
+      "nonhuman": {
+        "non_own_queue_intentionally_omitted": 0,
+        "non_own_unit_occurrences": 0,
+        "own_queue_applicable": 0,
+        "own_queue_empty": 0,
+        "own_queue_invalid": 0,
+        "own_queue_nonempty": 0,
+        "own_queue_null": 0,
+        "own_queue_unexpected_missing": 0,
+        "own_unit_occurrences": 0,
+        "queue_entry_opportunities": 0,
+        "queues_at_cap_unknown_total": 0,
+        "state_rows": 21643
+      }
+    },
+    "source_sha256": "37c6346d9d020e1d6e66875c8069278e92438cb440ffee931d7c33f1144d72a6"
+  },
+  "limits": "This report describes observed payloads and change intervals. Unchanged samples do not prove the source did not refresh. Legacy non-own coverage combines allies and enemies. Schema approval is a separate decision.",
+  "other_factory_api_scope": {
+    "allied": {
+      "active_player_api": {
+        "activeBuild": 18211.0,
+        "buildProgress": 0.032338310033083,
+        "factoryCommandCount": 3.0,
+        "factoryCommands": [
+          {
+            "id": -190.0,
+            "options": {
+              "alt": false,
+              "coded": 0.0,
+              "ctrl": false,
+              "internal": false,
+              "meta": false,
+              "right": false,
+              "shift": false
+            },
+            "params": {},
+            "tag": 1.0
+          },
+          {
+            "id": -190.0,
+            "options": {
+              "alt": false,
+              "coded": 0.0,
+              "ctrl": false,
+              "internal": false,
+              "meta": false,
+              "right": false,
+              "shift": false
+            },
+            "params": {},
+            "tag": 2.0
+          },
+          {
+            "id": -190.0,
+            "options": {
+              "alt": false,
+              "coded": 0.0,
+              "ctrl": false,
+              "internal": false,
+              "meta": false,
+              "right": false,
+              "shift": false
+            },
+            "params": {},
+            "tag": 3.0
+          }
+        ],
+        "paralyze": 0.0,
+        "stunned": false,
+        "unitCommandCount": 0.0,
+        "unitCommands": {}
+      },
+      "frame": 630,
+      "in_player_line_of_sight": true,
+      "synced_factory_count": 3
+    },
+    "enemy": {
+      "active_player_api": {
+        "paralyze": 0.0,
+        "stunned": false
+      },
+      "frame": 630,
+      "in_player_line_of_sight": true,
+      "synced_factory_count": 3
+    }
+  },
+  "own_factory_validation": {
+    "checkpoints": {
+      "active_end": {
+        "build_progress": 0.218905225396156,
+        "capped_factory_count": 3,
+        "factory_count": 3,
+        "frame": 300,
+        "generic_count": 0,
+        "stunned": false
+      },
+      "active_start": {
+        "build_progress": 0.144278571009636,
+        "capped_factory_count": 3,
+        "factory_count": 3,
+        "frame": 270,
+        "generic_count": 0,
+        "stunned": false
+      },
+      "blocked_end": {
+        "build_progress": 0.343283534049988,
+        "capped_factory_count": 3,
+        "factory_count": 3,
+        "frame": 420,
+        "generic_count": 0,
+        "stunned": true
+      },
+      "blocked_start": {
+        "build_progress": 0.343283534049988,
+        "capped_factory_count": 3,
+        "factory_count": 3,
+        "frame": 390,
+        "generic_count": 0,
+        "stunned": true
+      },
+      "exact_cap": {
+        "build_progress": 0.343283534049988,
+        "capped_factory_count": 16,
+        "factory_count": 16,
+        "frame": 480,
+        "generic_count": 0,
+        "stunned": true
+      },
+      "idle": {
+        "build_progress": null,
+        "capped_factory_count": 0,
+        "factory_count": 0,
+        "frame": 150,
+        "generic_count": 0,
+        "stunned": false
+      },
+      "over_cap": {
+        "build_progress": 0.343283534049988,
+        "capped_factory_count": 16,
+        "factory_count": 20,
+        "frame": 540,
+        "generic_count": 0,
+        "stunned": true
+      }
+    },
+    "fixture": "data02-own-factory-v1",
+    "passed": true,
+    "source_log_sha256": "c4bfbb71c89a2f1792b4431935ea08ea2230e96a63e5839e3dad087e2efeb5f9"
+  },
+  "resource_api": {
+    "coverage_by_relation": {
+      "allied": {
+        "energy": {
+          "current": {
+            "present": 1111
+          },
+          "excess": {
+            "present": 1111
+          },
+          "expense": {
+            "present": 1111
+          },
+          "income": {
+            "present": 1111
+          },
+          "pull": {
+            "present": 1111
+          },
+          "received": {
+            "present": 1111
+          },
+          "sent": {
+            "present": 1111
+          },
+          "share": {
+            "present": 1111
+          },
+          "storage": {
+            "present": 1111
+          }
+        },
+        "metal": {
+          "current": {
+            "present": 1111
+          },
+          "excess": {
+            "present": 1111
+          },
+          "expense": {
+            "present": 1111
+          },
+          "income": {
+            "present": 1111
+          },
+          "pull": {
+            "present": 1111
+          },
+          "received": {
+            "present": 1111
+          },
+          "sent": {
+            "present": 1111
+          },
+          "share": {
+            "present": 1111
+          },
+          "storage": {
+            "present": 1111
+          }
+        }
+      },
+      "enemy": {
+        "energy": {
+          "current": {
+            "absent": 1111
+          },
+          "excess": {
+            "absent": 1111
+          },
+          "expense": {
+            "absent": 1111
+          },
+          "income": {
+            "absent": 1111
+          },
+          "pull": {
+            "absent": 1111
+          },
+          "received": {
+            "absent": 1111
+          },
+          "sent": {
+            "absent": 1111
+          },
+          "share": {
+            "absent": 1111
+          },
+          "storage": {
+            "absent": 1111
+          }
+        },
+        "metal": {
+          "current": {
+            "absent": 1111
+          },
+          "excess": {
+            "absent": 1111
+          },
+          "expense": {
+            "absent": 1111
+          },
+          "income": {
+            "absent": 1111
+          },
+          "pull": {
+            "absent": 1111
+          },
+          "received": {
+            "absent": 1111
+          },
+          "sent": {
+            "absent": 1111
+          },
+          "share": {
+            "absent": 1111
+          },
+          "storage": {
+            "absent": 1111
+          }
+        }
+      },
+      "own": {
+        "energy": {
+          "current": {
+            "present": 1111
+          },
+          "excess": {
+            "present": 1111
+          },
+          "expense": {
+            "present": 1111
+          },
+          "income": {
+            "present": 1111
+          },
+          "pull": {
+            "present": 1111
+          },
+          "received": {
+            "present": 1111
+          },
+          "sent": {
+            "present": 1111
+          },
+          "share": {
+            "present": 1111
+          },
+          "storage": {
+            "present": 1111
+          }
+        },
+        "metal": {
+          "current": {
+            "present": 1111
+          },
+          "excess": {
+            "present": 1111
+          },
+          "expense": {
+            "present": 1111
+          },
+          "income": {
+            "present": 1111
+          },
+          "pull": {
+            "present": 1111
+          },
+          "received": {
+            "present": 1111
+          },
+          "sent": {
+            "present": 1111
+          },
+          "share": {
+            "present": 1111
+          },
+          "storage": {
+            "present": 1111
+          }
+        }
+      }
+    },
+    "frames_per_team_field": 1111,
+    "observed_change_intervals": {
+      "energy": {
+        "current": {
+          "changes": 146,
+          "first_change_frames": [
+            108,
+            121,
+            123,
+            213,
+            214,
+            215,
+            216,
+            217,
+            218,
+            219
+          ],
+          "interval_frames_histogram": {
+            "1": 137,
+            "2": 3,
+            "11": 1,
+            "13": 1,
+            "15": 1,
+            "90": 1,
+            "268": 1
+          }
+        },
+        "excess": {
+          "changes": 8,
+          "first_change_frames": [
+            151,
+            181,
+            241,
+            391,
+            421,
+            631,
+            661,
+            691
+          ],
+          "interval_frames_histogram": {
+            "30": 4,
+            "60": 1,
+            "150": 1,
+            "210": 1
+          }
+        },
+        "expense": {
+          "changes": 4,
+          "first_change_frames": [
+            241,
+            271,
+            361,
+            391
+          ],
+          "interval_frames_histogram": {
+            "30": 2,
+            "90": 1
+          }
+        },
+        "income": {
+          "changes": 1,
+          "first_change_frames": [
+            121
+          ],
+          "interval_frames_histogram": {}
+        },
+        "pull": {
+          "changes": 4,
+          "first_change_frames": [
+            241,
+            271,
+            361,
+            391
+          ],
+          "interval_frames_histogram": {
+            "30": 2,
+            "90": 1
+          }
+        },
+        "received": {
+          "changes": 8,
+          "first_change_frames": [
+            151,
+            181,
+            271,
+            301,
+            391,
+            421,
+            661,
+            691
+          ],
+          "interval_frames_histogram": {
+            "30": 4,
+            "90": 2,
+            "240": 1
+          }
+        },
+        "sent": {
+          "changes": 4,
+          "first_change_frames": [
+            391,
+            421,
+            661,
+            691
+          ],
+          "interval_frames_histogram": {
+            "30": 2,
+            "240": 1
+          }
+        },
+        "share": {
+          "changes": 0,
+          "first_change_frames": [],
+          "interval_frames_histogram": {}
+        },
+        "storage": {
+          "changes": 1,
+          "first_change_frames": [
+            100
+          ],
+          "interval_frames_histogram": {}
+        }
+      },
+      "metal": {
+        "current": {
+          "changes": 216,
+          "first_change_frames": [
+            108,
+            121,
+            123,
+            138,
+            151,
+            153,
+            168,
+            181,
+            183,
+            198
+          ],
+          "interval_frames_histogram": {
+            "1": 137,
+            "2": 16,
+            "4": 14,
+            "5": 5,
+            "9": 3,
+            "10": 5,
+            "11": 11,
+            "13": 12,
+            "15": 12
+          }
+        },
+        "excess": {
+          "changes": 3,
+          "first_change_frames": [
+            901,
+            931,
+            961
+          ],
+          "interval_frames_histogram": {
+            "30": 2
+          }
+        },
+        "expense": {
+          "changes": 4,
+          "first_change_frames": [
+            241,
+            271,
+            361,
+            391
+          ],
+          "interval_frames_histogram": {
+            "30": 2,
+            "90": 1
+          }
+        },
+        "income": {
+          "changes": 5,
+          "first_change_frames": [
+            121,
+            631,
+            661,
+            931,
+            961
+          ],
+          "interval_frames_histogram": {
+            "30": 2,
+            "270": 1,
+            "510": 1
+          }
+        },
+        "pull": {
+          "changes": 4,
+          "first_change_frames": [
+            241,
+            271,
+            361,
+            391
+          ],
+          "interval_frames_histogram": {
+            "30": 2,
+            "90": 1
+          }
+        },
+        "received": {
+          "changes": 7,
+          "first_change_frames": [
+            151,
+            181,
+            601,
+            661,
+            811,
+            841,
+            901
+          ],
+          "interval_frames_histogram": {
+            "30": 2,
+            "60": 2,
+            "150": 1,
+            "420": 1
+          }
+        },
+        "sent": {
+          "changes": 0,
+          "first_change_frames": [],
+          "interval_frames_histogram": {}
+        },
+        "share": {
+          "changes": 0,
+          "first_change_frames": [],
+          "interval_frames_histogram": {}
+        },
+        "storage": {
+          "changes": 1,
+          "first_change_frames": [
+            100
+          ],
+          "interval_frames_histogram": {}
+        }
+      }
+    },
+    "source_probe_sha256": "7b6db39d6f63cc310ee540673a041d71462cb889e9795057c69f12cd39800ced"
+  },
+  "source_log_sha256": "c4bfbb71c89a2f1792b4431935ea08ea2230e96a63e5839e3dad087e2efeb5f9"
+}

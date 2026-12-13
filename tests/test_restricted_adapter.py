@@ -8,6 +8,7 @@ import unittest
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
 from restricted_view_adapter import RestrictedViewAdapter, RESOURCE_FIELDS
+from player_observation import RADAR_MASKED_CANDIDATE
 from build_player_observations import build
 
 
@@ -88,6 +89,23 @@ class RestrictedAdapterTests(unittest.TestCase):
         engine=adapter();first=engine.step(row(0,[unit()]))['contacts'][0]['contact_id']
         out=engine.step(row(1,[unit(radar=True)]))
         self.assertNotEqual(out['contacts'][0]['contact_id'],first)
+
+    def test_conservative_radar_masks_relation_and_typed_continuity(self):
+        original = RestrictedViewAdapter('match', 0, 10, [0], schema_version=RADAR_MASKED_CANDIDATE)
+        mutated = RestrictedViewAdapter('match', 0, 10, [0], schema_version=RADAR_MASKED_CANDIDATE)
+        visible = original.step(row(0, [unit()]))
+        mutated.step(row(0, [unit()]))
+        radar = unit(radar=True)
+        hidden_payload = deepcopy(radar)
+        hidden_payload.update(teamID={'invalid': 'privileged'}, defID=999, health=488)
+        hidden_payload['los']['typed'] = True
+        caught = original.step(row(1, [radar]))
+        self.assertEqual(mutated.step(row(1, [hidden_payload])), caught)
+        self.assertEqual(caught['contacts'][0]['relation'], 'unknown')
+        self.assertNotEqual(caught['contacts'][0]['contact_id'], visible['contacts'][0]['contact_id'])
+        self.assertEqual(caught['memory'][0]['contact_id'], visible['contacts'][0]['contact_id'])
+        reacquired = original.step(row(2, [unit()]))
+        self.assertNotEqual(reacquired['contacts'][0]['contact_id'], caught['contacts'][0]['contact_id'])
 
     def test_rejected_frame_does_not_advance_identity_or_memory(self):
         engine=adapter();bad=unit();bad['position']=[float('nan'),0,1]

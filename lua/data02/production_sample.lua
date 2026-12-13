@@ -1,4 +1,5 @@
 local M = {}
+M.relation_frame = 630
 M.checkpoints = {
     [150] = 'idle', [270] = 'active_start', [300] = 'active_end',
     [390] = 'blocked_start', [420] = 'blocked_end',
@@ -28,6 +29,13 @@ function M.sample(unitID, frame, auditOnly)
         fullUnitCommands = auditOnly and commands(Spring.GetUnitCommands, -1) or nil,
         fullFactoryCommands = auditOnly and commands(Spring.GetFactoryCommands, -1) or nil,
     }
+end
+
+function M.relation(unitID, frame, auditOnly)
+    local sample = M.sample(unitID, frame, auditOnly)
+    local los = Spring.GetUnitLosState(unitID, 0, false)
+    sample.lineOfSight = los and los.los == true
+    return sample
 end
 
 return M

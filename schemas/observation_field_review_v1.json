@@ -1,0 +1,62 @@
+{
+  "version": "data02-field-review-v1",
+  "prior_catalog": "schemas/observation_field_inventory.json",
+  "capture_evidence": "evidence/data-02/observation-field-review-v1/field-audit.json",
+  "review_status": "candidate_dispositions_pending_consumer_review",
+  "scope": "Recoil 2026.07.04 and BAR test-31368-8379d65. Legacy presence and active-player API availability are measured on separate inputs.",
+  "reviewed_fields": [
+    {
+      "name": "factory_queue_and_count",
+      "sources": ["Spring.GetFactoryCommands(unitID, 16)", "Spring.GetFactoryCommandCount(unitID)"],
+      "type_and_units": "Ordered command records and a nonnegative count in commands. A capped sequence has 0 to 16 entries.",
+      "observed_range": "Own totals 0, 3, 16 and 20. Allied total 3. Both visible enemy calls omitted values.",
+      "cadence": "Event-dependent queue changes. Sampled in the active-player GameFrame fixture.",
+      "availability": "Observed for own and visible allied factories. Visible enemy API omitted both values despite having three queued builds in synced audit. Other visibility states require evidence.",
+      "unknown": "A valid empty object becomes an empty sequence. Missing count leaves completeness unknown. An observed count greater than the length of an observed capped prefix proves truncation.",
+      "capture_disposition": "Candidate own-only addition. Keep the generic command queue separate and retain order. Allied payload stays outside the policy contract pending review.",
+      "collection_cost": "Two additional API reads per included factory sample plus serialization proportional to the capped queue length. Incremental time remains unmeasured."
+    },
+    {
+      "name": "active_factory_build_progress_and_stun",
+      "sources": ["Spring.GetUnitIsBuilding(unitID)", "Spring.GetUnitIsBeingBuilt(targetID)", "Spring.GetUnitIsStunned(unitID)"],
+      "type_and_units": "Optional scoped active target, fractional construction progress, and a boolean stunned flag from the second return of GetUnitIsStunned.",
+      "observed_range": "Progress 0.032338 to 0.343284 where returned, with active increase and blocked equality observed. Stunned true and false both observed.",
+      "cadence": "Samples are snapshots. Progress can change during simulation updates and may stay constant while a build is stalled.",
+      "availability": "Owned and allied active build and progress observed. Visible enemy active build/progress omitted here; the stunned flag was returned.",
+      "unknown": "A missing active target in an owned idle factory is distinct from a denied or unavailable enemy read. Preserve false and zero.",
+      "capture_disposition": "Candidate own-only addition. A stationary value alone cannot identify the cause of a stall.",
+      "collection_cost": "One lookup per factory, one progress lookup per returned target and one stun lookup. Incremental time remains unmeasured."
+    },
+    {
+      "name": "economy",
+      "sources": ["Spring.GetTeamResources(teamID, resource)", "CTeamHandler::GameFrame", "CTeam::ResetResourceState"],
+      "type_and_units": "Finite numeric metal or energy quantities. Share is a storage fraction. Previous pull, income, expense, sent, received and excess are engine accounting values.",
+      "observed_range": "Original full-match numeric ranges remain in evidence/data-02/field_coverage.json.",
+      "cadence": "Snapshots nominally 30 Hz. Current balance can change on adjacent frames. In this fixture observed pull and expense changes are 30 or 90 frames apart, at frames 241, 271, 361 and 391.",
+      "availability": "All nine values per resource returned for own and allied teams in all 1,111 fixture samples. All nine were absent for the enemy. Candidate policy admits only own values.",
+      "unknown": "API absence leaves the field unavailable. A returned zero is a value. Unchanged samples do not establish the update schedule.",
+      "capture_disposition": "Keep own-only policy and do not treat all resource values as newly calculated at the observation cadence.",
+      "collection_cost": "Two API calls per sampled perspective for own metal and energy."
+    }
+  ],
+  "omission_dispositions": {
+    "radar_contacts": "Candidate adapter preserves API radar coordinates and marks uncertainty unavailable. Mask relation and typed identity in candidate-0.3.",
+    "last_seen_memory": "Candidate adapter keeps time-stamped last-seen LOS values. Expiry and identity policy need consumer agreement.",
+    "unit_velocity": "Defer. Validate API units, relation scope and sampling before admission.",
+    "weapon_state": "Defer. Establish which readiness or cooldown values a player can observe per weapon and relation.",
+    "unit_states": "Propose own factory stun in the bounded production case. Defer broader flags until checked individually.",
+    "production": "Propose own factory queue, count, target and progress from the controlled experiment above.",
+    "terrain": "Defer. Separate map-asset geometry from observable dynamic changes and measure the appropriate sampling cadence.",
+    "resource_sites": "Defer. Verify which locations are known from pinned map context and which measurements are visibility-dependent.",
+    "features": "Defer. Verify wreckage and reclaim availability through visibility changes.",
+    "projectiles": "Defer. Validate active-player availability, useful lifetimes and collection cost.",
+    "unit_definitions": "Use the match-scoped lookup for observed unit and build definition IDs. Stable names do not make balance statistics interchangeable across game versions.",
+    "queue_overflow": "Propose count-based completeness for owned factories. A legacy generic cap hit leaves the full count unknown.",
+    "visibility_masks": "Candidate adapter has explicit per-property availability and timestamps. Rendered property review and consumer integration remain pending.",
+    "audit_state": "Keep legacy, synced and controlled audit evidence outside the model input boundary.",
+    "alive_mask": "Keep unsupported in the candidate. Absence, nonpositive health and hidden destruction are insufficient to identify a player-observed death.",
+    "unit_rules_params": "Defer. Evaluate game-specific permission flags and field semantics individually.",
+    "environment": "Defer. Separate static map constants and dynamic environment values and establish cadence.",
+    "transport_and_orders": "Defer new transport and order fields. Coordinate recipient, target and order semantics with DATA-04."
+  }
+}

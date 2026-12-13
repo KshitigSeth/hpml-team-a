@@ -11,6 +11,7 @@ import math
 from pathlib import Path
 from controlled_visibility_spec import CHECKPOINTS, END_FRAME
 from package_controlled_visibility import FIXTURE_VERSION
+from player_observation import LEGACY_CANDIDATE, RADAR_MASKED_CANDIDATE, SCHEMA_CANDIDATES
 from restricted_view_adapter import RestrictedViewAdapter
 from validate_visibility_probe import validate
 
@@ -39,14 +40,14 @@ def scenario_records(log):
     return meta,audits
 
 
-def evaluate(probe,log,perspective="restricted_spectator"):
+def evaluate(probe,log,perspective="restricted_spectator",schema_version=LEGACY_CANDIDATE):
     capture=validate(probe,perspective)
     if capture['view_team']!=0 or capture['last_frame']!=END_FRAME:raise ValueError('controlled suite requires observer 0 and full requested endpoint')
     with probe.open() as stream:probe_meta=json.loads(next(stream))
     if probe_meta.get('engine')!='2026.07.04' or probe_meta.get('gameVersion')!=FIXTURE_VERSION:raise ValueError('probe is not from the controlled overlay')
     meta,audits=scenario_records(log)
     if probe_meta.get('expectedAllyTeam')!=0:raise ValueError('controlled observer must use ally-team 0')
-    adapter=RestrictedViewAdapter('controlled-fixture',0,0,[0,2],perspective_mode=perspective)
+    adapter=RestrictedViewAdapter('controlled-fixture',0,0,[0,2],perspective_mode=perspective,schema_version=schema_version)
     selected={frame:(name,expected) for name,frame,expected in CHECKPOINTS}
     snapshots={};last_seen={};checks=[]
     with probe.open() as stream:
@@ -85,6 +86,8 @@ def evaluate(probe,log,perspective="restricted_spectator"):
                 if current is None or any(current['features'][key]!={'status':'hidden'} for key in ('health','maxHealth','paralyze')):
                     failures.append('candidate failed to preserve hidden health triplet')
             if expected=='radar' and current is not None:
+                if schema_version == RADAR_MASKED_CANDIDATE and current['relation'] != 'unknown':
+                    failures.append('radar relation exposed')
                 if current['features']['position'].get('value')!=raw.get('position'):failures.append('engine-reported radar position changed')
                 if current['features']['position_uncertainty']!={'status':'unavailable'}:failures.append('radar uncertainty was invented')
                 if any(v!={'status':'hidden'} for key,v in current['features'].items() if key not in ('position','position_uncertainty')):failures.append('radar property payload exposed')
@@ -127,8 +130,9 @@ def evaluate(probe,log,perspective="restricted_spectator"):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--probe',type=Path,required=True);p.add_argument('--log',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--perspective',choices=['restricted_spectator','active_player'],default='restricted_spectator')
+    p.add_argument('--schema-version', choices=SCHEMA_CANDIDATES, default=LEGACY_CANDIDATE)
     a=p.parse_args()
-    try:result=evaluate(a.probe,a.log,a.perspective)
+    try:result=evaluate(a.probe,a.log,a.perspective,a.schema_version)
     except (ValueError,KeyError,TypeError) as error:
         result={'controlled_scenarios_passed':False,'schema_v1_approved':False,'error':str(error)}
     a.out.parent.mkdir(parents=True,exist_ok=True)

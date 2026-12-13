@@ -4,7 +4,7 @@ No spectator truth is accepted. This adapter is validated against the two pinned
 replay diagnostics; controlled multi-ally/player-equivalence tests remain pending.
 """
 import math
-from player_observation import PlayerObservationBuilder
+from player_observation import LEGACY_CANDIDATE, RADAR_MASKED_CANDIDATE, PlayerObservationBuilder
 
 RESOURCE_FIELDS = ('current','storage','pull','income','expense','share','sent','received','excess')
 OPTIONS = ('alt','ctrl','internal','meta','right','shift')
@@ -60,7 +60,8 @@ def own_queue(value):
 
 
 class RestrictedViewAdapter:
-    def __init__(self,match_id,view_team,ally_team,allied_teams,memory_max_age_frames=None,perspective_mode="restricted_spectator"):
+    def __init__(self,match_id,view_team,ally_team,allied_teams,memory_max_age_frames=None,perspective_mode="restricted_spectator",
+                 schema_version=LEGACY_CANDIDATE):
         if perspective_mode not in ('restricted_spectator','active_player'):
             raise ValueError('unknown perspective mode')
         self.perspective_mode=perspective_mode
@@ -70,12 +71,13 @@ class RestrictedViewAdapter:
         self.allied_teams={integer(t,'allied team') for t in allied_teams}
         if self.view_team not in self.allied_teams:raise ValueError('allied teams must include viewing team')
         self.memory_max_age_frames=memory_max_age_frames
+        self.schema_version=schema_version
         self.reset()
 
     def reset(self):
         self.active={}
         self.serial=0
-        self.builder=PlayerObservationBuilder(self.memory_max_age_frames)
+        self.builder=PlayerObservationBuilder(self.memory_max_age_frames, self.schema_version)
 
     def step(self,row):
         expected_kind='player_probe' if self.perspective_mode=='active_player' else 'restricted_probe'
@@ -90,6 +92,7 @@ class RestrictedViewAdapter:
         if units=={}:units=[]
         if not isinstance(units,list):raise ValueError('unit collection must be array')
         active={};contacts=[];serial=self.serial;seen=set()
+        masked_radar = self.schema_version == RADAR_MASKED_CANDIDATE
         # Sorting makes opaque ID assignment independent of input enumeration order.
         ordered=sorted(units,key=lambda u:integer(u.get('id'),'unit ID'))
         for unit in ordered:
@@ -98,16 +101,22 @@ class RestrictedViewAdapter:
             seen.add(raw_id)
             los=unit.get('los',{})
             if not isinstance(los,dict):raise ValueError('LOS flags must be object')
-            for key in ('los','radar','typed'):
+            for key in ('los','radar') if masked_radar else ('los','radar','typed'):
                 if key in los and not isinstance(los[key],bool):raise ValueError('LOS flags must be booleans')
             detection='los' if los.get('los',False) else 'radar' if los.get('radar',False) else None
             if detection is None:continue  # No identity allocation for undetected rows.
-            own_team=unit.get('teamID')
-            own_team=integer(own_team,'unit team') if own_team is not None else None
-            relation='own' if own_team==self.view_team else 'allied' if own_team in self.allied_teams else 'enemy'
+            if masked_radar and detection == 'radar':
+                relation = 'unknown'
+            else:
+                own_team=unit.get('teamID')
+                own_team=integer(own_team,'unit team') if own_team is not None else None
+                relation='own' if own_team==self.view_team else 'allied' if own_team in self.allied_teams else 'enemy'
             previous=self.active.get(raw_id)
-            # Do not link a previously identified LOS target to an untyped blip.
-            continuity=previous is not None and not (detection=='radar' and not los.get('typed',False) and previous['visibility']=='los')
+            continuity = previous is not None
+            if continuity and masked_radar:
+                continuity = previous['visibility'] == detection
+            elif continuity and detection == 'radar' and not los.get('typed', False):
+                continuity = previous['visibility'] != 'los'
             if continuity:token=previous['token']
             else:
                 serial+=1;token=f'contact-{serial:06d}'

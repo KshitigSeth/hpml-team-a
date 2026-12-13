@@ -10,11 +10,12 @@ import json
 import os
 from pathlib import Path
 import time
+from player_observation import LEGACY_CANDIDATE, SCHEMA_CANDIDATES
 from restricted_view_adapter import RestrictedViewAdapter
 from validate_visibility_probe import validate
 
 
-def build(probe,output,summary_path,match_id,allied_teams,memory_max_age_frames=None):
+def build(probe,output,summary_path,match_id,allied_teams,memory_max_age_frames=None,schema_version=LEGACY_CANDIDATE):
     validation=validate(probe)
     with probe.open() as stream:meta=json.loads(next(stream))
     if meta.get('engine')!='2026.07.04' or meta.get('gameVersion')!='test-31368-8379d65':
@@ -22,7 +23,8 @@ def build(probe,output,summary_path,match_id,allied_teams,memory_max_age_frames=
     if output.resolve()==probe.resolve() or summary_path.resolve() in (probe.resolve(),output.resolve()):
         raise ValueError('input, output, and summary must be separate paths')
     if output.exists() or summary_path.exists():raise ValueError('output or summary exists; choose new derivative paths')
-    adapter=RestrictedViewAdapter(match_id,int(meta['viewTeam']),int(meta['expectedAllyTeam']),allied_teams,memory_max_age_frames)
+    adapter=RestrictedViewAdapter(match_id,int(meta['viewTeam']),int(meta['expectedAllyTeam']),allied_teams,
+                                  memory_max_age_frames,schema_version=schema_version)
     counts=Counter();examples={};digest=hashlib.sha256();source_digest=hashlib.sha256();started=time.perf_counter()
     output.parent.mkdir(parents=True,exist_ok=True);partial=output.with_name(output.name+'.partial')
     try:
@@ -50,7 +52,7 @@ def build(probe,output,summary_path,match_id,allied_teams,memory_max_age_frames=
         # Never delete a partial file that existed before this invocation.
         # An existing partial fails at open('xb') and is retained for inspection.
         raise
-    summary={'schema_version':'data03-candidate-0.2','source_sha256':validation['source_sha256'],
+    summary={'schema_version':schema_version,'source_sha256':validation['source_sha256'],
       'source_view_team':validation['view_team'],'match_id':match_id,'allied_teams':sorted(set(allied_teams)),
       'memory_max_age_frames':memory_max_age_frames,'derivative_sha256':digest.hexdigest(),'derivative_bytes':output.stat().st_size,
       'wall_seconds':time.perf_counter()-started,'counts':counts,'examples':examples,
@@ -67,7 +69,8 @@ def main():
     p.add_argument('--probe',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--summary',type=Path,required=True)
     p.add_argument('--match-id',required=True);p.add_argument('--allied-team',type=int,action='append',required=True)
     p.add_argument('--memory-max-age-frames',type=int)
-    a=p.parse_args();result=build(a.probe,a.out,a.summary,a.match_id,a.allied_team,a.memory_max_age_frames)
+    p.add_argument('--schema-version', choices=SCHEMA_CANDIDATES, default=LEGACY_CANDIDATE)
+    a=p.parse_args();result=build(a.probe,a.out,a.summary,a.match_id,a.allied_team,a.memory_max_age_frames,a.schema_version)
     print(json.dumps({'frames':result['counts']['frames'],'bytes':result['derivative_bytes'],'sha256':result['derivative_sha256']}))
 
 if __name__=='__main__':main()

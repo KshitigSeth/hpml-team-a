@@ -15,6 +15,16 @@ from controlled_visibility_spec import CHECKPOINTS,END_FRAME
 from validate_controlled_visibility import evaluate,MARKER
 
 
+class RenderedFixtureTests(unittest.TestCase):
+    def test_rendered_review_is_explicit_and_active_player_only(self):
+        player = PREPARE.startscript(perspective='active_player')
+        rendered = PREPARE.startscript(perspective='active_player', ui_review=True)
+        self.assertNotIn('data03uireview', player)
+        self.assertEqual(rendered.replace(' data03uireview=1;', ''), player)
+        with self.assertRaisesRegex(ValueError, 'active-player'):
+            PREPARE.startscript(ui_review=True)
+
+
 def write_evidence(folder,missing_phase=None,radar_broken=False,health_exposed=False,perspective="restricted_spectator"):
     probe=folder/'probe.jsonl';log=folder/'infolog.txt'
     rows=[{'kind':'probe_meta','perspectiveMode':perspective,'viewTeam':0,'expectedAllyTeam':0,'maxFrame':END_FRAME,'engine':'2026.07.04','gameVersion':'0.2'}]

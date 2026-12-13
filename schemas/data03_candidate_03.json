@@ -1,0 +1,21 @@
+{
+  "schema_version": "data03-candidate-0.3",
+  "approval": "pending_ui_property_review_and_consumer_validation",
+  "input": "Guarded DATA-03 player or restricted-spectator probe. Match, viewing team, ally team and frame are explicit. The replay converter is scoped to the pinned engine and game.",
+  "line_of_sight": {
+    "relation": "own, allied or enemy from the scoped engine result",
+    "properties": ["defID", "teamID", "position", "health", "maxHealth", "paralyze", "capture", "buildProgress"],
+    "availability": "Include separately validated observed values. Suppress the masked enemy health triplet. Preserve unknown and extraction status. Alive remains unsupported.",
+    "queue": "Generic queue for own units only. Non-own queues are not applicable in the policy schema. The DATA-02 factory queue is a separate candidate field."
+  },
+  "radar_only": {
+    "relation": "unknown",
+    "properties": ["position", "position_uncertainty"],
+    "availability": "Keep the engine-provided position. Mark the uncertainty bound unavailable. All other feature payloads are hidden.",
+    "identity": "Never use the typed flag for policy continuity. Allocate a new token across LOS/radar transitions and detection gaps. Tokens may persist within a contiguous detection state with the same scoped engine ID."
+  },
+  "resources": "Viewing-team metal and energy allowlist only. Preserve numeric zero and the observation frame.",
+  "history": "Use strictly earlier observations from the same match and perspective. Reset across episodes. Carry last-observed feature frames and ages through normalization and history. Store only previously observed enemy LOS properties as last-seen memory. An optional age limit expires memory without implying death.",
+  "death": "The pinned probe has no player-observed destruction event channel. The rendered BAR HUD can announce a commander death outside LOS and radar. That announcement is outside this candidate's input scope. Do not infer a specific contact death from health, disappearance, audit logs or unlinked announcements.",
+  "variants": "Compare published 0.2 artifacts with the 0.2 converter. Select 0.3 explicitly for a separately versioned derivative."
+}

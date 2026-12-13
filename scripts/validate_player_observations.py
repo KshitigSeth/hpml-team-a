@@ -6,6 +6,7 @@ import hashlib
 from itertools import zip_longest
 import json
 from pathlib import Path
+from player_observation import RADAR_MASKED_CANDIDATE, SCHEMA_CANDIDATES
 from restricted_view_adapter import RESOURCE_FIELDS
 from validate_visibility_probe import validate
 
@@ -18,11 +19,15 @@ def source_rows(path):
 
 
 def check(probe,observations):
-    validated=validate(probe);digest=hashlib.sha256();counts=Counter();identity=None
+    validated=validate(probe);digest=hashlib.sha256();counts=Counter();identity=None;schema=None
     with observations.open('rb') as stream:
         for source,raw in zip_longest(source_rows(probe),stream):
             if source is None or raw is None:raise ValueError('source/derivative frame count differs')
             digest.update(raw);out=json.loads(raw);frame=out['frame']
+            if schema is None:
+                schema = out.get('schema_version')
+            if schema not in SCHEMA_CANDIDATES or out.get('schema_version') != schema:
+                raise ValueError('unknown or mixed observation schema')
             current_id=(out['match_id'],out['view_team'])
             if identity is None:identity=current_id
             if identity!=current_id or frame!=source['frame'] or out['view_team']!=source['viewTeam']:raise ValueError('frame or perspective changed')
@@ -39,6 +44,8 @@ def check(probe,observations):
             for contact in out['contacts']:
                 fields=contact['features'];counts['contacts']+=1
                 if contact['visibility']=='radar':
+                    if schema == RADAR_MASKED_CANDIDATE and contact['relation'] != 'unknown':
+                        raise ValueError('radar relation exposed')
                     actual_radar[tuple(fields['position']['value'])]+=1
                     if fields['position_uncertainty']!={'status':'unavailable'}:raise ValueError('invented radar error bound in this source derivative')
                     for key,value in fields.items():

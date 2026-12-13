@@ -14,7 +14,7 @@ FIXTURE_VERSION='0.2'
 FIXTURE_NAME='Beyond All Reason DATA03 Visibility Sandbox'
 
 
-def package(output, production=False):
+def package(output, production=False, ui_review=False):
     if output.exists():raise ValueError('overlay exists; choose a new version/path')
     probe=(ROOT/'lua/data03_visibility_probe_widget.lua').read_text()
     needle="assert(Spring.IsReplay(),'Probe requires replay')"
@@ -49,6 +49,8 @@ def package(output, production=False):
             'data02_production_sample.lua': 'production_sample.lua',
         }.items():
             files[target] = (ROOT / 'lua/data02' / name).read_text()
+    if ui_review:
+        files['LuaUI/Widgets/data03_ui_review_widget.lua'] = (ROOT / 'lua/data03/ui_review_widget.lua').read_text()
     manifest={'status':'prepared_not_engine_executed','fixture_version':FIXTURE_VERSION,'opt_in':'data03fixture=1 in startscript; absent means disabled; parent modoptions.lua inherited','requires':['fresh non-replay local sandbox','teams 0 and 2 allied, team 1 enemy','data03fixture=1','pinned BAR dependency and map','engine launch compatibility and terrain inspection'],
       'training_data':False,'controlled_scenarios_passed':False,
       'file_sha256':{name:hashlib.sha256(data.encode()).hexdigest() for name,data in files.items()}}

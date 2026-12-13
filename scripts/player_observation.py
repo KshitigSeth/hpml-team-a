@@ -9,6 +9,9 @@ import math
 FIELDS = ('defID', 'teamID', 'position', 'position_uncertainty', 'health',
           'maxHealth', 'paralyze', 'capture', 'buildProgress', 'queue', 'alive')
 STATUSES = ('observed', 'hidden', 'unavailable', 'not_applicable', 'extraction_failed', 'unsupported')
+LEGACY_CANDIDATE = 'data03-candidate-0.2'
+RADAR_MASKED_CANDIDATE = 'data03-candidate-0.3'
+SCHEMA_CANDIDATES = (LEGACY_CANDIDATE, RADAR_MASKED_CANDIDATE)
 
 
 def frame_id(value):
@@ -45,9 +48,12 @@ def feature(record, frame):
 
 class PlayerObservationBuilder:
     """State is per match and perspective; reset explicitly before changing either."""
-    def __init__(self, memory_max_age_frames=None):
+    def __init__(self, memory_max_age_frames=None, schema_version=LEGACY_CANDIDATE):
         if memory_max_age_frames is not None:
             frame_id(memory_max_age_frames)
+        if schema_version not in SCHEMA_CANDIDATES:
+            raise ValueError('unknown observation schema candidate')
+        self.schema_version = schema_version
         self.memory_max_age_frames = memory_max_age_frames
         self.reset()
 
@@ -77,7 +83,9 @@ class PlayerObservationBuilder:
             seen.add(key)
             relation = contact['relation']
             visibility = contact['visibility']
-            if relation not in ('own', 'allied', 'enemy') or visibility not in ('los', 'radar'):
+            if visibility == 'radar' and self.schema_version == RADAR_MASKED_CANDIDATE:
+                relation = 'unknown'
+            elif relation not in ('own', 'allied', 'enemy') or visibility not in ('los', 'radar'):
                 raise ValueError('invalid contact relation/visibility')
             values = {}
             for name in FIELDS:
@@ -102,7 +110,7 @@ class PlayerObservationBuilder:
             current_record = {'contact_id': key, 'relation': relation, 'visibility': visibility, 'features': values}
             if contact.get('position_source') == 'player_engine': current_record['position_source'] = 'player_engine'
             output.append(current_record)
-            if relation != 'enemy':
+            if relation in ('own', 'allied'):
                 # Current observed ownership supersedes stale enemy memory.
                 memory.pop(key,None)
             if relation == 'enemy' and visibility == 'los':
@@ -127,7 +135,7 @@ class PlayerObservationBuilder:
                 'age_frames': frame-remembered['last_seen_frame'],
                 'features': {name: dict(deepcopy(value), age_frames=frame-value['observed_frame']) for name,value in remembered['features'].items()}})
         resources = feature(sample.get('resources', {'status': 'unsupported'}), frame)
-        result = {'schema_version': 'data03-candidate-0.2', 'match_id': identity[0],
+        result = {'schema_version': self.schema_version, 'match_id': identity[0],
                   'view_team': identity[1], 'frame': frame, 'phase': 'GameFrame',
                   'resources': resources, 'contacts': sorted(output,key=lambda c:c['contact_id']),
                   'memory': output_memory, 'observed_destroyed_contacts': sorted(set(destroyed))}

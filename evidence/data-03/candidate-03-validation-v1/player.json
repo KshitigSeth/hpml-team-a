@@ -1,0 +1,107 @@
+{
+  "capture_accounting_valid": true,
+  "perspective_mode": "active_player",
+  "controlled_scenarios_passed": true,
+  "schema_v1_approved": false,
+  "active_player_equivalence": "requires paired comparison and independent UI review; capture mode: active_player",
+  "probe_sha256": "3d043bbb43aaecec8f0873e56a782e01617ef5a0243334e5540b6fbc0de099c0",
+  "scenario_log_sha256": "210e933f2eef4008f92e7f9484ded1ac5c0d1790883a1e6ab93f7a1a824b4531",
+  "checkpoints": [
+    {
+      "phase": "initial_hidden",
+      "frame": 60.0,
+      "expected": "absent",
+      "observed": "absent",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "phase": "los_entry",
+      "frame": 120.0,
+      "expected": "los",
+      "observed": "los",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "phase": "hidden_health_intervention",
+      "frame": 180.0,
+      "expected": "los_masked",
+      "observed": "los",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "phase": "los_to_radar",
+      "frame": 240.0,
+      "expected": "radar",
+      "observed": "radar",
+      "passed": true,
+      "failures": [],
+      "audit_only_horizontal_offset": 14.589363504903773
+    },
+    {
+      "phase": "radar_exit",
+      "frame": 360.0,
+      "expected": "absent_memory",
+      "observed": "absent",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "phase": "reacquisition",
+      "frame": 480.0,
+      "expected": "los",
+      "observed": "los",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "phase": "hide_before_death",
+      "frame": 600.0,
+      "expected": "absent_memory",
+      "observed": "absent",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "phase": "outside_vision_death",
+      "frame": 720.0,
+      "expected": "hidden_death_memory",
+      "observed": "absent",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "phase": "new_enemy_after_death",
+      "frame": 840.0,
+      "expected": "new_los",
+      "observed": "los",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "phase": "allied_vision_control",
+      "frame": 930.0,
+      "expected": "absent",
+      "observed": "absent",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "phase": "allied_vision_only",
+      "frame": 1020.0,
+      "expected": "shared_los",
+      "observed": "los",
+      "passed": true,
+      "failures": []
+    }
+  ],
+  "remaining": [
+    "active-player/UI equivalence review",
+    "typed contact/memory policy agreement",
+    "consumer schema approval",
+    "production loader integration"
+  ],
+  "limits": "A passing artificial fixture is not archive-wide validation or human review. Audit truth is used only to check outcomes, never as adapter input."
+}

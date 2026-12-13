@@ -1,0 +1,129 @@
+{
+  "source_probe_sha256": "3d043bbb43aaecec8f0873e56a782e01617ef5a0243334e5540b6fbc0de099c0",
+  "probe_frames": 1111,
+  "audit_messages_suppressed": true,
+  "screenshots": [
+    {
+      "checkpoint": "initial_hidden",
+      "requested_frame": 60,
+      "rendered_frame": 63,
+      "file": "data03-checkpoint-0060-rendered-0063.png",
+      "sha256": "f323b87dc2c4a3f842efa2531abff50d4947939a4933c6102f4b6903bb895373",
+      "width": 1024,
+      "height": 736,
+      "probe_enemy_los_units": 0,
+      "probe_radar_only_units": 0
+    },
+    {
+      "checkpoint": "los_entry",
+      "requested_frame": 120,
+      "rendered_frame": 120,
+      "file": "data03-checkpoint-0120-rendered-0120.png",
+      "sha256": "0042980acfafcc3f2f6f8383de0ffd279d365b6ca3c79e53246bf7d99df8e2e8",
+      "width": 1024,
+      "height": 736,
+      "probe_enemy_los_units": 1,
+      "probe_radar_only_units": 0
+    },
+    {
+      "checkpoint": "hidden_health_intervention",
+      "requested_frame": 180,
+      "rendered_frame": 180,
+      "file": "data03-checkpoint-0180-rendered-0180.png",
+      "sha256": "44cc9c69612f1b004addf5840f8a008ec6f0c6823d280c924687df6063e2a97f",
+      "width": 1024,
+      "height": 736,
+      "probe_enemy_los_units": 1,
+      "probe_radar_only_units": 0
+    },
+    {
+      "checkpoint": "los_to_radar",
+      "requested_frame": 240,
+      "rendered_frame": 240,
+      "file": "data03-checkpoint-0240-rendered-0240.png",
+      "sha256": "57e4a3b9ab864aefd291bdb9c992633f537297bdcaaa05957387ce7235f083e7",
+      "width": 1024,
+      "height": 736,
+      "probe_enemy_los_units": 0,
+      "probe_radar_only_units": 1
+    },
+    {
+      "checkpoint": "radar_exit",
+      "requested_frame": 360,
+      "rendered_frame": 361,
+      "file": "data03-checkpoint-0360-rendered-0361.png",
+      "sha256": "f5dd42632ce7519811c4559d1b95c8728e50151ce491e3ad321e526c85891873",
+      "width": 1024,
+      "height": 736,
+      "probe_enemy_los_units": 0,
+      "probe_radar_only_units": 0
+    },
+    {
+      "checkpoint": "reacquisition",
+      "requested_frame": 480,
+      "rendered_frame": 480,
+      "file": "data03-checkpoint-0480-rendered-0480.png",
+      "sha256": "4716d4e53e86857ce74d0564f5e0075e27153be35618f2a28ae872f002199674",
+      "width": 1024,
+      "height": 736,
+      "probe_enemy_los_units": 1,
+      "probe_radar_only_units": 0
+    },
+    {
+      "checkpoint": "hide_before_death",
+      "requested_frame": 600,
+      "rendered_frame": 600,
+      "file": "data03-checkpoint-0600-rendered-0600.png",
+      "sha256": "20582fd5bd245e7e902c4f3b342ecdc15d46c0598fd1f2a9f26eebc83bda3920",
+      "width": 1024,
+      "height": 736,
+      "probe_enemy_los_units": 0,
+      "probe_radar_only_units": 0
+    },
+    {
+      "checkpoint": "outside_vision_death",
+      "requested_frame": 720,
+      "rendered_frame": 723,
+      "file": "data03-checkpoint-0720-rendered-0723.png",
+      "sha256": "00f5234463ffa41829daa33c246f2daf6f4eca118ade7e283ec6cec4b8658c7a",
+      "width": 1024,
+      "height": 736,
+      "probe_enemy_los_units": 0,
+      "probe_radar_only_units": 0
+    },
+    {
+      "checkpoint": "new_enemy_after_death",
+      "requested_frame": 840,
+      "rendered_frame": 843,
+      "file": "data03-checkpoint-0840-rendered-0843.png",
+      "sha256": "2d6cdbfe33fa217f0ce47b48ae9b6ca6f05957d730a8e4e6b45fcd0abde21bc4",
+      "width": 1024,
+      "height": 736,
+      "probe_enemy_los_units": 1,
+      "probe_radar_only_units": 0
+    },
+    {
+      "checkpoint": "allied_vision_control",
+      "requested_frame": 930,
+      "rendered_frame": 935,
+      "file": "data03-checkpoint-0930-rendered-0935.png",
+      "sha256": "25aea4b473456d0026177ed11d129e9aa074225fde7c364008e0229637503c82",
+      "width": 1024,
+      "height": 736,
+      "probe_enemy_los_units": 0,
+      "probe_radar_only_units": 0
+    },
+    {
+      "checkpoint": "allied_vision_only",
+      "requested_frame": 1020,
+      "rendered_frame": 1021,
+      "file": "data03-checkpoint-1020-rendered-1021.png",
+      "sha256": "618ceb95893fb860b40dd9d13fcf1fea8a3da26f6a97d67c06a5bc0e7e702af1",
+      "width": 1024,
+      "height": 736,
+      "probe_enemy_los_units": 1,
+      "probe_radar_only_units": 0
+    }
+  ],
+  "scope": "Screenshot and API evidence for the artificial active-player fixture. Property-by-property UI approval requires review."
+}

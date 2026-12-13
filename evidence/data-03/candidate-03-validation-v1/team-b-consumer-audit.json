@@ -1,0 +1,40 @@
+{
+  "feature_normalizer_sha256": "e805b6a5fe7fb3033608b8d8b737e4b9b6072a26a192189c096d220ca1d7ef71",
+  "input_probe_sha256": "3d043bbb43aaecec8f0873e56a782e01617ef5a0243334e5540b6fbc0de099c0",
+  "observation_schema": "data03-candidate-0.3",
+  "legacy_control": {
+    "encoded_units": 2,
+    "encoded_observed_resource_features": 21
+  },
+  "candidate_checkpoints": [
+    {
+      "source_frame": 120,
+      "source_contacts": 5,
+      "source_memory_records": 0,
+      "source_resource_status": "observed",
+      "encoded_frame": null,
+      "encoded_units": 0,
+      "encoded_observed_resource_features": 0
+    },
+    {
+      "source_frame": 240,
+      "source_contacts": 5,
+      "source_memory_records": 1,
+      "source_resource_status": "observed",
+      "encoded_frame": null,
+      "encoded_units": 0,
+      "encoded_observed_resource_features": 0
+    },
+    {
+      "source_frame": 360,
+      "source_contacts": 4,
+      "source_memory_records": 1,
+      "source_resource_status": "observed",
+      "encoded_frame": null,
+      "encoded_units": 0,
+      "encoded_observed_resource_features": 0
+    }
+  ],
+  "preserves_observations_for_tested_input": false,
+  "history_validation": "Pending a consumer that preserves the DATA-03 observation records through feature encoding."
+}
