@@ -1,0 +1,206 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DATA-03 player observation v1",
+  "description": "Frozen record shape. The schema guide specifies cross-field, temporal, and capture-provenance rules.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "match_id", "view_team", "frame", "phase", "resources", "contacts", "memory", "observed_destroyed_contacts", "announcements"],
+  "properties": {
+    "schema_version": {"const": "data03-observation-v1"},
+    "match_id": {"type": "string", "minLength": 1},
+    "view_team": {"$ref": "#/$defs/nonnegative"},
+    "frame": {"$ref": "#/$defs/nonnegative"},
+    "phase": {"const": "GameFrame"},
+    "resources": {"$ref": "#/$defs/field", "properties": {"value": {"$ref": "#/$defs/resources"}}},
+    "contacts": {"type": "array", "items": {"$ref": "#/$defs/contact"}},
+    "memory": {"type": "array", "items": {"$ref": "#/$defs/memory"}},
+    "observed_destroyed_contacts": {"type": "array", "maxItems": 0},
+    "announcements": {
+      "$ref": "#/$defs/field",
+      "properties": {
+        "status": {"enum": ["observed", "unavailable", "extraction_failed", "unsupported"]},
+        "value": {"type": "array", "maxItems": 1, "items": {"$ref": "#/$defs/announcement"}}
+      }
+    }
+  },
+  "$defs": {
+    "nonnegative": {"type": "integer", "minimum": 0},
+    "definition_id": {"type": "integer", "minimum": 1},
+    "fraction": {"type": "number", "minimum": 0, "maximum": 1},
+    "position": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"type": "number"}},
+    "field": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status"],
+      "properties": {
+        "status": {"enum": ["observed", "hidden", "unavailable", "not_applicable", "extraction_failed", "unsupported"]},
+        "observed_frame": {"$ref": "#/$defs/nonnegative"},
+        "value": {}
+      },
+      "if": {"properties": {"status": {"const": "observed"}}},
+      "then": {"required": ["observed_frame", "value"]},
+      "else": {"maxProperties": 1}
+    },
+    "hidden": {"const": {"status": "hidden"}},
+    "not_applicable": {"const": {"status": "not_applicable"}},
+    "balances": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["current", "storage", "pull", "income", "expense", "share", "sent", "received", "excess"],
+      "properties": {
+        "current": {"type": "number"}, "storage": {"type": "number"},
+        "pull": {"type": "number"}, "income": {"type": "number"}, "expense": {"type": "number"},
+        "share": {"$ref": "#/$defs/fraction"},
+        "sent": {"type": "number"}, "received": {"type": "number"}, "excess": {"type": "number"}
+      }
+    },
+    "resources": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["metal", "energy"],
+      "properties": {"metal": {"$ref": "#/$defs/balances"}, "energy": {"$ref": "#/$defs/balances"}}
+    },
+    "command": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "params", "options"],
+      "properties": {
+        "id": {"type": "integer"},
+        "params": {"type": "array", "items": {"type": "number"}},
+        "tag": {"$ref": "#/$defs/nonnegative"},
+        "options": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "alt": {"type": "boolean"}, "ctrl": {"type": "boolean"}, "internal": {"type": "boolean"},
+            "meta": {"type": "boolean"}, "right": {"type": "boolean"}, "shift": {"type": "boolean"},
+            "coded": {"$ref": "#/$defs/nonnegative"}
+          }
+        }
+      }
+    },
+    "queue": {"type": "array", "maxItems": 16, "items": {"$ref": "#/$defs/command"}},
+    "factory_state": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["queue", "queue_count", "has_active_build", "build_progress", "stunned"],
+      "properties": {
+        "queue": {"$ref": "#/$defs/field", "properties": {"value": {"$ref": "#/$defs/queue"}}},
+        "queue_count": {"$ref": "#/$defs/field", "properties": {"value": {"$ref": "#/$defs/nonnegative"}}},
+        "has_active_build": {"$ref": "#/$defs/field", "properties": {"value": {"type": "boolean"}}},
+        "build_progress": {"$ref": "#/$defs/field", "properties": {"value": {"$ref": "#/$defs/fraction"}}},
+        "stunned": {"$ref": "#/$defs/field", "properties": {"value": {"type": "boolean"}}}
+      },
+      "if": {"properties": {"has_active_build": {"properties": {"status": {"const": "observed"}, "value": {"const": false}}}}},
+      "then": {"properties": {"build_progress": {"$ref": "#/$defs/not_applicable"}}}
+    },
+    "contact_features": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["defID", "teamID", "position", "position_uncertainty", "health", "maxHealth", "paralyze", "capture", "buildProgress", "queue", "alive"],
+      "properties": {
+        "defID": {"$ref": "#/$defs/field", "properties": {"value": {"$ref": "#/$defs/definition_id"}}},
+        "teamID": {"$ref": "#/$defs/field", "properties": {"value": {"$ref": "#/$defs/nonnegative"}}},
+        "position": {"$ref": "#/$defs/field", "properties": {"value": {"$ref": "#/$defs/position"}}},
+        "position_uncertainty": {"enum": [{"status": "unavailable"}, {"status": "not_applicable"}]},
+        "health": {"$ref": "#/$defs/field", "properties": {"value": {"type": "number"}}},
+        "maxHealth": {"$ref": "#/$defs/field", "properties": {"value": {"type": "number"}}},
+        "paralyze": {"$ref": "#/$defs/field", "properties": {"value": {"type": "number"}}},
+        "capture": {"$ref": "#/$defs/field", "properties": {"value": {"$ref": "#/$defs/fraction"}}},
+        "buildProgress": {"$ref": "#/$defs/field", "properties": {"value": {"$ref": "#/$defs/fraction"}}},
+        "queue": {"$ref": "#/$defs/field", "properties": {"value": {"$ref": "#/$defs/queue"}}},
+        "alive": {"enum": [{"status": "hidden"}, {"status": "unsupported"}]}
+      }
+    },
+    "contact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["contact_id", "relation", "visibility", "position_source", "features", "factory"],
+      "properties": {
+        "contact_id": {"type": "string", "minLength": 1},
+        "relation": {"enum": ["own", "allied", "enemy", "unknown"]},
+        "visibility": {"enum": ["los", "radar"]},
+        "position_source": {"const": "player_engine"},
+        "features": {"$ref": "#/$defs/contact_features"},
+        "factory": {"$ref": "#/$defs/field", "properties": {"value": {"$ref": "#/$defs/factory_state"}}}
+      },
+      "if": {"properties": {"visibility": {"const": "radar"}}},
+      "then": {
+        "properties": {
+          "relation": {"const": "unknown"},
+          "factory": {"$ref": "#/$defs/hidden"},
+          "features": {
+            "properties": {
+              "position": {"properties": {"status": {"const": "observed"}}},
+              "position_uncertainty": {"const": {"status": "unavailable"}},
+              "defID": {"$ref": "#/$defs/hidden"}, "teamID": {"$ref": "#/$defs/hidden"},
+              "health": {"$ref": "#/$defs/hidden"}, "maxHealth": {"$ref": "#/$defs/hidden"},
+              "paralyze": {"$ref": "#/$defs/hidden"}, "capture": {"$ref": "#/$defs/hidden"},
+              "buildProgress": {"$ref": "#/$defs/hidden"}, "queue": {"$ref": "#/$defs/hidden"},
+              "alive": {"$ref": "#/$defs/hidden"}
+            }
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "relation": {"enum": ["own", "allied", "enemy"]},
+          "features": {
+            "properties": {
+              "position_uncertainty": {"$ref": "#/$defs/not_applicable"},
+              "alive": {"const": {"status": "unsupported"}}
+            }
+          }
+        },
+        "if": {"properties": {"relation": {"enum": ["allied", "enemy"]}}},
+        "then": {
+          "properties": {
+            "factory": {"$ref": "#/$defs/not_applicable"},
+            "features": {"properties": {"queue": {"$ref": "#/$defs/not_applicable"}}}
+          }
+        }
+      }
+    },
+    "memory_value": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "value", "observed_frame", "age_frames"],
+      "properties": {
+        "status": {"const": "observed"}, "value": {},
+        "observed_frame": {"$ref": "#/$defs/nonnegative"}, "age_frames": {"$ref": "#/$defs/nonnegative"}
+      }
+    },
+    "memory": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["contact_id", "status", "last_seen_frame", "age_frames", "features"],
+      "properties": {
+        "contact_id": {"type": "string", "minLength": 1}, "status": {"const": "last_seen"},
+        "last_seen_frame": {"$ref": "#/$defs/nonnegative"}, "age_frames": {"$ref": "#/$defs/nonnegative"},
+        "features": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "defID": {"$ref": "#/$defs/memory_value", "properties": {"value": {"$ref": "#/$defs/definition_id"}}},
+            "teamID": {"$ref": "#/$defs/memory_value", "properties": {"value": {"$ref": "#/$defs/nonnegative"}}},
+            "position": {"$ref": "#/$defs/memory_value", "properties": {"value": {"$ref": "#/$defs/position"}}},
+            "health": {"$ref": "#/$defs/memory_value", "properties": {"value": {"type": "number"}}},
+            "maxHealth": {"$ref": "#/$defs/memory_value", "properties": {"value": {"type": "number"}}},
+            "paralyze": {"$ref": "#/$defs/memory_value", "properties": {"value": {"type": "number"}}},
+            "capture": {"$ref": "#/$defs/memory_value", "properties": {"value": {"$ref": "#/$defs/fraction"}}},
+            "buildProgress": {"$ref": "#/$defs/memory_value", "properties": {"value": {"$ref": "#/$defs/fraction"}}}
+          }
+        }
+      }
+    },
+    "announcement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "observed_frame"],
+      "properties": {
+        "kind": {"const": "enemy_commander_destroyed"},
+        "observed_frame": {"$ref": "#/$defs/nonnegative"}
+      }
+    }
+  }
+}
