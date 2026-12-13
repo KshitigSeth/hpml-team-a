@@ -1,0 +1,15 @@
+{
+  "capture_accounting_valid": true,
+  "source_sha256": "1371379b560e4fa9eb730ef6fe4930d796fcd2b9b0e757d1e01eed4a3099794a",
+  "view_team": 0.0,
+  "frame_rows": 6501,
+  "first_frame": 0,
+  "last_frame": 6500.0,
+  "diagnostics": {
+    "unit_occurrences": 101786,
+    "health_api_nil": 433
+  },
+  "engine": "2026.07.04",
+  "gameVersion": "test-31368-8379d65",
+  "limits": "Restricted-spectator API evidence only. Engine checksum audit is separate. Nil causes, identity privacy and radar uncertainty are not certified. This does not pass controlled scenario or schema-v1 checks."
+}

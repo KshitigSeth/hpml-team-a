@@ -1,0 +1,5 @@
+c0f7234a8dd7a22f40bc54d033c85c66b1e9825601f8d131bd29aaa274427a46  evidence/data-03/adapter-performance-v1/baseline-replay.profile
+a3be398f7c252a9f5c5444436400a7082a02aa39a417c08bb9e7c9a24da0e669  evidence/data-03/adapter-performance-v1/candidate-replay.profile
+d196d19fde95469163b2c1655ca47dddd29c3cc533458cd987eb2417f7ae45a4  evidence/data-03/adapter-performance-v1/measurements.json
+e5735e166c047ee55c64d5c04307cea8ca64d7ef5e68aad9c790440548f28296  evidence/data-03/adapter-performance-v1/restricted-replay-validation.json
+4c7b46bd055f1a24347083ff967751d1195e70d3b6b827540eeb6157ddbfb86e  evidence/data-03/adapter-performance-v1/restricted-replay.jsonl.gz

@@ -65,8 +65,9 @@ class PlayerObservationBuilder:
             raise ValueError('match/perspective changed without reset')
         if self.last_frame is not None and frame <= self.last_frame:
             raise ValueError('frames must increase strictly')
-        # Assemble into temporary state so rejected input cannot corrupt memory.
-        memory = deepcopy(self.memory)
+        # Existing entries are read-only. Copy each entry's feature mapping only
+        # when that contact is updated so rejected input cannot change memory.
+        memory = self.memory.copy()
         output = []
         seen = set()
         for contact in sample.get('contacts', []):
@@ -105,11 +106,11 @@ class PlayerObservationBuilder:
                 # Current observed ownership supersedes stale enemy memory.
                 memory.pop(key,None)
             if relation == 'enemy' and visibility == 'los':
-                previous = memory.get(key, {'last_seen_frame': frame, 'features': {}})
-                previous['last_seen_frame'] = frame
+                previous = memory.get(key)
+                features = previous['features'].copy() if previous else {}
                 for name, value in values.items():
-                    if value['status'] == 'observed': previous['features'][name] = deepcopy(value)
-                memory[key] = previous
+                    if value['status'] == 'observed': features[name] = deepcopy(value)
+                memory[key] = {'last_seen_frame': frame, 'features': features}
         destroyed = sample.get('observed_destroyed_contacts', [])
         if not isinstance(destroyed, list) or any(not isinstance(key, str) for key in destroyed):
             raise ValueError('destroyed contacts must be player-observed IDs')

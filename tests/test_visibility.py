@@ -93,6 +93,16 @@ class VisibilityTests(unittest.TestCase):
         memory=builder.step(sample(1))['memory'][0]
         self.assertEqual(memory['features']['position']['value'],[1,0,2])
 
+    def test_rejected_frame_cannot_change_preexisting_memory(self):
+        builder = VIEW.PlayerObservationBuilder()
+        builder.step(sample(contacts=[contact()]))
+        valid, duplicate = contact(frame=1, health=999), contact(frame=1)
+        with self.assertRaisesRegex(ValueError, 'duplicate'):
+            builder.step(sample(1, contacts=[valid, duplicate]))
+        result = builder.step(sample(2))['memory'][0]
+        self.assertEqual(result['last_seen_frame'], 0)
+        self.assertEqual(result['features']['health']['value'], 100)
+
     def test_future_suffix_and_same_frame_never_enter_history(self):
         builder=VIEW.PlayerObservationBuilder()
         first=builder.step(sample(0,contacts=[contact()]))

@@ -3,7 +3,6 @@
 No spectator truth is accepted. This adapter is validated against the two pinned
 replay diagnostics; controlled multi-ally/player-equivalence tests remain pending.
 """
-from copy import deepcopy
 import math
 from player_observation import PlayerObservationBuilder
 
@@ -31,7 +30,9 @@ def numeric_array(value, label, size=None):
 
 
 def observed(value,frame):
-    return {'status':'observed','value':deepcopy(value),'observed_frame':frame}
+    # The adapter constructs these values from validated scalars and new
+    # containers. The builder copies them when taking ownership.
+    return {'status':'observed','value':value,'observed_frame':frame}
 
 
 def own_queue(value):

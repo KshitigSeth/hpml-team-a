@@ -1,0 +1,348 @@
+{
+  "baseline_commit": "e84cd2ffabf4b7cf48f142ca6c3cc81cdc479764",
+  "configuration": {
+    "cpu_affinity": "CPU 2",
+    "cpu": "AMD Ryzen 7 7700X",
+    "trials_per_variant": 5,
+    "ordering": "Alternate start order for each trial index. Each trial uses a fresh process. Profiles are from separate runs."
+  },
+  "candidate_sources_sha256": {
+    "scripts/player_observation.py": "fdffbc937054aebd8f21015512b52ff404fc2d30782053d5d2cf7b966440d292",
+    "scripts/restricted_view_adapter.py": "56d5653492fb2bb01176572b34d845d65853b6d72cd6451f8d227d16672361ac",
+    "scripts/benchmark_observation_adapter.py": "64ef6c9c1fbf5f15b99a48aa26436adba584f390bbae63c90aded7757436468f"
+  },
+  "workloads": {
+    "controlled": {
+      "baseline": {
+        "probe_sha256": "3d043bbb43aaecec8f0873e56a782e01617ef5a0243334e5540b6fbc0de099c0",
+        "probe_bytes": 3800075,
+        "mode": "active_player",
+        "allied_teams": [
+          0,
+          2
+        ],
+        "python": "3.13.7",
+        "host": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+        "cache": "Validated and read the full trace once before timing. No output file writes.",
+        "trials": [
+          {
+            "frames": 1111,
+            "input_unit_occurrences": 4954,
+            "output_bytes": 5399886,
+            "output_sha256": "8933fe0cbdaac6f440ea7a3e856e93e01e6315aea1ec9f5181c340c286e80370",
+            "wall_seconds": 0.245209424,
+            "cpu_seconds": 0.237280269,
+            "json_decode_seconds": 0.023487569,
+            "adapter_seconds": 0.157603561,
+            "json_encode_and_hash_seconds": 0.060565034,
+            "peak_rss_kib": 20284
+          },
+          {
+            "frames": 1111,
+            "input_unit_occurrences": 4954,
+            "output_bytes": 5399886,
+            "output_sha256": "8933fe0cbdaac6f440ea7a3e856e93e01e6315aea1ec9f5181c340c286e80370",
+            "wall_seconds": 0.256489251,
+            "cpu_seconds": 0.24804709,
+            "json_decode_seconds": 0.025048724,
+            "adapter_seconds": 0.163669271,
+            "json_encode_and_hash_seconds": 0.063735378,
+            "peak_rss_kib": 20284
+          },
+          {
+            "frames": 1111,
+            "input_unit_occurrences": 4954,
+            "output_bytes": 5399886,
+            "output_sha256": "8933fe0cbdaac6f440ea7a3e856e93e01e6315aea1ec9f5181c340c286e80370",
+            "wall_seconds": 0.251935413,
+            "cpu_seconds": 0.243533528,
+            "json_decode_seconds": 0.023987507,
+            "adapter_seconds": 0.16080485,
+            "json_encode_and_hash_seconds": 0.063496452,
+            "peak_rss_kib": 20412
+          },
+          {
+            "frames": 1111,
+            "input_unit_occurrences": 4954,
+            "output_bytes": 5399886,
+            "output_sha256": "8933fe0cbdaac6f440ea7a3e856e93e01e6315aea1ec9f5181c340c286e80370",
+            "wall_seconds": 0.249788932,
+            "cpu_seconds": 0.241267539,
+            "json_decode_seconds": 0.023255413,
+            "adapter_seconds": 0.161292359,
+            "json_encode_and_hash_seconds": 0.061631955,
+            "peak_rss_kib": 20408
+          },
+          {
+            "frames": 1111,
+            "input_unit_occurrences": 4954,
+            "output_bytes": 5399886,
+            "output_sha256": "8933fe0cbdaac6f440ea7a3e856e93e01e6315aea1ec9f5181c340c286e80370",
+            "wall_seconds": 0.25068008,
+            "cpu_seconds": 0.242128026,
+            "json_decode_seconds": 0.02396868,
+            "adapter_seconds": 0.15975976,
+            "json_encode_and_hash_seconds": 0.06327298,
+            "peak_rss_kib": 20412
+          }
+        ],
+        "medians": {
+          "wall_seconds": 0.25068008,
+          "cpu_seconds": 0.242128026,
+          "json_decode_seconds": 0.02396868,
+          "adapter_seconds": 0.16080485,
+          "json_encode_and_hash_seconds": 0.06327298,
+          "peak_rss_kib": 20408
+        }
+      },
+      "candidate": {
+        "probe_sha256": "3d043bbb43aaecec8f0873e56a782e01617ef5a0243334e5540b6fbc0de099c0",
+        "probe_bytes": 3800075,
+        "mode": "active_player",
+        "allied_teams": [
+          0,
+          2
+        ],
+        "python": "3.13.7",
+        "host": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+        "cache": "Validated and read the full trace once before timing. No output file writes.",
+        "trials": [
+          {
+            "frames": 1111,
+            "input_unit_occurrences": 4954,
+            "output_bytes": 5399886,
+            "output_sha256": "8933fe0cbdaac6f440ea7a3e856e93e01e6315aea1ec9f5181c340c286e80370",
+            "wall_seconds": 0.203857954,
+            "cpu_seconds": 0.197259325,
+            "json_decode_seconds": 0.023834656,
+            "adapter_seconds": 0.116473714,
+            "json_encode_and_hash_seconds": 0.059972789,
+            "peak_rss_kib": 20432
+          },
+          {
+            "frames": 1111,
+            "input_unit_occurrences": 4954,
+            "output_bytes": 5399886,
+            "output_sha256": "8933fe0cbdaac6f440ea7a3e856e93e01e6315aea1ec9f5181c340c286e80370",
+            "wall_seconds": 0.204829387,
+            "cpu_seconds": 0.198164256,
+            "json_decode_seconds": 0.023198138,
+            "adapter_seconds": 0.117283728,
+            "json_encode_and_hash_seconds": 0.060761367,
+            "peak_rss_kib": 20300
+          },
+          {
+            "frames": 1111,
+            "input_unit_occurrences": 4954,
+            "output_bytes": 5399886,
+            "output_sha256": "8933fe0cbdaac6f440ea7a3e856e93e01e6315aea1ec9f5181c340c286e80370",
+            "wall_seconds": 0.20501017,
+            "cpu_seconds": 0.198132787,
+            "json_decode_seconds": 0.023582167,
+            "adapter_seconds": 0.11666546,
+            "json_encode_and_hash_seconds": 0.061117948,
+            "peak_rss_kib": 20432
+          },
+          {
+            "frames": 1111,
+            "input_unit_occurrences": 4954,
+            "output_bytes": 5399886,
+            "output_sha256": "8933fe0cbdaac6f440ea7a3e856e93e01e6315aea1ec9f5181c340c286e80370",
+            "wall_seconds": 0.201094947,
+            "cpu_seconds": 0.194331289,
+            "json_decode_seconds": 0.021962332,
+            "adapter_seconds": 0.116334371,
+            "json_encode_and_hash_seconds": 0.059464558,
+            "peak_rss_kib": 20304
+          },
+          {
+            "frames": 1111,
+            "input_unit_occurrences": 4954,
+            "output_bytes": 5399886,
+            "output_sha256": "8933fe0cbdaac6f440ea7a3e856e93e01e6315aea1ec9f5181c340c286e80370",
+            "wall_seconds": 0.20877432,
+            "cpu_seconds": 0.201655435,
+            "json_decode_seconds": 0.025015337,
+            "adapter_seconds": 0.117894559,
+            "json_encode_and_hash_seconds": 0.062081551,
+            "peak_rss_kib": 20300
+          }
+        ],
+        "medians": {
+          "wall_seconds": 0.204829387,
+          "cpu_seconds": 0.198132787,
+          "json_decode_seconds": 0.023582167,
+          "adapter_seconds": 0.11666546,
+          "json_encode_and_hash_seconds": 0.060761367,
+          "peak_rss_kib": 20304
+        }
+      },
+      "same_output": true
+    },
+    "replay": {
+      "baseline": {
+        "probe_sha256": "1371379b560e4fa9eb730ef6fe4930d796fcd2b9b0e757d1e01eed4a3099794a",
+        "probe_bytes": 80700947,
+        "mode": "restricted_spectator",
+        "allied_teams": [
+          0
+        ],
+        "python": "3.13.7",
+        "host": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+        "cache": "Validated and read the full trace once before timing. No output file writes.",
+        "trials": [
+          {
+            "frames": 6501,
+            "input_unit_occurrences": 101786,
+            "output_bytes": 107652490,
+            "output_sha256": "c09b24b11e48db0cf2039f35f97c3613ed8dc3999a9fb897fc5b8ceed03c5e84",
+            "wall_seconds": 5.265989905,
+            "cpu_seconds": 5.099087599,
+            "json_decode_seconds": 0.480428725,
+            "adapter_seconds": 3.544928166,
+            "json_encode_and_hash_seconds": 1.176512329,
+            "peak_rss_kib": 21888
+          },
+          {
+            "frames": 6501,
+            "input_unit_occurrences": 101786,
+            "output_bytes": 107652490,
+            "output_sha256": "c09b24b11e48db0cf2039f35f97c3613ed8dc3999a9fb897fc5b8ceed03c5e84",
+            "wall_seconds": 5.226789429,
+            "cpu_seconds": 5.055834239,
+            "json_decode_seconds": 0.484608187,
+            "adapter_seconds": 3.51258415,
+            "json_encode_and_hash_seconds": 1.16389408,
+            "peak_rss_kib": 22144
+          },
+          {
+            "frames": 6501,
+            "input_unit_occurrences": 101786,
+            "output_bytes": 107652490,
+            "output_sha256": "c09b24b11e48db0cf2039f35f97c3613ed8dc3999a9fb897fc5b8ceed03c5e84",
+            "wall_seconds": 5.340487891,
+            "cpu_seconds": 5.164272787,
+            "json_decode_seconds": 0.490691386,
+            "adapter_seconds": 3.604058341,
+            "json_encode_and_hash_seconds": 1.179752752,
+            "peak_rss_kib": 22144
+          },
+          {
+            "frames": 6501,
+            "input_unit_occurrences": 101786,
+            "output_bytes": 107652490,
+            "output_sha256": "c09b24b11e48db0cf2039f35f97c3613ed8dc3999a9fb897fc5b8ceed03c5e84",
+            "wall_seconds": 5.240079543,
+            "cpu_seconds": 5.064724405,
+            "json_decode_seconds": 0.481328142,
+            "adapter_seconds": 3.521829171,
+            "json_encode_and_hash_seconds": 1.170302194,
+            "peak_rss_kib": 22272
+          },
+          {
+            "frames": 6501,
+            "input_unit_occurrences": 101786,
+            "output_bytes": 107652490,
+            "output_sha256": "c09b24b11e48db0cf2039f35f97c3613ed8dc3999a9fb897fc5b8ceed03c5e84",
+            "wall_seconds": 5.234539828,
+            "cpu_seconds": 5.054631792,
+            "json_decode_seconds": 0.487626087,
+            "adapter_seconds": 3.500515754,
+            "json_encode_and_hash_seconds": 1.179973329,
+            "peak_rss_kib": 22144
+          }
+        ],
+        "medians": {
+          "wall_seconds": 5.240079543,
+          "cpu_seconds": 5.064724405,
+          "json_decode_seconds": 0.484608187,
+          "adapter_seconds": 3.521829171,
+          "json_encode_and_hash_seconds": 1.176512329,
+          "peak_rss_kib": 22144
+        }
+      },
+      "candidate": {
+        "probe_sha256": "1371379b560e4fa9eb730ef6fe4930d796fcd2b9b0e757d1e01eed4a3099794a",
+        "probe_bytes": 80700947,
+        "mode": "restricted_spectator",
+        "allied_teams": [
+          0
+        ],
+        "python": "3.13.7",
+        "host": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+        "cache": "Validated and read the full trace once before timing. No output file writes.",
+        "trials": [
+          {
+            "frames": 6501,
+            "input_unit_occurrences": 101786,
+            "output_bytes": 107652490,
+            "output_sha256": "c09b24b11e48db0cf2039f35f97c3613ed8dc3999a9fb897fc5b8ceed03c5e84",
+            "wall_seconds": 4.381710036,
+            "cpu_seconds": 4.238786971,
+            "json_decode_seconds": 0.480433072,
+            "adapter_seconds": 2.681188974,
+            "json_encode_and_hash_seconds": 1.156689953,
+            "peak_rss_kib": 22012
+          },
+          {
+            "frames": 6501,
+            "input_unit_occurrences": 101786,
+            "output_bytes": 107652490,
+            "output_sha256": "c09b24b11e48db0cf2039f35f97c3613ed8dc3999a9fb897fc5b8ceed03c5e84",
+            "wall_seconds": 4.332536874,
+            "cpu_seconds": 4.190606685,
+            "json_decode_seconds": 0.479981042,
+            "adapter_seconds": 2.632892563,
+            "json_encode_and_hash_seconds": 1.154759701,
+            "peak_rss_kib": 22144
+          },
+          {
+            "frames": 6501,
+            "input_unit_occurrences": 101786,
+            "output_bytes": 107652490,
+            "output_sha256": "c09b24b11e48db0cf2039f35f97c3613ed8dc3999a9fb897fc5b8ceed03c5e84",
+            "wall_seconds": 4.323864029,
+            "cpu_seconds": 4.179664602,
+            "json_decode_seconds": 0.481291225,
+            "adapter_seconds": 2.62573249,
+            "json_encode_and_hash_seconds": 1.152345844,
+            "peak_rss_kib": 22144
+          },
+          {
+            "frames": 6501,
+            "input_unit_occurrences": 101786,
+            "output_bytes": 107652490,
+            "output_sha256": "c09b24b11e48db0cf2039f35f97c3613ed8dc3999a9fb897fc5b8ceed03c5e84",
+            "wall_seconds": 4.347657392,
+            "cpu_seconds": 4.202459241,
+            "json_decode_seconds": 0.481048259,
+            "adapter_seconds": 2.651444194,
+            "json_encode_and_hash_seconds": 1.150937035,
+            "peak_rss_kib": 22272
+          },
+          {
+            "frames": 6501,
+            "input_unit_occurrences": 101786,
+            "output_bytes": 107652490,
+            "output_sha256": "c09b24b11e48db0cf2039f35f97c3613ed8dc3999a9fb897fc5b8ceed03c5e84",
+            "wall_seconds": 4.450745419,
+            "cpu_seconds": 4.299023478,
+            "json_decode_seconds": 0.508035197,
+            "adapter_seconds": 2.725043651,
+            "json_encode_and_hash_seconds": 1.15193001,
+            "peak_rss_kib": 22144
+          }
+        ],
+        "medians": {
+          "wall_seconds": 4.347657392,
+          "cpu_seconds": 4.202459241,
+          "json_decode_seconds": 0.481048259,
+          "adapter_seconds": 2.651444194,
+          "json_encode_and_hash_seconds": 1.152345844,
+          "peak_rss_kib": 22144
+        }
+      },
+      "same_output": true
+    }
+  }
+}
