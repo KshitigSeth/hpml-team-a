@@ -98,3 +98,51 @@ tools have yet to run on the complete match.
 Use the matching replay and widget capture. Callback matches are candidates
 only. Review timing, player mapping, options, game-generated commands and
 consumed settings with Team D before assigning execution labels.
+
+## Full-a verification
+
+Restored the three published gzip files from upstream/team-a at
+86b930c8af1d2267ae6a316b56f1c770ec8498cf. Verified original byte counts and
+SHA-256 against the run manifest. The existing local state file has the
+same SHA-256 as the published full-a capture. No engine replay was needed.
+
+The ordered expansion of 860 packets exactly matches all 2,802 decoded
+records. The packet families are 304 AICOMMAND, 384 COMMAND and 172
+AICOMMANDS, including 147 pairwise packets. The complete-stream header
+summary also reports 103 SELECT and 14,103 LUAMSG messages. The latter
+count includes messages with different purposes and cannot certify waits.
+The raw replay packet scanner was not rerun because the original binary
+was unavailable locally. The published decoder summary supplies these
+message counts.
+
+Every request joined at all three rates. At 30 Hz, 2,887 of 2,888
+recipient occurrences appeared in the issuing view at the predecessor
+frame. At 5 Hz the count was 2,864, and at 2 Hz it was 2,845. These are
+occurrences, including repeated IDs. The age histogram is in
+full-a-summary.json. All 56 candidate unit-target requests had the target
+present at the raw predecessor under the B02 single-parameter heuristic.
+These observations do not establish liveness. Exact entity identity
+through ID reuse and the meaning of unrecognized target forms remain
+uncertain.
+
+The callback comparison found 2,846 exact frame/unit/command/parameter
+signature candidates from 2,888 requested unit occurrences and 3,309
+callbacks. There were 42 requests and 463 callbacks without exact
+candidates. These counts do not establish acceptance or execution.
+Callback flags, options, player mapping and command transformations
+require family-specific interpretation. Team D review remains pending.
+
+Reproduce the summary after restoring full-a with scripts/restore_data01.py.
+Use the full-a state, decoded commands, matching startscript, and widget
+log with the audit scripts above. Generate candidate-targets.json using
+the B02 unit-target command set {20,25,40,75,76,90,105,125,130}, one
+integer parameter in [0,32000), keyed by packet_index:command_index.
+Run audit_data04_lifetimes.py with this file as --targets. Save outputs
+as join-audit.json, full-lifetime-audit.json and callback-audit.json
+in the run directory containing decoded/. Then run
+
+    python3 scripts/summarize_data04.py RUN_DIR --out full-a-summary.json
+
+The summary records candidate target coverage and exact packet expansion.
+No general wait labels are certified. Review the remaining semantic
+coverage and execution interpretations with the owning teams.
