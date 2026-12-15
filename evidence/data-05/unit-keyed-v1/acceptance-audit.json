@@ -1,0 +1,23 @@
+{
+  "decision_stride_frames": 15,
+  "history_lengths": [
+    1,
+    8,
+    32,
+    128
+  ],
+  "history_windows_verified": 174046,
+  "passed": true,
+  "pooled_unit_features_verified": 12,
+  "release_manifests_verified": 20,
+  "scope": "Checks frozen membership, history bounds and agreement with the published pooled unit moments. Does not certify DATA-03 visibility or replace reviewer sign-off.",
+  "split_counts": {
+    "test": 3,
+    "train": 14,
+    "validation": 3
+  },
+  "statistics_sha256": "c16b3657243cb5eb969774b3fcd2bc7980811ea90087cd802990845a16b0e4f4",
+  "training_sources": 14,
+  "unit_keys": 338,
+  "validated_manifest_sha256": "53f7f8004167748b0fcaa043627e954c5b5bd9b8ca63ba427b3b9d89bd860337"
+}
