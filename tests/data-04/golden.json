@@ -1,0 +1,310 @@
+[
+  {
+    "name": "2hz_chunk_and_order",
+    "hz": 2,
+    "chunks": [
+      {
+        "snapshots": [
+          0,
+          15
+        ],
+        "actions": [
+          {
+            "id": "first",
+            "frame": 15,
+            "packet": 10,
+            "index": 0
+          }
+        ]
+      },
+      {
+        "snapshots": [
+          30,
+          45
+        ],
+        "actions": [
+          {
+            "id": "second",
+            "frame": 16,
+            "packet": 11,
+            "index": 0
+          },
+          {
+            "id": "third",
+            "frame": 16,
+            "packet": 11,
+            "index": 1
+          },
+          {
+            "id": "boundary",
+            "frame": 30,
+            "packet": 12,
+            "index": 0
+          },
+          {
+            "id": "next",
+            "frame": 31,
+            "packet": 13,
+            "index": 0
+          }
+        ]
+      }
+    ],
+    "intervals": [
+      {
+        "complete": true,
+        "coverage": "audited",
+        "known_player": true,
+        "unknown_messages": false,
+        "actions": []
+      },
+      {
+        "complete": true,
+        "coverage": "audited",
+        "known_player": true,
+        "unknown_messages": false,
+        "actions": [
+          "second",
+          "third"
+        ]
+      },
+      {
+        "complete": true,
+        "coverage": "audited",
+        "known_player": true,
+        "unknown_messages": true,
+        "actions": []
+      },
+      {
+        "complete": false,
+        "coverage": "audited",
+        "known_player": true,
+        "unknown_messages": false,
+        "actions": []
+      },
+      {
+        "complete": true,
+        "coverage": "orders_only",
+        "known_player": true,
+        "unknown_messages": false,
+        "actions": []
+      }
+    ],
+    "expected": {
+      "joins": [
+        {
+          "id": "first",
+          "observation": 0,
+          "age": 15,
+          "order_key": [
+            15,
+            10,
+            0
+          ]
+        },
+        {
+          "id": "second",
+          "observation": 15,
+          "age": 1,
+          "order_key": [
+            16,
+            11,
+            0
+          ]
+        },
+        {
+          "id": "third",
+          "observation": 15,
+          "age": 1,
+          "order_key": [
+            16,
+            11,
+            1
+          ]
+        },
+        {
+          "id": "boundary",
+          "observation": 15,
+          "age": 15,
+          "order_key": [
+            30,
+            12,
+            0
+          ]
+        },
+        {
+          "id": "next",
+          "observation": 30,
+          "age": 1,
+          "order_key": [
+            31,
+            13,
+            0
+          ]
+        }
+      ],
+      "intervals": [
+        "wait",
+        "actions",
+        "ineligible",
+        "ineligible",
+        "ineligible"
+      ],
+      "stride": 15
+    }
+  },
+  {
+    "name": "5hz_chunk_and_order",
+    "hz": 5,
+    "chunks": [
+      {
+        "snapshots": [
+          0,
+          6
+        ],
+        "actions": [
+          {
+            "id": "first",
+            "frame": 6,
+            "packet": 10,
+            "index": 0
+          }
+        ]
+      },
+      {
+        "snapshots": [
+          12,
+          18
+        ],
+        "actions": [
+          {
+            "id": "second",
+            "frame": 7,
+            "packet": 11,
+            "index": 0
+          },
+          {
+            "id": "third",
+            "frame": 7,
+            "packet": 11,
+            "index": 1
+          },
+          {
+            "id": "boundary",
+            "frame": 12,
+            "packet": 12,
+            "index": 0
+          },
+          {
+            "id": "next",
+            "frame": 13,
+            "packet": 13,
+            "index": 0
+          }
+        ]
+      }
+    ],
+    "intervals": [
+      {
+        "complete": true,
+        "coverage": "audited",
+        "known_player": true,
+        "unknown_messages": false,
+        "actions": []
+      },
+      {
+        "complete": true,
+        "coverage": "audited",
+        "known_player": true,
+        "unknown_messages": false,
+        "actions": [
+          "second",
+          "third"
+        ]
+      },
+      {
+        "complete": true,
+        "coverage": "audited",
+        "known_player": true,
+        "unknown_messages": true,
+        "actions": []
+      },
+      {
+        "complete": false,
+        "coverage": "audited",
+        "known_player": true,
+        "unknown_messages": false,
+        "actions": []
+      },
+      {
+        "complete": true,
+        "coverage": "orders_only",
+        "known_player": true,
+        "unknown_messages": false,
+        "actions": []
+      }
+    ],
+    "expected": {
+      "joins": [
+        {
+          "id": "first",
+          "observation": 0,
+          "age": 6,
+          "order_key": [
+            6,
+            10,
+            0
+          ]
+        },
+        {
+          "id": "second",
+          "observation": 6,
+          "age": 1,
+          "order_key": [
+            7,
+            11,
+            0
+          ]
+        },
+        {
+          "id": "third",
+          "observation": 6,
+          "age": 1,
+          "order_key": [
+            7,
+            11,
+            1
+          ]
+        },
+        {
+          "id": "boundary",
+          "observation": 6,
+          "age": 6,
+          "order_key": [
+            12,
+            12,
+            0
+          ]
+        },
+        {
+          "id": "next",
+          "observation": 12,
+          "age": 1,
+          "order_key": [
+            13,
+            13,
+            0
+          ]
+        }
+      ],
+      "intervals": [
+        "wait",
+        "actions",
+        "ineligible",
+        "ineligible",
+        "ineligible"
+      ],
+      "stride": 6
+    }
+  }
+]
