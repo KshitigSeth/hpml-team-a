@@ -1,0 +1,396 @@
+{
+  "command_records": 7,
+  "counts": {
+    "30": {
+      "joined": 7,
+      "recipient_own": 11
+    },
+    "5": {
+      "joined": 7,
+      "recipient_own": 10,
+      "recipient_absent_from_view": 1
+    },
+    "2": {
+      "joined": 7,
+      "recipient_own": 10,
+      "recipient_absent_from_view": 1
+    }
+  },
+  "age_frames": {
+    "30": {
+      "1": 7
+    },
+    "5": {
+      "5": 3,
+      "6": 1,
+      "2": 1,
+      "4": 2
+    },
+    "2": {
+      "5": 3,
+      "3": 1,
+      "11": 1,
+      "13": 1,
+      "1": 1
+    }
+  },
+  "traces": [
+    {
+      "frame": 5,
+      "packet": 885,
+      "index": 0,
+      "player": 0,
+      "joins": {
+        "30": {
+          "status": "joined",
+          "state_frame": 4,
+          "phase": "GameFrame",
+          "age_frames": 1,
+          "recipients": [
+            {
+              "id": 20267,
+              "status": "own"
+            }
+          ]
+        },
+        "5": {
+          "status": "joined",
+          "state_frame": 0,
+          "phase": "GameFrame",
+          "age_frames": 5,
+          "recipients": [
+            {
+              "id": 20267,
+              "status": "own"
+            }
+          ]
+        },
+        "2": {
+          "status": "joined",
+          "state_frame": 0,
+          "phase": "GameFrame",
+          "age_frames": 5,
+          "recipients": [
+            {
+              "id": 20267,
+              "status": "own"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "frame": 5,
+      "packet": 897,
+      "index": 0,
+      "player": 1,
+      "joins": {
+        "30": {
+          "status": "joined",
+          "state_frame": 4,
+          "phase": "GameFrame",
+          "age_frames": 1,
+          "recipients": [
+            {
+              "id": 24502,
+              "status": "own"
+            }
+          ]
+        },
+        "5": {
+          "status": "joined",
+          "state_frame": 0,
+          "phase": "GameFrame",
+          "age_frames": 5,
+          "recipients": [
+            {
+              "id": 24502,
+              "status": "own"
+            }
+          ]
+        },
+        "2": {
+          "status": "joined",
+          "state_frame": 0,
+          "phase": "GameFrame",
+          "age_frames": 5,
+          "recipients": [
+            {
+              "id": 24502,
+              "status": "own"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "frame": 138,
+      "packet": 1133,
+      "index": 0,
+      "player": 1,
+      "joins": {
+        "30": {
+          "status": "joined",
+          "state_frame": 137,
+          "phase": "GameFrame",
+          "age_frames": 1,
+          "recipients": [
+            {
+              "id": 24502,
+              "status": "own"
+            }
+          ]
+        },
+        "5": {
+          "status": "joined",
+          "state_frame": 132,
+          "phase": "GameFrame",
+          "age_frames": 6,
+          "recipients": [
+            {
+              "id": 24502,
+              "status": "own"
+            }
+          ]
+        },
+        "2": {
+          "status": "joined",
+          "state_frame": 135,
+          "phase": "GameFrame",
+          "age_frames": 3,
+          "recipients": [
+            {
+              "id": 24502,
+              "status": "own"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "frame": 1445,
+      "packet": 2993,
+      "index": 0,
+      "player": 1,
+      "joins": {
+        "30": {
+          "status": "joined",
+          "state_frame": 1444,
+          "phase": "GameFrame",
+          "age_frames": 1,
+          "recipients": [
+            {
+              "id": 16532,
+              "status": "own"
+            }
+          ]
+        },
+        "5": {
+          "status": "joined",
+          "state_frame": 1440,
+          "phase": "GameFrame",
+          "age_frames": 5,
+          "recipients": [
+            {
+              "id": 16532,
+              "status": "absent_from_view"
+            }
+          ]
+        },
+        "2": {
+          "status": "joined",
+          "state_frame": 1440,
+          "phase": "GameFrame",
+          "age_frames": 5,
+          "recipients": [
+            {
+              "id": 16532,
+              "status": "absent_from_view"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "frame": 5576,
+      "packet": 9862,
+      "index": 0,
+      "player": 1,
+      "joins": {
+        "30": {
+          "status": "joined",
+          "state_frame": 5575,
+          "phase": "GameFrame",
+          "age_frames": 1,
+          "recipients": [
+            {
+              "id": 24502,
+              "status": "own"
+            }
+          ]
+        },
+        "5": {
+          "status": "joined",
+          "state_frame": 5574,
+          "phase": "GameFrame",
+          "age_frames": 2,
+          "recipients": [
+            {
+              "id": 24502,
+              "status": "own"
+            }
+          ]
+        },
+        "2": {
+          "status": "joined",
+          "state_frame": 5565,
+          "phase": "GameFrame",
+          "age_frames": 11,
+          "recipients": [
+            {
+              "id": 24502,
+              "status": "own"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "frame": 5788,
+      "packet": 10253,
+      "index": 0,
+      "player": 0,
+      "joins": {
+        "30": {
+          "status": "joined",
+          "state_frame": 5787,
+          "phase": "GameFrame",
+          "age_frames": 1,
+          "recipients": [
+            {
+              "id": 1568,
+              "status": "own"
+            },
+            {
+              "id": 14264,
+              "status": "own"
+            },
+            {
+              "id": 12056,
+              "status": "own"
+            }
+          ]
+        },
+        "5": {
+          "status": "joined",
+          "state_frame": 5784,
+          "phase": "GameFrame",
+          "age_frames": 4,
+          "recipients": [
+            {
+              "id": 1568,
+              "status": "own"
+            },
+            {
+              "id": 14264,
+              "status": "own"
+            },
+            {
+              "id": 12056,
+              "status": "own"
+            }
+          ]
+        },
+        "2": {
+          "status": "joined",
+          "state_frame": 5775,
+          "phase": "GameFrame",
+          "age_frames": 13,
+          "recipients": [
+            {
+              "id": 1568,
+              "status": "own"
+            },
+            {
+              "id": 14264,
+              "status": "own"
+            },
+            {
+              "id": 12056,
+              "status": "own"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "frame": 6856,
+      "packet": 12185,
+      "index": 0,
+      "player": 1,
+      "joins": {
+        "30": {
+          "status": "joined",
+          "state_frame": 6855,
+          "phase": "GameFrame",
+          "age_frames": 1,
+          "recipients": [
+            {
+              "id": 6272,
+              "status": "own"
+            },
+            {
+              "id": 29754,
+              "status": "own"
+            },
+            {
+              "id": 26694,
+              "status": "own"
+            }
+          ]
+        },
+        "5": {
+          "status": "joined",
+          "state_frame": 6852,
+          "phase": "GameFrame",
+          "age_frames": 4,
+          "recipients": [
+            {
+              "id": 6272,
+              "status": "own"
+            },
+            {
+              "id": 29754,
+              "status": "own"
+            },
+            {
+              "id": 26694,
+              "status": "own"
+            }
+          ]
+        },
+        "2": {
+          "status": "joined",
+          "state_frame": 6855,
+          "phase": "GameFrame",
+          "age_frames": 1,
+          "recipients": [
+            {
+              "id": 6272,
+              "status": "own"
+            },
+            {
+              "id": 29754,
+              "status": "own"
+            },
+            {
+              "id": 26694,
+              "status": "own"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "limits": "Presence is visibility at the sampled frame. Absence cannot establish birth, death, authorization or execution. Target lifetimes require command-specific reference decoding and engine evidence."
+}

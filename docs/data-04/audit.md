@@ -1,0 +1,76 @@
+# DATA-04 audit and handoff
+
+## Evidence and scope
+
+The pinned Recoil 2026.07.04 parser handles COMMAND, AICOMMAND,
+AICOMMAND_TRACKED and AICOMMANDS. SELECT supplies the ordered recipient
+selection for COMMAND. Pairwise batches apply only the first min(units,
+commands) entries. Expanded rows retain packet and command indices. Raw
+packets and options must be retained for any future interpretation.
+
+LUAMSG, CCOMMAND, sharing and team actions, and other gameplay messages
+require separate semantic decoding. The AI-named packet types can carry
+ordinary UI requests. Message counts alone do not determine human intent.
+Treat unsupported gameplay messages as unknown. The parser's packet-type
+histograms include all frames, while its command totals through GameOver
+use a different boundary. Keep these denominators separate.
+
+The existing four-replay command-only sample reports 10,557 order packets
+and 24,986 expanded records through first GameOver. The frozen full-match
+DATA-01 audit reports 860 packets and 2,802 records for its match. Those
+figures come from the published decoder evidence. Full packet-family
+histograms and command-specific target lifetime checks still need the
+original decoded streams for a comprehensive audit.
+
+## Measured trace results
+
+The seven distinct requests in trace-commands.jsonl come from the pinned
+DATA-01 examples and transition records. The raw full-a capture was scanned
+locally. All seven have a predecessor at 30, 5 and 2 Hz. All eleven requested
+recipient occurrences are present as own units at F−1. At each sampled rate,
+ten are present and one is absent from the earlier observation. The latter
+is a newly observed recipient in the frame-1445 example. Do not infer engine
+birth from first appearance alone.
+
+The reviewed unit-target example has its target present at F−1. Other target
+forms remain unreviewed. Observed intervals and possible gaps appear in
+lifetime-audit.json. Visibility intervals cannot establish exact birth,
+destruction or identity reuse. Use synced lifecycle evidence for those claims.
+
+The join audit records actual age histograms in frames. The sampled join
+uses the latest grid frame strictly before the request. A sampled policy
+may therefore lack a recipient that exists in the raw predecessor. Preserve
+that request and record the missing pointer instead of silently relabeling it.
+
+## Reproduce
+
+Supply the full-a state capture and the matching startscript from DATA-01.
+The trace inputs and outputs are under evidence/data-04.
+
+    python3 scripts/audit_data04.py --states STATES --commands evidence/data-04/trace-commands.jsonl --startscript STARTSCRIPT --out /tmp/data04-joins.json
+    python3 scripts/audit_data04_lifetimes.py --states STATES --commands evidence/data-04/trace-commands.jsonl --startscript STARTSCRIPT --targets evidence/data-04/reviewed-targets.json --out /tmp/data04-lifetimes.json
+    python3 tests/data-04/check_contract.py
+
+## Review with Team D
+
+Requested packets, per-unit callbacks, queue changes and completed outcomes
+have different meanings. DATA-01 records 36 original requests in the first
+minute and 40 callbacks, including generated defaults and consumed settings.
+The observed counts cannot be used as a one-to-one success label. Team D
+should review acceptance, consumption, mutation and execution against
+engine evidence for each supported family. Unverified outcomes remain unknown.
+
+Proposed release gates are zero future joins, zero cross-view joins, exact
+packet order and complete accounting of every supported request. Report
+unmatched reasons and sampled pointer retention by family and rate. Require
+100% fixture agreement. Wait labels require explicit interval coverage for
+the declared vocabulary. Establish tolerated unmatched and unsupported
+rates after measuring the complete corpus with the consuming teams.
+
+## Acceptance status
+
+The timing contract, golden fixtures and bounded trace audits are ready for
+review. Comprehensive raw packet coverage, engine lifecycle verification
+and Team D review remain open. The seven traces are a convenience sample.
+The synthetic wait fixtures test eligibility logic and establish no empirical
+wait-label coverage. Record reviewer decisions in issue #4 before closure.
