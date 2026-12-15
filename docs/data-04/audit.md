@@ -74,3 +74,27 @@ review. Comprehensive raw packet coverage, engine lifecycle verification
 and Team D review remain open. The seven traces are a convenience sample.
 The synthetic wait fixtures test eligibility logic and establish no empirical
 wait-label coverage. Record reviewer decisions in issue #4 before closure.
+
+## Follow-up checks
+
+The DATA-01 destruction trace records a synced destruction callback for
+unit 1568 at frame 5901. The captured row persists through frame 5940,
+with nonpositive health from frame 5902. Presence in the exported unit
+list alone is therefore insufficient for a live-recipient check. See
+destruction-check.json. The callback establishes a destruction event,
+with the recorded phase retained in the source trace.
+
+Additional tools count packet families from the original pinned replay
+and compare request occurrences with diagnostic callbacks. Both have
+passed synthetic boundary and multiplicity tests. The original replay
+and full callback stream were unavailable on this machine, so these
+tools have yet to run on the complete match.
+
+    python3 scripts/parse_bar_demo.py REPLAY.sdfz --out /tmp/data04-decoded
+    python3 scripts/audit_data04_packets.py REPLAY.sdfz --decoded-summary /tmp/data04-decoded/summary.json --out /tmp/data04-packets.json
+    python3 scripts/audit_data04_callbacks.py --commands /tmp/data04-decoded/commands.jsonl --events WIDGET_EVENTS.jsonl --out /tmp/data04-callbacks.json
+    python3 -m unittest discover -s tests -p test_data04_audit.py -v
+
+Use the matching replay and widget capture. Callback matches are candidates
+only. Review timing, player mapping, options, game-generated commands and
+consumed settings with Team D before assigning execution labels.
