@@ -209,6 +209,28 @@ python3 scripts/data07_join_trial.py --restored runtime/data07/restored --teamb-
     --work runtime/data07/join-trial --match 0826b26a1a437409a7511c93f6d6e253 --match b2b2b16ae0eaaba8b65de4a93a044d40
 ```
 
+## Trial: OpenZL inside the chunks
+
+[OpenZL](https://facebook.github.io/openzl) is a format-aware compressor that is told the type of each input. `scripts/data07_openzl_trial.py` rewrites the five `czst` shards with the same 128-frame chunks and index, compressing each chunk with OpenZL 0.3.0. A chunk is passed as eight typed numeric inputs, one per column group, and each goes to a brute-force selector over several typed graphs (generic, FieldLZ, zstd, byte transposition, float deconstruction, delta, tokenize, range pack). Every chunk decodes to the same arrays as the `czst` shard.
+
+| Compressor in each chunk | Chunk data, MiB | Sequential, snapshots/s | Random 32-frame windows/s |
+|---|---:|---:|---:|
+| zstd level 3 (`czst`) | 16.1 | baseline in each row | baseline in each row |
+| OpenZL | 13.3 (18% smaller) | 1,041,528 against 1,367,081 (24% slower) | 6,624 against 8,641 (23% slower) |
+| OpenZL, level 9 | 12.8 (21% smaller) | 955,446 against 1,361,360 (30% slower) | 6,175 against 8,542 (28% slower) |
+| OpenZL, checksums off | 13.3 (18% smaller) | 1,194,656 against 1,386,595 (14% slower) | 7,408 against 8,707 (15% slower) |
+
+Each row was measured in its own run next to zstd on the same machine, median of three. These are raw chunk reads through `block`, without batch collation, so they are not comparable with the tables above.
+
+OpenZL verifies checksums on read by default and the `czst` shards carry none, which accounts for about half of the read gap. The rest is the cost of decoding eight typed streams per chunk where zstd decodes one. zstd level 3 stays the choice for the training copy because read speed matters more than the 2.8 MiB saved. OpenZL's trained compressors are not exposed in the Python package and were not tried. Results are in `evidence/data-07/sample-v1/openzl-trial.json`.
+
+```bash
+python3 -m venv --system-site-packages runtime/data07/openzl-venv
+runtime/data07/openzl-venv/bin/python -m pip install --no-deps openzl==0.3.0
+runtime/data07/openzl-venv/bin/python scripts/data07_openzl_trial.py --derived runtime/data07/derived \
+    --work runtime/data07/openzl/default --match <replay_id> [--level 9] [--no-checksums]
+```
+
 ## What is not done
 
 - **Team B's training loop.** No end-to-end steps per second, time waiting for data, host-to-device transfer or GPU idle time was measured. The loader returns NumPy arrays and has not been connected to the B01 encoder.
