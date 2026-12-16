@@ -1,0 +1,236 @@
+{
+  "original_frozen_manifest": {
+    "scope": "Original client checksum broadcasts before first GAMEOVER. Runtime playback and capture audits remain required.",
+    "source_job_manifest_sha256": "694b64953d892d25339b3ca956f2846c99dfb427257250540aa41dfbc61c36dd",
+    "replays": 980,
+    "elapsed_seconds": 15.079186791088432,
+    "status_counts": {
+      "consistent": 975,
+      "conflicting": 5
+    },
+    "replays_requiring_review": [
+      {
+        "replay_id": "1533c46a2bf8c7f064a5f2e394356d15",
+        "split": "validation",
+        "map_name": "Erebos Lakes v1.0",
+        "status": "conflicting",
+        "checksum_counts": {
+          "map": 6,
+          "mod": 6
+        },
+        "mismatches": [
+          {
+            "kind": "mod",
+            "server": "9a6c96f611f533a48885969426f4ec7272d8f94572f7e5485a953a2219ef0c6223ac4fa3e06bf6bf082a29156a5507e096180e09ec29ba21af66606cc6ba0eb4",
+            "client": "ff22966a30e7962422f186a564a021e447fe40dca1b1604f56047921ee75011b7ec926f3d97bca0a21aff35b807ab48bf8b78acee1206a14cfd5bffff4960a3a"
+          }
+        ]
+      },
+      {
+        "replay_id": "7c25c46a2d8e8184f3af75bcf2ab58bc",
+        "split": "train",
+        "map_name": "Glacial Gap v1.1",
+        "status": "conflicting",
+        "checksum_counts": {
+          "map": 9,
+          "mod": 9
+        },
+        "mismatches": [
+          {
+            "kind": "mod",
+            "server": "9a6c96f611f533a48885969426f4ec7272d8f94572f7e5485a953a2219ef0c6223ac4fa3e06bf6bf082a29156a5507e096180e09ec29ba21af66606cc6ba0eb4",
+            "client": "ff22966a30e7962422f186a564a021e447fe40dca1b1604f56047921ee75011b7ec926f3d97bca0a21aff35b807ab48bf8b78acee1206a14cfd5bffff4960a3a"
+          }
+        ]
+      },
+      {
+        "replay_id": "8b30c46a096d3a2b3fd31580ff3f7581",
+        "split": "train",
+        "map_name": "Stronghold v5.0.1",
+        "status": "conflicting",
+        "checksum_counts": {
+          "map": 9,
+          "mod": 9
+        },
+        "mismatches": [
+          {
+            "kind": "mod",
+            "server": "9a6c96f611f533a48885969426f4ec7272d8f94572f7e5485a953a2219ef0c6223ac4fa3e06bf6bf082a29156a5507e096180e09ec29ba21af66606cc6ba0eb4",
+            "client": "ff22966a30e7962422f186a564a021e447fe40dca1b1604f56047921ee75011b7ec926f3d97bca0a21aff35b807ab48bf8b78acee1206a14cfd5bffff4960a3a"
+          }
+        ]
+      },
+      {
+        "replay_id": "c735c46afff10fcf17edc3c08091747e",
+        "split": "train",
+        "map_name": "Erebos Lakes v1.0",
+        "status": "conflicting",
+        "checksum_counts": {
+          "map": 5,
+          "mod": 5
+        },
+        "mismatches": [
+          {
+            "kind": "mod",
+            "server": "9a6c96f611f533a48885969426f4ec7272d8f94572f7e5485a953a2219ef0c6223ac4fa3e06bf6bf082a29156a5507e096180e09ec29ba21af66606cc6ba0eb4",
+            "client": "ff22966a30e7962422f186a564a021e447fe40dca1b1604f56047921ee75011b7ec926f3d97bca0a21aff35b807ab48bf8b78acee1206a14cfd5bffff4960a3a"
+          }
+        ]
+      },
+      {
+        "replay_id": "ef2bc46a842e0a492cf43bad1234153d",
+        "split": "train",
+        "map_name": "Rosetta 1.4.4",
+        "status": "conflicting",
+        "checksum_counts": {
+          "map": 8,
+          "mod": 8
+        },
+        "mismatches": [
+          {
+            "kind": "mod",
+            "server": "9a6c96f611f533a48885969426f4ec7272d8f94572f7e5485a953a2219ef0c6223ac4fa3e06bf6bf082a29156a5507e096180e09ec29ba21af66606cc6ba0eb4",
+            "client": "ff22966a30e7962422f186a564a021e447fe40dca1b1604f56047921ee75011b7ec926f3d97bca0a21aff35b807ab48bf8b78acee1206a14cfd5bffff4960a3a"
+          }
+        ]
+      }
+    ]
+  },
+  "replacement_replay_scan": {
+    "scope": "Original client checksum broadcasts before first GAMEOVER. Runtime playback and capture audits remain required.",
+    "source_job_manifest_sha256": "19c964aa0b159e5e4b42b8089ad493e5b3b8f2b9a811072af9023910a57433b0",
+    "replays": 5,
+    "elapsed_seconds": 0.06156425015069544,
+    "status_counts": {
+      "consistent": 5
+    },
+    "replays_requiring_review": []
+  },
+  "replacement_replay_pins": [
+    {
+      "replay_id": "6964c16af591736f0ba3ec9014989590",
+      "source_demo_sha256": "cb48ec3c206bc97f35e41f72e9bcf86eed27485d39195c8108af64a5c812511a",
+      "map_name": "Canis River v1.4",
+      "map_catalog_record": {
+        "filename": "canis_river_v1.4.sd7",
+        "springname": "Canis River v1.4",
+        "md5": "02a487022232be6470a5188dbb59b966",
+        "category": "map",
+        "path": "maps",
+        "tags": [],
+        "size": 62455594,
+        "timestamp": "2024-07-21T21:41:46",
+        "mirrors": [
+          "https://files-cdn.beyondallreason.dev/file/02a487022232be6470a5188dbb59b966/canis_river_v1.4.sd7"
+        ]
+      }
+    },
+    {
+      "replay_id": "4b68c26a6ac4009d011178d11a64ad47",
+      "source_demo_sha256": "107a5d90a639248018d6154f087746f44a38561a83a41bcce2e68d430583d7d6",
+      "map_name": "Charlie In The Hills Remake v1.1.1",
+      "map_catalog_record": {
+        "filename": "charlie_in_the_hills_remake_v1.1.1.sd7",
+        "springname": "Charlie In The Hills Remake v1.1.1",
+        "md5": "7d3b29b33f913b70033785ac2adf0be6",
+        "category": "map",
+        "path": "maps",
+        "tags": [],
+        "size": 87849156,
+        "timestamp": "2025-08-21T20:14:45.497",
+        "mirrors": [
+          "https://files-cdn.beyondallreason.dev/file/7d3b29b33f913b70033785ac2adf0be6/charlie_in_the_hills_remake_v1.1.1.sd7"
+        ]
+      }
+    },
+    {
+      "replay_id": "e560c36a9adcd129c1221c53d7f1aa0e",
+      "source_demo_sha256": "0efd5b0bc366bf082474989a053832123d5d726fddc5ceb53e74dc74ac093314",
+      "map_name": "Theta Crystals 1.3",
+      "map_catalog_record": {
+        "filename": "theta_crystals_1.3.sd7",
+        "springname": "Theta Crystals 1.3",
+        "md5": "3ba41892c9bb9d8e365f1084623320af",
+        "category": "map",
+        "path": "maps",
+        "tags": [],
+        "size": 71774320,
+        "timestamp": "2024-05-08T16:58:09",
+        "mirrors": [
+          "https://files-cdn.beyondallreason.dev/file/3ba41892c9bb9d8e365f1084623320af/theta_crystals_1.3.sd7"
+        ]
+      }
+    },
+    {
+      "replay_id": "3697bf6af89b2b825fd5ffb48e106019",
+      "source_demo_sha256": "01ac71d50169b5da35fee0404a4e1019654511ff5d3db73f0833828bb581b3ac",
+      "map_name": "Mithril Mountain v2.0.1",
+      "map_catalog_record": {
+        "filename": "mithril_mountain_v2.0.1.sd7",
+        "springname": "Mithril Mountain v2.0.1",
+        "md5": "8238963f1a50ad677e32c895b457897e",
+        "category": "map",
+        "path": "maps",
+        "tags": [],
+        "size": 39249108,
+        "timestamp": "2023-12-05T21:29:05.304",
+        "mirrors": [
+          "https://files-cdn.beyondallreason.dev/file/8238963f1a50ad677e32c895b457897e/mithril_mountain_v2.0.1.sd7"
+        ]
+      }
+    },
+    {
+      "replay_id": "ba92c16a6b7ddcad4cd1236a647412fa",
+      "source_demo_sha256": "0694f961e16a79882140d6a75648662e7b457425ec4c2d8ac967c02c23a8ce5e",
+      "map_name": "Archsimkats_Valley_V1",
+      "map_catalog_record": {
+        "filename": "archsimkats_valley_v1.sd7",
+        "springname": "Archsimkats_Valley_V1",
+        "md5": "62c2c99223e88cba504593bc3bc36c36",
+        "category": "map",
+        "path": "maps",
+        "tags": [],
+        "size": 83542280,
+        "timestamp": "2022-11-17T10:34:02.400",
+        "mirrors": [
+          "https://files-cdn.beyondallreason.dev/file/62c2c99223e88cba504593bc3bc36c36/archsimkats_valley_v1.sd7"
+        ]
+      }
+    }
+  ],
+  "replacements": [
+    {
+      "flagged_replay_id": "8b30c46a096d3a2b3fd31580ff3f7581",
+      "replacement_replay_id": "6964c16af591736f0ba3ec9014989590",
+      "split": "train"
+    },
+    {
+      "flagged_replay_id": "ef2bc46a842e0a492cf43bad1234153d",
+      "replacement_replay_id": "4b68c26a6ac4009d011178d11a64ad47",
+      "split": "train"
+    },
+    {
+      "flagged_replay_id": "c735c46afff10fcf17edc3c08091747e",
+      "replacement_replay_id": "e560c36a9adcd129c1221c53d7f1aa0e",
+      "split": "train"
+    },
+    {
+      "flagged_replay_id": "1533c46a2bf8c7f064a5f2e394356d15",
+      "replacement_replay_id": "ba92c16a6b7ddcad4cd1236a647412fa",
+      "split": "validation"
+    },
+    {
+      "flagged_replay_id": "7c25c46a2d8e8184f3af75bcf2ab58bc",
+      "replacement_replay_id": "3697bf6af89b2b825fd5ffb48e106019",
+      "split": "train"
+    }
+  ],
+  "screened_manifest": "expansion-jobs-v2.csv",
+  "screened_manifest_sha256": "dd92103259eb8b8334f95ee01746459d8879bf6f48928fcff0f6adb7c51fc7a4",
+  "screened_split_counts": {
+    "train": 803,
+    "test": 88,
+    "validation": 89
+  },
+  "scope": "Checksum screening informs candidate selection. Each selected replay still requires fresh engine playback, runtime audits and byte-verified release publication."
+}

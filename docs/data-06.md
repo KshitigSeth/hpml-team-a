@@ -153,6 +153,16 @@ A success checkpoint is atomically saved after validation and hashing. Resume re
 
 ## DATA-08 corpus expansion handoff
 
+The [screened expansion manifest](../evidence/data-06/expansion-jobs-v2.csv)
+replaces five candidates whose recorded clients broadcast conflicting game
+checksums. We verified the five replacement demo hashes and map catalog
+entries. Their archived checksums agreed, and the replacement set preserves
+the frozen split counts. The [screening report](../evidence/data-06/expansion-recorded-checksum-preflight.json)
+contains both manifest hashes and the replacement IDs. Use the screened
+manifest for new batches, with the engine, frame, action and unit-table
+validation gates still enabled. [Recoil packet format](https://github.com/beyond-all-reason/RecoilEngine/blob/2026.07.04/rts/Net/Protocol/NetMessageTypes.h#L64-L65)
+
+
 The [interim expansion shard](../evidence/data-08/raw-expansion-checkpoint-v1/index.json)
 contains the pilot and the first four validated production captures. A fresh
 restore verified all 125 files by checksum. Together with the frozen
