@@ -88,7 +88,7 @@ persistent disk, a 6-vCPU cgroup quota, a 24 GiB memory cap, and no swap.
 Each worker count was measured once. We verified the asset cache before
 timing and used the same requested replay speed for every run.
 
-| Workers | Validated games/hour | Validated player-hours/day | CPU-hours/game | Peak memory (GiB) | Mean bytes/game (MiB) | Speedup | Efficiency |
+| Workers | Validated games/hour | Validated player-hours/day | CPU-hours/game | Peak memory (GiB) | Mean capture (MiB/game) | Speedup | Efficiency |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | 1 | 9.55 | 78.07 | 0.146 | 5.76 | 59.41 | 1.00× | 100.0% |
 | 2 | 14.26 | 116.53 | 0.163 | 10.26 | 59.41 | 1.49× | 74.6% |
@@ -113,6 +113,15 @@ mix gives roughly 51 VM hours. Use the second-version wave to estimate
 the actual expansion rate and storage needs.
 
 ## Restart proof
+
+In the [VM restart trial](../evidence/data-06/gcp-restart.json), we used the
+first two serial-benchmark inputs. We stopped their separate capture service
+after the first replay checkpointed and the second entered playback. The
+resumed service rehashed and reused the first checkpoint, recorded the
+second replay’s interrupted attempt, and ran that replay from the beginning.
+All 13 stable output files for each replay matched the uninterrupted
+benchmark captures byte for byte.
+
 
 The [offline restart proof](../evidence/data-06/offline-restart-proof.json)
 kills the worker during the real join of a restored full native capture. It

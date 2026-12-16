@@ -1,0 +1,578 @@
+{
+  "verification": {
+    "passed": true,
+    "byte_equivalent_matches": 2,
+    "interrupted_attempts": 1,
+    "reused_verified_matches": 1
+  },
+  "checkpoint_reused_id": "b2b2b16ae0eaaba8b65de4a93a044d40",
+  "interrupted_replay_id": "e680b26a14e52b68c49dcb3a3abce6e8",
+  "interrupted_live_status": {
+    "replay_id": "e680b26a14e52b68c49dcb3a3abce6e8",
+    "split": "train",
+    "started_unix": 1797419178.8578568,
+    "stages": {
+      "download": "passed",
+      "engine": "passed",
+      "game": "asset_verified",
+      "map": "asset_present",
+      "decode": "passed",
+      "playback": "running",
+      "extraction": "not_attempted",
+      "validation": "not_attempted"
+    },
+    "complete": false
+  },
+  "interrupted_attempt": {
+    "attempt": "attempt-000001",
+    "state": "interrupted",
+    "seconds": null
+  },
+  "systemd_transition": [
+    "1797419180.476562 hpml-data06.c.hpml-fall2026.internal bash[2575]: Stopped live replay e680b26a14e52b68c49dcb3a3abce6e8 after checkpointing b2b2b16ae0eaaba8b65de4a93a044d40",
+    "1797419410.681252 hpml-data06.c.hpml-fall2026.internal bash[15854]:   \"reused_verified_matches\": 1"
+  ],
+  "jobs_sha256": "22e3227f5d0a880f00daa3f5387c63e6d2b83e8d7f50207451a46764f855c4b3",
+  "clean_source_report_sha256": "87350a01801de460ec0f5d9d8ada3d5aa0ec1e2f48bdbfe52d19a1fcaf331ae9",
+  "parity_files": [
+    "data/bar_state_frames.native.bin",
+    "data/bar_state_command_widget.jsonl",
+    "data/bar_unit_table.json",
+    "decoded/command_packets.jsonl",
+    "decoded/commands.jsonl",
+    "paired/state_command_pairs.jsonl",
+    "paired/state_action_groups.jsonl",
+    "paired/command_outcomes.jsonl",
+    "paired/pairing_summary.json",
+    "player_teams.txt",
+    "unit-table-check.json",
+    "unit-ids.json",
+    "validation.json"
+  ],
+  "clean_comparison": {
+    "reused": 0,
+    "interrupted_attempts": 0,
+    "matches": [
+      {
+        "job": {
+          "replay_id": "b2b2b16ae0eaaba8b65de4a93a044d40",
+          "split": "train",
+          "duration_s": "453.6",
+          "map_name": "Isidis crack 1.1",
+          "map_file": "isidis_crack_1.1",
+          "engine_version": "2026.07.04",
+          "game_version": "Beyond All Reason test-31368-8379d65",
+          "compressed_sha256": "88396e0cdde631062a917fd93103220133c8d975e7f1a2b545eac3bd98f5a9cd",
+          "demo_url": "https://storage.uk.cloud.ovh.net/v1/AUTH_10286efc0d334efd917d476d7183232e/BAR/demos/2026-09-21_22-41-54-672_Isidis%20crack%201.1_2026.07.04.sdfz"
+        },
+        "attempt": "attempt-000001",
+        "files": {
+          "data/bar_state_frames.native.bin": {
+            "bytes": 36724748,
+            "sha256": "54664beb8d543b165682b6d5a37437ef60cd6f1a354a1fee70c58752ea3da0d9"
+          },
+          "data/bar_state_command_widget.jsonl": {
+            "bytes": 7498953,
+            "sha256": "b5a2f4ad63edb2aacc11241695967cb8de34d5a2a7eb82e9054da9269b3b3666"
+          },
+          "data/bar_unit_table.json": {
+            "bytes": 10685,
+            "sha256": "883f2db8c22d61d89fcc84cfc65f3b204f103e7fc8d8691170538890bd66516a"
+          },
+          "decoded/command_packets.jsonl": {
+            "bytes": 2241119,
+            "sha256": "f07742587bec15b221fe4cf0dbf90b9738eaeaa58d4c499e107e41483a7510e0"
+          },
+          "decoded/commands.jsonl": {
+            "bytes": 2545503,
+            "sha256": "2c4c51fdc82241b8526ed0094a19340538dfa5302723faa9b89e0ba67ebd4b41"
+          },
+          "paired/state_command_pairs.jsonl": {
+            "bytes": 4036662,
+            "sha256": "5e7bb349fc16237038834e5a1bde3762c0724e6d89e6d730ed6655ad8a7a7019"
+          },
+          "paired/state_action_groups.jsonl": {
+            "bytes": 3345418,
+            "sha256": "d5ba7f4ac9c9c057f1faeb34516e1bbea0bbb0b7e3a715a906f24155f19dd1f8"
+          },
+          "paired/command_outcomes.jsonl": {
+            "bytes": 2759803,
+            "sha256": "ac60542dd222f1072fefcd503ca49de273c9d4f9523d3cd0f24ee6aef5c01387"
+          },
+          "paired/pairing_summary.json": {
+            "bytes": 2001,
+            "sha256": "9495beebd7ac88a60f170d167b3cbeff0b73d406aa8e12d54461c26335ab4c12"
+          },
+          "player_teams.txt": {
+            "bytes": 85,
+            "sha256": "3a98ec8eaf71de016a421337af2e2145351d802f2e9d9f2f2228718ae827351f"
+          },
+          "unit-table-check.json": {
+            "bytes": 119,
+            "sha256": "3012a2959a965b6542c8eff8f817222d3979e9fe12d771f4d41517e85c662267"
+          },
+          "unit-ids.json": {
+            "bytes": 9549,
+            "sha256": "6491d840388eb770d4addeb01d17b8d253c6a6d751b88053fe16d5c960b06fff"
+          },
+          "validation.json": {
+            "bytes": 4410,
+            "sha256": "87a54d7227154d71cffb7cec6d11bccc1a195a2d0b088b58c1f18b54e0faaf9e"
+          },
+          "independent-audit.json": {
+            "bytes": 465,
+            "sha256": "0129114a69170222c4aed06899a8fcd26a6dd1ecc1d48063c123fa028ff59f39"
+          },
+          "status.json": {
+            "bytes": 418,
+            "sha256": "d096ca82b700ba1bef5a0eb81f5865e0a609f94cfc802975cc7f03bc5ec5e354"
+          },
+          "manifest.json": {
+            "bytes": 3346,
+            "sha256": "e3fa130faa5ebc890397e1cd09ba07e63ca26a4bda26d6399c32a7c193a1cf12"
+          },
+          "engine-audit.json": {
+            "bytes": 6129,
+            "sha256": "85fe7bd3c631bb54fa61c4c03791637b380eaa766c8dee294643a103853141ad"
+          },
+          "metrics.json": {
+            "bytes": 2098,
+            "sha256": "09578a82b568ffe9bc9f0f8297983154565ee27d9cee12014f5a5ddb4ad468cf"
+          },
+          "data/capture_profile.json": {
+            "bytes": 709,
+            "sha256": "081ac6ea642edc51597f1227f363af055318b7e7cb52a8bcc8fecfc611de3622"
+          },
+          "data/springsettings.cfg": {
+            "bytes": 1981,
+            "sha256": "c33153c72ea8abb1b904defb9399a2c3194a4ede7c611dd4a1faa6a46983a83d"
+          },
+          "decoded/summary.json": {
+            "bytes": 4561,
+            "sha256": "2304c6b4ec7dc466fc5accf95fdf07b65e9dfc49f6c5ef52e70e463a6627ea5a"
+          },
+          "decode-metrics.json": {
+            "bytes": 493,
+            "sha256": "ec6cf18ef08cf13f35f7b73bc365fae02e0322f20eaeeb21611e7f6475aad277"
+          },
+          "playback-metrics.json": {
+            "bytes": 510,
+            "sha256": "5fa6c05c30efbe9939da257a0c9edc7473058b3f64eb948a83a92418c711429b"
+          },
+          "join-metrics.json": {
+            "bytes": 945,
+            "sha256": "837549ee7e75f9b5a819d9ebd35a2ca336976d16cce9d00c23413b80df84c436"
+          }
+        },
+        "seconds": 226.30127505099995,
+        "state": "validated"
+      },
+      {
+        "job": {
+          "replay_id": "e680b26a14e52b68c49dcb3a3abce6e8",
+          "split": "train",
+          "duration_s": "463.8",
+          "map_name": "Altair_Crossing_V4.1",
+          "map_file": "altair_crossing_v4.1",
+          "engine_version": "2026.07.04",
+          "game_version": "Beyond All Reason test-31368-8379d65",
+          "compressed_sha256": "3345cc9f879b41dc4880794a768e77e614f2c04373227c1847740537df446bd5",
+          "demo_url": "https://storage.uk.cloud.ovh.net/v1/AUTH_10286efc0d334efd917d476d7183232e/BAR/demos/2026-09-22_13-21-42-108_Altair_Crossing_V4.1_2026.07.04.sdfz"
+        },
+        "attempt": "attempt-000001",
+        "files": {
+          "data/bar_state_frames.native.bin": {
+            "bytes": 23096734,
+            "sha256": "ba073139caa961a96c5311cbd8793bf448ba44e3df3f6257c1f8495f38f5f0ad"
+          },
+          "data/bar_state_command_widget.jsonl": {
+            "bytes": 1551324,
+            "sha256": "ce86280ec71ca75a4c1af18744432a0e7db9e0648993723302dc5ea86151ae1e"
+          },
+          "data/bar_unit_table.json": {
+            "bytes": 10685,
+            "sha256": "883f2db8c22d61d89fcc84cfc65f3b204f103e7fc8d8691170538890bd66516a"
+          },
+          "decoded/command_packets.jsonl": {
+            "bytes": 350104,
+            "sha256": "9bd8bc41dbf2699b0655e8df3a7e657ea0570638ff9905171ad413a4a0893b93"
+          },
+          "decoded/commands.jsonl": {
+            "bytes": 434992,
+            "sha256": "c1da3b5af9712eec8afcb31acf9581e5335c5c4a4a98518bd005ffbc1df6e0d1"
+          },
+          "paired/state_command_pairs.jsonl": {
+            "bytes": 707202,
+            "sha256": "0198692ce03ddfb0aca506bf298ec1e5b8e7897f0d3bc06ddbbc75b6bd40a9a6"
+          },
+          "paired/state_action_groups.jsonl": {
+            "bytes": 612746,
+            "sha256": "dc2cacd00e2e69e999402cec298d39b1835731698c9b6843f364b376f799ec85"
+          },
+          "paired/command_outcomes.jsonl": {
+            "bytes": 471862,
+            "sha256": "a3687b2d1eab16fe75e550cc6a31d7addb299354e0465134b0544827cc782646"
+          },
+          "paired/pairing_summary.json": {
+            "bytes": 1964,
+            "sha256": "bb2528480249cbcd5ff04c3f2874c31da848a4102e177aadcacb06ac30c213eb"
+          },
+          "player_teams.txt": {
+            "bytes": 85,
+            "sha256": "3a98ec8eaf71de016a421337af2e2145351d802f2e9d9f2f2228718ae827351f"
+          },
+          "unit-table-check.json": {
+            "bytes": 119,
+            "sha256": "3012a2959a965b6542c8eff8f817222d3979e9fe12d771f4d41517e85c662267"
+          },
+          "unit-ids.json": {
+            "bytes": 9549,
+            "sha256": "6491d840388eb770d4addeb01d17b8d253c6a6d751b88053fe16d5c960b06fff"
+          },
+          "validation.json": {
+            "bytes": 4266,
+            "sha256": "be686d45316ab5a048e6ba8d94597ef385904183c05aafea35578ee4d8ebbcdc"
+          },
+          "independent-audit.json": {
+            "bytes": 430,
+            "sha256": "7177c4c10a8249ad5e9304127bf87d8de32ff713dd78bba9ad0db976fd266ada"
+          },
+          "status.json": {
+            "bytes": 417,
+            "sha256": "b561b4d6b9148392e5430946386e2e936abeeb2bd9b98e27076b854fcd05e93e"
+          },
+          "manifest.json": {
+            "bytes": 3355,
+            "sha256": "b5ea4fcd63c35166442bdeb449300cf3529e6d06f5b1f7fa6eeab831e182bc73"
+          },
+          "engine-audit.json": {
+            "bytes": 5705,
+            "sha256": "6423d848fa35ad75f9f5e87994a9b08af778ca356c53d5d68e9959244f451fc1"
+          },
+          "metrics.json": {
+            "bytes": 2098,
+            "sha256": "f253929e86854797a86d8deded4797fa55f43065c93b7e4a0c48bcc0ac519f08"
+          },
+          "data/capture_profile.json": {
+            "bytes": 709,
+            "sha256": "8cfed3c71b27aeda295de37dba9fdcedfd7ddef14e66de4a69d5a3a871d85a77"
+          },
+          "data/springsettings.cfg": {
+            "bytes": 1981,
+            "sha256": "d1e6bf9b2c32504804116e2c4eb1ec5664c906ab44935d34b6ec9d630965e472"
+          },
+          "decoded/summary.json": {
+            "bytes": 4538,
+            "sha256": "8776f091574efb61bcaf3d835c265a1d9c06d986a4ccd22c9f5853d6172f6bb9"
+          },
+          "decode-metrics.json": {
+            "bytes": 494,
+            "sha256": "556ee9dc3ade082fe20ede57e0c8c9a67a1097e40aa0a73cc63817c8dc144ac6"
+          },
+          "playback-metrics.json": {
+            "bytes": 509,
+            "sha256": "09ae76258024987097c12d00e238150fff199216d87ee0d248936ef54a9fbf7b"
+          },
+          "join-metrics.json": {
+            "bytes": 945,
+            "sha256": "157ccb32edee24c5d81d5993a489a61b993dca16e43a65bb32ca781086e90cce"
+          }
+        },
+        "seconds": 209.609890005,
+        "state": "validated"
+      }
+    ]
+  },
+  "resumed_batch": {
+    "workers": 1,
+    "elapsed_seconds": 220.00610359599978,
+    "batch_requested": 2,
+    "validated": 2,
+    "fresh_validated": 1,
+    "reused": 1,
+    "failed_matches": 0,
+    "failed_match_fraction": 0.0,
+    "failure_attempt_seconds_total": 0,
+    "interrupted_attempts": 1,
+    "validated_games_per_hour": 16.36318238975192,
+    "validated_player_hours_per_day": 101.15355727069309,
+    "batch_cpu_hours_per_validated_game": 0.09531733305555555,
+    "measured_stage_cpu_hours_per_validated_game": 0.0934138888888889,
+    "mean_capture_bytes_per_validated_game": 27272820.0,
+    "measured_stage_wall_seconds_sum": {
+      "decode": 0.11,
+      "playback": 209.93,
+      "join": 3.13
+    },
+    "measured_playback_profile_seconds_sum": {
+      "query_seconds": 12.958429336547852,
+      "encode_seconds": 13.13118839263916,
+      "write_seconds": 0.283999890089035,
+      "flush_seconds": 0.000999999931082
+    },
+    "resource_profile_start": {
+      "group": "/system.slice/hpml-data06-restart-resume.service",
+      "memory_max": "25769803776",
+      "swap_max": "0",
+      "cpu_max": "600000 100000",
+      "nice": 10,
+      "oom_score_adj": 500,
+      "io_priority": "idle",
+      "memory.current": "12386304",
+      "memory.peak": "1149308928",
+      "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+      "cpu_usage_usec": 36063279
+    },
+    "resource_profile_end": {
+      "group": "/system.slice/hpml-data06-restart-resume.service",
+      "memory_max": "25769803776",
+      "swap_max": "0",
+      "cpu_max": "600000 100000",
+      "nice": 10,
+      "oom_score_adj": 500,
+      "io_priority": "idle",
+      "memory.current": "52293632",
+      "memory.peak": "4788191232",
+      "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+      "cpu_usage_usec": 379205678
+    },
+    "storage": {
+      "mount": "/dev/sda1 ext4   /",
+      "free_bytes_start": 92007579648,
+      "cpu_model": "Intel(R) Xeon(R) CPU @ 2.80GHz",
+      "affinity_cpu_count": 8,
+      "platform": "Linux-7.0.0-1021-gcp-x86_64-with-glibc2.39"
+    },
+    "cache_policy": "No eviction. Verified Rapid package files are read during preflight for each batch.",
+    "matches": [
+      {
+        "job": {
+          "replay_id": "b2b2b16ae0eaaba8b65de4a93a044d40",
+          "split": "train",
+          "duration_s": "453.6",
+          "map_name": "Isidis crack 1.1",
+          "map_file": "isidis_crack_1.1",
+          "engine_version": "2026.07.04",
+          "game_version": "Beyond All Reason test-31368-8379d65",
+          "compressed_sha256": "88396e0cdde631062a917fd93103220133c8d975e7f1a2b545eac3bd98f5a9cd",
+          "demo_url": "https://storage.uk.cloud.ovh.net/v1/AUTH_10286efc0d334efd917d476d7183232e/BAR/demos/2026-09-21_22-41-54-672_Isidis%20crack%201.1_2026.07.04.sdfz"
+        },
+        "attempt": "attempt-000001",
+        "files": {
+          "data/bar_state_frames.native.bin": {
+            "bytes": 36724748,
+            "sha256": "54664beb8d543b165682b6d5a37437ef60cd6f1a354a1fee70c58752ea3da0d9"
+          },
+          "data/bar_state_command_widget.jsonl": {
+            "bytes": 7498953,
+            "sha256": "b5a2f4ad63edb2aacc11241695967cb8de34d5a2a7eb82e9054da9269b3b3666"
+          },
+          "data/bar_unit_table.json": {
+            "bytes": 10685,
+            "sha256": "883f2db8c22d61d89fcc84cfc65f3b204f103e7fc8d8691170538890bd66516a"
+          },
+          "decoded/command_packets.jsonl": {
+            "bytes": 2241119,
+            "sha256": "f07742587bec15b221fe4cf0dbf90b9738eaeaa58d4c499e107e41483a7510e0"
+          },
+          "decoded/commands.jsonl": {
+            "bytes": 2545503,
+            "sha256": "2c4c51fdc82241b8526ed0094a19340538dfa5302723faa9b89e0ba67ebd4b41"
+          },
+          "paired/state_command_pairs.jsonl": {
+            "bytes": 4036662,
+            "sha256": "5e7bb349fc16237038834e5a1bde3762c0724e6d89e6d730ed6655ad8a7a7019"
+          },
+          "paired/state_action_groups.jsonl": {
+            "bytes": 3345418,
+            "sha256": "d5ba7f4ac9c9c057f1faeb34516e1bbea0bbb0b7e3a715a906f24155f19dd1f8"
+          },
+          "paired/command_outcomes.jsonl": {
+            "bytes": 2759803,
+            "sha256": "ac60542dd222f1072fefcd503ca49de273c9d4f9523d3cd0f24ee6aef5c01387"
+          },
+          "paired/pairing_summary.json": {
+            "bytes": 2001,
+            "sha256": "9495beebd7ac88a60f170d167b3cbeff0b73d406aa8e12d54461c26335ab4c12"
+          },
+          "player_teams.txt": {
+            "bytes": 85,
+            "sha256": "3a98ec8eaf71de016a421337af2e2145351d802f2e9d9f2f2228718ae827351f"
+          },
+          "unit-table-check.json": {
+            "bytes": 119,
+            "sha256": "3012a2959a965b6542c8eff8f817222d3979e9fe12d771f4d41517e85c662267"
+          },
+          "unit-ids.json": {
+            "bytes": 9549,
+            "sha256": "6491d840388eb770d4addeb01d17b8d253c6a6d751b88053fe16d5c960b06fff"
+          },
+          "validation.json": {
+            "bytes": 4410,
+            "sha256": "87a54d7227154d71cffb7cec6d11bccc1a195a2d0b088b58c1f18b54e0faaf9e"
+          },
+          "independent-audit.json": {
+            "bytes": 465,
+            "sha256": "0129114a69170222c4aed06899a8fcd26a6dd1ecc1d48063c123fa028ff59f39"
+          },
+          "status.json": {
+            "bytes": 417,
+            "sha256": "703ae4c1ec3b3df00986ba8330d300193e0afd1cbd1dd4aa4ef6ff9659c2626b"
+          },
+          "manifest.json": {
+            "bytes": 3352,
+            "sha256": "d8235336aef5a5c5abf14d00c2ddc51805ccc6b18555ca12eb1600efa9329dae"
+          },
+          "engine-audit.json": {
+            "bytes": 6129,
+            "sha256": "7f369db6b5e12cdd6ca5ad6b0f931c36a50981853df3855246be7d7110961caf"
+          },
+          "metrics.json": {
+            "bytes": 2101,
+            "sha256": "fcee331474c66598e633621e6125ce34a5bb551290180ee4de0005b0de2fd6e9"
+          },
+          "data/capture_profile.json": {
+            "bytes": 709,
+            "sha256": "9b679e7667a6c33f13bf393f9e34dfd5f2fc74fb52a1c3bf4002a1e7041ba458"
+          },
+          "data/springsettings.cfg": {
+            "bytes": 1981,
+            "sha256": "c33153c72ea8abb1b904defb9399a2c3194a4ede7c611dd4a1faa6a46983a83d"
+          },
+          "decoded/summary.json": {
+            "bytes": 4561,
+            "sha256": "2304c6b4ec7dc466fc5accf95fdf07b65e9dfc49f6c5ef52e70e463a6627ea5a"
+          },
+          "decode-metrics.json": {
+            "bytes": 495,
+            "sha256": "133193a4d8c566a0ea93606c84d0d747e95cbc8f79800e56849a1a5a617d6337"
+          },
+          "playback-metrics.json": {
+            "bytes": 510,
+            "sha256": "75871ece6220f03f8ae148afa2665d3b450a2287fd70bd55b24a8ed5d5658a69"
+          },
+          "join-metrics.json": {
+            "bytes": 946,
+            "sha256": "3fa8d9b80a7df976e1f30dee93522f7d04792b7eb020fd6018b7c46e0acb1180"
+          }
+        },
+        "seconds": 237.4903629979999,
+        "state": "reused"
+      },
+      {
+        "job": {
+          "replay_id": "e680b26a14e52b68c49dcb3a3abce6e8",
+          "split": "train",
+          "duration_s": "463.8",
+          "map_name": "Altair_Crossing_V4.1",
+          "map_file": "altair_crossing_v4.1",
+          "engine_version": "2026.07.04",
+          "game_version": "Beyond All Reason test-31368-8379d65",
+          "compressed_sha256": "3345cc9f879b41dc4880794a768e77e614f2c04373227c1847740537df446bd5",
+          "demo_url": "https://storage.uk.cloud.ovh.net/v1/AUTH_10286efc0d334efd917d476d7183232e/BAR/demos/2026-09-22_13-21-42-108_Altair_Crossing_V4.1_2026.07.04.sdfz"
+        },
+        "attempt": "attempt-000002",
+        "files": {
+          "data/bar_state_frames.native.bin": {
+            "bytes": 23096734,
+            "sha256": "ba073139caa961a96c5311cbd8793bf448ba44e3df3f6257c1f8495f38f5f0ad"
+          },
+          "data/bar_state_command_widget.jsonl": {
+            "bytes": 1551324,
+            "sha256": "ce86280ec71ca75a4c1af18744432a0e7db9e0648993723302dc5ea86151ae1e"
+          },
+          "data/bar_unit_table.json": {
+            "bytes": 10685,
+            "sha256": "883f2db8c22d61d89fcc84cfc65f3b204f103e7fc8d8691170538890bd66516a"
+          },
+          "decoded/command_packets.jsonl": {
+            "bytes": 350104,
+            "sha256": "9bd8bc41dbf2699b0655e8df3a7e657ea0570638ff9905171ad413a4a0893b93"
+          },
+          "decoded/commands.jsonl": {
+            "bytes": 434992,
+            "sha256": "c1da3b5af9712eec8afcb31acf9581e5335c5c4a4a98518bd005ffbc1df6e0d1"
+          },
+          "paired/state_command_pairs.jsonl": {
+            "bytes": 707202,
+            "sha256": "0198692ce03ddfb0aca506bf298ec1e5b8e7897f0d3bc06ddbbc75b6bd40a9a6"
+          },
+          "paired/state_action_groups.jsonl": {
+            "bytes": 612746,
+            "sha256": "dc2cacd00e2e69e999402cec298d39b1835731698c9b6843f364b376f799ec85"
+          },
+          "paired/command_outcomes.jsonl": {
+            "bytes": 471862,
+            "sha256": "a3687b2d1eab16fe75e550cc6a31d7addb299354e0465134b0544827cc782646"
+          },
+          "paired/pairing_summary.json": {
+            "bytes": 1964,
+            "sha256": "bb2528480249cbcd5ff04c3f2874c31da848a4102e177aadcacb06ac30c213eb"
+          },
+          "player_teams.txt": {
+            "bytes": 85,
+            "sha256": "3a98ec8eaf71de016a421337af2e2145351d802f2e9d9f2f2228718ae827351f"
+          },
+          "unit-table-check.json": {
+            "bytes": 119,
+            "sha256": "3012a2959a965b6542c8eff8f817222d3979e9fe12d771f4d41517e85c662267"
+          },
+          "unit-ids.json": {
+            "bytes": 9549,
+            "sha256": "6491d840388eb770d4addeb01d17b8d253c6a6d751b88053fe16d5c960b06fff"
+          },
+          "validation.json": {
+            "bytes": 4266,
+            "sha256": "be686d45316ab5a048e6ba8d94597ef385904183c05aafea35578ee4d8ebbcdc"
+          },
+          "independent-audit.json": {
+            "bytes": 430,
+            "sha256": "7177c4c10a8249ad5e9304127bf87d8de32ff713dd78bba9ad0db976fd266ada"
+          },
+          "status.json": {
+            "bytes": 418,
+            "sha256": "afa8812319d06bad0c68e86eb7e99a4be0de93a93c70638e5f9cdeef931eebcc"
+          },
+          "manifest.json": {
+            "bytes": 3361,
+            "sha256": "d0c946e24f49c82c5f6e283528d77d4c7e6b00b0527cf2ecd71e7a0a2c758485"
+          },
+          "engine-audit.json": {
+            "bytes": 5705,
+            "sha256": "39a9e5b1b3573999ee69290500e7112dd953fd27c2d0028e870f95db05c5495f"
+          },
+          "metrics.json": {
+            "bytes": 2098,
+            "sha256": "c8dea5bbe290e7948b5a565bdfeb533c3084b3bc73d8523d0ac05d1543ab6877"
+          },
+          "data/capture_profile.json": {
+            "bytes": 709,
+            "sha256": "dbecab1afb830e1dd60c51322e4d91ce52bb9279ddb407e256b0345f3e4e3256"
+          },
+          "data/springsettings.cfg": {
+            "bytes": 1981,
+            "sha256": "d1e6bf9b2c32504804116e2c4eb1ec5664c906ab44935d34b6ec9d630965e472"
+          },
+          "decoded/summary.json": {
+            "bytes": 4538,
+            "sha256": "8776f091574efb61bcaf3d835c265a1d9c06d986a4ccd22c9f5853d6172f6bb9"
+          },
+          "decode-metrics.json": {
+            "bytes": 493,
+            "sha256": "a96d1a260b58a24915cc18ce6342b70af05fbba3fc419af5c27249ab893f96c9"
+          },
+          "playback-metrics.json": {
+            "bytes": 510,
+            "sha256": "ba75cbce35813e257645a998245870fcf9b89e06c1a977619a69b3594ae78678"
+          },
+          "join-metrics.json": {
+            "bytes": 945,
+            "sha256": "f45123e6f3c0739cf386ed8ddff9de4ebf624232486dfb776cef5bcbfe2d9c02"
+          }
+        },
+        "seconds": 219.83909836600014,
+        "state": "validated"
+      }
+    ]
+  }
+}

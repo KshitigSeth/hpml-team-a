@@ -4,7 +4,7 @@
       "replay_id": "b2b2b16ae0eaaba8b65de4a93a044d40",
       "map": "Isidis crack 1.1",
       "replay_duration_seconds": 453.6,
-      "wall_seconds_from_batch_start": 0.0,
+      "wall_seconds_from_first_match_start": 0.0,
       "capture_attempt_wall_seconds": 226.30127505099995,
       "stages": {
         "decode": {
@@ -76,7 +76,7 @@
       "replay_id": "e680b26a14e52b68c49dcb3a3abce6e8",
       "map": "Altair_Crossing_V4.1",
       "replay_duration_seconds": 463.8,
-      "wall_seconds_from_batch_start": 226.3022768497467,
+      "wall_seconds_from_first_match_start": 226.3022768497467,
       "capture_attempt_wall_seconds": 209.609890005,
       "stages": {
         "decode": {
@@ -148,7 +148,7 @@
       "replay_id": "0826b26a1a437409a7511c93f6d6e253",
       "map": "Altair_Crossing_V4.1",
       "replay_duration_seconds": 475.033,
-      "wall_seconds_from_batch_start": 435.9127721786499,
+      "wall_seconds_from_first_match_start": 435.9127721786499,
       "capture_attempt_wall_seconds": 238.97851227700005,
       "stages": {
         "decode": {
@@ -220,7 +220,7 @@
       "replay_id": "326cb16ab00eda55152b7a10a7e5433b",
       "map": "Red Comet Remake 1.8",
       "replay_duration_seconds": 600.967,
-      "wall_seconds_from_batch_start": 674.891783952713,
+      "wall_seconds_from_first_match_start": 674.891783952713,
       "capture_attempt_wall_seconds": 282.9626529929999,
       "stages": {
         "decode": {
@@ -292,7 +292,7 @@
       "replay_id": "beb5b16aa654fd087da54b7ebcb973f7",
       "map": "Aurelia v4.1",
       "replay_duration_seconds": 686.033,
-      "wall_seconds_from_batch_start": 957.855001449585,
+      "wall_seconds_from_first_match_start": 957.855001449585,
       "capture_attempt_wall_seconds": 344.14391828299995,
       "stages": {
         "decode": {
@@ -364,7 +364,7 @@
       "replay_id": "d2b6b16a453a0b1db4c263d5aa0bc683",
       "map": "Great Divide V1",
       "replay_duration_seconds": 721.5,
-      "wall_seconds_from_batch_start": 1301.9994604587555,
+      "wall_seconds_from_first_match_start": 1301.9994604587555,
       "capture_attempt_wall_seconds": 346.14794317200017,
       "stages": {
         "decode": {
@@ -436,7 +436,7 @@
       "replay_id": "e5d8b26a7a914754152326abb16c2a9c",
       "map": "Red Comet Remake 1.8",
       "replay_duration_seconds": 727.033,
-      "wall_seconds_from_batch_start": 1648.1479790210724,
+      "wall_seconds_from_first_match_start": 1648.1479790210724,
       "capture_attempt_wall_seconds": 344.3346412769997,
       "stages": {
         "decode": {
@@ -508,7 +508,7 @@
       "replay_id": "f4e1b16a2896f1b927a228e3fefdefd3",
       "map": "SpeedMetal BAR V2",
       "replay_duration_seconds": 775.667,
-      "wall_seconds_from_batch_start": 1992.483386039734,
+      "wall_seconds_from_first_match_start": 1992.483386039734,
       "capture_attempt_wall_seconds": 1021.8429840449999,
       "stages": {
         "decode": {
@@ -582,7 +582,7 @@
       "replay_id": "b2b2b16ae0eaaba8b65de4a93a044d40",
       "map": "Isidis crack 1.1",
       "replay_duration_seconds": 453.6,
-      "wall_seconds_from_batch_start": 0.0,
+      "wall_seconds_from_first_match_start": 0.0,
       "capture_attempt_wall_seconds": 274.8466178919998,
       "stages": {
         "decode": {
@@ -654,7 +654,7 @@
       "replay_id": "e680b26a14e52b68c49dcb3a3abce6e8",
       "map": "Altair_Crossing_V4.1",
       "replay_duration_seconds": 463.8,
-      "wall_seconds_from_batch_start": 4.696846008300781e-05,
+      "wall_seconds_from_first_match_start": 4.696846008300781e-05,
       "capture_attempt_wall_seconds": 249.38207081599967,
       "stages": {
         "decode": {
@@ -726,7 +726,7 @@
       "replay_id": "0826b26a1a437409a7511c93f6d6e253",
       "map": "Altair_Crossing_V4.1",
       "replay_duration_seconds": 475.033,
-      "wall_seconds_from_batch_start": 249.3818883895874,
+      "wall_seconds_from_first_match_start": 249.3818883895874,
       "capture_attempt_wall_seconds": 268.11184322500003,
       "stages": {
         "decode": {
@@ -798,7 +798,7 @@
       "replay_id": "326cb16ab00eda55152b7a10a7e5433b",
       "map": "Red Comet Remake 1.8",
       "replay_duration_seconds": 600.967,
-      "wall_seconds_from_batch_start": 274.84672570228577,
+      "wall_seconds_from_first_match_start": 274.84672570228577,
       "capture_attempt_wall_seconds": 320.7292497440003,
       "stages": {
         "decode": {
@@ -870,7 +870,7 @@
       "replay_id": "beb5b16aa654fd087da54b7ebcb973f7",
       "map": "Aurelia v4.1",
       "replay_duration_seconds": 686.033,
-      "wall_seconds_from_batch_start": 517.4942619800568,
+      "wall_seconds_from_first_match_start": 517.4942619800568,
       "capture_attempt_wall_seconds": 402.4159684899996,
       "stages": {
         "decode": {
@@ -942,7 +942,7 @@
       "replay_id": "d2b6b16a453a0b1db4c263d5aa0bc683",
       "map": "Great Divide V1",
       "replay_duration_seconds": 721.5,
-      "wall_seconds_from_batch_start": 595.5766708850861,
+      "wall_seconds_from_first_match_start": 595.5766708850861,
       "capture_attempt_wall_seconds": 384.99714215400036,
       "stages": {
         "decode": {
@@ -1014,7 +1014,7 @@
       "replay_id": "e5d8b26a7a914754152326abb16c2a9c",
       "map": "Red Comet Remake 1.8",
       "replay_duration_seconds": 727.033,
-      "wall_seconds_from_batch_start": 919.9109938144684,
+      "wall_seconds_from_first_match_start": 919.9109938144684,
       "capture_attempt_wall_seconds": 375.50873290100026,
       "stages": {
         "decode": {
@@ -1086,7 +1086,7 @@
       "replay_id": "f4e1b16a2896f1b927a228e3fefdefd3",
       "map": "SpeedMetal BAR V2",
       "replay_duration_seconds": 775.667,
-      "wall_seconds_from_batch_start": 980.5740773677826,
+      "wall_seconds_from_first_match_start": 980.5740773677826,
       "capture_attempt_wall_seconds": 1038.8449235930002,
       "stages": {
         "decode": {
@@ -1160,7 +1160,7 @@
       "replay_id": "b2b2b16ae0eaaba8b65de4a93a044d40",
       "map": "Isidis crack 1.1",
       "replay_duration_seconds": 453.6,
-      "wall_seconds_from_batch_start": 0.0020799636840820312,
+      "wall_seconds_from_first_match_start": 0.0020799636840820312,
       "capture_attempt_wall_seconds": 349.08444908599995,
       "stages": {
         "decode": {
@@ -1232,7 +1232,7 @@
       "replay_id": "e680b26a14e52b68c49dcb3a3abce6e8",
       "map": "Altair_Crossing_V4.1",
       "replay_duration_seconds": 463.8,
-      "wall_seconds_from_batch_start": 0.0,
+      "wall_seconds_from_first_match_start": 0.0,
       "capture_attempt_wall_seconds": 305.0078951710002,
       "stages": {
         "decode": {
@@ -1304,7 +1304,7 @@
       "replay_id": "0826b26a1a437409a7511c93f6d6e253",
       "map": "Altair_Crossing_V4.1",
       "replay_duration_seconds": 475.033,
-      "wall_seconds_from_batch_start": 0.0020296573638916016,
+      "wall_seconds_from_first_match_start": 0.0020296573638916016,
       "capture_attempt_wall_seconds": 348.9253763600009,
       "stages": {
         "decode": {
@@ -1376,7 +1376,7 @@
       "replay_id": "326cb16ab00eda55152b7a10a7e5433b",
       "map": "Red Comet Remake 1.8",
       "replay_duration_seconds": 600.967,
-      "wall_seconds_from_batch_start": 0.002398967742919922,
+      "wall_seconds_from_first_match_start": 0.002398967742919922,
       "capture_attempt_wall_seconds": 415.32851634300005,
       "stages": {
         "decode": {
@@ -1448,7 +1448,7 @@
       "replay_id": "beb5b16aa654fd087da54b7ebcb973f7",
       "map": "Aurelia v4.1",
       "replay_duration_seconds": 686.033,
-      "wall_seconds_from_batch_start": 305.00729846954346,
+      "wall_seconds_from_first_match_start": 305.00729846954346,
       "capture_attempt_wall_seconds": 465.729106363,
       "stages": {
         "decode": {
@@ -1520,7 +1520,7 @@
       "replay_id": "d2b6b16a453a0b1db4c263d5aa0bc683",
       "map": "Great Divide V1",
       "replay_duration_seconds": 721.5,
-      "wall_seconds_from_batch_start": 348.92289638519287,
+      "wall_seconds_from_first_match_start": 348.92289638519287,
       "capture_attempt_wall_seconds": 456.46299599300073,
       "stages": {
         "decode": {
@@ -1592,7 +1592,7 @@
       "replay_id": "e5d8b26a7a914754152326abb16c2a9c",
       "map": "Red Comet Remake 1.8",
       "replay_duration_seconds": 727.033,
-      "wall_seconds_from_batch_start": 349.08206486701965,
+      "wall_seconds_from_first_match_start": 349.08206486701965,
       "capture_attempt_wall_seconds": 456.3810470999997,
       "stages": {
         "decode": {
@@ -1664,7 +1664,7 @@
       "replay_id": "f4e1b16a2896f1b927a228e3fefdefd3",
       "map": "SpeedMetal BAR V2",
       "replay_duration_seconds": 775.667,
-      "wall_seconds_from_batch_start": 415.3280448913574,
+      "wall_seconds_from_first_match_start": 415.3280448913574,
       "capture_attempt_wall_seconds": 1085.071009929,
       "stages": {
         "decode": {
