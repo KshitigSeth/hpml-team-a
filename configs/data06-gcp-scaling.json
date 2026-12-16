@@ -1,0 +1,11 @@
+{
+  "jobs": "evidence/data-06/benchmark-jobs.csv",
+  "report": "evidence/data-06/gcp-scaling.json",
+  "workers": [1, 2, 4],
+  "baseline_workers": 1,
+  "cgroup_limits": {
+    "cpu_max": "600000 100000",
+    "memory_max": "25769803776",
+    "swap_max": "0"
+  }
+}
