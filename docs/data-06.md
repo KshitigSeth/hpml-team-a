@@ -26,6 +26,27 @@ The [pilot preflight](../evidence/data-06/pilot-preflight.json) verifies the inp
 
 This example uses bounded CPU and memory settings for one worker. The per-match engine audit requires both game and map checksum pairs to match and no replay desync. The independent frame and native join audits must pass. The match's predicted unit table is compared with the actual engine export before validation. A mismatch leaves the attempt and an explicit error in the ledger.
 
+The [Google Compute Engine pilot](../evidence/data-06/gcp-pilot.json) validated
+the second BAR version on a Linux x86-64 N2 VM. The replay and client checksums
+matched for the game package and map. The engine reported zero desyncs and
+exported all 587 expected unit definitions. The validation covered 14,248
+frames in each captured perspective, and the independent audit verified all
+584 requested-order joins. Playback took 237.92 of 247.01 batch seconds under
+the single-worker pilot limits.
+
+Restore the [pilot shard](../evidence/data-08/raw-expansion-pilot-v1/index.json)
+to a fresh directory and verify all 25 files with:
+
+```bash
+python3 scripts/restore_data05.py \
+  --release evidence/data-08/raw-expansion-pilot-v1 \
+  --out runtime/data06/pilot-restore
+```
+
+The shard uses the `legacy-audit` observation schema. Use it for replay and
+extraction audits. Player-policy training requires the validated V1 producer
+and loader handoff.
+
 ```bash
 systemd-run --user --wait --collect --pipe --unit=hpml-data06-pilot \
   -p WorkingDirectory="$PWD" -p MemoryMax=8G -p MemorySwapMax=0 -p CPUQuota=150% -p Nice=10 \
