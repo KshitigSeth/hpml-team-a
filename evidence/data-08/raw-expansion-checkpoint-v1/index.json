@@ -1,0 +1,60 @@
+{
+  "format": "data08-raw-corpus-expansion-v1",
+  "match_count": 5,
+  "baseline_release": {
+    "match_count": 20,
+    "sha256": "d2a8a548b6b79c9556f04ec2a97d89de0f718a52954d2537792f9088374d19cb",
+    "index": "evidence/data-05/native-v1/release/index.json"
+  },
+  "novel_validated_matches": 5,
+  "total_validated_matches_including_baseline": 25,
+  "target": 1000,
+  "shortfall": 975,
+  "novel_match_hours": 1.040675925925926,
+  "novel_player_hours": 2.081351851851852,
+  "observation_schema": "legacy-audit",
+  "player_policy_approved": false,
+  "failed_matches": [
+    {
+      "replay_id": "8b30c46a096d3a2b3fd31580ff3f7581",
+      "state": "incompatible"
+    }
+  ],
+  "matches": [
+    {
+      "replay_id": "0053bf6abeeb63fae1b5df090612a1e6",
+      "split": "train",
+      "sha256": "ca615e8f5e09139e9672e030d421f745c27baad44905d29a7a9d9d2c1da08134",
+      "manifest": "manifests/0053bf6abeeb63fae1b5df090612a1e6.json",
+      "simulation_seconds": 474.9
+    },
+    {
+      "replay_id": "752dc16aef7e83faef9392afd4c26995",
+      "split": "train",
+      "sha256": "f49ccac6b757d36dcf4be9e32b0a6650b8b4069a6f1c34ed03ec4dc27ef02154",
+      "manifest": "manifests/752dc16aef7e83faef9392afd4c26995.json",
+      "simulation_seconds": 1322.9
+    },
+    {
+      "replay_id": "94edc46a02d93aa8c4fdefa853b3bf11",
+      "split": "train",
+      "sha256": "9b0af6daec9a63b6cb7147fdb00e024e90fe3da0856d6f7296d9a9de9da8b4f0",
+      "manifest": "manifests/94edc46a02d93aa8c4fdefa853b3bf11.json",
+      "simulation_seconds": 913.2
+    },
+    {
+      "replay_id": "c8f7c16a6193ebf49564a736b29ab7eb",
+      "split": "train",
+      "sha256": "1c119a343976b9f53b9183732b0570f585be14b4d0be686cbd8954180e00eca9",
+      "manifest": "manifests/c8f7c16a6193ebf49564a736b29ab7eb.json",
+      "simulation_seconds": 550.8
+    },
+    {
+      "replay_id": "dd62c46ad2001f34bcd28161075d3987",
+      "split": "train",
+      "sha256": "c36e80be9316569df115d315fd5c12e87a01173c3c93c582011f2634e41680e8",
+      "manifest": "manifests/dd62c46ad2001f34bcd28161075d3987.json",
+      "simulation_seconds": 484.6333333333333
+    }
+  ]
+}

@@ -153,6 +153,17 @@ A success checkpoint is atomically saved after validation and hashing. Resume re
 
 ## DATA-08 corpus expansion handoff
 
+The [interim expansion shard](../evidence/data-08/raw-expansion-checkpoint-v1/index.json)
+contains the pilot and the first four validated production captures. A fresh
+restore verified all 125 files by checksum. Together with the frozen
+20-match baseline, this checkpoint accounts for 25 validated matches,
+7.09 match-hours, and 14.18 player-hours. Its
+[quality report](../evidence/data-08/raw-expansion-checkpoint-v1/quality.json)
+summarizes frame coverage, decoded-order outcomes, and observed join offsets.
+The checksum conflict for Stronghold is recorded in the
+[audit evidence](../evidence/data-06/gcp-checksum-message-scope.json).
+
+
 The [expansion manifest](../evidence/data-06/expansion-jobs.csv) pins all 980 public demos and their whole-match split assignments. The [preflight result](../evidence/data-06/expansion-preflight.json)
 records checks on the game, map, replay identity and hashes. The [map catalog check](../evidence/data-06/expansion-map-preflight.json) resolved all 108 versioned map names, including the space-to-underscore filename alias for Sunderance V1.3. After the second-version pilot passes, run manageable batches with the measured worker allocation. This selects standard unit-table matches, preserves whole-match split hashing and excludes the original twenty. Supply the accepted plans and reports to the release owner.
 

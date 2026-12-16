@@ -1,0 +1,166 @@
+{
+  "source_index_sha256": "6f638dd13f0b30559a0536c561a149fcb2132ad221bdffb2843667317e394b1c",
+  "novel_validated_matches": 5,
+  "total_validated_matches_including_baseline": 25,
+  "target": 1000,
+  "shortfall": 975,
+  "novel_match_hours": 1.040675925925926,
+  "novel_human_player_hours": 2.081351851851852,
+  "split_counts": {
+    "train": 5
+  },
+  "human_observation_rows": 224796,
+  "missing_frames": 0,
+  "duplicate_frames": 0,
+  "unmatched_decoded_commands_in_range": 0,
+  "decoded_record_outcomes": {
+    "paired": 47555,
+    "after_match_endpoint": 12
+  },
+  "joined_records_by_observation_age_frames": {
+    "1": 47555
+  },
+  "native_capture_hz": 30,
+  "observation_schema": "legacy-audit",
+  "player_policy_approved": false,
+  "coverage_scope": "The action denominator is decoded requested command records. Observation ages refer to the native capture at 30 Hz. Policy sampling, visibility, and execution require their own audits.",
+  "failed_matches": [
+    {
+      "replay_id": "8b30c46a096d3a2b3fd31580ff3f7581",
+      "state": "incompatible"
+    }
+  ],
+  "matches": [
+    {
+      "replay_id": "0053bf6abeeb63fae1b5df090612a1e6",
+      "split": "train",
+      "map": "Great Divide V1",
+      "engine": "2026.07.04",
+      "game": "Beyond All Reason test-31479-433a460",
+      "simulation_seconds": 474.9,
+      "human_player_count": 2,
+      "human_observation_rows": 28496,
+      "all_observation_rows": 42744,
+      "missing_frames": 0,
+      "duplicate_frames": 0,
+      "replay_desync_warnings": 0,
+      "unit_definitions_matched": 587,
+      "decoded_order_packets": 561,
+      "decoded_record_outcomes": {
+        "paired": 584
+      },
+      "joined_records_by_observation_age_frames": {
+        "1": 584
+      },
+      "unmatched_decoded_commands_in_range": 0,
+      "distinct_player_frame_groups": 386,
+      "raw_bytes": 23913221,
+      "source_manifest_sha256": "ca615e8f5e09139e9672e030d421f745c27baad44905d29a7a9d9d2c1da08134"
+    },
+    {
+      "replay_id": "752dc16aef7e83faef9392afd4c26995",
+      "split": "train",
+      "map": "Gecko Isle Remake v1.2.1",
+      "engine": "2026.07.04",
+      "game": "Beyond All Reason test-31479-433a460",
+      "simulation_seconds": 1322.9,
+      "human_player_count": 2,
+      "human_observation_rows": 79376,
+      "all_observation_rows": 119064,
+      "missing_frames": 0,
+      "duplicate_frames": 0,
+      "replay_desync_warnings": 0,
+      "unit_definitions_matched": 587,
+      "decoded_order_packets": 4516,
+      "decoded_record_outcomes": {
+        "paired": 16986
+      },
+      "joined_records_by_observation_age_frames": {
+        "1": 16986
+      },
+      "unmatched_decoded_commands_in_range": 0,
+      "distinct_player_frame_groups": 3093,
+      "raw_bytes": 338196731,
+      "source_manifest_sha256": "f49ccac6b757d36dcf4be9e32b0a6650b8b4069a6f1c34ed03ec4dc27ef02154"
+    },
+    {
+      "replay_id": "94edc46a02d93aa8c4fdefa853b3bf11",
+      "split": "train",
+      "map": "Ceasefire 1.1",
+      "engine": "2026.07.04",
+      "game": "Beyond All Reason test-31479-433a460",
+      "simulation_seconds": 913.2,
+      "human_player_count": 2,
+      "human_observation_rows": 54794,
+      "all_observation_rows": 82191,
+      "missing_frames": 0,
+      "duplicate_frames": 0,
+      "replay_desync_warnings": 0,
+      "unit_definitions_matched": 587,
+      "decoded_order_packets": 4794,
+      "decoded_record_outcomes": {
+        "paired": 21569
+      },
+      "joined_records_by_observation_age_frames": {
+        "1": 21569
+      },
+      "unmatched_decoded_commands_in_range": 0,
+      "distinct_player_frame_groups": 2811,
+      "raw_bytes": 198254161,
+      "source_manifest_sha256": "9b0af6daec9a63b6cb7147fdb00e024e90fe3da0856d6f7296d9a9de9da8b4f0"
+    },
+    {
+      "replay_id": "c8f7c16a6193ebf49564a736b29ab7eb",
+      "split": "train",
+      "map": "SpeedMetal BAR V2",
+      "engine": "2026.07.04",
+      "game": "Beyond All Reason test-31479-433a460",
+      "simulation_seconds": 550.8,
+      "human_player_count": 2,
+      "human_observation_rows": 33050,
+      "all_observation_rows": 49575,
+      "missing_frames": 0,
+      "duplicate_frames": 0,
+      "replay_desync_warnings": 0,
+      "unit_definitions_matched": 587,
+      "decoded_order_packets": 7242,
+      "decoded_record_outcomes": {
+        "paired": 7245,
+        "after_match_endpoint": 12
+      },
+      "joined_records_by_observation_age_frames": {
+        "1": 7245
+      },
+      "unmatched_decoded_commands_in_range": 0,
+      "distinct_player_frame_groups": 1838,
+      "raw_bytes": 63350179,
+      "source_manifest_sha256": "1c119a343976b9f53b9183732b0570f585be14b4d0be686cbd8954180e00eca9"
+    },
+    {
+      "replay_id": "dd62c46ad2001f34bcd28161075d3987",
+      "split": "train",
+      "map": "Canis River v1.4",
+      "engine": "2026.07.04",
+      "game": "Beyond All Reason test-31479-433a460",
+      "simulation_seconds": 484.6333333333333,
+      "human_player_count": 2,
+      "human_observation_rows": 29080,
+      "all_observation_rows": 43620,
+      "missing_frames": 0,
+      "duplicate_frames": 0,
+      "replay_desync_warnings": 0,
+      "unit_definitions_matched": 587,
+      "decoded_order_packets": 818,
+      "decoded_record_outcomes": {
+        "paired": 1171
+      },
+      "joined_records_by_observation_age_frames": {
+        "1": 1171
+      },
+      "unmatched_decoded_commands_in_range": 0,
+      "distinct_player_frame_groups": 695,
+      "raw_bytes": 32140744,
+      "source_manifest_sha256": "c36e80be9316569df115d315fd5c12e87a01173c3c93c582011f2634e41680e8"
+    }
+  ]
+}
