@@ -4,6 +4,8 @@ import argparse
 from collections import Counter
 from itertools import zip_longest
 import json
+import re
+import shutil
 from pathlib import Path
 import subprocess
 import sys
@@ -124,10 +126,12 @@ def audit_capture(run, mapping_path=None):
             'outcomes': dict(outcome_counts)}
 
 
-def run_match(row, engine, assets, demos, run, timeout=7200, speed=20, capture_format='legacy', cpu_limit=1.5):
+def run_match(row, engine, assets, demos, run, timeout=7200, speed=20,
+              capture_format='legacy', cpu_limit=1.5, *, capture_budget=None, version_pin=None):
     require(capture_format in ('legacy', 'native-field'), 'Unsupported full-match capture format')
     require(cpu_limit == 1.5 or capture_format == 'native-field', 'Higher CPU policy is limited to explicit native captures')
-    resource_profile = require_capture_budget(max_cpu=cpu_limit)
+    resource_profile = (require_capture_budget(max_cpu=cpu_limit)
+                        if capture_budget is None else capture_budget())
     run.mkdir(parents=True, exist_ok=False)
     status = {'replay_id': row['replay_id'], 'split': row['split'], 'started_unix': time.time(),
               'stages': {stage: 'not_attempted' for stage in STAGES}, 'complete': False}
@@ -145,9 +149,15 @@ def run_match(row, engine, assets, demos, run, timeout=7200, speed=20, capture_f
         require(engine_hash == json.loads((ROOT / 'evidence/data-01/full-a/manifest.json').read_text())['engine_executable_sha256'], 'pinned engine executable mismatch')
         status['stages']['engine'] = 'passed'
         stage = 'game'
-        require(row['game_version'] == 'Beyond All Reason test-31368-8379d65', 'unaudited game version')
-        package = assets / 'packages/94e5ffea31d0f07f69e196472aeba83a.sdp'
-        require(sha256(package) == pins['files']['game_package.sdp']['sha256'], 'pinned game package mismatch')
+        if version_pin is None:
+            require(row['game_version'] == 'Beyond All Reason test-31368-8379d65', 'unaudited game version')
+            package = assets / 'packages/94e5ffea31d0f07f69e196472aeba83a.sdp'
+            package_hash = pins['files']['game_package.sdp']['sha256']
+        else:
+            require(version == version_pin['engine'], 'version pin requires a different engine')
+            package = assets / 'packages' / version_pin['rapid_package']
+            package_hash = version_pin['rapid_package_sha256']
+        require(sha256(package) == package_hash, 'pinned game package mismatch')
         status['stages']['game'] = 'asset_verified'
         stage = 'map'
         maps = [p for p in (assets / 'maps').iterdir() if p.suffix in ('.sd7', '.sdz') and p.stem.lower() == row['map_file'].lower()]
@@ -160,13 +170,30 @@ def run_match(row, engine, assets, demos, run, timeout=7200, speed=20, capture_f
         require(bool(decoded['gameover_messages']), 'no independently decoded GAMEOVER endpoint')
         end = int(decoded['gameover_messages'][0]['frame'])
         status['stages']['decode'] = 'passed'
-        mapping = player_teams_from_script(run / 'decoded/startscript.txt')
+        decoded_script = run / 'decoded/startscript.txt'
+        if version_pin is not None:
+            from download_replays import inspect
+            from unit_registry import match_setup, table_for
+            text = decoded_script.read_text()
+            setup_metadata = match_setup(text)
+            require(setup_metadata['game_version'] == row['game_version'], 'demo game version differs from job')
+            recorded_map = re.search(r'\bMapName\s*=\s*([^;]+);', text, re.I)
+            require(recorded_map is not None and recorded_map[1].strip() == row['map_name'], 'demo map differs from job')
+            require(inspect(replay.read_bytes())['header_game_id'] == row['replay_id'], 'demo game ID differs from job')
+            expected_table = table_for(json.loads((ROOT / version_pin['unit_manifest']).read_text()), setup_metadata)
+            require(expected_table['flags']['exact'], 'unsupported custom unit definitions')
+        mapping = player_teams_from_script(decoded_script)
         require(len(mapping) == 2 and len(set(mapping.values())) == 2, 'selected match is not a two-player duel')
         safe_script = '[game]\n{\n' + ''.join(f'  [player{player}] {{ team={team}; spectator=0; }}\n' for player, team in sorted(mapping.items())) + '}\n'
         (run / 'player_teams.txt').write_text(safe_script)
         setup = [sys.executable, ROOT / 'scripts/prepare_runtime.py', engine, run / 'data', '--max-frame', str(end), '--max-events', '10000000', '--speed', str(speed), '--auto-quit', '--full-match', '--capture-format', capture_format]
         if capture_format == 'native-field':setup += ['--profile']
         subprocess.run(list(map(str, setup)), check=True, stdout=subprocess.DEVNULL)
+        if version_pin is not None:
+            widget = ROOT / 'lua/bar_unit_table_widget.lua'
+            shutil.copyfile(widget, run / 'data/LuaUI/Widgets' / widget.name)
+            config = run / 'data/LuaUI/Config/BYAR.lua'
+            config.write_text(config.read_text().replace("order={", "order={['BAR Unit Table Export']=2,"))
         for name in ('maps', 'pool', 'packages'):
             target = run / 'data' / name
             if target.exists():
@@ -175,6 +202,9 @@ def run_match(row, engine, assets, demos, run, timeout=7200, speed=20, capture_f
         files = ['scripts/run_data05_match.py', 'scripts/run_data01.py', 'scripts/run_replay.sh', 'scripts/prepare_runtime.py', 'scripts/join_state_commands.py', 'scripts/validate_match.py', 'scripts/audit_engine_log.py', 'scripts/data05_resource_guard.py', 'lua/bar_proof_common.lua', 'lua/bar_state_command_proof_widget.lua']
         if capture_format == 'native-field':
             files += ['lua/bar_capture_compact.lua', 'lua/bar_capture_native.lua', 'scripts/state_stream.py', 'scripts/native_state_stream.py', 'scripts/audit_native_match.py']
+        if version_pin is not None:
+            files += ['lua/bar_unit_table_widget.lua', 'scripts/unit_registry.py',
+                      version_pin['unit_manifest'], 'evidence/version-adapt/unit_vocabulary.json']
         manifest = {'replay_id': row['replay_id'], 'split': row['split'], 'replay_sha256': row['compressed_sha256'],
                     'engine': version, 'engine_executable_sha256': engine_hash, 'game_version': row['game_version'],
                     'game_package_sha256': sha256(package), 'map_name': row['map_name'], 'map_file': map_path.name,
@@ -195,6 +225,17 @@ def run_match(row, engine, assets, demos, run, timeout=7200, speed=20, capture_f
         save(run / 'engine-audit.json', engine_audit)
         require(engine_audit['compatible'], 'engine content checksum/desync audit failed')
         status['stages']['engine'] = status['stages']['game'] = status['stages']['map'] = 'runtime_verified'
+        if version_pin is not None:
+            from unit_registry import canonical_ids, check_export
+            exported_table = json.loads((run / 'data/bar_unit_table.json').read_text())
+            table_check = check_export(expected_table, exported_table)
+            save(run / 'unit-table-check.json', table_check)
+            require(table_check['passed'], 'engine unit table differs from predicted table')
+            vocabulary = ROOT / 'evidence/version-adapt/unit_vocabulary.json'
+            stable_ids = canonical_ids(expected_table, json.loads(vocabulary.read_text())['names'])
+            save(run / 'unit-ids.json', {'format': 'bar-match-stable-unit-ids-v1',
+                                        'vocabulary_sha256': sha256(vocabulary),
+                                        'raw_to_stable_id': stable_ids})
         states = capture_state_path(run)
         join = [sys.executable, ROOT / 'scripts/join_state_commands.py', '--states', states, '--commands', run / 'decoded/commands.jsonl', '--startscript', run / 'decoded/startscript.txt', '--end-frame', str(end), '--out', run / 'paired']
         if capture_format == 'native-field':join += ['--state-mode', 'reference']

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Join original orders to strictly earlier F-1 observations using a file-offset index.
+"""Join original orders to strictly earlier F-1 observations with a disk index.
 
-State payloads are read on demand, not retained for the whole match. The index
-uses O(number of state rows) memory; this is not a multi-worker dataset loader.
+Index memory is independent of match duration. The join retains only a single
+action frame's groups and reads embedded snapshots on demand.
 """
 import argparse
 import collections
@@ -10,6 +10,9 @@ import json
 import pathlib
 import re
 import os
+import sqlite3
+import tempfile
+from contextlib import closing
 from state_stream import iter_states
 from run_data01 import sha256
 
@@ -56,28 +59,76 @@ def index_states(path):
     return offsets, by_team
 
 
+def build_index(conn, path, state_mode):
+    conn.execute("PRAGMA cache_size = -4096")
+    conn.execute("PRAGMA temp_store = FILE")
+    conn.execute("CREATE TABLE states (team NOT NULL, frame NOT NULL, position, PRIMARY KEY (team, frame)) WITHOUT ROWID")
+    order = {}
+
+    def entries():
+        if state_mode == 'reference':
+            for row in iter_states(path):
+                yield row['viewTeam'], row['frame'], row['phase']
+        else:
+            with path.open("rb") as stream:
+                while raw := stream.readline():
+                    position = stream.tell() - len(raw)
+                    row = json.loads(raw)
+                    if row.get("kind") != "state":
+                        continue
+                    if not isinstance(row.get("state"), dict):
+                        raise ValueError(f'Missing state {(row["viewTeam"], row["frame"])}')
+                    yield row['viewTeam'], row['frame'], position
+
+    with conn:
+        for team, frame, position in entries():
+            previous, inversions = order.get(team, (None, 0))
+            order[team] = frame, inversions + int(previous is not None and frame <= previous)
+            try:
+                conn.execute("INSERT INTO states VALUES (?, ?, ?)", (team, frame, position))
+            except sqlite3.IntegrityError as error:
+                raise ValueError(f"Duplicate state {(team, frame)}") from error
+    if not order:
+        raise ValueError("No actual state rows found")
+
+    cadence = {}
+    for team, (_, inversions) in order.items():
+        count, first, last = conn.execute(
+            "SELECT COUNT(*), MIN(frame), MAX(frame) FROM states WHERE team = ?", (team,)
+        ).fetchone()
+        steps = conn.execute(
+            """SELECT step, COUNT(*) FROM (
+                   SELECT frame - LAG(frame) OVER (ORDER BY frame) AS step
+                   FROM states WHERE team = ?
+               ) WHERE step IS NOT NULL GROUP BY step ORDER BY step""", (team,)
+        ).fetchall()
+        cadence[team] = {"count": count, "first_frame": first, "last_frame": last,
+                         "nonconsecutive_gaps": sum(n for step, n in steps if step != 1),
+                         "unique_frame_steps": [step for step, _ in steps],
+                         "out_of_order_rows": inversions}
+    return cadence
+
+
 def run(states_path, commands_path, script_path, out, end_frame=None, state_mode='embedded'):
-    player_teams = player_teams_from_script(script_path)
-    if state_mode == 'reference':
-        offsets, by_team = {}, collections.defaultdict(list)
-        for row in iter_states(states_path):
-            key = (row['viewTeam'], row['frame'])
-            if key in offsets:
-                raise ValueError(f'Duplicate state {key}')
-            offsets[key] = row['phase']
-            by_team[key[0]].append(key[1])
-        if not offsets:
-            raise ValueError('No actual state rows found')
-    elif state_mode == 'embedded':
-        offsets, by_team = index_states(states_path)
-    else:
+    if state_mode not in ('embedded', 'reference'):
         raise ValueError('Unsupported state storage mode')
-    max_frame = max(frame for _, frame in offsets)
-    end_frame = max_frame if end_frame is None else end_frame
-    out.mkdir(parents=True, exist_ok=True)
+    player_teams = player_teams_from_script(script_path)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix=".join-index-", dir=out.parent) as work:
+        with closing(sqlite3.connect(pathlib.Path(work) / "states.sqlite")) as conn:
+            cadence = build_index(conn, states_path, state_mode)
+            if end_frame is None:
+                end_frame = max(view["last_frame"] for view in cadence.values())
+            out.mkdir(parents=True, exist_ok=True)
+            return write_join(conn, states_path, commands_path, player_teams, out,
+                              end_frame, state_mode, cadence)
+
+
+def write_join(conn, states_path, commands_path, player_teams, out, end_frame, state_mode, cadence):
     outcomes = collections.Counter()
     by_player = collections.Counter()
-    packets = set()
+    packet_count = 0
+    last_paired_packet = None
     first = last = None
     group_count = 0
     pending = {}
@@ -106,19 +157,20 @@ def run(states_path, commands_path, script_path, out, end_frame=None, state_mode
                 reason = "after_match_endpoint"
             elif team is None:
                 reason = "unmapped_player"
-            elif (team, frame - 1) not in offsets:
-                reason = "missing_predecessor_state"
             else:
-                reason = "paired"
+                entry = conn.execute("SELECT position FROM states WHERE team = ? AND frame = ?",
+                                     (team, frame - 1)).fetchone()
+                reason = "paired" if entry is not None else "missing_predecessor_state"
             outcomes[reason] += 1
             audit.write(json.dumps({"outcome": reason, "action": cmd}, separators=(",", ":")) + "\n")
             if reason != "paired":
                 continue
+            position, = entry
             before = None
             if state_mode == 'embedded':
-                states.seek(offsets[(team, frame - 1)])
+                states.seek(position)
                 before = json.loads(states.readline())
-            pair = {"state_frame": frame - 1, "state_phase": before['phase'] if before else offsets[(team, frame - 1)],
+            pair = {"state_frame": frame - 1, "state_phase": before['phase'] if before else position,
                     "action_frame": frame, "player_id": cmd["player_id"], "view_team": team,
                     "action": cmd,
                     "alignment": "GameFrame snapshot at F-1 paired with original network unit-command request at F"}
@@ -132,24 +184,19 @@ def run(states_path, commands_path, script_path, out, end_frame=None, state_mode
                 pending[key] = {k: v for k, v in pair.items() if k != "action"}
                 pending[key]["actions"] = []
             pending[key]["actions"].append(cmd)
-            packets.add(cmd["packet_index"])
+            if cmd["packet_index"] != last_paired_packet:
+                packet_count += 1
+                last_paired_packet = cmd["packet_index"]
             by_player[cmd["player_id"]] += 1
             first = frame if first is None else min(first, frame)
             last = frame if last is None else max(last, frame)
         for group in pending.values():
             groups.write(json.dumps(group, separators=(",", ":")) + "\n")
         group_count += len(pending)
-    cadence = {}
-    for team, frames in by_team.items():
-        ordered = sorted(frames)
-        cadence[team] = {"count": len(frames), "first_frame": ordered[0], "last_frame": ordered[-1],
-                         "nonconsecutive_gaps": sum(b != a+1 for a, b in zip(ordered, ordered[1:])),
-                         "unique_frame_steps": sorted({b-a for a, b in zip(ordered, ordered[1:])}),
-                         "out_of_order_rows": sum(b <= a for a, b in zip(frames, frames[1:]))}
-    summary = {"player_to_team": player_teams, "state_rows_all_teams": len(offsets),
-               "state_rows_human_teams": sum(len(by_team[t]) for t in set(player_teams.values())),
+    summary = {"player_to_team": player_teams, "state_rows_all_teams": sum(v["count"] for v in cadence.values()),
+               "state_rows_human_teams": sum(v["count"] for t, v in cadence.items() if t in player_teams.values()),
                "state_cadence_by_team": cadence, "paired_command_records": outcomes["paired"],
-               "paired_original_order_packets": len(packets),
+               "paired_original_order_packets": packet_count,
                "distinct_player_frame_action_groups": group_count,
                "paired_records_by_player": dict(by_player),
                "unmatched_commands_in_exported_frame_range": outcomes["missing_predecessor_state"] + outcomes["unmapped_player"],

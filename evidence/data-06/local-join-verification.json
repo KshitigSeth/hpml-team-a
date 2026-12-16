@@ -1,0 +1,39 @@
+{
+  "scope": "Offline join against published captures. No engine playback or worker-scaling measurements.",
+  "comparison_base": "86b930c8af1d2267ae6a316b56f1c770ec8498cf",
+  "platform": "macOS-14.8.3-arm64-arm-64bit",
+  "python": "3.12.16",
+  "architecture": "arm64",
+  "measurement": "One serial process per mode. Elapsed wall time and macOS child maximum RSS. Warmed by earlier correctness runs.",
+  "indexed": {
+    "elapsed_seconds": 8.12,
+    "maximum_rss_bytes": 38060032
+  },
+  "disk_index": {
+    "elapsed_seconds": 8.118,
+    "maximum_rss_bytes": 28884992
+  },
+  "data01": {
+    "source_sha256": "37c6346d9d020e1d6e66875c8069278e92438cb440ffee931d7c33f1144d72a6",
+    "output_sha256": {
+      "state_action_groups.jsonl": "6e38dff9fe75a2239adec84fad24cd3ea8ff3309956230773319754f3b2fb772",
+      "command_outcomes.jsonl": "10758c240e36cd60b66c6d732d3b48697ece204421df2e803c35fbdb612ff8c4",
+      "state_command_pairs.jsonl": "dfd8a9a2760dbc2a7d6a411252c5d72437b7e48306e00706dd0b02c6adf0800f",
+      "pairing_summary.json": "59851bec0233ff60c0999e9125972fa85b8668a93e9ad20bd0a993fd205aa936"
+    },
+    "decoded_rows_equivalent_to_published": {
+      "state_action_groups.jsonl": 534,
+      "command_outcomes.jsonl": 2802,
+      "state_command_pairs.jsonl": 2802
+    }
+  },
+  "native": {
+    "replay_id": "7b07b16ac57728dcb1e84dc7991fdcf0",
+    "output_sha256": {
+      "state_action_groups.jsonl": "5ad06673f1c6232ac517db4bdbafacdb158f229f4eece790263e3f1a4f17b839",
+      "command_outcomes.jsonl": "5c8394703574b2698aae41a547855fd46726d7727036811b56bea5f7c9ae5c5a",
+      "state_command_pairs.jsonl": "d624bff8cc3cf381c06f050440a487f2475b6c934277505d8e13ce9f11074462"
+    },
+    "summary_equivalent_with_source_path_resolved": true
+  }
+}

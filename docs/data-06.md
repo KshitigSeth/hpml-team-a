@@ -1,0 +1,86 @@
+# DATA-06 replay extraction and scaling
+
+The join uses a temporary SQLite index with a 4 MiB page cache. A raw order at frame F still uses exactly F−1 in the issuing player's perspective. The index works across frame chunks in the state stream and accepts the same legacy embedded JSONL and native reference formats as the existing join. The emitted pairs, groups, cadence checks and excluded-command reasons preserve the existing format. The sampled 2 Hz and 5 Hz eligibility rules belong to the [DATA-04 contract](https://github.com/Na00s/hpml/blob/data-04-action-contract/docs/data-04/action_contract.md).
+
+The [local verification](../evidence/data-06/local-join-verification.json) compares a complete DATA-01 legacy capture and a restored full DATA-05 native capture. That evidence measures the join in isolation on the Mac.
+
+## Linux host and assets
+
+Use x86-64 Linux or WSL2 with the pinned Recoil 2026.07.04 Linux build, Python 3.10+, GNU time and coreutils, and systemd with cgroup v2. Use the [pinned engine and archive instructions](data-01/reproduce.md#obtain-and-verify-the-pinned-inputs). The extraction runner verifies the engine executable and game package hashes before playback. The batch preflight validates the Rapid pools. The pilot and benchmark jobs below can share a cache. Per-match writable data directories are isolated.
+
+```bash
+python3 scripts/prepare_data06.py pilot \
+  --demos runtime/data06/demos --jobs output/person-3/pilot.csv
+python3 scripts/prepare_data06.py benchmark \
+  --demos runtime/data06/demos --jobs output/person-3/benchmark.csv
+
+python3 scripts/setup_data06_assets.py --jobs output/person-3/pilot.csv
+python3 scripts/setup_data06_assets.py --jobs output/person-3/benchmark.csv
+```
+
+The pilot pins replay `0053bf6abeeb63fae1b5df090612a1e6` and the exact public download. Its header decodes as Recoil 2026.07.04 and BAR `test-31479-433a460` on Great Divide V1. The benchmark restores the same eight short frozen DATA-05 demos from their checksummed release.
+
+## Second-version pilot
+
+This example uses bounded CPU and memory settings for one worker. The per-match engine audit requires both game and map checksum pairs to match and no replay desync. The independent frame and native join audits must pass. The match's predicted unit table is compared with the actual engine export before validation. A mismatch leaves the attempt and an explicit error in the ledger.
+
+```bash
+systemd-run --user --wait --collect --pipe --unit=hpml-data06-pilot \
+  -p WorkingDirectory="$PWD" -p MemoryMax=8G -p MemorySwapMax=0 -p CPUQuota=150% -p Nice=10 \
+  -p IOSchedulingClass=idle -p OOMScoreAdjust=500 -p OOMPolicy=stop \
+  python3 scripts/run_data06.py --workers 1 --jobs output/person-3/pilot.csv \
+  --out output/person-3/pilot
+```
+
+## Fixed workload at 1, 2, and 4 workers
+
+Start each measurement in a fresh service and directory. Keep the CPU quota, memory cap, device, jobs and asset cache policy fixed across all three runs. The values below are examples for a dedicated 8-vCPU, 32-GiB Linux host. Use a bounded single-worker pilot before a multi-worker run on a shared workstation. Preflight verifies assets before the timer starts. Throughput includes in-run failures and retries. Run additional repetitions in fresh, separately named directories for uncertainty estimates.
+
+```bash
+for workers in 1 2 4; do
+  systemd-run --user --wait --collect --pipe --unit="hpml-data06-bench-$workers" \
+    -p WorkingDirectory="$PWD" -p MemoryMax=16G -p MemorySwapMax=0 -p CPUQuota=600% -p Nice=10 \
+    -p IOSchedulingClass=idle -p OOMScoreAdjust=500 -p OOMPolicy=stop \
+    python3 scripts/run_data06.py --workers "$workers" --jobs output/person-3/benchmark.csv \
+    --out "output/person-3/bench-$workers"
+done
+
+python3 scripts/report_data06.py benchmark \
+  output/person-3/bench-{1,2,4}/batch-report.json \
+  --out output/person-3/scaling.json
+```
+
+Compare total playback, decoder and join time with the Lua collection, encoding, writes and flush timings. The batch report has wall throughput, player-hours/day, cgroup CPU time and peak memory, bytes per game, and failed work. The comparison reports speedup and parallel efficiency and checks the byte hashes of stable capture artifacts. The 980-game projection assumes the benchmark workload, host and asset conditions.
+
+## Restart proof
+
+Run the single-worker benchmark once straight through as the comparison. Start the same batch in a fresh directory named `output/person-3/restart`. After one or more completed checkpoints and while another match is writing, stop that service in another terminal with `systemctl --user stop hpml-data06-restart`. Start the same command again with the same batch directory. Then run:
+
+```bash
+python3 scripts/report_data06.py restart \
+  output/person-3/bench-1/batch-report.json \
+  output/person-3/restart/batch-report.json --out output/person-3/restart-proof.json
+```
+
+A success checkpoint is atomically saved after validation and hashing. Resume rehashes complete matches and restarts an interrupted match in a new attempt directory from frame zero. Transient timeouts and busy I/O get bounded retries. Asset and validation failures with a reproducible cause remain in the ledger. Earlier attempt logs stay available. A higher `--retries` can extend an exhausted retry budget without changing the workload.
+
+## DATA-08 corpus expansion handoff
+
+After the second-version pilot passes, stage the deterministic expansion selection in manageable batches. This selects standard unit-table matches, preserves whole-match split hashing and excludes the original twenty. Supply the accepted plans and reports to the release owner.
+
+```bash
+python3 scripts/prepare_data06.py expansion --offset 0 --limit 25 \
+  --demos runtime/data06/demos --jobs output/person-3/expansion-000.csv
+python3 scripts/setup_data06_assets.py --jobs output/person-3/expansion-000.csv
+```
+
+Run each plan with the measured worker allocation and a fresh batch directory. Advance offsets through the candidate manifest and keep the downloads ledger. After 980 new validations, or the end of the available run time, package the actual results. Publish the versioned artifacts in Git and verify a fresh restore. DATA-08's final training delivery also needs the player-safe observation format and loader acceptance.
+
+```bash
+python3 scripts/report_data06.py package output/person-3/expansion-run-* \
+  --demos runtime/data06/demos --release evidence/data-08/raw-expansion-v1
+python3 scripts/restore_data05.py --release evidence/data-08/raw-expansion-v1 \
+  --out runtime/data06/restored
+```
+
+The package includes a checksum manifest, stable unit lookup, version and asset pins, original order references, and an explicit shortfall relative to the target. It keeps the original twenty as an immutable release and identifies its index. The new capture outputs are raw audit observations. Player-safe V1 requires verifying the regular producer's visibility channels and the loader before use for policy training.

@@ -21,6 +21,13 @@ def sha256(path):
     return digest.hexdigest()
 
 
+class StageFailure(RuntimeError):
+    def __init__(self, stage, returncode, run):
+        super().__init__(f'{stage} failed ({returncode}); inspect {run}')
+        self.stage = stage
+        self.returncode = returncode
+
+
 def measure(name, command, run, timeout):
     metric = run / (name+'-metrics.json')
     started = time.time()
@@ -30,13 +37,15 @@ def measure(name, command, run, timeout):
             '-o', str(metric), 'timeout', '--signal=TERM', '--kill-after=10', str(timeout), *map(str, command)],
             stdout=stdout, stderr=stderr)
     # GNU time prefixes a diagnostic for unsuccessful commands; preserve it separately.
-    raw = metric.read_text()
+    raw = metric.read_text() if metric.exists() else ''
+    if result.returncode and '{' not in raw:
+        raise StageFailure(name, result.returncode, run)
     data = json.loads(raw[raw.index('{'):])
     data.update(command=list(map(str, command)), started_unix=started,
                 process_returncode=result.returncode)
     metric.write_text(json.dumps(data, indent=2)+'\n')
     if result.returncode:
-        raise RuntimeError(f'{name} failed ({result.returncode}); inspect {run}')
+        raise StageFailure(name, result.returncode, run)
     return data
 
 
