@@ -12,6 +12,8 @@ Layouts
   jsonl-zst  the same text in one zstd stream (sequential only)
   parquet    frame table and unit table, zstd, fixed-size row groups
   npy        one uncompressed array per column, read through a memory map
+  czst       columns cut into fixed frame chunks, each chunk zstd compressed
+  czst-shuf  czst with the bytes of each numeric column transposed before zstd
 """
 import argparse
 import collections
@@ -39,8 +41,8 @@ BIT = {name: 1 << i for i, name in enumerate(FIELDS)}
 QUEUE_ABSENT, QUEUE_EMPTY_OBJECT, QUEUE_LIST = 0, 1, 2
 CHUNK_FRAMES = 128
 ROW_GROUP = 16384
-FORMATS = ('native', 'jsonl', 'jsonl-zst', 'parquet', 'npy')
-RANDOM_ACCESS = ('jsonl', 'parquet', 'npy')
+FORMATS = ('native', 'jsonl', 'jsonl-zst', 'parquet', 'npy', 'czst', 'czst-shuf')
+RANDOM_ACCESS = ('jsonl', 'parquet', 'npy', 'czst', 'czst-shuf')
 
 
 def dumps(value):
@@ -296,6 +298,55 @@ def write_parquet(columns, out):
     (out / 'meta.json').write_text(dumps(meta) + '\n')
 
 
+def shuffle_bytes(array):
+    width = array.dtype.itemsize
+    return array.tobytes() if width == 1 else np.ascontiguousarray(array).view(np.uint8).reshape(-1, width).T.tobytes()
+
+
+def unshuffle_bytes(data, dtype, count):
+    width = np.dtype(dtype).itemsize
+    if width == 1:
+        return np.frombuffer(data, dtype=dtype, count=count)
+    return np.ascontiguousarray(np.frombuffer(data, dtype=np.uint8, count=count * width).reshape(width, count).T).view(dtype).reshape(count)
+
+
+CHUNK_PARTS = (('n', np.uint16, 1), ('time', np.float32, 1), ('res', np.float32, N_RES),
+               ('f32', np.float32, len(F32_COLS)), ('i32', np.int32, len(I32_COLS)), ('u8', np.uint8, len(U8_COLS)),
+               ('mask', np.uint16, 1), ('qref', np.int32, 1))
+
+
+def write_czst(columns, out, shuffle):
+    import zstandard
+    out.mkdir(parents=True)
+    compressor = zstandard.ZstdCompressor(level=3)
+    index, position = [], 0
+    with open(out / 'chunks.bin', 'wb') as stream:
+        for vi in range(len(columns.views)):
+            for start in range(0, columns.frames, CHUNK_FRAMES):
+                stop = min(start + CHUNK_FRAMES, columns.frames)
+                a, b = columns.offsets[vi * columns.frames + start], columns.offsets[vi * columns.frames + stop]
+                if columns.n_units[vi, start:stop].max(initial=0) > 65535:
+                    raise ValueError('Too many units for a uint16 count')
+                arrays = {'n': columns.n_units[vi, start:stop].astype(np.uint16), 'time': columns.time[vi, start:stop],
+                          'res': columns.res[vi, start:stop], 'f32': columns.f32[a:b], 'i32': columns.i32[a:b],
+                          'u8': columns.u8[a:b], 'mask': columns.mask[a:b], 'qref': columns.qref[a:b]}
+                parts = []
+                for name, dtype, width in CHUNK_PARTS:
+                    array = np.ascontiguousarray(arrays[name], dtype=dtype)
+                    # Column-major so equal fields sit together; optional byte transposition per column.
+                    column_major = np.ascontiguousarray(array.reshape(-1, width).T)
+                    parts.append(shuffle_bytes(column_major.reshape(-1)) if shuffle else column_major.tobytes())
+                payload = compressor.compress(b''.join(parts))
+                stream.write(payload)
+                index.append((position, len(payload), stop - start, b - a))
+                position += len(payload)
+    np.save(out / 'chunk_index.npy', np.array(index, dtype=np.int64))
+    (out / 'queues.json').write_text(dumps(columns.queue_table) + '\n')
+    meta = columns.meta('czst-shuf' if shuffle else 'czst')
+    meta.update(chunk_frames=CHUNK_FRAMES, byte_shuffle=shuffle, zstd_level=3)
+    (out / 'meta.json').write_text(dumps(meta) + '\n')
+
+
 def convert(source, out, layout):
     """Write one layout and return seconds spent, including decoding the source."""
     started = time.perf_counter()
@@ -309,6 +360,8 @@ def convert(source, out, layout):
             write_npy(columns, out)
         elif layout == 'parquet':
             write_parquet(columns, out)
+        elif layout in ('czst', 'czst-shuf'):
+            write_czst(columns, out, layout == 'czst-shuf')
         else:
             raise ValueError(f'Unknown layout {layout}')
     return time.perf_counter() - started
@@ -501,9 +554,61 @@ class ParquetReader(ColumnReader):
         return result
 
 
+class CzstReader(ColumnReader):
+    def __init__(self, path, cache=8):
+        import zstandard
+        self._setup(path)
+        self.index = np.load(self.path / 'chunk_index.npy')
+        self.stream = open(self.path / 'chunks.bin', 'rb')
+        self.decompressor = zstandard.ZstdDecompressor()
+        self.shuffle = self.meta['byte_shuffle']
+        self.chunk_frames = self.meta['chunk_frames']
+        self.per_view = -(-self.count // self.chunk_frames)
+        self.cache, self.cache_size = collections.OrderedDict(), cache
+
+    def close(self):
+        self.stream.close()
+
+    def _chunk(self, index):
+        if index in self.cache:
+            self.cache.move_to_end(index)
+            return self.cache[index]
+        position, size, frames, units = (int(v) for v in self.index[index])
+        self.stream.seek(position)
+        data = memoryview(self.decompressor.decompress(self.stream.read(size)))
+        self.bytes_read += size
+        value, cursor = {}, 0
+        for name, dtype, width in CHUNK_PARTS:
+            rows = frames if name in ('n', 'time', 'res') else units
+            length = rows * width * np.dtype(dtype).itemsize
+            piece = data[cursor:cursor + length]
+            flat = unshuffle_bytes(piece, dtype, rows * width) if self.shuffle else np.frombuffer(piece, dtype=dtype)
+            array = flat.reshape(width, rows).T
+            value[name] = np.ascontiguousarray(array) if width > 1 else array.reshape(rows)
+            cursor += length
+        if cursor != len(data):
+            raise ValueError('Chunk length disagrees with its index')
+        value['start'] = np.concatenate([[0], np.cumsum(value['n'], dtype=np.int64)])
+        self.cache[index] = value
+        if len(self.cache) > self.cache_size:
+            self.cache.popitem(last=False)
+        return value
+
+    def frames(self, view, numbers, with_queues=False):
+        vi, result = self.view_slot[view], []
+        for number in numbers:
+            t = number - self.first
+            chunk, k = self._chunk(vi * self.per_view + t // self.chunk_frames), t % self.chunk_frames
+            lo, hi = int(chunk['start'][k]), int(chunk['start'][k + 1])
+            queues = [self.queue_table[i] for i in chunk['qref'][lo:hi]] if with_queues else None
+            result.append(Frame(chunk['time'][k], chunk['res'][k], chunk['f32'][lo:hi], chunk['i32'][lo:hi],
+                                chunk['u8'][lo:hi], chunk['mask'][lo:hi], queues))
+        return result
+
+
 def open_reader(layout, path):
     return {'native': NativeReader, 'jsonl': JsonlReader, 'jsonl-zst': JsonlZstReader, 'parquet': ParquetReader,
-            'npy': NpyReader}[layout](path)
+            'npy': NpyReader, 'czst': CzstReader, 'czst-shuf': CzstReader}[layout](path)
 
 
 def layout_path(root, replay_id, layout, restored=None):
@@ -544,7 +649,7 @@ def main():
     if args.check:
         for replay_id in args.match:
             source = layout_path(args.out, replay_id, 'native', args.restored)
-            for layout in args.layout or ['parquet', 'npy']:
+            for layout in args.layout or ['parquet', 'npy', 'czst', 'czst-shuf']:
                 count = verify_lossless(source, layout, layout_path(args.out, replay_id, layout))
                 print(f'{replay_id} {layout}: {count} snapshots identical to the restored capture', flush=True)
         return
