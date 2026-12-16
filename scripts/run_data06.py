@@ -18,7 +18,7 @@ from pathlib import Path
 
 from data05_resource_guard import resource_profile
 from run_data01 import StageFailure, sha256
-from run_data05_match import ROOT, require, run_match, save
+from run_data05_match import ROOT, matching_map_assets, require, run_match, save
 from split_replays import assign_split
 
 VERSIONS = ROOT / 'evidence/version-adapt/versions.json'
@@ -151,12 +151,13 @@ def verify_assets(jobs, versions, engine, assets, demos, out):
             read_json(ROOT / 'evidence/data-01/full-a/manifest.json')['engine_executable_sha256'],
             'Engine executable differs from the pinned capture')
     checked = set()
-    maps = {p.stem.lower() for p in (assets / 'maps').iterdir() if p.suffix in ('.sd7', '.sdz')}
+    maps = list((assets / 'maps').iterdir())
     for job in jobs:
         require(job['engine_version'] == engine_version, 'Incompatible engine selected for batch')
         version = job['game_version'].removeprefix('Beyond All Reason ')
         pin = versions[version]
-        require(job['map_file'].lower() in maps, f'Missing map: {job["map_name"]}')
+        require(len(matching_map_assets(maps, job['map_file'])) == 1,
+                f'Expected one map asset: {job["map_name"]}')
         replay = demos / (job['replay_id'] + '.sdfz')
         require(sha256(replay) == job['compressed_sha256'], f'Missing or changed replay: {replay.name}')
         if version not in checked:

@@ -83,7 +83,7 @@ A success checkpoint is atomically saved after validation and hashing. Resume re
 ## DATA-08 corpus expansion handoff
 
 The [expansion manifest](../evidence/data-06/expansion-jobs.csv) pins all 980 public demos and their whole-match split assignments. The [preflight result](../evidence/data-06/expansion-preflight.json)
-records checks on the game, map, replay identity and hashes. After the second-version pilot passes, run manageable batches with the measured worker allocation. This selects standard unit-table matches, preserves whole-match split hashing and excludes the original twenty. Supply the accepted plans and reports to the release owner.
+records checks on the game, map, replay identity and hashes. The [map catalog check](../evidence/data-06/expansion-map-preflight.json) resolved all 108 versioned map names, including the space-to-underscore filename alias for Sunderance V1.3. After the second-version pilot passes, run manageable batches with the measured worker allocation. This selects standard unit-table matches, preserves whole-match split hashing and excludes the original twenty. Supply the accepted plans and reports to the release owner.
 
 ```bash
 python3 scripts/prepare_data06.py expansion --offset 0 --limit 25 \

@@ -1,0 +1,18 @@
+{
+  "source": "https://files-cdn.beyondallreason.dev/find",
+  "archive_catalog_matches": {
+    "indexed": 107,
+    "indexed_with_filename_alias": 1
+  },
+  "replays_by_catalog_match": {
+    "indexed": 979,
+    "indexed_with_filename_alias": 1
+  },
+  "filename_alias": {
+    "replay_id": "c4a8c26a94908048ab9dc324e29c32ca",
+    "replay_map_name": "Sunderance V1.3",
+    "cdn_archive": "sunderance_v1.3.sd7",
+    "verified_archive_sha256": "8e3d705349d503bdd20a16c1da82a832770432e2440a85509df33aed1fb25c69"
+  },
+  "scope": "Catalog lookup for prospective expansion. Actual map checksums and replay compatibility are checked during engine playback."
+}

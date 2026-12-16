@@ -32,6 +32,18 @@ def require(condition, message):
         raise ValueError(message)
 
 
+def matching_map_assets(files, map_file):
+    archives = [path for path in files if path.is_file() and path.suffix.lower() in ('.sd7', '.sdz')]
+    stem = map_file.casefold()
+    exact = [path for path in archives if path.stem.casefold() == stem]
+    if exact:
+        return exact
+    # Some replay metadata uses the map's display name where BAR publishes an
+    # underscore-separated archive name. Keep exact matches first.
+    alias = stem.replace(' ', '_')
+    return [path for path in archives if path.stem.casefold().replace(' ', '_') == alias]
+
+
 def capture_state_path(run):
     paths = [run / 'data' / name for name in ('bar_state_frames.jsonl', 'bar_state_frames.native.bin')]
     found = [p for p in paths if p.exists()]
@@ -160,7 +172,7 @@ def run_match(row, engine, assets, demos, run, timeout=7200, speed=20,
         require(sha256(package) == package_hash, 'pinned game package mismatch')
         status['stages']['game'] = 'asset_verified'
         stage = 'map'
-        maps = [p for p in (assets / 'maps').iterdir() if p.suffix in ('.sd7', '.sdz') and p.stem.lower() == row['map_file'].lower()]
+        maps = matching_map_assets((assets / 'maps').iterdir(), row['map_file'])
         require(len(maps) == 1, f'expected one map asset for {row["map_file"]}')
         map_path = maps[0]
         status['stages']['map'] = 'asset_present'

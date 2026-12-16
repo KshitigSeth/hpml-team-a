@@ -12,7 +12,7 @@ from prepare_data06 import select
 from report_data06 import package, restart
 from restore_data05 import restore_match
 from run_data01 import StageFailure, sha256
-from run_data05_match import save
+from run_data05_match import matching_map_assets, save
 from run_data06 import OUTPUT_FILES, replay_job
 
 REPLAY_ID = 'a' * 32
@@ -31,6 +31,20 @@ def completed_capture(run):
                'engine-audit': {'compatible': True}, 'unit-table-check': {'passed': True}}
     for name, report in reports.items():
         save(run / (name + '.json'), report)
+
+
+class MapAssetTests(unittest.TestCase):
+    def test_replay_display_name_resolves_underscore_archive(self):
+        with tempfile.TemporaryDirectory() as root:
+            maps = Path(root)
+            alias = maps / 'sunderance_v1.3.sd7'
+            alias.touch()
+            decoy = maps / 'Sunderance V1.3.txt'
+            decoy.touch()
+            self.assertEqual(matching_map_assets(maps.iterdir(), 'Sunderance V1.3'), [alias])
+            exact = maps / 'Sunderance V1.3.sdz'
+            exact.touch()
+            self.assertEqual(matching_map_assets(maps.iterdir(), 'Sunderance V1.3'), [exact])
 
 
 class CheckpointTests(unittest.TestCase):

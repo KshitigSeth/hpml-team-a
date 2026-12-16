@@ -9,7 +9,7 @@ import urllib.request
 from pathlib import Path
 
 from run_data01 import sha256
-from run_data05_match import ROOT, require
+from run_data05_match import ROOT, matching_map_assets, require
 from run_data06 import load_jobs
 
 
@@ -38,13 +38,11 @@ def prepare(jobs_path, engine, assets, reports):
     env = dict(os.environ, PRD_HTTP_SEARCH_URL='https://files-cdn.beyondallreason.dev/find')
     maps = {row['map_file']: row['map_name'] for row in jobs}
     for filename, name in sorted(maps.items()):
-        cached = [p for p in (assets / 'maps').iterdir()
-                  if p.stem.lower() == filename.lower() and p.suffix in ('.sd7', '.sdz')]
+        cached = matching_map_assets((assets / 'maps').iterdir(), filename)
         if not cached:
             subprocess.run([engine / 'pr-downloader', '--filesystem-writepath', assets,
                             '--download-map', name], check=True, env=env, timeout=1200)
-            cached = [p for p in (assets / 'maps').iterdir()
-                      if p.stem.lower() == filename.lower() and p.suffix in ('.sd7', '.sdz')]
+            cached = matching_map_assets((assets / 'maps').iterdir(), filename)
         require(len(cached) == 1, f'Expected exactly one map file: {filename}')
         print(f'{filename} {sha256(cached[0])}', flush=True)
 
