@@ -60,6 +60,16 @@ with the measured Linux worker results.
 
 ## Restart proof
 
+The [offline restart proof](../evidence/data-06/offline-restart-proof.json)
+kills the worker during the real join of a restored full native capture. It
+records the interrupted attempt, reruns the frame and action audits, and
+matches all 24 output hashes with an uninterrupted run over the same saved
+capture. The original engine playback is reused in this test.
+
+```bash
+python3 scripts/verify_data06_offline_restart.py --out output/person-3/offline-restart-proof
+```
+
 Run the single-worker benchmark once straight through as the comparison. Start the same batch in a fresh directory named `output/person-3/restart`. After one or more completed checkpoints and while another match is writing, stop that service in another terminal with `systemctl --user stop hpml-data06-restart`. Start the same command again with the same batch directory. Then run:
 
 ```bash

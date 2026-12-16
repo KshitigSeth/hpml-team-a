@@ -1,0 +1,114 @@
+{
+  "passed": true,
+  "byte_equivalent_matches": 1,
+  "interrupted_attempts": 1,
+  "reused_verified_matches": 0,
+  "scope": "Offline restart of the real join and validation over a published full native capture.",
+  "engine_replayed": false,
+  "replay_id": "326cb16ab00eda55152b7a10a7e5433b",
+  "interrupted_worker_returncode": -9,
+  "interruption_stage": "disk-backed state index during the causal join",
+  "resumed_attempt": "attempt-000002",
+  "byte_equivalent_output_files": 24,
+  "original_requests_audited": 2643,
+  "pairs_audited": 2643,
+  "ordered_groups_audited": 1604,
+  "files": {
+    "data/bar_state_frames.native.bin": {
+      "bytes": 36583404,
+      "sha256": "14e5549391b98157a40fcbbd7e697734f4a9cdbc105ae671dc846f74aab1415d"
+    },
+    "data/bar_state_command_widget.jsonl": {
+      "bytes": 4687564,
+      "sha256": "aba439db2a9a574663d9680e5e21d4c9758099003e974bd2685a8ffc144fa25c"
+    },
+    "data/bar_unit_table.json": {
+      "bytes": 10685,
+      "sha256": "883f2db8c22d61d89fcc84cfc65f3b204f103e7fc8d8691170538890bd66516a"
+    },
+    "decoded/command_packets.jsonl": {
+      "bytes": 674201,
+      "sha256": "756ab45ffdf7663a8b727d990ca3c2cc506cd467a2383d31ccdcbe55dc831b3c"
+    },
+    "decoded/commands.jsonl": {
+      "bytes": 910689,
+      "sha256": "62e9451d772d1053ee7c3cd7715293464b9770f110a3c55e37a2faac67c38a1a"
+    },
+    "paired/state_command_pairs.jsonl": {
+      "bytes": 1497231,
+      "sha256": "bbce7132bb106d6fb44e4a7b8a0ac27f0d457567ec39444ddfde7b20f43898fc"
+    },
+    "paired/state_action_groups.jsonl": {
+      "bytes": 1270613,
+      "sha256": "fdc1bed4cbe453a362943493d9f88d7315a5bae7c3d68db7d9886211b99806ad"
+    },
+    "paired/command_outcomes.jsonl": {
+      "bytes": 989979,
+      "sha256": "84d5319304f7d4d1a9198199b1427540990008dd4faa78f884e81dc0d154aa83"
+    },
+    "paired/pairing_summary.json": {
+      "bytes": 1970,
+      "sha256": "6ec3f7158c1c965abd3a9122913fb248e4207a5de1625bcdea529d3dc8b927c1"
+    },
+    "player_teams.txt": {
+      "bytes": 85,
+      "sha256": "3a98ec8eaf71de016a421337af2e2145351d802f2e9d9f2f2228718ae827351f"
+    },
+    "unit-table-check.json": {
+      "bytes": 119,
+      "sha256": "3012a2959a965b6542c8eff8f817222d3979e9fe12d771f4d41517e85c662267"
+    },
+    "unit-ids.json": {
+      "bytes": 9549,
+      "sha256": "6491d840388eb770d4addeb01d17b8d253c6a6d751b88053fe16d5c960b06fff"
+    },
+    "validation.json": {
+      "bytes": 4271,
+      "sha256": "6f4edba7e580ceab2bd5d0e543dc2783310e33b6135226079f148fd96fe1607d"
+    },
+    "independent-audit.json": {
+      "bytes": 432,
+      "sha256": "58b7edd80c00507601c18f2fe7fdfbacbd41162f2edcdc1eb88acb79eb7b8d55"
+    },
+    "status.json": {
+      "bytes": 417,
+      "sha256": "d81a8642ae0545e24341b0bf321e7f76a5f05f0cd77a56f07061b77e70ff1d6b"
+    },
+    "manifest.json": {
+      "bytes": 2945,
+      "sha256": "dd2d37df4479045cc7a1af3f78decfebfd01f06e4dbdb821c5b05c90b23bc07e"
+    },
+    "engine-audit.json": {
+      "bytes": 5662,
+      "sha256": "c8d1ccdf68ebe80869dc05acc8e38f5857ba961dc07d84d0f7f931125fd1e23d"
+    },
+    "metrics.json": {
+      "bytes": 2090,
+      "sha256": "a05e9da68bc6fb20f862f0a02e3d0e440a288d129fc018bd57f9e540f66d9b70"
+    },
+    "data/capture_profile.json": {
+      "bytes": 708,
+      "sha256": "68e23443781c806e56034e6315090d4f1331f6ac3135a18c718907c61066a65f"
+    },
+    "data/springsettings.cfg": {
+      "bytes": 1981,
+      "sha256": "0748037270585cbdbee4d8d836aca6f4ec7a5262cda5f7222b9673e88dc66342"
+    },
+    "decoded/summary.json": {
+      "bytes": 4414,
+      "sha256": "721c8319ad66be1540a4581ac67048a9f316edd1a917f2f3a980eebdb9ec3b58"
+    },
+    "decode-metrics.json": {
+      "bytes": 523,
+      "sha256": "be78175c5ff337bfec72974ab9f7f0f98b457d0fe76277c522016b84a91640a6"
+    },
+    "playback-metrics.json": {
+      "bytes": 500,
+      "sha256": "cb7952ecaa23a81f6477550387df24dcf96e13433519a4645cba88f046a41c4e"
+    },
+    "join-metrics.json": {
+      "bytes": 917,
+      "sha256": "8f019e8ed94e464b9ce36a8e3effaa4ba6ee3750a893761ee6d4572bbd379d6a"
+    }
+  }
+}
