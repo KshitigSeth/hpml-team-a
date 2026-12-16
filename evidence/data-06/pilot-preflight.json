@@ -1,0 +1,32 @@
+{
+  "replay_id": "0053bf6abeeb63fae1b5df090612a1e6",
+  "replay_sha256": "28e3a9bb200f0ec3abdfc67e793358eaff53d935c6b42cd5bd21fefe09b9ccaa",
+  "game_version": "Beyond All Reason test-31479-433a460",
+  "map_name": "Great Divide V1",
+  "engine_version": "2026.07.04",
+  "expected_final_frame": 14247,
+  "decoded_requested_orders": 584,
+  "predicted_unit_definitions": 587,
+  "verified_downloaded_assets": {
+    "engine.7z": {
+      "bytes": 32920431,
+      "sha256": "9824c2c38124e4b90a9b5f7c4e7200c3ea6503c0bd4bff0e0ff46212ec29dcab"
+    },
+    "great_divide_v1.sd7": {
+      "bytes": 32343238,
+      "sha256": "49c9dc7e3bd3fdb44288d54930820711c563336de67c7b6a6471b03d41dc2395"
+    },
+    "94e5ffea31d0f07f69e196472aeba83a.sdp": {
+      "bytes": 538365,
+      "sha256": "2ecd498a162f288806de753b79009e26581fd91b16db00cca64521394eddd1ac",
+      "game": "test-31368-8379d65"
+    },
+    "21d811479d595f676f98b3f4ed5371d0.sdp": {
+      "bytes": 539694,
+      "sha256": "c460c50c83c1af62ffe2ee93f81c0d2d5c8b1b291144e200c1f6cbc9b334d640",
+      "game": "test-31479-433a460"
+    }
+  },
+  "engine_playback_verified": false,
+  "game_pool_verified_on_capture_host": false
+}

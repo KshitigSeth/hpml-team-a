@@ -1,0 +1,23 @@
+{
+  "candidate_replays_verified": 980,
+  "distinct_maps": 108,
+  "source_manifest": "evidence/data-06/expansion-jobs.csv",
+  "source_manifest_sha256": "694b64953d892d25339b3ca956f2846c99dfb427257250540aa41dfbc61c36dd",
+  "source_demo_bytes": 406343051,
+  "split_counts": {
+    "train": 803,
+    "test": 88,
+    "validation": 89
+  },
+  "checks": [
+    "compressed SHA-256",
+    "unique decompressed SHA-256",
+    "header identity and structure",
+    "engine/game/map match",
+    "frozen split hash",
+    "disjoint from original twenty"
+  ],
+  "new_matches_validated_by_engine": 0,
+  "baseline_validated_matches": 20,
+  "raw_capture_target": 1000
+}

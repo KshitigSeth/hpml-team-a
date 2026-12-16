@@ -35,5 +35,28 @@
       "state_command_pairs.jsonl": "d624bff8cc3cf381c06f050440a487f2475b6c934277505d8e13ce9f11074462"
     },
     "summary_equivalent_with_source_path_resolved": true
+  },
+  "synthetic_scaling": {
+    "description": "Two perspectives per frame, empty unit list, one command every 1,000 frames.",
+    "runs": [
+      {
+        "state_rows": 100000,
+        "state_bytes": 8477780,
+        "maximum_rss_bytes": {
+          "indexed": 44630016,
+          "disk_index": 25346048
+        },
+        "output_byte_equivalence": true
+      },
+      {
+        "state_rows": 1000000,
+        "state_bytes": 85777780,
+        "maximum_rss_bytes": {
+          "indexed": 263077888,
+          "disk_index": 37388288
+        },
+        "output_byte_equivalence": true
+      }
+    ]
   }
 }

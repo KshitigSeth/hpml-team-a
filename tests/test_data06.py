@@ -9,7 +9,9 @@ from unittest.mock import patch
 
 from join_state_commands import read_jsonl, run
 from prepare_data06 import select
-from run_data01 import StageFailure
+from report_data06 import package, restart
+from restore_data05 import restore_match
+from run_data01 import StageFailure, sha256
 from run_data05_match import save
 from run_data06 import OUTPUT_FILES, replay_job
 
@@ -23,7 +25,9 @@ def completed_capture(run):
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text('fixture payload\n')
     reports = {'status': {'complete': True, 'replay_id': REPLAY_ID},
-               'validation': {'valid': True}, 'independent-audit': {'passed': True},
+               'validation': {'valid': True},
+               'independent-audit': {'passed': True, 'source_commands': 3, 'pairs_verified': 3,
+                                     'recorded_endpoint_frame': 150},
                'engine-audit': {'compatible': True}, 'unit-table-check': {'passed': True}}
     for name, report in reports.items():
         save(run / (name + '.json'), report)
@@ -75,6 +79,34 @@ class CheckpointTests(unittest.TestCase):
             failure = replay_job(JOB, root / 'bad', mismatch, 2)
             self.assertEqual(failure['state'], 'incompatible')
             self.assertEqual(replay_job(JOB, root / 'bad', completed_capture, 2), failure)
+
+
+    def test_resumed_outputs_pass_restart_report_and_round_trip_corpus_archive(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            demo = root / (REPLAY_ID + '.sdfz')
+            demo.write_bytes(b'example replay')
+            job = {**JOB, 'compressed_sha256': sha256(demo), 'split': 'train'}
+            batch = root / 'batch'
+            matches = batch / 'matches'
+            interrupted = matches / REPLAY_ID / 'attempt-000001'
+            interrupted.mkdir(parents=True)
+            resumed = replay_job(job, matches, completed_capture, 2)
+            clean = replay_job(job, root / 'clean', completed_capture, 2)
+            resume_report = {'matches': [resumed], 'interrupted_attempts': 1, 'reused': 0}
+            self.assertTrue(restart({'matches': [clean], 'reused': 0, 'interrupted_attempts': 0},
+                                    resume_report)['passed'])
+            save(batch / 'batch-report.json', resume_report)
+            release = root / 'release'
+            index = package([batch], root, release, 1000)
+            self.assertEqual(index['novel_validated_matches'], 1)
+            self.assertEqual(index['shortfall'], 979)
+            self.assertFalse(index['player_policy_approved'])
+            manifest = json.loads((release / index['matches'][0]['manifest']).read_text())
+            restored = root / 'restored'
+            restore_match(release, restored, manifest)
+            for name, artifact in resumed['files'].items():
+                self.assertEqual(sha256(restored / REPLAY_ID / name), artifact['sha256'])
 
 
 class DiskJoinTests(unittest.TestCase):

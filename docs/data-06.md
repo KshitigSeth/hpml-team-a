@@ -2,7 +2,9 @@
 
 The join uses a temporary SQLite index with a 4 MiB page cache. A raw order at frame F still uses exactly F−1 in the issuing player's perspective. The index works across frame chunks in the state stream and accepts the same legacy embedded JSONL and native reference formats as the existing join. The emitted pairs, groups, cadence checks and excluded-command reasons preserve the existing format. The sampled 2 Hz and 5 Hz eligibility rules belong to the [DATA-04 contract](https://github.com/Na00s/hpml/blob/data-04-action-contract/docs/data-04/action_contract.md).
 
-The [local verification](../evidence/data-06/local-join-verification.json) compares a complete DATA-01 legacy capture and a restored full DATA-05 native capture. That evidence measures the join in isolation on the Mac.
+The [local verification](../evidence/data-06/local-join-verification.json) compares a complete DATA-01 legacy capture and a restored full DATA-05 native capture. That evidence measures the join in isolation on the Mac. It also checks that a
+tenfold increase in synthetic state rows preserves the join output while avoiding
+the old index's memory growth.
 
 ## Linux host and assets
 
@@ -18,7 +20,7 @@ python3 scripts/setup_data06_assets.py --jobs output/person-3/pilot.csv
 python3 scripts/setup_data06_assets.py --jobs output/person-3/benchmark.csv
 ```
 
-The pilot pins replay `0053bf6abeeb63fae1b5df090612a1e6` and the exact public download. Its header decodes as Recoil 2026.07.04 and BAR `test-31479-433a460` on Great Divide V1. The benchmark restores the same eight short frozen DATA-05 demos from their checksummed release.
+The [pilot preflight](../evidence/data-06/pilot-preflight.json) verifies the input downloads and decoded metadata. The pilot pins replay `0053bf6abeeb63fae1b5df090612a1e6` and the exact public download. Its header decodes as Recoil 2026.07.04 and BAR `test-31479-433a460` on Great Divide V1. The benchmark restores the same eight short frozen DATA-05 demos from their checksummed release.
 
 ## Second-version pilot
 
@@ -39,7 +41,7 @@ Start each measurement in a fresh service and directory. Keep the CPU quota, mem
 ```bash
 for workers in 1 2 4; do
   systemd-run --user --wait --collect --pipe --unit="hpml-data06-bench-$workers" \
-    -p WorkingDirectory="$PWD" -p MemoryMax=16G -p MemorySwapMax=0 -p CPUQuota=600% -p Nice=10 \
+    -p WorkingDirectory="$PWD" -p MemoryMax=24G -p MemorySwapMax=0 -p CPUQuota=600% -p Nice=10 \
     -p IOSchedulingClass=idle -p OOMScoreAdjust=500 -p OOMPolicy=stop \
     python3 scripts/run_data06.py --workers "$workers" --jobs output/person-3/benchmark.csv \
     --out "output/person-3/bench-$workers"
@@ -51,6 +53,10 @@ python3 scripts/report_data06.py benchmark \
 ```
 
 Compare total playback, decoder and join time with the Lua collection, encoding, writes and flush timings. The batch report has wall throughput, player-hours/day, cgroup CPU time and peak memory, bytes per game, and failed work. The comparison reports speedup and parallel efficiency and checks the byte hashes of stable capture artifacts. The 980-game projection assumes the benchmark workload, host and asset conditions.
+For earlier capacity planning, the [historical serial measurements](../evidence/data-06/historical-capacity-estimate.json)
+put 980 new runs at about 230 hours and 272 GB of retained raw output on the prior workload.
+Playback accounted for 97.5% of time in the timed stages. Replace that estimate
+with the measured Linux worker results.
 
 ## Restart proof
 
@@ -66,7 +72,8 @@ A success checkpoint is atomically saved after validation and hashing. Resume re
 
 ## DATA-08 corpus expansion handoff
 
-After the second-version pilot passes, stage the deterministic expansion selection in manageable batches. This selects standard unit-table matches, preserves whole-match split hashing and excludes the original twenty. Supply the accepted plans and reports to the release owner.
+The [expansion manifest](../evidence/data-06/expansion-jobs.csv) pins all 980 public demos and their whole-match split assignments. The [preflight result](../evidence/data-06/expansion-preflight.json)
+records checks on the game, map, replay identity and hashes. After the second-version pilot passes, run manageable batches with the measured worker allocation. This selects standard unit-table matches, preserves whole-match split hashing and excludes the original twenty. Supply the accepted plans and reports to the release owner.
 
 ```bash
 python3 scripts/prepare_data06.py expansion --offset 0 --limit 25 \

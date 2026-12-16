@@ -1,0 +1,20 @@
+{
+  "scope": "Planning estimate from the 20 published first-version serial native captures. Extrapolation assumes similar match mix, host and output bytes. No new Linux worker-scaling measurements.",
+  "source": "evidence/data-05/native-v1",
+  "matches": 20,
+  "phases_wall_seconds": {
+    "decode": 6.95,
+    "playback": 15686.48,
+    "join": 400.51
+  },
+  "sum_per_match_runner_elapsed_seconds": 16899.4,
+  "playback_fraction_of_measured_stage_time": 0.9747,
+  "captured_games_per_hour_excluding_download_and_publication": 4.261,
+  "measured_stage_cpu_hours_per_game": 0.4002,
+  "original_bytes": 5541282903,
+  "unique_archive_part_bytes": 498478556,
+  "requested_additional_games": 980,
+  "projected_serial_capture_hours_excluding_download_and_publication": 230.0,
+  "projected_retained_raw_bytes": 271522862247,
+  "projected_archive_part_bytes_at_same_average_ratio": 24425449244
+}
