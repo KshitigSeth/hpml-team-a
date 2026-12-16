@@ -1,0 +1,52 @@
+{
+  "trial": "orders beside czst chunks versus state embedded in every order row",
+  "team_b_join": {
+    "branch": "team-b/consolidated",
+    "file": "scripts/data05_join.py",
+    "commit": "2fc34f4"
+  },
+  "machine": "macOS-15.6.1-arm64-arm-64bit-Mach-O",
+  "read_repeats": 3,
+  "matches": [
+    {
+      "replay_id": "0826b26a1a437409a7511c93f6d6e253",
+      "orders": 798,
+      "distinct_snapshots": 397,
+      "unit_rows_delivered": 32246,
+      "states_identical_for_orders": 798,
+      "embedded": {
+        "build_seconds": 1.5681009580148384,
+        "bytes": 834137,
+        "read_seconds": 0.09143991599557921
+      },
+      "chunked": {
+        "build_seconds": 5.2232158340048045,
+        "observation_bytes": 2595183,
+        "orders_bytes": 31024,
+        "bytes": 2626207,
+        "read_seconds": 0.021532415994443,
+        "compressed_bytes_read": 1744269
+      }
+    },
+    {
+      "replay_id": "b2b2b16ae0eaaba8b65de4a93a044d40",
+      "orders": 6938,
+      "distinct_snapshots": 3777,
+      "unit_rows_delivered": 603531,
+      "states_identical_for_orders": 6938,
+      "embedded": {
+        "build_seconds": 5.305605083005503,
+        "bytes": 24825148,
+        "read_seconds": 1.7916318750358187
+      },
+      "chunked": {
+        "build_seconds": 8.535949332988821,
+        "observation_bytes": 6286330,
+        "orders_bytes": 250161,
+        "bytes": 6536491,
+        "read_seconds": 0.07426675001624972,
+        "compressed_bytes_read": 4077273
+      }
+    }
+  ]
+}
