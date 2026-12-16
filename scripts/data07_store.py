@@ -10,6 +10,7 @@ Layouts
   native     published delta stream (sequential only, keyframe every 300 frames)
   jsonl      expanded snapshots, one line per (frame, view), plus a byte-offset index
   jsonl-zst  the same text in one zstd stream (sequential only)
+  parquet    frame table and unit table, zstd, fixed-size row groups
   npy        one uncompressed array per column, read through a memory map
 """
 import argparse
@@ -37,8 +38,9 @@ FIELDS = ['buildProgress', 'capture', 'defID', 'health', 'id', 'los', 'maxHealth
 BIT = {name: 1 << i for i, name in enumerate(FIELDS)}
 QUEUE_ABSENT, QUEUE_EMPTY_OBJECT, QUEUE_LIST = 0, 1, 2
 CHUNK_FRAMES = 128
-FORMATS = ('native', 'jsonl', 'jsonl-zst', 'npy')
-RANDOM_ACCESS = ('jsonl', 'npy')
+ROW_GROUP = 16384
+FORMATS = ('native', 'jsonl', 'jsonl-zst', 'parquet', 'npy')
+RANDOM_ACCESS = ('jsonl', 'parquet', 'npy')
 
 
 def dumps(value):
@@ -265,6 +267,35 @@ def write_npy(columns, out):
     (out / 'meta.json').write_text(dumps(columns.meta('npy')) + '\n')
 
 
+def write_parquet(columns, out):
+    import pyarrow as pa
+    import pyarrow.parquet as pq
+    out.mkdir(parents=True)
+    views = np.repeat(np.array(columns.views, dtype=np.int16), columns.frames)
+    numbers = np.tile(np.arange(columns.first_frame, columns.first_frame + columns.frames, dtype=np.int32), len(columns.views))
+    frame_table = {'view': views, 'frame': numbers, 'time': columns.time.reshape(-1),
+                   'n_units': columns.n_units.reshape(-1).astype(np.int32), 'unit_row': columns.offsets[:-1]}
+    flat = columns.res.reshape(-1, N_RES)
+    for i, kind in enumerate(RES_KINDS):
+        for k, key in enumerate(RES_KEYS):
+            frame_table[f'{kind}_{key}'] = flat[:, i * len(RES_KEYS) + k]
+    pq.write_table(pa.table(frame_table), out / 'frames.parquet', compression='zstd', compression_level=3)
+    counts = columns.n_units.reshape(-1)
+    unit_table = {'view': np.repeat(views, counts), 'frame': np.repeat(numbers, counts)}
+    for group, names in ((columns.f32, F32_COLS), (columns.i32, I32_COLS), (columns.u8, U8_COLS)):
+        for k, name in enumerate(names):
+            unit_table[name] = np.ascontiguousarray(group[:, k])
+    unit_table['mask'] = columns.mask
+    table = pa.table(unit_table)
+    queue = pa.DictionaryArray.from_arrays(pa.array(columns.qref), pa.array(columns.queue_table, type=pa.string()))
+    table = table.append_column('queue', queue)
+    pq.write_table(table, out / 'units.parquet', compression='zstd', compression_level=3, row_group_size=ROW_GROUP,
+                   use_dictionary=['queue'])
+    meta = columns.meta('parquet')
+    meta['row_group_rows'] = ROW_GROUP
+    (out / 'meta.json').write_text(dumps(meta) + '\n')
+
+
 def convert(source, out, layout):
     """Write one layout and return seconds spent, including decoding the source."""
     started = time.perf_counter()
@@ -276,6 +307,8 @@ def convert(source, out, layout):
         columns = Columns(source)
         if layout == 'npy':
             write_npy(columns, out)
+        elif layout == 'parquet':
+            write_parquet(columns, out)
         else:
             raise ValueError(f'Unknown layout {layout}')
     return time.perf_counter() - started
@@ -408,8 +441,69 @@ class NpyReader(ColumnReader):
         return result
 
 
+class ParquetReader(ColumnReader):
+    def __init__(self, path, cache=8):
+        import pyarrow.parquet as pq
+        self._setup(path)
+        frames = pq.read_table(self.path / 'frames.parquet')
+        self.bytes_read += (self.path / 'frames.parquet').stat().st_size
+        self.time = frames['time'].to_numpy().reshape(len(self.view_slot), self.count)
+        self.unit_row = np.append(frames['unit_row'].to_numpy(), self.meta['units'])
+        self.res = np.stack([frames[f'{kind}_{key}'].to_numpy() for kind in RES_KINDS for key in RES_KEYS], axis=1)
+        self.file = pq.ParquetFile(self.path / 'units.parquet')
+        self.group_rows = self.meta['row_group_rows']
+        self.cache, self.cache_size = collections.OrderedDict(), cache
+        self.numeric = list(F32_COLS + I32_COLS + U8_COLS) + ['mask']
+
+    def _group(self, index, with_queues):
+        key = (index, with_queues)
+        if key in self.cache:
+            self.cache.move_to_end(key)
+            return self.cache[key]
+        columns = self.numeric + (['queue'] if with_queues else [])
+        table = self.file.read_row_group(index, columns=columns)
+        group = self.file.metadata.row_group(index)
+        wanted = set(columns)
+        self.bytes_read += sum(group.column(i).total_compressed_size for i in range(group.num_columns)
+                               if group.column(i).path_in_schema in wanted)
+        value = {'f32': np.stack([table[c].to_numpy() for c in F32_COLS], axis=1),
+                 'i32': np.stack([table[c].to_numpy() for c in I32_COLS], axis=1),
+                 'u8': np.stack([table[c].to_numpy() for c in U8_COLS], axis=1),
+                 'mask': table['mask'].to_numpy(),
+                 'queue': table['queue'].to_pylist() if with_queues else None}
+        self.cache[key] = value
+        if len(self.cache) > self.cache_size:
+            self.cache.popitem(last=False)
+        return value
+
+    def _rows(self, lo, hi, with_queues):
+        if lo == hi:
+            return (np.zeros((0, len(F32_COLS)), np.float32), np.zeros((0, len(I32_COLS)), np.int32),
+                    np.zeros((0, len(U8_COLS)), np.uint8), np.zeros(0, np.uint16), [] if with_queues else None)
+        pieces = []
+        for index in range(lo // self.group_rows, (hi - 1) // self.group_rows + 1):
+            group, base = self._group(index, with_queues), index * self.group_rows
+            a, b = max(lo, base) - base, min(hi, base + self.group_rows) - base
+            pieces.append((group['f32'][a:b], group['i32'][a:b], group['u8'][a:b], group['mask'][a:b],
+                           group['queue'][a:b] if with_queues else None))
+        if len(pieces) == 1:
+            return pieces[0]
+        return (np.concatenate([p[0] for p in pieces]), np.concatenate([p[1] for p in pieces]),
+                np.concatenate([p[2] for p in pieces]), np.concatenate([p[3] for p in pieces]),
+                [q for p in pieces for q in p[4]] if with_queues else None)
+
+    def frames(self, view, numbers, with_queues=False):
+        vi, result = self.view_slot[view], []
+        for number in numbers:
+            row = vi * self.count + number - self.first
+            f32, i32, u8, mask, queues = self._rows(int(self.unit_row[row]), int(self.unit_row[row + 1]), with_queues)
+            result.append(Frame(self.time[vi, number - self.first], self.res[row], f32, i32, u8, mask, queues))
+        return result
+
+
 def open_reader(layout, path):
-    return {'native': NativeReader, 'jsonl': JsonlReader, 'jsonl-zst': JsonlZstReader, 'npy': NpyReader}[layout](path)
+    return {'native': NativeReader, 'jsonl': JsonlReader, 'jsonl-zst': JsonlZstReader, 'parquet': ParquetReader,
+            'npy': NpyReader}[layout](path)
 
 
 def layout_path(root, replay_id, layout, restored=None):
@@ -450,7 +544,7 @@ def main():
     if args.check:
         for replay_id in args.match:
             source = layout_path(args.out, replay_id, 'native', args.restored)
-            for layout in args.layout or ['npy']:
+            for layout in args.layout or ['parquet', 'npy']:
                 count = verify_lossless(source, layout, layout_path(args.out, replay_id, layout))
                 print(f'{replay_id} {layout}: {count} snapshots identical to the restored capture', flush=True)
         return
