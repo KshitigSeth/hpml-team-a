@@ -27,9 +27,10 @@ The [pilot preflight](../evidence/data-06/pilot-preflight.json) verifies the inp
 This example uses bounded CPU and memory settings for one worker. The per-match engine audit requires both game and map checksum pairs to match and no replay desync. The independent frame and native join audits must pass. The match's predicted unit table is compared with the actual engine export before validation. A mismatch leaves the attempt and an explicit error in the ledger.
 
 The [Google Compute Engine pilot](../evidence/data-06/gcp-pilot.json) validated
-the second BAR version on a Linux x86-64 N2 VM. The replay and client checksums
-matched for the game package and map. The engine reported zero desyncs and
-exported all 587 expected unit definitions. The validation covered 14,248
+the second BAR version on a Linux x86-64 N2 VM. The pregame archive check
+completed with zero archive-check warnings. All checksum pairs broadcast by
+the original clients agreed for the game package and map. The engine
+reported zero desyncs and exported all 587 expected unit definitions. The validation covered 14,248
 frames in each captured perspective, and the independent audit verified all
 584 requested-order joins. Playback took 237.92 of 247.01 batch seconds under
 the single-worker pilot limits.
@@ -46,6 +47,13 @@ python3 scripts/restore_data05.py \
 The shard uses the `legacy-audit` observation schema. Use it for replay and
 extraction audits. Player-policy training requires the validated V1 producer
 and loader handoff.
+
+The [checksum evidence](../evidence/data-06/gcp-checksum-message-scope.json)
+records the message origins. The engine compares locally loaded archives with
+the replay game data during pregame and emits a direct warning on an archive
+check failure. It also prints checksum broadcasts from the original replay.
+The runner requires consistent archived checksum pairs and preserves a
+conflict in the failure ledger. [Recoil pregame source](https://github.com/beyond-all-reason/RecoilEngine/blob/2026.07.04/rts/Game/PreGame.cpp#L561-L602)
 
 ```bash
 systemd-run --user --wait --collect --pipe --unit=hpml-data06-pilot \

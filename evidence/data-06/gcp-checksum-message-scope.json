@@ -1,0 +1,256 @@
+[
+  {
+    "replay_id": "0053bf6abeeb63fae1b5df090612a1e6",
+    "engine_log_sha256": "f55b5dca513402506819f01479fee727fd76a4fdd3548a1b4528637f7a2f2a7f",
+    "engine_archive_audit": {
+      "compatible": true,
+      "errors": [],
+      "desync_warning_count": 0,
+      "desync_frames": []
+    },
+    "reported_checksum_records": [
+      {
+        "line": 1466,
+        "origin": "replay-client-broadcast",
+        "kind": "map",
+        "server": "8484c235ed15f67ec343f18dc922320e330e3cfccd51895df51db9df8dd9fa9b10f53c3a17b3096020657d67775decd435cefd95a1d85da501c922703bd4bcce",
+        "client": "8484c235ed15f67ec343f18dc922320e330e3cfccd51895df51db9df8dd9fa9b10f53c3a17b3096020657d67775decd435cefd95a1d85da501c922703bd4bcce",
+        "match": true
+      },
+      {
+        "line": 1469,
+        "origin": "replay-client-broadcast",
+        "kind": "mod",
+        "server": "9a6c96f611f533a48885969426f4ec7272d8f94572f7e5485a953a2219ef0c6223ac4fa3e06bf6bf082a29156a5507e096180e09ec29ba21af66606cc6ba0eb4",
+        "client": "9a6c96f611f533a48885969426f4ec7272d8f94572f7e5485a953a2219ef0c6223ac4fa3e06bf6bf082a29156a5507e096180e09ec29ba21af66606cc6ba0eb4",
+        "match": true
+      },
+      {
+        "line": 1485,
+        "origin": "replay-client-broadcast",
+        "kind": "map",
+        "server": "8484c235ed15f67ec343f18dc922320e330e3cfccd51895df51db9df8dd9fa9b10f53c3a17b3096020657d67775decd435cefd95a1d85da501c922703bd4bcce",
+        "client": "8484c235ed15f67ec343f18dc922320e330e3cfccd51895df51db9df8dd9fa9b10f53c3a17b3096020657d67775decd435cefd95a1d85da501c922703bd4bcce",
+        "match": true
+      },
+      {
+        "line": 1488,
+        "origin": "replay-client-broadcast",
+        "kind": "mod",
+        "server": "9a6c96f611f533a48885969426f4ec7272d8f94572f7e5485a953a2219ef0c6223ac4fa3e06bf6bf082a29156a5507e096180e09ec29ba21af66606cc6ba0eb4",
+        "client": "9a6c96f611f533a48885969426f4ec7272d8f94572f7e5485a953a2219ef0c6223ac4fa3e06bf6bf082a29156a5507e096180e09ec29ba21af66606cc6ba0eb4",
+        "match": true
+      },
+      {
+        "line": 1491,
+        "origin": "replay-client-broadcast",
+        "kind": "map",
+        "server": "8484c235ed15f67ec343f18dc922320e330e3cfccd51895df51db9df8dd9fa9b10f53c3a17b3096020657d67775decd435cefd95a1d85da501c922703bd4bcce",
+        "client": "8484c235ed15f67ec343f18dc922320e330e3cfccd51895df51db9df8dd9fa9b10f53c3a17b3096020657d67775decd435cefd95a1d85da501c922703bd4bcce",
+        "match": true
+      },
+      {
+        "line": 1494,
+        "origin": "replay-client-broadcast",
+        "kind": "mod",
+        "server": "9a6c96f611f533a48885969426f4ec7272d8f94572f7e5485a953a2219ef0c6223ac4fa3e06bf6bf082a29156a5507e096180e09ec29ba21af66606cc6ba0eb4",
+        "client": "9a6c96f611f533a48885969426f4ec7272d8f94572f7e5485a953a2219ef0c6223ac4fa3e06bf6bf082a29156a5507e096180e09ec29ba21af66606cc6ba0eb4",
+        "match": true
+      },
+      {
+        "line": 1497,
+        "origin": "replay-client-broadcast",
+        "kind": "map",
+        "server": "8484c235ed15f67ec343f18dc922320e330e3cfccd51895df51db9df8dd9fa9b10f53c3a17b3096020657d67775decd435cefd95a1d85da501c922703bd4bcce",
+        "client": "8484c235ed15f67ec343f18dc922320e330e3cfccd51895df51db9df8dd9fa9b10f53c3a17b3096020657d67775decd435cefd95a1d85da501c922703bd4bcce",
+        "match": true
+      },
+      {
+        "line": 1500,
+        "origin": "replay-client-broadcast",
+        "kind": "mod",
+        "server": "9a6c96f611f533a48885969426f4ec7272d8f94572f7e5485a953a2219ef0c6223ac4fa3e06bf6bf082a29156a5507e096180e09ec29ba21af66606cc6ba0eb4",
+        "client": "9a6c96f611f533a48885969426f4ec7272d8f94572f7e5485a953a2219ef0c6223ac4fa3e06bf6bf082a29156a5507e096180e09ec29ba21af66606cc6ba0eb4",
+        "match": true
+      }
+    ],
+    "direct_pregame_warnings": [],
+    "observed_current_pregame_completion": true
+  },
+  {
+    "replay_id": "8b30c46a096d3a2b3fd31580ff3f7581",
+    "engine_log_sha256": "0f8fbd3f82e9e3ba02b2cf1aaf5b6ad2740d754b1b85e4d52a4069307ee368c8",
+    "engine_archive_audit": {
+      "compatible": false,
+      "errors": [
+        "missing or mismatched map/game checksums"
+      ],
+      "desync_warning_count": 0,
+      "desync_frames": []
+    },
+    "reported_checksum_records": [
+      {
+        "line": 1503,
+        "origin": "replay-client-broadcast",
+        "kind": "map",
+        "server": "89e44793f2ba4b35dfb2b5d37e9736e5a247698a35a6989a2603017d9a93a50bc37f5756053de6855e2cbdadfd05c154886a78461b50717f251814c5a58612c1",
+        "client": "89e44793f2ba4b35dfb2b5d37e9736e5a247698a35a6989a2603017d9a93a50bc37f5756053de6855e2cbdadfd05c154886a78461b50717f251814c5a58612c1",
+        "match": true
+      },
+      {
+        "line": 1506,
+        "origin": "replay-client-broadcast",
+        "kind": "mod",
+        "server": "9a6c96f611f533a48885969426f4ec7272d8f94572f7e5485a953a2219ef0c6223ac4fa3e06bf6bf082a29156a5507e096180e09ec29ba21af66606cc6ba0eb4",
+        "client": "9a6c96f611f533a48885969426f4ec7272d8f94572f7e5485a953a2219ef0c6223ac4fa3e06bf6bf082a29156a5507e096180e09ec29ba21af66606cc6ba0eb4",
+        "match": true
+      },
+      {
+        "line": 1516,
+        "origin": "replay-client-broadcast",
+        "kind": "map",
+        "server": "89e44793f2ba4b35dfb2b5d37e9736e5a247698a35a6989a2603017d9a93a50bc37f5756053de6855e2cbdadfd05c154886a78461b50717f251814c5a58612c1",
+        "client": "89e44793f2ba4b35dfb2b5d37e9736e5a247698a35a6989a2603017d9a93a50bc37f5756053de6855e2cbdadfd05c154886a78461b50717f251814c5a58612c1",
+        "match": true
+      },
+      {
+        "line": 1519,
+        "origin": "replay-client-broadcast",
+        "kind": "mod",
+        "server": "9a6c96f611f533a48885969426f4ec7272d8f94572f7e5485a953a2219ef0c6223ac4fa3e06bf6bf082a29156a5507e096180e09ec29ba21af66606cc6ba0eb4",
+        "client": "ff22966a30e7962422f186a564a021e447fe40dca1b1604f56047921ee75011b7ec926f3d97bca0a21aff35b807ab48bf8b78acee1206a14cfd5bffff4960a3a",
+        "match": false
+      },
+      {
+        "line": 1525,
+        "origin": "replay-client-broadcast",
+        "kind": "map",
+        "server": "89e44793f2ba4b35dfb2b5d37e9736e5a247698a35a6989a2603017d9a93a50bc37f5756053de6855e2cbdadfd05c154886a78461b50717f251814c5a58612c1",
+        "client": "89e44793f2ba4b35dfb2b5d37e9736e5a247698a35a6989a2603017d9a93a50bc37f5756053de6855e2cbdadfd05c154886a78461b50717f251814c5a58612c1",
+        "match": true
+      },
+      {
+        "line": 1528,
+        "origin": "replay-client-broadcast",
+        "kind": "mod",
+        "server": "9a6c96f611f533a48885969426f4ec7272d8f94572f7e5485a953a2219ef0c6223ac4fa3e06bf6bf082a29156a5507e096180e09ec29ba21af66606cc6ba0eb4",
+        "client": "9a6c96f611f533a48885969426f4ec7272d8f94572f7e5485a953a2219ef0c6223ac4fa3e06bf6bf082a29156a5507e096180e09ec29ba21af66606cc6ba0eb4",
+        "match": true
+      },
+      {
+        "line": 1540,
+        "origin": "replay-client-broadcast",
+        "kind": "map",
+        "server": "89e44793f2ba4b35dfb2b5d37e9736e5a247698a35a6989a2603017d9a93a50bc37f5756053de6855e2cbdadfd05c154886a78461b50717f251814c5a58612c1",
+        "client": "89e44793f2ba4b35dfb2b5d37e9736e5a247698a35a6989a2603017d9a93a50bc37f5756053de6855e2cbdadfd05c154886a78461b50717f251814c5a58612c1",
+        "match": true
+      },
+      {
+        "line": 1543,
+        "origin": "replay-client-broadcast",
+        "kind": "mod",
+        "server": "9a6c96f611f533a48885969426f4ec7272d8f94572f7e5485a953a2219ef0c6223ac4fa3e06bf6bf082a29156a5507e096180e09ec29ba21af66606cc6ba0eb4",
+        "client": "9a6c96f611f533a48885969426f4ec7272d8f94572f7e5485a953a2219ef0c6223ac4fa3e06bf6bf082a29156a5507e096180e09ec29ba21af66606cc6ba0eb4",
+        "match": true
+      },
+      {
+        "line": 1549,
+        "origin": "replay-client-broadcast",
+        "kind": "map",
+        "server": "89e44793f2ba4b35dfb2b5d37e9736e5a247698a35a6989a2603017d9a93a50bc37f5756053de6855e2cbdadfd05c154886a78461b50717f251814c5a58612c1",
+        "client": "89e44793f2ba4b35dfb2b5d37e9736e5a247698a35a6989a2603017d9a93a50bc37f5756053de6855e2cbdadfd05c154886a78461b50717f251814c5a58612c1",
+        "match": true
+      },
+      {
+        "line": 1552,
+        "origin": "replay-client-broadcast",
+        "kind": "mod",
+        "server": "9a6c96f611f533a48885969426f4ec7272d8f94572f7e5485a953a2219ef0c6223ac4fa3e06bf6bf082a29156a5507e096180e09ec29ba21af66606cc6ba0eb4",
+        "client": "9a6c96f611f533a48885969426f4ec7272d8f94572f7e5485a953a2219ef0c6223ac4fa3e06bf6bf082a29156a5507e096180e09ec29ba21af66606cc6ba0eb4",
+        "match": true
+      },
+      {
+        "line": 1555,
+        "origin": "replay-client-broadcast",
+        "kind": "map",
+        "server": "89e44793f2ba4b35dfb2b5d37e9736e5a247698a35a6989a2603017d9a93a50bc37f5756053de6855e2cbdadfd05c154886a78461b50717f251814c5a58612c1",
+        "client": "89e44793f2ba4b35dfb2b5d37e9736e5a247698a35a6989a2603017d9a93a50bc37f5756053de6855e2cbdadfd05c154886a78461b50717f251814c5a58612c1",
+        "match": true
+      },
+      {
+        "line": 1558,
+        "origin": "replay-client-broadcast",
+        "kind": "mod",
+        "server": "9a6c96f611f533a48885969426f4ec7272d8f94572f7e5485a953a2219ef0c6223ac4fa3e06bf6bf082a29156a5507e096180e09ec29ba21af66606cc6ba0eb4",
+        "client": "9a6c96f611f533a48885969426f4ec7272d8f94572f7e5485a953a2219ef0c6223ac4fa3e06bf6bf082a29156a5507e096180e09ec29ba21af66606cc6ba0eb4",
+        "match": true
+      },
+      {
+        "line": 1561,
+        "origin": "replay-client-broadcast",
+        "kind": "map",
+        "server": "89e44793f2ba4b35dfb2b5d37e9736e5a247698a35a6989a2603017d9a93a50bc37f5756053de6855e2cbdadfd05c154886a78461b50717f251814c5a58612c1",
+        "client": "89e44793f2ba4b35dfb2b5d37e9736e5a247698a35a6989a2603017d9a93a50bc37f5756053de6855e2cbdadfd05c154886a78461b50717f251814c5a58612c1",
+        "match": true
+      },
+      {
+        "line": 1564,
+        "origin": "replay-client-broadcast",
+        "kind": "mod",
+        "server": "9a6c96f611f533a48885969426f4ec7272d8f94572f7e5485a953a2219ef0c6223ac4fa3e06bf6bf082a29156a5507e096180e09ec29ba21af66606cc6ba0eb4",
+        "client": "9a6c96f611f533a48885969426f4ec7272d8f94572f7e5485a953a2219ef0c6223ac4fa3e06bf6bf082a29156a5507e096180e09ec29ba21af66606cc6ba0eb4",
+        "match": true
+      },
+      {
+        "line": 1573,
+        "origin": "replay-client-broadcast",
+        "kind": "map",
+        "server": "89e44793f2ba4b35dfb2b5d37e9736e5a247698a35a6989a2603017d9a93a50bc37f5756053de6855e2cbdadfd05c154886a78461b50717f251814c5a58612c1",
+        "client": "89e44793f2ba4b35dfb2b5d37e9736e5a247698a35a6989a2603017d9a93a50bc37f5756053de6855e2cbdadfd05c154886a78461b50717f251814c5a58612c1",
+        "match": true
+      },
+      {
+        "line": 1576,
+        "origin": "replay-client-broadcast",
+        "kind": "mod",
+        "server": "9a6c96f611f533a48885969426f4ec7272d8f94572f7e5485a953a2219ef0c6223ac4fa3e06bf6bf082a29156a5507e096180e09ec29ba21af66606cc6ba0eb4",
+        "client": "9a6c96f611f533a48885969426f4ec7272d8f94572f7e5485a953a2219ef0c6223ac4fa3e06bf6bf082a29156a5507e096180e09ec29ba21af66606cc6ba0eb4",
+        "match": true
+      },
+      {
+        "line": 1590,
+        "origin": "replay-client-broadcast",
+        "kind": "map",
+        "server": "89e44793f2ba4b35dfb2b5d37e9736e5a247698a35a6989a2603017d9a93a50bc37f5756053de6855e2cbdadfd05c154886a78461b50717f251814c5a58612c1",
+        "client": "89e44793f2ba4b35dfb2b5d37e9736e5a247698a35a6989a2603017d9a93a50bc37f5756053de6855e2cbdadfd05c154886a78461b50717f251814c5a58612c1",
+        "match": true
+      },
+      {
+        "line": 1593,
+        "origin": "replay-client-broadcast",
+        "kind": "mod",
+        "server": "9a6c96f611f533a48885969426f4ec7272d8f94572f7e5485a953a2219ef0c6223ac4fa3e06bf6bf082a29156a5507e096180e09ec29ba21af66606cc6ba0eb4",
+        "client": "9a6c96f611f533a48885969426f4ec7272d8f94572f7e5485a953a2219ef0c6223ac4fa3e06bf6bf082a29156a5507e096180e09ec29ba21af66606cc6ba0eb4",
+        "match": true
+      },
+      {
+        "line": 1603,
+        "origin": "replay-client-broadcast",
+        "kind": "map",
+        "server": "89e44793f2ba4b35dfb2b5d37e9736e5a247698a35a6989a2603017d9a93a50bc37f5756053de6855e2cbdadfd05c154886a78461b50717f251814c5a58612c1",
+        "client": "89e44793f2ba4b35dfb2b5d37e9736e5a247698a35a6989a2603017d9a93a50bc37f5756053de6855e2cbdadfd05c154886a78461b50717f251814c5a58612c1",
+        "match": true
+      },
+      {
+        "line": 1606,
+        "origin": "replay-client-broadcast",
+        "kind": "mod",
+        "server": "9a6c96f611f533a48885969426f4ec7272d8f94572f7e5485a953a2219ef0c6223ac4fa3e06bf6bf082a29156a5507e096180e09ec29ba21af66606cc6ba0eb4",
+        "client": "9a6c96f611f533a48885969426f4ec7272d8f94572f7e5485a953a2219ef0c6223ac4fa3e06bf6bf082a29156a5507e096180e09ec29ba21af66606cc6ba0eb4",
+        "match": true
+      }
+    ],
+    "direct_pregame_warnings": [],
+    "observed_current_pregame_completion": true
+  }
+]
