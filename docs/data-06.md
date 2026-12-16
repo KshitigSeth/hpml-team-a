@@ -34,8 +34,8 @@ frames in each captured perspective, and the independent audit verified all
 584 requested-order joins. Playback took 237.92 of 247.01 batch seconds under
 the single-worker pilot limits.
 
-Restore the [pilot shard](../evidence/data-08/raw-expansion-pilot-v1/index.json)
-to a fresh directory and verify all 25 files with:
+The following command restores the [pilot shard](../evidence/data-08/raw-expansion-pilot-v1/index.json)
+to a fresh directory and verifies all 25 files.
 
 ```bash
 python3 scripts/restore_data05.py \
@@ -78,6 +78,39 @@ For earlier capacity planning, the [historical serial measurements](../evidence/
 put 980 new runs at about 230 hours and 272 GB of retained raw output on the prior workload.
 Playback accounted for 97.5% of time in the timed stages. Replace that estimate
 with the measured Linux worker results.
+
+### Measured on Google Compute Engine
+
+The [scaling report](../evidence/data-06/gcp-scaling.json) records the same eight
+first-version BAR replays at 1, 2, and 4 workers on one Linux x86-64
+N2 VM with 8 vCPUs and 32 GiB RAM. Each run used the 100 GB balanced
+persistent disk, a 6-vCPU cgroup quota, a 24 GiB memory cap, and no swap.
+Each worker count was measured once. We verified the asset cache before
+timing and used the same requested replay speed for every run.
+
+| Workers | Validated games/hour | Validated player-hours/day | CPU-hours/game | Peak memory (GiB) | Mean bytes/game (MiB) | Speedup | Efficiency |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | 9.55 | 78.07 | 0.146 | 5.76 | 59.41 | 1.00× | 100.0% |
+| 2 | 14.26 | 116.53 | 0.163 | 10.26 | 59.41 | 1.49× | 74.6% |
+| 4 | 19.19 | 156.84 | 0.176 | 19.02 | 59.41 | 2.01× | 50.2% |
+
+All three runs validated eight of eight games with zero failed attempts
+and zero time spent retrying. The byte hashes matched across all three
+worker counts for the 13 stable output files per replay.
+
+Playback took 2,832 of 3,014 serial batch seconds (94%). The exporter
+recorded 369 seconds collecting observations, 371 seconds encoding
+them, and about 3.4 seconds writing them. Decoding and joining took about
+61 seconds combined. SpeedMetal took 15.9 minutes in serial playback
+and 16.9 minutes in the four-worker run. Its long tail kept the batch
+running after the other workers finished. The [per-match timings](../evidence/data-06/gcp-scaling-match-timings.json)
+show each replay’s start offset and stage durations.
+
+Four workers gave the highest measured throughput and stayed below the
+memory cap. We used that configuration for the first second-version
+expansion wave. Applying the benchmark rate to 980 replays of the same
+mix gives roughly 51 VM hours. Use the second-version wave to estimate
+the actual expansion rate and storage needs.
 
 ## Restart proof
 

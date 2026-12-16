@@ -1,0 +1,1736 @@
+{
+  "1": [
+    {
+      "replay_id": "b2b2b16ae0eaaba8b65de4a93a044d40",
+      "map": "Isidis crack 1.1",
+      "replay_duration_seconds": 453.6,
+      "wall_seconds_from_batch_start": 0.0,
+      "capture_attempt_wall_seconds": 226.30127505099995,
+      "stages": {
+        "decode": {
+          "wall_seconds": 0.27,
+          "user_seconds": 0.24,
+          "system_seconds": 0.02,
+          "peak_rss_kib": 30940,
+          "exit_status": 0,
+          "command": [
+            "/usr/bin/python3",
+            "/home/ks4194/hpml/scripts/parse_bar_demo.py",
+            "/home/ks4194/hpml/runtime/data06/demos/b2b2b16ae0eaaba8b65de4a93a044d40.sdfz",
+            "--out",
+            "/home/ks4194/hpml/output/person-3/bench-1/matches/b2b2b16ae0eaaba8b65de4a93a044d40/attempt-000001/run/decoded"
+          ],
+          "started_unix": 1797412378.70975,
+          "process_returncode": 0
+        },
+        "playback": {
+          "wall_seconds": 208.53,
+          "user_seconds": 276.71,
+          "system_seconds": 16.29,
+          "peak_rss_kib": 4835208,
+          "exit_status": 0,
+          "command": [
+            "bash",
+            "/home/ks4194/hpml/scripts/run_replay.sh",
+            "/home/ks4194/hpml/runtime/engine",
+            "/home/ks4194/hpml/output/person-3/bench-1/matches/b2b2b16ae0eaaba8b65de4a93a044d40/attempt-000001/run/data",
+            "/home/ks4194/hpml/runtime/data06/demos/b2b2b16ae0eaaba8b65de4a93a044d40.sdfz"
+          ],
+          "started_unix": 1797412379.2952466,
+          "process_returncode": 0
+        },
+        "join": {
+          "wall_seconds": 5.79,
+          "user_seconds": 5.67,
+          "system_seconds": 0.1,
+          "peak_rss_kib": 26280,
+          "exit_status": 0,
+          "command": [
+            "/usr/bin/python3",
+            "/home/ks4194/hpml/scripts/join_state_commands.py",
+            "--states",
+            "/home/ks4194/hpml/output/person-3/bench-1/matches/b2b2b16ae0eaaba8b65de4a93a044d40/attempt-000001/run/data/bar_state_frames.native.bin",
+            "--commands",
+            "/home/ks4194/hpml/output/person-3/bench-1/matches/b2b2b16ae0eaaba8b65de4a93a044d40/attempt-000001/run/decoded/commands.jsonl",
+            "--startscript",
+            "/home/ks4194/hpml/output/person-3/bench-1/matches/b2b2b16ae0eaaba8b65de4a93a044d40/attempt-000001/run/decoded/startscript.txt",
+            "--end-frame",
+            "13604",
+            "--out",
+            "/home/ks4194/hpml/output/person-3/bench-1/matches/b2b2b16ae0eaaba8b65de4a93a044d40/attempt-000001/run/paired",
+            "--state-mode",
+            "reference"
+          ],
+          "started_unix": 1797412587.8399298,
+          "process_returncode": 0
+        }
+      },
+      "playback_instrumentation": {
+        "query_seconds": 20.75062370300293,
+        "encode_seconds": 22.3884334564209,
+        "write_seconds": 0.336999326944351,
+        "flush_seconds": 0.000999999931082
+      }
+    },
+    {
+      "replay_id": "e680b26a14e52b68c49dcb3a3abce6e8",
+      "map": "Altair_Crossing_V4.1",
+      "replay_duration_seconds": 463.8,
+      "wall_seconds_from_batch_start": 226.3022768497467,
+      "capture_attempt_wall_seconds": 209.609890005,
+      "stages": {
+        "decode": {
+          "wall_seconds": 0.11,
+          "user_seconds": 0.09,
+          "system_seconds": 0.01,
+          "peak_rss_kib": 21040,
+          "exit_status": 0,
+          "command": [
+            "/usr/bin/python3",
+            "/home/ks4194/hpml/scripts/parse_bar_demo.py",
+            "/home/ks4194/hpml/runtime/data06/demos/e680b26a14e52b68c49dcb3a3abce6e8.sdfz",
+            "--out",
+            "/home/ks4194/hpml/output/person-3/bench-1/matches/e680b26a14e52b68c49dcb3a3abce6e8/attempt-000001/run/decoded"
+          ],
+          "started_unix": 1797412605.013046,
+          "process_returncode": 0
+        },
+        "playback": {
+          "wall_seconds": 199.89,
+          "user_seconds": 292.62,
+          "system_seconds": 24.01,
+          "peak_rss_kib": 4622160,
+          "exit_status": 0,
+          "command": [
+            "bash",
+            "/home/ks4194/hpml/scripts/run_replay.sh",
+            "/home/ks4194/hpml/runtime/engine",
+            "/home/ks4194/hpml/output/person-3/bench-1/matches/e680b26a14e52b68c49dcb3a3abce6e8/attempt-000001/run/data",
+            "/home/ks4194/hpml/runtime/data06/demos/e680b26a14e52b68c49dcb3a3abce6e8.sdfz"
+          ],
+          "started_unix": 1797412605.243193,
+          "process_returncode": 0
+        },
+        "join": {
+          "wall_seconds": 3.1,
+          "user_seconds": 3.04,
+          "system_seconds": 0.04,
+          "peak_rss_kib": 25348,
+          "exit_status": 0,
+          "command": [
+            "/usr/bin/python3",
+            "/home/ks4194/hpml/scripts/join_state_commands.py",
+            "--states",
+            "/home/ks4194/hpml/output/person-3/bench-1/matches/e680b26a14e52b68c49dcb3a3abce6e8/attempt-000001/run/data/bar_state_frames.native.bin",
+            "--commands",
+            "/home/ks4194/hpml/output/person-3/bench-1/matches/e680b26a14e52b68c49dcb3a3abce6e8/attempt-000001/run/decoded/commands.jsonl",
+            "--startscript",
+            "/home/ks4194/hpml/output/person-3/bench-1/matches/e680b26a14e52b68c49dcb3a3abce6e8/attempt-000001/run/decoded/startscript.txt",
+            "--end-frame",
+            "13909",
+            "--out",
+            "/home/ks4194/hpml/output/person-3/bench-1/matches/e680b26a14e52b68c49dcb3a3abce6e8/attempt-000001/run/paired",
+            "--state-mode",
+            "reference"
+          ],
+          "started_unix": 1797412805.1440709,
+          "process_returncode": 0
+        }
+      },
+      "playback_instrumentation": {
+        "query_seconds": 12.058475494384766,
+        "encode_seconds": 12.621172904968262,
+        "write_seconds": 0.25200030207634,
+        "flush_seconds": 0.002999999793246
+      }
+    },
+    {
+      "replay_id": "0826b26a1a437409a7511c93f6d6e253",
+      "map": "Altair_Crossing_V4.1",
+      "replay_duration_seconds": 475.033,
+      "wall_seconds_from_batch_start": 435.9127721786499,
+      "capture_attempt_wall_seconds": 238.97851227700005,
+      "stages": {
+        "decode": {
+          "wall_seconds": 0.09,
+          "user_seconds": 0.08,
+          "system_seconds": 0.01,
+          "peak_rss_kib": 20252,
+          "exit_status": 0,
+          "command": [
+            "/usr/bin/python3",
+            "/home/ks4194/hpml/scripts/parse_bar_demo.py",
+            "/home/ks4194/hpml/runtime/data06/demos/0826b26a1a437409a7511c93f6d6e253.sdfz",
+            "--out",
+            "/home/ks4194/hpml/output/person-3/bench-1/matches/0826b26a1a437409a7511c93f6d6e253/attempt-000001/run/decoded"
+          ],
+          "started_unix": 1797412814.6191328,
+          "process_returncode": 0
+        },
+        "playback": {
+          "wall_seconds": 228.88,
+          "user_seconds": 336.06,
+          "system_seconds": 27.46,
+          "peak_rss_kib": 4623132,
+          "exit_status": 0,
+          "command": [
+            "bash",
+            "/home/ks4194/hpml/scripts/run_replay.sh",
+            "/home/ks4194/hpml/runtime/engine",
+            "/home/ks4194/hpml/output/person-3/bench-1/matches/0826b26a1a437409a7511c93f6d6e253/attempt-000001/run/data",
+            "/home/ks4194/hpml/runtime/data06/demos/0826b26a1a437409a7511c93f6d6e253.sdfz"
+          ],
+          "started_unix": 1797412814.8279805,
+          "process_returncode": 0
+        },
+        "join": {
+          "wall_seconds": 3.22,
+          "user_seconds": 3.18,
+          "system_seconds": 0.03,
+          "peak_rss_kib": 25308,
+          "exit_status": 0,
+          "command": [
+            "/usr/bin/python3",
+            "/home/ks4194/hpml/scripts/join_state_commands.py",
+            "--states",
+            "/home/ks4194/hpml/output/person-3/bench-1/matches/0826b26a1a437409a7511c93f6d6e253/attempt-000001/run/data/bar_state_frames.native.bin",
+            "--commands",
+            "/home/ks4194/hpml/output/person-3/bench-1/matches/0826b26a1a437409a7511c93f6d6e253/attempt-000001/run/decoded/commands.jsonl",
+            "--startscript",
+            "/home/ks4194/hpml/output/person-3/bench-1/matches/0826b26a1a437409a7511c93f6d6e253/attempt-000001/run/decoded/startscript.txt",
+            "--end-frame",
+            "14249",
+            "--out",
+            "/home/ks4194/hpml/output/person-3/bench-1/matches/0826b26a1a437409a7511c93f6d6e253/attempt-000001/run/paired",
+            "--state-mode",
+            "reference"
+          ],
+          "started_unix": 1797413043.7198331,
+          "process_returncode": 0
+        }
+      },
+      "playback_instrumentation": {
+        "query_seconds": 14.014561653137207,
+        "encode_seconds": 14.16029167175293,
+        "write_seconds": 0.243000313639641,
+        "flush_seconds": 0.0
+      }
+    },
+    {
+      "replay_id": "326cb16ab00eda55152b7a10a7e5433b",
+      "map": "Red Comet Remake 1.8",
+      "replay_duration_seconds": 600.967,
+      "wall_seconds_from_batch_start": 674.891783952713,
+      "capture_attempt_wall_seconds": 282.9626529929999,
+      "stages": {
+        "decode": {
+          "wall_seconds": 0.15,
+          "user_seconds": 0.13,
+          "system_seconds": 0.01,
+          "peak_rss_kib": 23284,
+          "exit_status": 0,
+          "command": [
+            "/usr/bin/python3",
+            "/home/ks4194/hpml/scripts/parse_bar_demo.py",
+            "/home/ks4194/hpml/runtime/data06/demos/326cb16ab00eda55152b7a10a7e5433b.sdfz",
+            "--out",
+            "/home/ks4194/hpml/output/person-3/bench-1/matches/326cb16ab00eda55152b7a10a7e5433b/attempt-000001/run/decoded"
+          ],
+          "started_unix": 1797413053.627422,
+          "process_returncode": 0
+        },
+        "playback": {
+          "wall_seconds": 266.91,
+          "user_seconds": 347.85,
+          "system_seconds": 18.92,
+          "peak_rss_kib": 5008160,
+          "exit_status": 0,
+          "command": [
+            "bash",
+            "/home/ks4194/hpml/scripts/run_replay.sh",
+            "/home/ks4194/hpml/runtime/engine",
+            "/home/ks4194/hpml/output/person-3/bench-1/matches/326cb16ab00eda55152b7a10a7e5433b/attempt-000001/run/data",
+            "/home/ks4194/hpml/runtime/data06/demos/326cb16ab00eda55152b7a10a7e5433b.sdfz"
+          ],
+          "started_unix": 1797413053.928337,
+          "process_returncode": 0
+        },
+        "join": {
+          "wall_seconds": 5.22,
+          "user_seconds": 5.14,
+          "system_seconds": 0.07,
+          "peak_rss_kib": 26132,
+          "exit_status": 0,
+          "command": [
+            "/usr/bin/python3",
+            "/home/ks4194/hpml/scripts/join_state_commands.py",
+            "--states",
+            "/home/ks4194/hpml/output/person-3/bench-1/matches/326cb16ab00eda55152b7a10a7e5433b/attempt-000001/run/data/bar_state_frames.native.bin",
+            "--commands",
+            "/home/ks4194/hpml/output/person-3/bench-1/matches/326cb16ab00eda55152b7a10a7e5433b/attempt-000001/run/decoded/commands.jsonl",
+            "--startscript",
+            "/home/ks4194/hpml/output/person-3/bench-1/matches/326cb16ab00eda55152b7a10a7e5433b/attempt-000001/run/decoded/startscript.txt",
+            "--end-frame",
+            "18026",
+            "--out",
+            "/home/ks4194/hpml/output/person-3/bench-1/matches/326cb16ab00eda55152b7a10a7e5433b/attempt-000001/run/paired",
+            "--state-mode",
+            "reference"
+          ],
+          "started_unix": 1797413320.8491216,
+          "process_returncode": 0
+        }
+      },
+      "playback_instrumentation": {
+        "query_seconds": 22.840129852294922,
+        "encode_seconds": 24.034156799316406,
+        "write_seconds": 0.367998778820038,
+        "flush_seconds": 0.002999999793246
+      }
+    },
+    {
+      "replay_id": "beb5b16aa654fd087da54b7ebcb973f7",
+      "map": "Aurelia v4.1",
+      "replay_duration_seconds": 686.033,
+      "wall_seconds_from_batch_start": 957.855001449585,
+      "capture_attempt_wall_seconds": 344.14391828299995,
+      "stages": {
+        "decode": {
+          "wall_seconds": 0.17,
+          "user_seconds": 0.15,
+          "system_seconds": 0.01,
+          "peak_rss_kib": 24496,
+          "exit_status": 0,
+          "command": [
+            "/usr/bin/python3",
+            "/home/ks4194/hpml/scripts/parse_bar_demo.py",
+            "/home/ks4194/hpml/runtime/data06/demos/beb5b16aa654fd087da54b7ebcb973f7.sdfz",
+            "--out",
+            "/home/ks4194/hpml/output/person-3/bench-1/matches/beb5b16aa654fd087da54b7ebcb973f7/attempt-000001/run/decoded"
+          ],
+          "started_unix": 1797413336.5731094,
+          "process_returncode": 0
+        },
+        "playback": {
+          "wall_seconds": 323.92,
+          "user_seconds": 416.84,
+          "system_seconds": 23.49,
+          "peak_rss_kib": 5144300,
+          "exit_status": 0,
+          "command": [
+            "bash",
+            "/home/ks4194/hpml/scripts/run_replay.sh",
+            "/home/ks4194/hpml/runtime/engine",
+            "/home/ks4194/hpml/output/person-3/bench-1/matches/beb5b16aa654fd087da54b7ebcb973f7/attempt-000001/run/data",
+            "/home/ks4194/hpml/runtime/data06/demos/beb5b16aa654fd087da54b7ebcb973f7.sdfz"
+          ],
+          "started_unix": 1797413336.9529119,
+          "process_returncode": 0
+        },
+        "join": {
+          "wall_seconds": 6.64,
+          "user_seconds": 6.54,
+          "system_seconds": 0.09,
+          "peak_rss_kib": 27772,
+          "exit_status": 0,
+          "command": [
+            "/usr/bin/python3",
+            "/home/ks4194/hpml/scripts/join_state_commands.py",
+            "--states",
+            "/home/ks4194/hpml/output/person-3/bench-1/matches/beb5b16aa654fd087da54b7ebcb973f7/attempt-000001/run/data/bar_state_frames.native.bin",
+            "--commands",
+            "/home/ks4194/hpml/output/person-3/bench-1/matches/beb5b16aa654fd087da54b7ebcb973f7/attempt-000001/run/decoded/commands.jsonl",
+            "--startscript",
+            "/home/ks4194/hpml/output/person-3/bench-1/matches/beb5b16aa654fd087da54b7ebcb973f7/attempt-000001/run/decoded/startscript.txt",
+            "--end-frame",
+            "20575",
+            "--out",
+            "/home/ks4194/hpml/output/person-3/bench-1/matches/beb5b16aa654fd087da54b7ebcb973f7/attempt-000001/run/paired",
+            "--state-mode",
+            "reference"
+          ],
+          "started_unix": 1797413660.8813262,
+          "process_returncode": 0
+        }
+      },
+      "playback_instrumentation": {
+        "query_seconds": 36.79051971435547,
+        "encode_seconds": 37.342750549316406,
+        "write_seconds": 0.448997765779495,
+        "flush_seconds": 0.000999999931082
+      }
+    },
+    {
+      "replay_id": "d2b6b16a453a0b1db4c263d5aa0bc683",
+      "map": "Great Divide V1",
+      "replay_duration_seconds": 721.5,
+      "wall_seconds_from_batch_start": 1301.9994604587555,
+      "capture_attempt_wall_seconds": 346.14794317200017,
+      "stages": {
+        "decode": {
+          "wall_seconds": 0.14,
+          "user_seconds": 0.12,
+          "system_seconds": 0.01,
+          "peak_rss_kib": 22812,
+          "exit_status": 0,
+          "command": [
+            "/usr/bin/python3",
+            "/home/ks4194/hpml/scripts/parse_bar_demo.py",
+            "/home/ks4194/hpml/runtime/data06/demos/d2b6b16a453a0b1db4c263d5aa0bc683.sdfz",
+            "--out",
+            "/home/ks4194/hpml/output/person-3/bench-1/matches/d2b6b16a453a0b1db4c263d5aa0bc683/attempt-000001/run/decoded"
+          ],
+          "started_unix": 1797413680.712715,
+          "process_returncode": 0
+        },
+        "playback": {
+          "wall_seconds": 328.92,
+          "user_seconds": 450.95,
+          "system_seconds": 35.84,
+          "peak_rss_kib": 4614648,
+          "exit_status": 0,
+          "command": [
+            "bash",
+            "/home/ks4194/hpml/scripts/run_replay.sh",
+            "/home/ks4194/hpml/runtime/engine",
+            "/home/ks4194/hpml/output/person-3/bench-1/matches/d2b6b16a453a0b1db4c263d5aa0bc683/attempt-000001/run/data",
+            "/home/ks4194/hpml/runtime/data06/demos/d2b6b16a453a0b1db4c263d5aa0bc683.sdfz"
+          ],
+          "started_unix": 1797413680.9941673,
+          "process_returncode": 0
+        },
+        "join": {
+          "wall_seconds": 5.66,
+          "user_seconds": 5.59,
+          "system_seconds": 0.05,
+          "peak_rss_kib": 27116,
+          "exit_status": 0,
+          "command": [
+            "/usr/bin/python3",
+            "/home/ks4194/hpml/scripts/join_state_commands.py",
+            "--states",
+            "/home/ks4194/hpml/output/person-3/bench-1/matches/d2b6b16a453a0b1db4c263d5aa0bc683/attempt-000001/run/data/bar_state_frames.native.bin",
+            "--commands",
+            "/home/ks4194/hpml/output/person-3/bench-1/matches/d2b6b16a453a0b1db4c263d5aa0bc683/attempt-000001/run/decoded/commands.jsonl",
+            "--startscript",
+            "/home/ks4194/hpml/output/person-3/bench-1/matches/d2b6b16a453a0b1db4c263d5aa0bc683/attempt-000001/run/decoded/startscript.txt",
+            "--end-frame",
+            "21642",
+            "--out",
+            "/home/ks4194/hpml/output/person-3/bench-1/matches/d2b6b16a453a0b1db4c263d5aa0bc683/attempt-000001/run/paired",
+            "--state-mode",
+            "reference"
+          ],
+          "started_unix": 1797414009.9221773,
+          "process_returncode": 0
+        }
+      },
+      "playback_instrumentation": {
+        "query_seconds": 35.360774993896484,
+        "encode_seconds": 33.91217803955078,
+        "write_seconds": 0.449997752904892,
+        "flush_seconds": 0.000999999931082
+      }
+    },
+    {
+      "replay_id": "e5d8b26a7a914754152326abb16c2a9c",
+      "map": "Red Comet Remake 1.8",
+      "replay_duration_seconds": 727.033,
+      "wall_seconds_from_batch_start": 1648.1479790210724,
+      "capture_attempt_wall_seconds": 344.3346412769997,
+      "stages": {
+        "decode": {
+          "wall_seconds": 0.19,
+          "user_seconds": 0.16,
+          "system_seconds": 0.02,
+          "peak_rss_kib": 25716,
+          "exit_status": 0,
+          "command": [
+            "/usr/bin/python3",
+            "/home/ks4194/hpml/scripts/parse_bar_demo.py",
+            "/home/ks4194/hpml/runtime/data06/demos/e5d8b26a7a914754152326abb16c2a9c.sdfz",
+            "--out",
+            "/home/ks4194/hpml/output/person-3/bench-1/matches/e5d8b26a7a914754152326abb16c2a9c/attempt-000001/run/decoded"
+          ],
+          "started_unix": 1797414026.8644922,
+          "process_returncode": 0
+        },
+        "playback": {
+          "wall_seconds": 322.93,
+          "user_seconds": 418.29,
+          "system_seconds": 23.2,
+          "peak_rss_kib": 5075100,
+          "exit_status": 0,
+          "command": [
+            "bash",
+            "/home/ks4194/hpml/scripts/run_replay.sh",
+            "/home/ks4194/hpml/runtime/engine",
+            "/home/ks4194/hpml/output/person-3/bench-1/matches/e5d8b26a7a914754152326abb16c2a9c/attempt-000001/run/data",
+            "/home/ks4194/hpml/runtime/data06/demos/e5d8b26a7a914754152326abb16c2a9c.sdfz"
+          ],
+          "started_unix": 1797414027.2040098,
+          "process_returncode": 0
+        },
+        "join": {
+          "wall_seconds": 7.04,
+          "user_seconds": 6.94,
+          "system_seconds": 0.08,
+          "peak_rss_kib": 26860,
+          "exit_status": 0,
+          "command": [
+            "/usr/bin/python3",
+            "/home/ks4194/hpml/scripts/join_state_commands.py",
+            "--states",
+            "/home/ks4194/hpml/output/person-3/bench-1/matches/e5d8b26a7a914754152326abb16c2a9c/attempt-000001/run/data/bar_state_frames.native.bin",
+            "--commands",
+            "/home/ks4194/hpml/output/person-3/bench-1/matches/e5d8b26a7a914754152326abb16c2a9c/attempt-000001/run/decoded/commands.jsonl",
+            "--startscript",
+            "/home/ks4194/hpml/output/person-3/bench-1/matches/e5d8b26a7a914754152326abb16c2a9c/attempt-000001/run/decoded/startscript.txt",
+            "--end-frame",
+            "21803",
+            "--out",
+            "/home/ks4194/hpml/output/person-3/bench-1/matches/e5d8b26a7a914754152326abb16c2a9c/attempt-000001/run/paired",
+            "--state-mode",
+            "reference"
+          ],
+          "started_unix": 1797414350.145568,
+          "process_returncode": 0
+        }
+      },
+      "playback_instrumentation": {
+        "query_seconds": 26.378694534301758,
+        "encode_seconds": 27.969757080078125,
+        "write_seconds": 0.497997164726257,
+        "flush_seconds": 0.001999999862164
+      }
+    },
+    {
+      "replay_id": "f4e1b16a2896f1b927a228e3fefdefd3",
+      "map": "SpeedMetal BAR V2",
+      "replay_duration_seconds": 775.667,
+      "wall_seconds_from_batch_start": 1992.483386039734,
+      "capture_attempt_wall_seconds": 1021.8429840449999,
+      "stages": {
+        "decode": {
+          "wall_seconds": 0.4,
+          "user_seconds": 0.37,
+          "system_seconds": 0.03,
+          "peak_rss_kib": 39776,
+          "exit_status": 0,
+          "command": [
+            "/usr/bin/python3",
+            "/home/ks4194/hpml/scripts/parse_bar_demo.py",
+            "/home/ks4194/hpml/runtime/data06/demos/f4e1b16a2896f1b927a228e3fefdefd3.sdfz",
+            "--out",
+            "/home/ks4194/hpml/output/person-3/bench-1/matches/f4e1b16a2896f1b927a228e3fefdefd3/attempt-000001/run/decoded"
+          ],
+          "started_unix": 1797414371.2050257,
+          "process_returncode": 0
+        },
+        "playback": {
+          "wall_seconds": 952.03,
+          "user_seconds": 1265.04,
+          "system_seconds": 62.85,
+          "peak_rss_kib": 5499660,
+          "exit_status": 0,
+          "command": [
+            "bash",
+            "/home/ks4194/hpml/scripts/run_replay.sh",
+            "/home/ks4194/hpml/runtime/engine",
+            "/home/ks4194/hpml/output/person-3/bench-1/matches/f4e1b16a2896f1b927a228e3fefdefd3/attempt-000001/run/data",
+            "/home/ks4194/hpml/runtime/data06/demos/f4e1b16a2896f1b927a228e3fefdefd3.sdfz"
+          ],
+          "started_unix": 1797414371.7382228,
+          "process_returncode": 0
+        },
+        "join": {
+          "wall_seconds": 23.22,
+          "user_seconds": 22.99,
+          "system_seconds": 0.21,
+          "peak_rss_kib": 34140,
+          "exit_status": 0,
+          "command": [
+            "/usr/bin/python3",
+            "/home/ks4194/hpml/scripts/join_state_commands.py",
+            "--states",
+            "/home/ks4194/hpml/output/person-3/bench-1/matches/f4e1b16a2896f1b927a228e3fefdefd3/attempt-000001/run/data/bar_state_frames.native.bin",
+            "--commands",
+            "/home/ks4194/hpml/output/person-3/bench-1/matches/f4e1b16a2896f1b927a228e3fefdefd3/attempt-000001/run/decoded/commands.jsonl",
+            "--startscript",
+            "/home/ks4194/hpml/output/person-3/bench-1/matches/f4e1b16a2896f1b927a228e3fefdefd3/attempt-000001/run/decoded/startscript.txt",
+            "--end-frame",
+            "23269",
+            "--out",
+            "/home/ks4194/hpml/output/person-3/bench-1/matches/f4e1b16a2896f1b927a228e3fefdefd3/attempt-000001/run/paired",
+            "--state-mode",
+            "reference"
+          ],
+          "started_unix": 1797415323.7833362,
+          "process_returncode": 0
+        }
+      },
+      "playback_instrumentation": {
+        "query_seconds": 200.8791046142578,
+        "encode_seconds": 198.2117919921875,
+        "write_seconds": 0.819993078708649,
+        "flush_seconds": 0.001999999862164
+      }
+    }
+  ],
+  "2": [
+    {
+      "replay_id": "b2b2b16ae0eaaba8b65de4a93a044d40",
+      "map": "Isidis crack 1.1",
+      "replay_duration_seconds": 453.6,
+      "wall_seconds_from_batch_start": 0.0,
+      "capture_attempt_wall_seconds": 274.8466178919998,
+      "stages": {
+        "decode": {
+          "wall_seconds": 0.28,
+          "user_seconds": 0.26,
+          "system_seconds": 0.02,
+          "peak_rss_kib": 30940,
+          "exit_status": 0,
+          "command": [
+            "/usr/bin/python3",
+            "/home/ks4194/hpml/scripts/parse_bar_demo.py",
+            "/home/ks4194/hpml/runtime/data06/demos/b2b2b16ae0eaaba8b65de4a93a044d40.sdfz",
+            "--out",
+            "/home/ks4194/hpml/output/person-3/bench-2/matches/b2b2b16ae0eaaba8b65de4a93a044d40/attempt-000001/run/decoded"
+          ],
+          "started_unix": 1797415403.059985,
+          "process_returncode": 0
+        },
+        "playback": {
+          "wall_seconds": 252.09,
+          "user_seconds": 339.1,
+          "system_seconds": 20.81,
+          "peak_rss_kib": 4772060,
+          "exit_status": 0,
+          "command": [
+            "bash",
+            "/home/ks4194/hpml/scripts/run_replay.sh",
+            "/home/ks4194/hpml/runtime/engine",
+            "/home/ks4194/hpml/output/person-3/bench-2/matches/b2b2b16ae0eaaba8b65de4a93a044d40/attempt-000001/run/data",
+            "/home/ks4194/hpml/runtime/data06/demos/b2b2b16ae0eaaba8b65de4a93a044d40.sdfz"
+          ],
+          "started_unix": 1797415403.5425487,
+          "process_returncode": 0
+        },
+        "join": {
+          "wall_seconds": 10.07,
+          "user_seconds": 9.92,
+          "system_seconds": 0.11,
+          "peak_rss_kib": 25956,
+          "exit_status": 0,
+          "command": [
+            "/usr/bin/python3",
+            "/home/ks4194/hpml/scripts/join_state_commands.py",
+            "--states",
+            "/home/ks4194/hpml/output/person-3/bench-2/matches/b2b2b16ae0eaaba8b65de4a93a044d40/attempt-000001/run/data/bar_state_frames.native.bin",
+            "--commands",
+            "/home/ks4194/hpml/output/person-3/bench-2/matches/b2b2b16ae0eaaba8b65de4a93a044d40/attempt-000001/run/decoded/commands.jsonl",
+            "--startscript",
+            "/home/ks4194/hpml/output/person-3/bench-2/matches/b2b2b16ae0eaaba8b65de4a93a044d40/attempt-000001/run/decoded/startscript.txt",
+            "--end-frame",
+            "13604",
+            "--out",
+            "/home/ks4194/hpml/output/person-3/bench-2/matches/b2b2b16ae0eaaba8b65de4a93a044d40/attempt-000001/run/paired",
+            "--state-mode",
+            "reference"
+          ],
+          "started_unix": 1797415655.6496606,
+          "process_returncode": 0
+        }
+      },
+      "playback_instrumentation": {
+        "query_seconds": 24.537933349609375,
+        "encode_seconds": 28.106060028076172,
+        "write_seconds": 0.412998259067535,
+        "flush_seconds": 0.0
+      }
+    },
+    {
+      "replay_id": "e680b26a14e52b68c49dcb3a3abce6e8",
+      "map": "Altair_Crossing_V4.1",
+      "replay_duration_seconds": 463.8,
+      "wall_seconds_from_batch_start": 4.696846008300781e-05,
+      "capture_attempt_wall_seconds": 249.38207081599967,
+      "stages": {
+        "decode": {
+          "wall_seconds": 0.11,
+          "user_seconds": 0.09,
+          "system_seconds": 0.01,
+          "peak_rss_kib": 21028,
+          "exit_status": 0,
+          "command": [
+            "/usr/bin/python3",
+            "/home/ks4194/hpml/scripts/parse_bar_demo.py",
+            "/home/ks4194/hpml/runtime/data06/demos/e680b26a14e52b68c49dcb3a3abce6e8.sdfz",
+            "--out",
+            "/home/ks4194/hpml/output/person-3/bench-2/matches/e680b26a14e52b68c49dcb3a3abce6e8/attempt-000001/run/decoded"
+          ],
+          "started_unix": 1797415403.0573063,
+          "process_returncode": 0
+        },
+        "playback": {
+          "wall_seconds": 235.93,
+          "user_seconds": 350.81,
+          "system_seconds": 29.69,
+          "peak_rss_kib": 4689692,
+          "exit_status": 0,
+          "command": [
+            "bash",
+            "/home/ks4194/hpml/scripts/run_replay.sh",
+            "/home/ks4194/hpml/runtime/engine",
+            "/home/ks4194/hpml/output/person-3/bench-2/matches/e680b26a14e52b68c49dcb3a3abce6e8/attempt-000001/run/data",
+            "/home/ks4194/hpml/runtime/data06/demos/e680b26a14e52b68c49dcb3a3abce6e8.sdfz"
+          ],
+          "started_unix": 1797415403.310738,
+          "process_returncode": 0
+        },
+        "join": {
+          "wall_seconds": 4.64,
+          "user_seconds": 4.58,
+          "system_seconds": 0.05,
+          "peak_rss_kib": 25344,
+          "exit_status": 0,
+          "command": [
+            "/usr/bin/python3",
+            "/home/ks4194/hpml/scripts/join_state_commands.py",
+            "--states",
+            "/home/ks4194/hpml/output/person-3/bench-2/matches/e680b26a14e52b68c49dcb3a3abce6e8/attempt-000001/run/data/bar_state_frames.native.bin",
+            "--commands",
+            "/home/ks4194/hpml/output/person-3/bench-2/matches/e680b26a14e52b68c49dcb3a3abce6e8/attempt-000001/run/decoded/commands.jsonl",
+            "--startscript",
+            "/home/ks4194/hpml/output/person-3/bench-2/matches/e680b26a14e52b68c49dcb3a3abce6e8/attempt-000001/run/decoded/startscript.txt",
+            "--end-frame",
+            "13909",
+            "--out",
+            "/home/ks4194/hpml/output/person-3/bench-2/matches/e680b26a14e52b68c49dcb3a3abce6e8/attempt-000001/run/paired",
+            "--state-mode",
+            "reference"
+          ],
+          "started_unix": 1797415639.2588081,
+          "process_returncode": 0
+        }
+      },
+      "playback_instrumentation": {
+        "query_seconds": 14.708316802978516,
+        "encode_seconds": 16.116151809692383,
+        "write_seconds": 0.268000096082687,
+        "flush_seconds": 0.000999999931082
+      }
+    },
+    {
+      "replay_id": "0826b26a1a437409a7511c93f6d6e253",
+      "map": "Altair_Crossing_V4.1",
+      "replay_duration_seconds": 475.033,
+      "wall_seconds_from_batch_start": 249.3818883895874,
+      "capture_attempt_wall_seconds": 268.11184322500003,
+      "stages": {
+        "decode": {
+          "wall_seconds": 0.1,
+          "user_seconds": 0.09,
+          "system_seconds": 0.01,
+          "peak_rss_kib": 20304,
+          "exit_status": 0,
+          "command": [
+            "/usr/bin/python3",
+            "/home/ks4194/hpml/scripts/parse_bar_demo.py",
+            "/home/ks4194/hpml/runtime/data06/demos/0826b26a1a437409a7511c93f6d6e253.sdfz",
+            "--out",
+            "/home/ks4194/hpml/output/person-3/bench-2/matches/0826b26a1a437409a7511c93f6d6e253/attempt-000001/run/decoded"
+          ],
+          "started_unix": 1797415652.5009747,
+          "process_returncode": 0
+        },
+        "playback": {
+          "wall_seconds": 255.08,
+          "user_seconds": 378.69,
+          "system_seconds": 33.03,
+          "peak_rss_kib": 4700560,
+          "exit_status": 0,
+          "command": [
+            "bash",
+            "/home/ks4194/hpml/scripts/run_replay.sh",
+            "/home/ks4194/hpml/runtime/engine",
+            "/home/ks4194/hpml/output/person-3/bench-2/matches/0826b26a1a437409a7511c93f6d6e253/attempt-000001/run/data",
+            "/home/ks4194/hpml/runtime/data06/demos/0826b26a1a437409a7511c93f6d6e253.sdfz"
+          ],
+          "started_unix": 1797415652.7337883,
+          "process_returncode": 0
+        },
+        "join": {
+          "wall_seconds": 3.72,
+          "user_seconds": 3.66,
+          "system_seconds": 0.04,
+          "peak_rss_kib": 25308,
+          "exit_status": 0,
+          "command": [
+            "/usr/bin/python3",
+            "/home/ks4194/hpml/scripts/join_state_commands.py",
+            "--states",
+            "/home/ks4194/hpml/output/person-3/bench-2/matches/0826b26a1a437409a7511c93f6d6e253/attempt-000001/run/data/bar_state_frames.native.bin",
+            "--commands",
+            "/home/ks4194/hpml/output/person-3/bench-2/matches/0826b26a1a437409a7511c93f6d6e253/attempt-000001/run/decoded/commands.jsonl",
+            "--startscript",
+            "/home/ks4194/hpml/output/person-3/bench-2/matches/0826b26a1a437409a7511c93f6d6e253/attempt-000001/run/decoded/startscript.txt",
+            "--end-frame",
+            "14249",
+            "--out",
+            "/home/ks4194/hpml/output/person-3/bench-2/matches/0826b26a1a437409a7511c93f6d6e253/attempt-000001/run/paired",
+            "--state-mode",
+            "reference"
+          ],
+          "started_unix": 1797415907.8264241,
+          "process_returncode": 0
+        }
+      },
+      "playback_instrumentation": {
+        "query_seconds": 16.39832305908203,
+        "encode_seconds": 17.649261474609375,
+        "write_seconds": 0.325999349355698,
+        "flush_seconds": 0.002999999793246
+      }
+    },
+    {
+      "replay_id": "326cb16ab00eda55152b7a10a7e5433b",
+      "map": "Red Comet Remake 1.8",
+      "replay_duration_seconds": 600.967,
+      "wall_seconds_from_batch_start": 274.84672570228577,
+      "capture_attempt_wall_seconds": 320.7292497440003,
+      "stages": {
+        "decode": {
+          "wall_seconds": 0.18,
+          "user_seconds": 0.16,
+          "system_seconds": 0.01,
+          "peak_rss_kib": 23176,
+          "exit_status": 0,
+          "command": [
+            "/usr/bin/python3",
+            "/home/ks4194/hpml/scripts/parse_bar_demo.py",
+            "/home/ks4194/hpml/runtime/data06/demos/326cb16ab00eda55152b7a10a7e5433b.sdfz",
+            "--out",
+            "/home/ks4194/hpml/output/person-3/bench-2/matches/326cb16ab00eda55152b7a10a7e5433b/attempt-000001/run/decoded"
+          ],
+          "started_unix": 1797415677.9742632,
+          "process_returncode": 0
+        },
+        "playback": {
+          "wall_seconds": 303.96,
+          "user_seconds": 403.98,
+          "system_seconds": 24.06,
+          "peak_rss_kib": 4869832,
+          "exit_status": 0,
+          "command": [
+            "bash",
+            "/home/ks4194/hpml/scripts/run_replay.sh",
+            "/home/ks4194/hpml/runtime/engine",
+            "/home/ks4194/hpml/output/person-3/bench-2/matches/326cb16ab00eda55152b7a10a7e5433b/attempt-000001/run/data",
+            "/home/ks4194/hpml/runtime/data06/demos/326cb16ab00eda55152b7a10a7e5433b.sdfz"
+          ],
+          "started_unix": 1797415678.3200994,
+          "process_returncode": 0
+        },
+        "join": {
+          "wall_seconds": 5.4,
+          "user_seconds": 5.32,
+          "system_seconds": 0.07,
+          "peak_rss_kib": 26044,
+          "exit_status": 0,
+          "command": [
+            "/usr/bin/python3",
+            "/home/ks4194/hpml/scripts/join_state_commands.py",
+            "--states",
+            "/home/ks4194/hpml/output/person-3/bench-2/matches/326cb16ab00eda55152b7a10a7e5433b/attempt-000001/run/data/bar_state_frames.native.bin",
+            "--commands",
+            "/home/ks4194/hpml/output/person-3/bench-2/matches/326cb16ab00eda55152b7a10a7e5433b/attempt-000001/run/decoded/commands.jsonl",
+            "--startscript",
+            "/home/ks4194/hpml/output/person-3/bench-2/matches/326cb16ab00eda55152b7a10a7e5433b/attempt-000001/run/decoded/startscript.txt",
+            "--end-frame",
+            "18026",
+            "--out",
+            "/home/ks4194/hpml/output/person-3/bench-2/matches/326cb16ab00eda55152b7a10a7e5433b/attempt-000001/run/paired",
+            "--state-mode",
+            "reference"
+          ],
+          "started_unix": 1797415982.3000777,
+          "process_returncode": 0
+        }
+      },
+      "playback_instrumentation": {
+        "query_seconds": 26.354948043823242,
+        "encode_seconds": 28.139284133911133,
+        "write_seconds": 0.4169981777668,
+        "flush_seconds": 0.003999999724329
+      }
+    },
+    {
+      "replay_id": "beb5b16aa654fd087da54b7ebcb973f7",
+      "map": "Aurelia v4.1",
+      "replay_duration_seconds": 686.033,
+      "wall_seconds_from_batch_start": 517.4942619800568,
+      "capture_attempt_wall_seconds": 402.4159684899996,
+      "stages": {
+        "decode": {
+          "wall_seconds": 0.19,
+          "user_seconds": 0.17,
+          "system_seconds": 0.01,
+          "peak_rss_kib": 24576,
+          "exit_status": 0,
+          "command": [
+            "/usr/bin/python3",
+            "/home/ks4194/hpml/scripts/parse_bar_demo.py",
+            "/home/ks4194/hpml/runtime/data06/demos/beb5b16aa654fd087da54b7ebcb973f7.sdfz",
+            "--out",
+            "/home/ks4194/hpml/output/person-3/bench-2/matches/beb5b16aa654fd087da54b7ebcb973f7/attempt-000001/run/decoded"
+          ],
+          "started_unix": 1797415920.5509398,
+          "process_returncode": 0
+        },
+        "playback": {
+          "wall_seconds": 377.13,
+          "user_seconds": 497.45,
+          "system_seconds": 30.68,
+          "peak_rss_kib": 5015800,
+          "exit_status": 0,
+          "command": [
+            "bash",
+            "/home/ks4194/hpml/scripts/run_replay.sh",
+            "/home/ks4194/hpml/runtime/engine",
+            "/home/ks4194/hpml/output/person-3/bench-2/matches/beb5b16aa654fd087da54b7ebcb973f7/attempt-000001/run/data",
+            "/home/ks4194/hpml/runtime/data06/demos/beb5b16aa654fd087da54b7ebcb973f7.sdfz"
+          ],
+          "started_unix": 1797415920.970249,
+          "process_returncode": 0
+        },
+        "join": {
+          "wall_seconds": 9.05,
+          "user_seconds": 8.94,
+          "system_seconds": 0.09,
+          "peak_rss_kib": 27868,
+          "exit_status": 0,
+          "command": [
+            "/usr/bin/python3",
+            "/home/ks4194/hpml/scripts/join_state_commands.py",
+            "--states",
+            "/home/ks4194/hpml/output/person-3/bench-2/matches/beb5b16aa654fd087da54b7ebcb973f7/attempt-000001/run/data/bar_state_frames.native.bin",
+            "--commands",
+            "/home/ks4194/hpml/output/person-3/bench-2/matches/beb5b16aa654fd087da54b7ebcb973f7/attempt-000001/run/decoded/commands.jsonl",
+            "--startscript",
+            "/home/ks4194/hpml/output/person-3/bench-2/matches/beb5b16aa654fd087da54b7ebcb973f7/attempt-000001/run/decoded/startscript.txt",
+            "--end-frame",
+            "20575",
+            "--out",
+            "/home/ks4194/hpml/output/person-3/bench-2/matches/beb5b16aa654fd087da54b7ebcb973f7/attempt-000001/run/paired",
+            "--state-mode",
+            "reference"
+          ],
+          "started_unix": 1797416298.1095073,
+          "process_returncode": 0
+        }
+      },
+      "playback_instrumentation": {
+        "query_seconds": 43.66456604003906,
+        "encode_seconds": 47.08435821533203,
+        "write_seconds": 0.517996907234192,
+        "flush_seconds": 0.001999999862164
+      }
+    },
+    {
+      "replay_id": "d2b6b16a453a0b1db4c263d5aa0bc683",
+      "map": "Great Divide V1",
+      "replay_duration_seconds": 721.5,
+      "wall_seconds_from_batch_start": 595.5766708850861,
+      "capture_attempt_wall_seconds": 384.99714215400036,
+      "stages": {
+        "decode": {
+          "wall_seconds": 0.14,
+          "user_seconds": 0.12,
+          "system_seconds": 0.01,
+          "peak_rss_kib": 22828,
+          "exit_status": 0,
+          "command": [
+            "/usr/bin/python3",
+            "/home/ks4194/hpml/scripts/parse_bar_demo.py",
+            "/home/ks4194/hpml/runtime/data06/demos/d2b6b16a453a0b1db4c263d5aa0bc683.sdfz",
+            "--out",
+            "/home/ks4194/hpml/output/person-3/bench-2/matches/d2b6b16a453a0b1db4c263d5aa0bc683/attempt-000001/run/decoded"
+          ],
+          "started_unix": 1797415998.6176836,
+          "process_returncode": 0
+        },
+        "playback": {
+          "wall_seconds": 366.9,
+          "user_seconds": 503.51,
+          "system_seconds": 42.07,
+          "peak_rss_kib": 4653748,
+          "exit_status": 0,
+          "command": [
+            "bash",
+            "/home/ks4194/hpml/scripts/run_replay.sh",
+            "/home/ks4194/hpml/runtime/engine",
+            "/home/ks4194/hpml/output/person-3/bench-2/matches/d2b6b16a453a0b1db4c263d5aa0bc683/attempt-000001/run/data",
+            "/home/ks4194/hpml/runtime/data06/demos/d2b6b16a453a0b1db4c263d5aa0bc683.sdfz"
+          ],
+          "started_unix": 1797415998.8967073,
+          "process_returncode": 0
+        },
+        "join": {
+          "wall_seconds": 5.98,
+          "user_seconds": 5.9,
+          "system_seconds": 0.06,
+          "peak_rss_kib": 27128,
+          "exit_status": 0,
+          "command": [
+            "/usr/bin/python3",
+            "/home/ks4194/hpml/scripts/join_state_commands.py",
+            "--states",
+            "/home/ks4194/hpml/output/person-3/bench-2/matches/d2b6b16a453a0b1db4c263d5aa0bc683/attempt-000001/run/data/bar_state_frames.native.bin",
+            "--commands",
+            "/home/ks4194/hpml/output/person-3/bench-2/matches/d2b6b16a453a0b1db4c263d5aa0bc683/attempt-000001/run/decoded/commands.jsonl",
+            "--startscript",
+            "/home/ks4194/hpml/output/person-3/bench-2/matches/d2b6b16a453a0b1db4c263d5aa0bc683/attempt-000001/run/decoded/startscript.txt",
+            "--end-frame",
+            "21642",
+            "--out",
+            "/home/ks4194/hpml/output/person-3/bench-2/matches/d2b6b16a453a0b1db4c263d5aa0bc683/attempt-000001/run/paired",
+            "--state-mode",
+            "reference"
+          ],
+          "started_unix": 1797416365.810435,
+          "process_returncode": 0
+        }
+      },
+      "playback_instrumentation": {
+        "query_seconds": 40.67621612548828,
+        "encode_seconds": 40.51202392578125,
+        "write_seconds": 0.462997585535049,
+        "flush_seconds": 0.004999999888241
+      }
+    },
+    {
+      "replay_id": "e5d8b26a7a914754152326abb16c2a9c",
+      "map": "Red Comet Remake 1.8",
+      "replay_duration_seconds": 727.033,
+      "wall_seconds_from_batch_start": 919.9109938144684,
+      "capture_attempt_wall_seconds": 375.50873290100026,
+      "stages": {
+        "decode": {
+          "wall_seconds": 0.2,
+          "user_seconds": 0.18,
+          "system_seconds": 0.01,
+          "peak_rss_kib": 25716,
+          "exit_status": 0,
+          "command": [
+            "/usr/bin/python3",
+            "/home/ks4194/hpml/scripts/parse_bar_demo.py",
+            "/home/ks4194/hpml/runtime/data06/demos/e5d8b26a7a914754152326abb16c2a9c.sdfz",
+            "--out",
+            "/home/ks4194/hpml/output/person-3/bench-2/matches/e5d8b26a7a914754152326abb16c2a9c/attempt-000001/run/decoded"
+          ],
+          "started_unix": 1797416323.0975053,
+          "process_returncode": 0
+        },
+        "playback": {
+          "wall_seconds": 351.05,
+          "user_seconds": 459.76,
+          "system_seconds": 29.19,
+          "peak_rss_kib": 5016252,
+          "exit_status": 0,
+          "command": [
+            "bash",
+            "/home/ks4194/hpml/scripts/run_replay.sh",
+            "/home/ks4194/hpml/runtime/engine",
+            "/home/ks4194/hpml/output/person-3/bench-2/matches/e5d8b26a7a914754152326abb16c2a9c/attempt-000001/run/data",
+            "/home/ks4194/hpml/runtime/data06/demos/e5d8b26a7a914754152326abb16c2a9c.sdfz"
+          ],
+          "started_unix": 1797416323.46362,
+          "process_returncode": 0
+        },
+        "join": {
+          "wall_seconds": 8.35,
+          "user_seconds": 8.23,
+          "system_seconds": 0.1,
+          "peak_rss_kib": 26724,
+          "exit_status": 0,
+          "command": [
+            "/usr/bin/python3",
+            "/home/ks4194/hpml/scripts/join_state_commands.py",
+            "--states",
+            "/home/ks4194/hpml/output/person-3/bench-2/matches/e5d8b26a7a914754152326abb16c2a9c/attempt-000001/run/data/bar_state_frames.native.bin",
+            "--commands",
+            "/home/ks4194/hpml/output/person-3/bench-2/matches/e5d8b26a7a914754152326abb16c2a9c/attempt-000001/run/decoded/commands.jsonl",
+            "--startscript",
+            "/home/ks4194/hpml/output/person-3/bench-2/matches/e5d8b26a7a914754152326abb16c2a9c/attempt-000001/run/decoded/startscript.txt",
+            "--end-frame",
+            "21803",
+            "--out",
+            "/home/ks4194/hpml/output/person-3/bench-2/matches/e5d8b26a7a914754152326abb16c2a9c/attempt-000001/run/paired",
+            "--state-mode",
+            "reference"
+          ],
+          "started_unix": 1797416674.5299008,
+          "process_returncode": 0
+        }
+      },
+      "playback_instrumentation": {
+        "query_seconds": 29.30567169189453,
+        "encode_seconds": 32.03331756591797,
+        "write_seconds": 0.546996533870697,
+        "flush_seconds": 0.000999999931082
+      }
+    },
+    {
+      "replay_id": "f4e1b16a2896f1b927a228e3fefdefd3",
+      "map": "SpeedMetal BAR V2",
+      "replay_duration_seconds": 775.667,
+      "wall_seconds_from_batch_start": 980.5740773677826,
+      "capture_attempt_wall_seconds": 1038.8449235930002,
+      "stages": {
+        "decode": {
+          "wall_seconds": 0.39,
+          "user_seconds": 0.37,
+          "system_seconds": 0.02,
+          "peak_rss_kib": 39776,
+          "exit_status": 0,
+          "command": [
+            "/usr/bin/python3",
+            "/home/ks4194/hpml/scripts/parse_bar_demo.py",
+            "/home/ks4194/hpml/runtime/data06/demos/f4e1b16a2896f1b927a228e3fefdefd3.sdfz",
+            "--out",
+            "/home/ks4194/hpml/output/person-3/bench-2/matches/f4e1b16a2896f1b927a228e3fefdefd3/attempt-000001/run/decoded"
+          ],
+          "started_unix": 1797416383.6221862,
+          "process_returncode": 0
+        },
+        "playback": {
+          "wall_seconds": 970.02,
+          "user_seconds": 1284.0,
+          "system_seconds": 63.94,
+          "peak_rss_kib": 5393080,
+          "exit_status": 0,
+          "command": [
+            "bash",
+            "/home/ks4194/hpml/scripts/run_replay.sh",
+            "/home/ks4194/hpml/runtime/engine",
+            "/home/ks4194/hpml/output/person-3/bench-2/matches/f4e1b16a2896f1b927a228e3fefdefd3/attempt-000001/run/data",
+            "/home/ks4194/hpml/runtime/data06/demos/f4e1b16a2896f1b927a228e3fefdefd3.sdfz"
+          ],
+          "started_unix": 1797416384.1444077,
+          "process_returncode": 0
+        },
+        "join": {
+          "wall_seconds": 22.83,
+          "user_seconds": 22.59,
+          "system_seconds": 0.22,
+          "peak_rss_kib": 34172,
+          "exit_status": 0,
+          "command": [
+            "/usr/bin/python3",
+            "/home/ks4194/hpml/scripts/join_state_commands.py",
+            "--states",
+            "/home/ks4194/hpml/output/person-3/bench-2/matches/f4e1b16a2896f1b927a228e3fefdefd3/attempt-000001/run/data/bar_state_frames.native.bin",
+            "--commands",
+            "/home/ks4194/hpml/output/person-3/bench-2/matches/f4e1b16a2896f1b927a228e3fefdefd3/attempt-000001/run/decoded/commands.jsonl",
+            "--startscript",
+            "/home/ks4194/hpml/output/person-3/bench-2/matches/f4e1b16a2896f1b927a228e3fefdefd3/attempt-000001/run/decoded/startscript.txt",
+            "--end-frame",
+            "23269",
+            "--out",
+            "/home/ks4194/hpml/output/person-3/bench-2/matches/f4e1b16a2896f1b927a228e3fefdefd3/attempt-000001/run/paired",
+            "--state-mode",
+            "reference"
+          ],
+          "started_unix": 1797417354.1822283,
+          "process_returncode": 0
+        }
+      },
+      "playback_instrumentation": {
+        "query_seconds": 201.27450561523438,
+        "encode_seconds": 204.0577392578125,
+        "write_seconds": 0.889992237091065,
+        "flush_seconds": 0.000999999931082
+      }
+    }
+  ],
+  "4": [
+    {
+      "replay_id": "b2b2b16ae0eaaba8b65de4a93a044d40",
+      "map": "Isidis crack 1.1",
+      "replay_duration_seconds": 453.6,
+      "wall_seconds_from_batch_start": 0.0020799636840820312,
+      "capture_attempt_wall_seconds": 349.08444908599995,
+      "stages": {
+        "decode": {
+          "wall_seconds": 0.28,
+          "user_seconds": 0.26,
+          "system_seconds": 0.02,
+          "peak_rss_kib": 30992,
+          "exit_status": 0,
+          "command": [
+            "/usr/bin/python3",
+            "/home/ks4194/hpml/scripts/parse_bar_demo.py",
+            "/home/ks4194/hpml/runtime/data06/demos/b2b2b16ae0eaaba8b65de4a93a044d40.sdfz",
+            "--out",
+            "/home/ks4194/hpml/output/person-3/bench-4/matches/b2b2b16ae0eaaba8b65de4a93a044d40/attempt-000001/run/decoded"
+          ],
+          "started_unix": 1797417432.1123087,
+          "process_returncode": 0
+        },
+        "playback": {
+          "wall_seconds": 310.37,
+          "user_seconds": 382.86,
+          "system_seconds": 22.47,
+          "peak_rss_kib": 4803448,
+          "exit_status": 0,
+          "command": [
+            "bash",
+            "/home/ks4194/hpml/scripts/run_replay.sh",
+            "/home/ks4194/hpml/runtime/engine",
+            "/home/ks4194/hpml/output/person-3/bench-4/matches/b2b2b16ae0eaaba8b65de4a93a044d40/attempt-000001/run/data",
+            "/home/ks4194/hpml/runtime/data06/demos/b2b2b16ae0eaaba8b65de4a93a044d40.sdfz"
+          ],
+          "started_unix": 1797417432.6233156,
+          "process_returncode": 0
+        },
+        "join": {
+          "wall_seconds": 14.63,
+          "user_seconds": 10.6,
+          "system_seconds": 0.23,
+          "peak_rss_kib": 26184,
+          "exit_status": 0,
+          "command": [
+            "/usr/bin/python3",
+            "/home/ks4194/hpml/scripts/join_state_commands.py",
+            "--states",
+            "/home/ks4194/hpml/output/person-3/bench-4/matches/b2b2b16ae0eaaba8b65de4a93a044d40/attempt-000001/run/data/bar_state_frames.native.bin",
+            "--commands",
+            "/home/ks4194/hpml/output/person-3/bench-4/matches/b2b2b16ae0eaaba8b65de4a93a044d40/attempt-000001/run/decoded/commands.jsonl",
+            "--startscript",
+            "/home/ks4194/hpml/output/person-3/bench-4/matches/b2b2b16ae0eaaba8b65de4a93a044d40/attempt-000001/run/decoded/startscript.txt",
+            "--end-frame",
+            "13604",
+            "--out",
+            "/home/ks4194/hpml/output/person-3/bench-4/matches/b2b2b16ae0eaaba8b65de4a93a044d40/attempt-000001/run/paired",
+            "--state-mode",
+            "reference"
+          ],
+          "started_unix": 1797417743.0104418,
+          "process_returncode": 0
+        }
+      },
+      "playback_instrumentation": {
+        "query_seconds": 29.870615005493164,
+        "encode_seconds": 36.936763763427734,
+        "write_seconds": 0.42299810051918,
+        "flush_seconds": 0.001999999862164
+      }
+    },
+    {
+      "replay_id": "e680b26a14e52b68c49dcb3a3abce6e8",
+      "map": "Altair_Crossing_V4.1",
+      "replay_duration_seconds": 463.8,
+      "wall_seconds_from_batch_start": 0.0,
+      "capture_attempt_wall_seconds": 305.0078951710002,
+      "stages": {
+        "decode": {
+          "wall_seconds": 0.11,
+          "user_seconds": 0.1,
+          "system_seconds": 0.01,
+          "peak_rss_kib": 21028,
+          "exit_status": 0,
+          "command": [
+            "/usr/bin/python3",
+            "/home/ks4194/hpml/scripts/parse_bar_demo.py",
+            "/home/ks4194/hpml/runtime/data06/demos/e680b26a14e52b68c49dcb3a3abce6e8.sdfz",
+            "--out",
+            "/home/ks4194/hpml/output/person-3/bench-4/matches/e680b26a14e52b68c49dcb3a3abce6e8/attempt-000001/run/decoded"
+          ],
+          "started_unix": 1797417432.095212,
+          "process_returncode": 0
+        },
+        "playback": {
+          "wall_seconds": 288.19,
+          "user_seconds": 375.73,
+          "system_seconds": 30.91,
+          "peak_rss_kib": 4588372,
+          "exit_status": 0,
+          "command": [
+            "bash",
+            "/home/ks4194/hpml/scripts/run_replay.sh",
+            "/home/ks4194/hpml/runtime/engine",
+            "/home/ks4194/hpml/output/person-3/bench-4/matches/e680b26a14e52b68c49dcb3a3abce6e8/attempt-000001/run/data",
+            "/home/ks4194/hpml/runtime/data06/demos/e680b26a14e52b68c49dcb3a3abce6e8.sdfz"
+          ],
+          "started_unix": 1797417432.3680804,
+          "process_returncode": 0
+        },
+        "join": {
+          "wall_seconds": 5.56,
+          "user_seconds": 5.47,
+          "system_seconds": 0.07,
+          "peak_rss_kib": 25208,
+          "exit_status": 0,
+          "command": [
+            "/usr/bin/python3",
+            "/home/ks4194/hpml/scripts/join_state_commands.py",
+            "--states",
+            "/home/ks4194/hpml/output/person-3/bench-4/matches/e680b26a14e52b68c49dcb3a3abce6e8/attempt-000001/run/data/bar_state_frames.native.bin",
+            "--commands",
+            "/home/ks4194/hpml/output/person-3/bench-4/matches/e680b26a14e52b68c49dcb3a3abce6e8/attempt-000001/run/decoded/commands.jsonl",
+            "--startscript",
+            "/home/ks4194/hpml/output/person-3/bench-4/matches/e680b26a14e52b68c49dcb3a3abce6e8/attempt-000001/run/decoded/startscript.txt",
+            "--end-frame",
+            "13909",
+            "--out",
+            "/home/ks4194/hpml/output/person-3/bench-4/matches/e680b26a14e52b68c49dcb3a3abce6e8/attempt-000001/run/paired",
+            "--state-mode",
+            "reference"
+          ],
+          "started_unix": 1797417720.5743744,
+          "process_returncode": 0
+        }
+      },
+      "playback_instrumentation": {
+        "query_seconds": 17.73019027709961,
+        "encode_seconds": 21.279273986816406,
+        "write_seconds": 0.310999542474747,
+        "flush_seconds": 0.002999999793246
+      }
+    },
+    {
+      "replay_id": "0826b26a1a437409a7511c93f6d6e253",
+      "map": "Altair_Crossing_V4.1",
+      "replay_duration_seconds": 475.033,
+      "wall_seconds_from_batch_start": 0.0020296573638916016,
+      "capture_attempt_wall_seconds": 348.9253763600009,
+      "stages": {
+        "decode": {
+          "wall_seconds": 0.1,
+          "user_seconds": 0.09,
+          "system_seconds": 0.0,
+          "peak_rss_kib": 20368,
+          "exit_status": 0,
+          "command": [
+            "/usr/bin/python3",
+            "/home/ks4194/hpml/scripts/parse_bar_demo.py",
+            "/home/ks4194/hpml/runtime/data06/demos/0826b26a1a437409a7511c93f6d6e253.sdfz",
+            "--out",
+            "/home/ks4194/hpml/output/person-3/bench-4/matches/0826b26a1a437409a7511c93f6d6e253/attempt-000001/run/decoded"
+          ],
+          "started_unix": 1797417432.1291249,
+          "process_returncode": 0
+        },
+        "playback": {
+          "wall_seconds": 322.28,
+          "user_seconds": 416.69,
+          "system_seconds": 35.23,
+          "peak_rss_kib": 4645576,
+          "exit_status": 0,
+          "command": [
+            "bash",
+            "/home/ks4194/hpml/scripts/run_replay.sh",
+            "/home/ks4194/hpml/runtime/engine",
+            "/home/ks4194/hpml/output/person-3/bench-4/matches/0826b26a1a437409a7511c93f6d6e253/attempt-000001/run/data",
+            "/home/ks4194/hpml/runtime/data06/demos/0826b26a1a437409a7511c93f6d6e253.sdfz"
+          ],
+          "started_unix": 1797417432.367085,
+          "process_returncode": 0
+        },
+        "join": {
+          "wall_seconds": 6.1,
+          "user_seconds": 5.26,
+          "system_seconds": 0.1,
+          "peak_rss_kib": 25236,
+          "exit_status": 0,
+          "command": [
+            "/usr/bin/python3",
+            "/home/ks4194/hpml/scripts/join_state_commands.py",
+            "--states",
+            "/home/ks4194/hpml/output/person-3/bench-4/matches/0826b26a1a437409a7511c93f6d6e253/attempt-000001/run/data/bar_state_frames.native.bin",
+            "--commands",
+            "/home/ks4194/hpml/output/person-3/bench-4/matches/0826b26a1a437409a7511c93f6d6e253/attempt-000001/run/decoded/commands.jsonl",
+            "--startscript",
+            "/home/ks4194/hpml/output/person-3/bench-4/matches/0826b26a1a437409a7511c93f6d6e253/attempt-000001/run/decoded/startscript.txt",
+            "--end-frame",
+            "14249",
+            "--out",
+            "/home/ks4194/hpml/output/person-3/bench-4/matches/0826b26a1a437409a7511c93f6d6e253/attempt-000001/run/paired",
+            "--state-mode",
+            "reference"
+          ],
+          "started_unix": 1797417754.7069657,
+          "process_returncode": 0
+        }
+      },
+      "playback_instrumentation": {
+        "query_seconds": 20.361474990844727,
+        "encode_seconds": 24.068130493164062,
+        "write_seconds": 0.335999220609665,
+        "flush_seconds": 0.000999999931082
+      }
+    },
+    {
+      "replay_id": "326cb16ab00eda55152b7a10a7e5433b",
+      "map": "Red Comet Remake 1.8",
+      "replay_duration_seconds": 600.967,
+      "wall_seconds_from_batch_start": 0.002398967742919922,
+      "capture_attempt_wall_seconds": 415.32851634300005,
+      "stages": {
+        "decode": {
+          "wall_seconds": 0.16,
+          "user_seconds": 0.15,
+          "system_seconds": 0.01,
+          "peak_rss_kib": 23188,
+          "exit_status": 0,
+          "command": [
+            "/usr/bin/python3",
+            "/home/ks4194/hpml/scripts/parse_bar_demo.py",
+            "/home/ks4194/hpml/runtime/data06/demos/326cb16ab00eda55152b7a10a7e5433b.sdfz",
+            "--out",
+            "/home/ks4194/hpml/output/person-3/bench-4/matches/326cb16ab00eda55152b7a10a7e5433b/attempt-000001/run/decoded"
+          ],
+          "started_unix": 1797417432.1006413,
+          "process_returncode": 0
+        },
+        "playback": {
+          "wall_seconds": 393.24,
+          "user_seconds": 443.8,
+          "system_seconds": 27.49,
+          "peak_rss_kib": 4755980,
+          "exit_status": 0,
+          "command": [
+            "bash",
+            "/home/ks4194/hpml/scripts/run_replay.sh",
+            "/home/ks4194/hpml/runtime/engine",
+            "/home/ks4194/hpml/output/person-3/bench-4/matches/326cb16ab00eda55152b7a10a7e5433b/attempt-000001/run/data",
+            "/home/ks4194/hpml/runtime/data06/demos/326cb16ab00eda55152b7a10a7e5433b.sdfz"
+          ],
+          "started_unix": 1797417432.4253786,
+          "process_returncode": 0
+        },
+        "join": {
+          "wall_seconds": 8.04,
+          "user_seconds": 7.95,
+          "system_seconds": 0.07,
+          "peak_rss_kib": 26052,
+          "exit_status": 0,
+          "command": [
+            "/usr/bin/python3",
+            "/home/ks4194/hpml/scripts/join_state_commands.py",
+            "--states",
+            "/home/ks4194/hpml/output/person-3/bench-4/matches/326cb16ab00eda55152b7a10a7e5433b/attempt-000001/run/data/bar_state_frames.native.bin",
+            "--commands",
+            "/home/ks4194/hpml/output/person-3/bench-4/matches/326cb16ab00eda55152b7a10a7e5433b/attempt-000001/run/decoded/commands.jsonl",
+            "--startscript",
+            "/home/ks4194/hpml/output/person-3/bench-4/matches/326cb16ab00eda55152b7a10a7e5433b/attempt-000001/run/decoded/startscript.txt",
+            "--end-frame",
+            "18026",
+            "--out",
+            "/home/ks4194/hpml/output/person-3/bench-4/matches/326cb16ab00eda55152b7a10a7e5433b/attempt-000001/run/paired",
+            "--state-mode",
+            "reference"
+          ],
+          "started_unix": 1797417825.6792393,
+          "process_returncode": 0
+        }
+      },
+      "playback_instrumentation": {
+        "query_seconds": 34.75981903076172,
+        "encode_seconds": 40.7556037902832,
+        "write_seconds": 0.508997619152069,
+        "flush_seconds": 0.0
+      }
+    },
+    {
+      "replay_id": "beb5b16aa654fd087da54b7ebcb973f7",
+      "map": "Aurelia v4.1",
+      "replay_duration_seconds": 686.033,
+      "wall_seconds_from_batch_start": 305.00729846954346,
+      "capture_attempt_wall_seconds": 465.729106363,
+      "stages": {
+        "decode": {
+          "wall_seconds": 0.28,
+          "user_seconds": 0.25,
+          "system_seconds": 0.02,
+          "peak_rss_kib": 24484,
+          "exit_status": 0,
+          "command": [
+            "/usr/bin/python3",
+            "/home/ks4194/hpml/scripts/parse_bar_demo.py",
+            "/home/ks4194/hpml/runtime/data06/demos/beb5b16aa654fd087da54b7ebcb973f7.sdfz",
+            "--out",
+            "/home/ks4194/hpml/output/person-3/bench-4/matches/beb5b16aa654fd087da54b7ebcb973f7/attempt-000001/run/decoded"
+          ],
+          "started_unix": 1797417737.3739161,
+          "process_returncode": 0
+        },
+        "playback": {
+          "wall_seconds": 432.3,
+          "user_seconds": 530.09,
+          "system_seconds": 32.2,
+          "peak_rss_kib": 4878604,
+          "exit_status": 0,
+          "command": [
+            "bash",
+            "/home/ks4194/hpml/scripts/run_replay.sh",
+            "/home/ks4194/hpml/runtime/engine",
+            "/home/ks4194/hpml/output/person-3/bench-4/matches/beb5b16aa654fd087da54b7ebcb973f7/attempt-000001/run/data",
+            "/home/ks4194/hpml/runtime/data06/demos/beb5b16aa654fd087da54b7ebcb973f7.sdfz"
+          ],
+          "started_unix": 1797417737.9793615,
+          "process_returncode": 0
+        },
+        "join": {
+          "wall_seconds": 10.71,
+          "user_seconds": 10.57,
+          "system_seconds": 0.12,
+          "peak_rss_kib": 27636,
+          "exit_status": 0,
+          "command": [
+            "/usr/bin/python3",
+            "/home/ks4194/hpml/scripts/join_state_commands.py",
+            "--states",
+            "/home/ks4194/hpml/output/person-3/bench-4/matches/beb5b16aa654fd087da54b7ebcb973f7/attempt-000001/run/data/bar_state_frames.native.bin",
+            "--commands",
+            "/home/ks4194/hpml/output/person-3/bench-4/matches/beb5b16aa654fd087da54b7ebcb973f7/attempt-000001/run/decoded/commands.jsonl",
+            "--startscript",
+            "/home/ks4194/hpml/output/person-3/bench-4/matches/beb5b16aa654fd087da54b7ebcb973f7/attempt-000001/run/decoded/startscript.txt",
+            "--end-frame",
+            "20575",
+            "--out",
+            "/home/ks4194/hpml/output/person-3/bench-4/matches/beb5b16aa654fd087da54b7ebcb973f7/attempt-000001/run/paired",
+            "--state-mode",
+            "reference"
+          ],
+          "started_unix": 1797418170.2976177,
+          "process_returncode": 0
+        }
+      },
+      "playback_instrumentation": {
+        "query_seconds": 50.68238067626953,
+        "encode_seconds": 59.27507019042969,
+        "write_seconds": 0.557996392250061,
+        "flush_seconds": 0.002999999793246
+      }
+    },
+    {
+      "replay_id": "d2b6b16a453a0b1db4c263d5aa0bc683",
+      "map": "Great Divide V1",
+      "replay_duration_seconds": 721.5,
+      "wall_seconds_from_batch_start": 348.92289638519287,
+      "capture_attempt_wall_seconds": 456.46299599300073,
+      "stages": {
+        "decode": {
+          "wall_seconds": 0.18,
+          "user_seconds": 0.16,
+          "system_seconds": 0.02,
+          "peak_rss_kib": 22872,
+          "exit_status": 0,
+          "command": [
+            "/usr/bin/python3",
+            "/home/ks4194/hpml/scripts/parse_bar_demo.py",
+            "/home/ks4194/hpml/runtime/data06/demos/d2b6b16a453a0b1db4c263d5aa0bc683.sdfz",
+            "--out",
+            "/home/ks4194/hpml/output/person-3/bench-4/matches/d2b6b16a453a0b1db4c263d5aa0bc683/attempt-000001/run/decoded"
+          ],
+          "started_unix": 1797417781.143477,
+          "process_returncode": 0
+        },
+        "playback": {
+          "wall_seconds": 422.11,
+          "user_seconds": 545.65,
+          "system_seconds": 42.1,
+          "peak_rss_kib": 4586044,
+          "exit_status": 0,
+          "command": [
+            "bash",
+            "/home/ks4194/hpml/scripts/run_replay.sh",
+            "/home/ks4194/hpml/runtime/engine",
+            "/home/ks4194/hpml/output/person-3/bench-4/matches/d2b6b16a453a0b1db4c263d5aa0bc683/attempt-000001/run/data",
+            "/home/ks4194/hpml/runtime/data06/demos/d2b6b16a453a0b1db4c263d5aa0bc683.sdfz"
+          ],
+          "started_unix": 1797417781.4934504,
+          "process_returncode": 0
+        },
+        "join": {
+          "wall_seconds": 7.25,
+          "user_seconds": 7.16,
+          "system_seconds": 0.07,
+          "peak_rss_kib": 27380,
+          "exit_status": 0,
+          "command": [
+            "/usr/bin/python3",
+            "/home/ks4194/hpml/scripts/join_state_commands.py",
+            "--states",
+            "/home/ks4194/hpml/output/person-3/bench-4/matches/d2b6b16a453a0b1db4c263d5aa0bc683/attempt-000001/run/data/bar_state_frames.native.bin",
+            "--commands",
+            "/home/ks4194/hpml/output/person-3/bench-4/matches/d2b6b16a453a0b1db4c263d5aa0bc683/attempt-000001/run/decoded/commands.jsonl",
+            "--startscript",
+            "/home/ks4194/hpml/output/person-3/bench-4/matches/d2b6b16a453a0b1db4c263d5aa0bc683/attempt-000001/run/decoded/startscript.txt",
+            "--end-frame",
+            "21642",
+            "--out",
+            "/home/ks4194/hpml/output/person-3/bench-4/matches/d2b6b16a453a0b1db4c263d5aa0bc683/attempt-000001/run/paired",
+            "--state-mode",
+            "reference"
+          ],
+          "started_unix": 1797418203.6171024,
+          "process_returncode": 0
+        }
+      },
+      "playback_instrumentation": {
+        "query_seconds": 47.06126403808594,
+        "encode_seconds": 51.77243423461914,
+        "write_seconds": 0.467997521162033,
+        "flush_seconds": 0.006000000052154
+      }
+    },
+    {
+      "replay_id": "e5d8b26a7a914754152326abb16c2a9c",
+      "map": "Red Comet Remake 1.8",
+      "replay_duration_seconds": 727.033,
+      "wall_seconds_from_batch_start": 349.08206486701965,
+      "capture_attempt_wall_seconds": 456.3810470999997,
+      "stages": {
+        "decode": {
+          "wall_seconds": 0.25,
+          "user_seconds": 0.24,
+          "system_seconds": 0.01,
+          "peak_rss_kib": 25792,
+          "exit_status": 0,
+          "command": [
+            "/usr/bin/python3",
+            "/home/ks4194/hpml/scripts/parse_bar_demo.py",
+            "/home/ks4194/hpml/runtime/data06/demos/e5d8b26a7a914754152326abb16c2a9c.sdfz",
+            "--out",
+            "/home/ks4194/hpml/output/person-3/bench-4/matches/e5d8b26a7a914754152326abb16c2a9c/attempt-000001/run/decoded"
+          ],
+          "started_unix": 1797417781.2454967,
+          "process_returncode": 0
+        },
+        "playback": {
+          "wall_seconds": 414.12,
+          "user_seconds": 519.96,
+          "system_seconds": 30.6,
+          "peak_rss_kib": 4824592,
+          "exit_status": 0,
+          "command": [
+            "bash",
+            "/home/ks4194/hpml/scripts/run_replay.sh",
+            "/home/ks4194/hpml/runtime/engine",
+            "/home/ks4194/hpml/output/person-3/bench-4/matches/e5d8b26a7a914754152326abb16c2a9c/attempt-000001/run/data",
+            "/home/ks4194/hpml/runtime/data06/demos/e5d8b26a7a914754152326abb16c2a9c.sdfz"
+          ],
+          "started_unix": 1797417781.7111578,
+          "process_returncode": 0
+        },
+        "join": {
+          "wall_seconds": 10.24,
+          "user_seconds": 10.13,
+          "system_seconds": 0.1,
+          "peak_rss_kib": 26724,
+          "exit_status": 0,
+          "command": [
+            "/usr/bin/python3",
+            "/home/ks4194/hpml/scripts/join_state_commands.py",
+            "--states",
+            "/home/ks4194/hpml/output/person-3/bench-4/matches/e5d8b26a7a914754152326abb16c2a9c/attempt-000001/run/data/bar_state_frames.native.bin",
+            "--commands",
+            "/home/ks4194/hpml/output/person-3/bench-4/matches/e5d8b26a7a914754152326abb16c2a9c/attempt-000001/run/decoded/commands.jsonl",
+            "--startscript",
+            "/home/ks4194/hpml/output/person-3/bench-4/matches/e5d8b26a7a914754152326abb16c2a9c/attempt-000001/run/decoded/startscript.txt",
+            "--end-frame",
+            "21803",
+            "--out",
+            "/home/ks4194/hpml/output/person-3/bench-4/matches/e5d8b26a7a914754152326abb16c2a9c/attempt-000001/run/paired",
+            "--state-mode",
+            "reference"
+          ],
+          "started_unix": 1797418196.3961363,
+          "process_returncode": 0
+        }
+      },
+      "playback_instrumentation": {
+        "query_seconds": 35.48271560668945,
+        "encode_seconds": 43.67921447753906,
+        "write_seconds": 0.608995795249939,
+        "flush_seconds": 0.001999999862164
+      }
+    },
+    {
+      "replay_id": "f4e1b16a2896f1b927a228e3fefdefd3",
+      "map": "SpeedMetal BAR V2",
+      "replay_duration_seconds": 775.667,
+      "wall_seconds_from_batch_start": 415.3280448913574,
+      "capture_attempt_wall_seconds": 1085.071009929,
+      "stages": {
+        "decode": {
+          "wall_seconds": 0.64,
+          "user_seconds": 0.61,
+          "system_seconds": 0.03,
+          "peak_rss_kib": 39852,
+          "exit_status": 0,
+          "command": [
+            "/usr/bin/python3",
+            "/home/ks4194/hpml/scripts/parse_bar_demo.py",
+            "/home/ks4194/hpml/runtime/data06/demos/f4e1b16a2896f1b927a228e3fefdefd3.sdfz",
+            "--out",
+            "/home/ks4194/hpml/output/person-3/bench-4/matches/f4e1b16a2896f1b927a228e3fefdefd3/attempt-000001/run/decoded"
+          ],
+          "started_unix": 1797417847.4865038,
+          "process_returncode": 0
+        },
+        "playback": {
+          "wall_seconds": 1015.25,
+          "user_seconds": 1329.43,
+          "system_seconds": 63.96,
+          "peak_rss_kib": 5368508,
+          "exit_status": 0,
+          "command": [
+            "bash",
+            "/home/ks4194/hpml/scripts/run_replay.sh",
+            "/home/ks4194/hpml/runtime/engine",
+            "/home/ks4194/hpml/output/person-3/bench-4/matches/f4e1b16a2896f1b927a228e3fefdefd3/attempt-000001/run/data",
+            "/home/ks4194/hpml/runtime/data06/demos/f4e1b16a2896f1b927a228e3fefdefd3.sdfz"
+          ],
+          "started_unix": 1797417848.3128302,
+          "process_returncode": 0
+        },
+        "join": {
+          "wall_seconds": 23.09,
+          "user_seconds": 22.84,
+          "system_seconds": 0.23,
+          "peak_rss_kib": 34152,
+          "exit_status": 0,
+          "command": [
+            "/usr/bin/python3",
+            "/home/ks4194/hpml/scripts/join_state_commands.py",
+            "--states",
+            "/home/ks4194/hpml/output/person-3/bench-4/matches/f4e1b16a2896f1b927a228e3fefdefd3/attempt-000001/run/data/bar_state_frames.native.bin",
+            "--commands",
+            "/home/ks4194/hpml/output/person-3/bench-4/matches/f4e1b16a2896f1b927a228e3fefdefd3/attempt-000001/run/decoded/commands.jsonl",
+            "--startscript",
+            "/home/ks4194/hpml/output/person-3/bench-4/matches/f4e1b16a2896f1b927a228e3fefdefd3/attempt-000001/run/decoded/startscript.txt",
+            "--end-frame",
+            "23269",
+            "--out",
+            "/home/ks4194/hpml/output/person-3/bench-4/matches/f4e1b16a2896f1b927a228e3fefdefd3/attempt-000001/run/paired",
+            "--state-mode",
+            "reference"
+          ],
+          "started_unix": 1797418863.581295,
+          "process_returncode": 0
+        }
+      },
+      "playback_instrumentation": {
+        "query_seconds": 206.3232879638672,
+        "encode_seconds": 214.44284057617188,
+        "write_seconds": 0.849992632865906,
+        "flush_seconds": 0.000999999931082
+      }
+    }
+  ]
+}
