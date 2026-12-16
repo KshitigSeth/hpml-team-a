@@ -224,5 +224,68 @@ class ScheduleTest(unittest.TestCase):
         self.assertEqual(sampler.overlap_summary(sampler.WindowIndex(self.matches[:1], 1))['slots_per_distinct_observation'], 1.0)
 
 
+class BatchTest(Fixture):
+    def loader(self, layout, history, **options):
+        return sampler.Loader(sampler.WindowIndex(self.matches, history), layout, self.root, self.root / 'restored', **options)
+
+    def test_batches_are_identical_across_layouts_and_read_paths(self):
+        for history in (1, 8, 32):
+            index = sampler.WindowIndex(self.matches, history)
+            plan = sampler.schedule(index, 4, 0, 6, 'match_phase_balanced', batches=3)
+            hashes = set()
+            for layout in ['native'] + self.layouts:
+                for block in (False, True):
+                    if block and layout not in ('npy', 'czst', 'czst-shuf'):
+                        continue
+                    loader = sampler.Loader(index, layout, self.root, self.root / 'restored', block=block)
+                    hashes.add(tuple(sampler.batch_hash(loader.batch(batch)) for batch in plan))
+                    loader.close()
+            self.assertEqual(len(hashes), 1, history)
+
+    def test_padding_masks_and_hidden_fields(self):
+        loader = self.loader('npy', 8)
+        index = loader.index
+        pick = lambda view, last: int(np.flatnonzero((index.view == view) & (index.last == last))[0])
+        batch = loader.batch([pick(0, 7), pick(0, 37), pick(1, 22)])
+        loader.close()
+        self.assertEqual(batch['units'].shape, (3, 8, 5, 9))
+        # Frames 0..2 of team 0 have no units: all padding, ids -1, nothing valid.
+        self.assertFalse(batch['unit_valid'][0, :3].any())
+        self.assertTrue((batch['unit_id'][0, :3] == -1).all())
+        self.assertEqual(batch['unit_valid'][0].sum(axis=1).tolist(), [0, 0, 0, 3, 3, 3, 3, 3])
+        # Frame 30 of team 0: unit 13 is gone, enemy 21 remains with position only.
+        row = batch['unit_id'][1, 0].tolist()
+        self.assertEqual(row[:3], [11, 12, 21])
+        enemy = batch['feature_valid'][1, 0, 2]
+        self.assertEqual(enemy.tolist(), [False] * 5 + [True] * 3 + [False])
+        self.assertTrue((batch['units'][1, 0, 2, :5] == 0).all() and batch['units'][1, 0, 2, 8] == 0)
+        self.assertTrue(batch['feature_valid'][1, 0, 0].all())
+        self.assertEqual(batch['units'][1, 0, 1, 8], 1 + 30 % 4)
+        self.assertFalse(batch['feature_valid'][~batch['unit_valid']].any())
+
+    def test_normalization_is_finite_and_keeps_hidden_values_zero(self):
+        normalizer = sampler.Normalizer()
+        self.assertTrue((normalizer.res[1] > 0).all() and (normalizer.own[1] > 0).all())
+        raw = self.loader('npy', 8)
+        scaled = self.loader('npy', 8, normalizer=normalizer, block=True)
+        examples = sampler.schedule(raw.index, 1, 0, 6, 'uniform', batches=1)[0]
+        a, b = raw.batch(examples), scaled.batch(examples)
+        raw.close(), scaled.close()
+        self.assertTrue(np.isfinite(b['units']).all() and np.isfinite(b['resources']).all())
+        self.assertTrue((a['feature_valid'] == b['feature_valid']).all())
+        self.assertTrue((b['units'][~b['feature_valid']] == 0).all())
+        own = a['feature_valid'][..., 2]
+        health = a['units'][..., 2][own]
+        expected = (health - normalizer.own[0][2]) / normalizer.own[1][2]
+        self.assertTrue(np.allclose(b['units'][..., 2][own], expected))
+
+    def test_block_reads_need_consecutive_frames(self):
+        index = sampler.WindowIndex(self.matches, 4, observation_stride=3)
+        with self.assertRaises(ValueError):
+            sampler.Loader(index, 'npy', self.root, block=True)
+        with self.assertRaises(ValueError):
+            sampler.Loader(sampler.WindowIndex(self.matches, 4), 'jsonl', self.root, block=True)
+
+
 if __name__ == '__main__':
     unittest.main()

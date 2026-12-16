@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""DATA-07 history sampler: window index and seeded schedules.
+"""DATA-07 history sampler: window index, seeded schedules and batch collation.
 
 A window is the last `history` observations a player had at one decision
 frame. Windows are indexed from the frozen DATA-05 manifest, so every window
@@ -14,14 +14,20 @@ from pathlib import Path
 
 import numpy as np
 
+from data07_store import F32_COLS, N_RES, QUEUE_ABSENT, RES_KEYS, RES_KINDS, open_reader, layout_path
 from split_replays import history_windows
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / 'evidence/data-05/native-v1/validated_manifest.csv'
+STATISTICS = ROOT / 'evidence/data-05/native-v1/training-statistics.json'
 HISTORIES = (1, 8, 32, 128)
 DECISION_STRIDE = 15
 PHASES = 3
 STRATEGIES = ('uniform', 'match_balanced', 'match_phase_balanced')
+UNIT_FEATURES = F32_COLS + ('queue_length',)
+OWN_KEYS = ['unit.own.buildProgress', 'unit.own.capture', 'unit.own.health', 'unit.own.maxHealth', 'unit.own.paralyze',
+            'unit.own.position_x', 'unit.own.position_y', 'unit.own.position_z', 'unit.own.queue_length']
+OTHER_KEYS = [None] * 5 + ['unit.non_own_los.position_x', 'unit.non_own_los.position_y', 'unit.non_own_los.position_z', None]
 
 
 def load_manifest(path=MANIFEST, replay_ids=None):
@@ -137,6 +143,160 @@ def schedule_hash(index, examples):
     for example in np.asarray(examples).reshape(-1):
         digest.update(json.dumps(index.key(int(example))).encode())
     return digest.hexdigest()
+
+
+class Normalizer:
+    """Train-only moments from the DATA-05 release: z = (x - mean) / scale."""
+
+    def __init__(self, path=STATISTICS):
+        table = json.loads(Path(path).read_text())
+        if table['fit_split'] != 'train':
+            raise ValueError('Statistics were not fitted on the training split')
+        stats = table['normalization']
+        pick = lambda keys: (np.array([stats[k]['mean'] if k else 0.0 for k in keys], dtype=np.float32),
+                             np.array([stats[k]['scale'] if k else 1.0 for k in keys], dtype=np.float32))
+        self.own, self.other = pick(OWN_KEYS), pick(OTHER_KEYS)
+        self.res = pick([f'resource.{kind}.{key}' for kind in RES_KINDS for key in RES_KEYS])
+        self.time = (np.float32(stats['state.elapsed_seconds']['mean']), np.float32(stats['state.elapsed_seconds']['scale']))
+
+
+def collate(windows, views, normalizer=None):
+    """Pad a list of windows (each a list of Frame) into fixed arrays.
+
+    Returns a dict:
+      time         [B, H]        elapsed seconds
+      resources    [B, H, 18]    the viewing player's own resources
+      units        [B, H, U, 9]  UNIT_FEATURES; 0 where not valid
+      feature_valid[B, H, U, 9]  own units: every captured field; other units: position only
+      unit_valid   [B, H, U]     False for padding rows
+      unit_id, unit_def, unit_team [B, H, U]  -1 for padding rows
+    A frame with no units is all padding. Hidden fields are zeroed after
+    normalization, so a consumer cannot read them by ignoring the mask.
+    """
+    batch, history = len(windows), len(windows[0])
+    most = max(1, max(len(frame.mask) for window in windows for frame in window))
+    width = len(UNIT_FEATURES)
+    out = {'time': np.zeros((batch, history), np.float32), 'resources': np.zeros((batch, history, N_RES), np.float32),
+           'units': np.zeros((batch, history, most, width), np.float32),
+           'feature_valid': np.zeros((batch, history, most, width), bool),
+           'unit_valid': np.zeros((batch, history, most), bool),
+           'unit_id': np.full((batch, history, most), -1, np.int32), 'unit_def': np.full((batch, history, most), -1, np.int32),
+           'unit_team': np.full((batch, history, most), -1, np.int32)}
+    for b, (window, view) in enumerate(zip(windows, views)):
+        if len(window) != history:
+            raise ValueError('Windows in a batch must share one history length')
+        for h, frame in enumerate(window):
+            n = len(frame.mask)
+            out['time'][b, h], out['resources'][b, h] = frame.time, frame.res
+            if n == 0:
+                continue
+            own = frame.i32[:, 2] == view
+            values = np.empty((n, width), np.float32)
+            values[:, :8], values[:, 8] = frame.f32, frame.u8[:, 2]
+            valid = np.zeros((n, width), bool)
+            valid[:, 5:8] = True
+            valid[own, :5] = True
+            valid[:, 8] = own & (frame.u8[:, 1] != QUEUE_ABSENT)
+            if normalizer is not None:
+                mean = np.where(own[:, None], normalizer.own[0], normalizer.other[0])
+                scale = np.where(own[:, None], normalizer.own[1], normalizer.other[1])
+                values = (values - mean) / scale
+            values[~valid] = 0.0
+            out['units'][b, h, :n], out['feature_valid'][b, h, :n], out['unit_valid'][b, h, :n] = values, valid, True
+            out['unit_id'][b, h, :n], out['unit_def'][b, h, :n], out['unit_team'][b, h, :n] = frame.i32.T
+    if normalizer is not None:
+        out['time'] = (out['time'] - normalizer.time[0]) / normalizer.time[1]
+        out['resources'] = (out['resources'] - normalizer.res[0]) / normalizer.res[1]
+    return out
+
+
+def collate_blocks(blocks, views, normalizer=None):
+    """collate() for contiguous windows read as whole slices; same output, no per-frame loop."""
+    batch, history = len(blocks), len(blocks[0][0])
+    most = max(1, max(int(block[0].max(initial=0)) for block in blocks))
+    width = len(UNIT_FEATURES)
+    out = {'time': np.zeros((batch, history), np.float32), 'resources': np.zeros((batch, history, N_RES), np.float32),
+           'units': np.zeros((batch, history, most, width), np.float32),
+           'feature_valid': np.zeros((batch, history, most, width), bool),
+           'unit_valid': np.zeros((batch, history, most), bool),
+           'unit_id': np.full((batch, history, most), -1, np.int32), 'unit_def': np.full((batch, history, most), -1, np.int32),
+           'unit_team': np.full((batch, history, most), -1, np.int32)}
+    steps = np.arange(history)
+    for b, ((counts, time_, res, f32, i32, u8), view) in enumerate(zip(blocks, views)):
+        if len(counts) != history:
+            raise ValueError('Windows in a batch must share one history length')
+        out['time'][b], out['resources'][b] = time_, res
+        total = len(f32)
+        if total == 0:
+            continue
+        counts = counts.astype(np.int64)
+        h = np.repeat(steps, counts)
+        slot = np.arange(total) - np.repeat(np.cumsum(counts) - counts, counts)
+        i32 = np.asarray(i32)
+        own = i32[:, 2] == view
+        values = np.empty((total, width), np.float32)
+        values[:, :8], values[:, 8] = f32, u8[:, 2]
+        valid = np.zeros((total, width), bool)
+        valid[:, 5:8] = True
+        valid[own, :5] = True
+        valid[:, 8] = own & (np.asarray(u8[:, 1]) != QUEUE_ABSENT)
+        if normalizer is not None:
+            mean = np.where(own[:, None], normalizer.own[0], normalizer.other[0])
+            scale = np.where(own[:, None], normalizer.own[1], normalizer.other[1])
+            values = (values - mean) / scale
+        values[~valid] = 0.0
+        out['units'][b, h, slot], out['feature_valid'][b, h, slot], out['unit_valid'][b, h, slot] = values, valid, True
+        out['unit_id'][b, h, slot], out['unit_def'][b, h, slot], out['unit_team'][b, h, slot] = i32[:, 0], i32[:, 1], i32[:, 2]
+    if normalizer is not None:
+        out['time'] = (out['time'] - normalizer.time[0]) / normalizer.time[1]
+        out['resources'] = (out['resources'] - normalizer.res[0]) / normalizer.res[1]
+    return out
+
+
+def batch_hash(batch):
+    digest = hashlib.sha256()
+    for name in sorted(batch):
+        array = np.ascontiguousarray(batch[name])
+        digest.update(name.encode() + str(array.shape).encode() + str(array.dtype).encode() + array.tobytes())
+    return digest.hexdigest()
+
+
+class Loader:
+    """Reads scheduled windows from one derived layout and collates them."""
+
+    def __init__(self, index, layout, root, restored=None, normalizer=None, block=False):
+        self.index, self.layout, self.root, self.restored, self.normalizer = index, layout, root, restored, normalizer
+        if block and (index.observation_stride != 1 or layout not in ('npy', 'czst', 'czst-shuf')):
+            raise ValueError('Block reads need consecutive frames and a layout with slice access')
+        self.block, self.readers = block, {}
+
+    def reader(self, match):
+        if match not in self.readers:
+            replay_id = self.index.matches[match]['replay_id']
+            self.readers[match] = open_reader(self.layout, layout_path(self.root, replay_id, self.layout, self.restored))
+        return self.readers[match]
+
+    def batch(self, examples):
+        windows, views = [], []
+        for example in examples:
+            example = int(example)
+            view = int(self.index.view[example])
+            if self.block:
+                first = int(self.index.last[example]) - self.index.history + 1
+                windows.append(self.reader(int(self.index.match[example])).block(view, first, self.index.history))
+                views.append(view)
+                continue
+            windows.append(self.reader(int(self.index.match[example])).frames(view, self.index.frames(example)))
+            views.append(view)
+        return (collate_blocks if self.block else collate)(windows, views, self.normalizer)
+
+    def bytes_read(self):
+        return int(sum(reader.bytes_read for reader in self.readers.values()))
+
+    def close(self):
+        for reader in self.readers.values():
+            reader.close()
+        self.readers = {}
 
 
 def schedule_statistics(index, plan, nearby=8):

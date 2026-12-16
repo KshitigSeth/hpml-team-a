@@ -494,6 +494,17 @@ class NpyReader(ColumnReader):
         return result
 
 
+    def block(self, view, first, count):
+        """Contiguous frames as one slice: (n_units[count], time, res, f32, i32, u8)."""
+        a, row = self.a, self.view_slot[view] * self.count + first - self.first
+        vi, t = self.view_slot[view], first - self.first
+        starts = np.asarray(a['offsets'][row:row + count + 1])
+        lo, hi = int(starts[0]), int(starts[-1])
+        self.bytes_read += count * (4 + 4 * N_RES + 8) + (hi - lo) * 47
+        return (np.diff(starts), a['time'][vi, t:t + count], a['res'][vi, t:t + count],
+                a['f32'][lo:hi], a['i32'][lo:hi], a['u8'][lo:hi])
+
+
 class ParquetReader(ColumnReader):
     def __init__(self, path, cache=8):
         import pyarrow.parquet as pq
@@ -604,6 +615,20 @@ class CzstReader(ColumnReader):
             result.append(Frame(chunk['time'][k], chunk['res'][k], chunk['f32'][lo:hi], chunk['i32'][lo:hi],
                                 chunk['u8'][lo:hi], chunk['mask'][lo:hi], queues))
         return result
+
+
+    def block(self, view, first, count):
+        vi, t, parts = self.view_slot[view], first - self.first, []
+        while count:
+            chunk, k = self._chunk(vi * self.per_view + t // self.chunk_frames), t % self.chunk_frames
+            take = min(count, len(chunk['n']) - k)
+            lo, hi = int(chunk['start'][k]), int(chunk['start'][k + take])
+            parts.append((chunk['n'][k:k + take], chunk['time'][k:k + take], chunk['res'][k:k + take],
+                          chunk['f32'][lo:hi], chunk['i32'][lo:hi], chunk['u8'][lo:hi]))
+            t, count = t + take, count - take
+        if len(parts) == 1:
+            return parts[0]
+        return tuple(np.concatenate([p[i] for p in parts]) for i in range(6))
 
 
 def open_reader(layout, path):
