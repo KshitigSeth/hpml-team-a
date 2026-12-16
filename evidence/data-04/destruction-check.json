@@ -1,0 +1,10 @@
+{
+  "source": "DATA-01 death transition and DATA-04 observed intervals",
+  "unit_id": 1568.0,
+  "observed_destruction_frame": 5901.0,
+  "last_observed_frame": 5940,
+  "request_frame": 5788,
+  "interpretation": "The exported row persists after the recorded destruction callback. Presence alone cannot establish a live unit. The first nonpositive health frame is a sampled observation.",
+  "first_nonpositive_health_frame": 5902,
+  "last_exported_health": -5.679508209228516
+}

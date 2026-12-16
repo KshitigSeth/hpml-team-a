@@ -1,0 +1,122 @@
+{
+  "replay_sha256": "250bb9e3135864c71c0460ba35524a86cca6c7d6b7f757dd1b9adfe4ec360e93",
+  "ordered_expansion_matches": true,
+  "packet_families": {
+    "AICOMMAND": {
+      "packets": 304,
+      "commands_in_packets": 304,
+      "pairwise_packets": 0
+    },
+    "COMMAND": {
+      "packets": 384,
+      "commands_in_packets": 384,
+      "pairwise_packets": 0
+    },
+    "AICOMMANDS": {
+      "packets": 172,
+      "commands_in_packets": 2114,
+      "pairwise_packets": 147
+    }
+  },
+  "packet_type_counts_all_frames": {
+    "52": 1,
+    "9": 1,
+    "8": 1,
+    "54": 3,
+    "35": 9,
+    "51": 3,
+    "61": 2,
+    "49": 6,
+    "LUAMSG": 14103,
+    "38": 767,
+    "6": 2,
+    "10": 2,
+    "36": 17,
+    "4": 2,
+    "KEYFRAME": 1362,
+    "NEWFRAME": 20427,
+    "33": 724,
+    "AICOMMAND": 304,
+    "SELECT": 103,
+    "COMMAND": 384,
+    "AICOMMANDS": 172,
+    "GAMEOVER": 2,
+    "29": 2,
+    "39": 2,
+    "3": 1
+  },
+  "decoded_packets": 860,
+  "decoded_records": 2802,
+  "first_gameover_frame": 21642,
+  "join_counts": {
+    "30": {
+      "joined": 2802,
+      "recipient_own": 2887,
+      "recipient_absent_from_view": 1
+    },
+    "5": {
+      "joined": 2802,
+      "recipient_own": 2864,
+      "recipient_absent_from_view": 24
+    },
+    "2": {
+      "joined": 2802,
+      "recipient_own": 2845,
+      "recipient_absent_from_view": 43
+    }
+  },
+  "age_frames": {
+    "30": {
+      "1": 2802
+    },
+    "5": {
+      "5": 506,
+      "6": 407,
+      "1": 419,
+      "2": 560,
+      "4": 469,
+      "3": 441
+    },
+    "2": {
+      "5": 180,
+      "3": 168,
+      "10": 118,
+      "11": 249,
+      "12": 157,
+      "7": 285,
+      "9": 188,
+      "8": 296,
+      "14": 166,
+      "15": 134,
+      "4": 93,
+      "13": 177,
+      "1": 215,
+      "2": 175,
+      "6": 201
+    }
+  },
+  "reference_counts": {
+    "orders_with_candidate_unit_target": 56,
+    "recipient_occurrences": 2888,
+    "recipient_present": 2887,
+    "target_occurrences": 56,
+    "target_present": 56,
+    "recipient_absent": 1
+  },
+  "callback_comparison": {
+    "requested_unit_occurrences": 2888,
+    "callback_occurrences": 3309,
+    "exact_signature_candidates": 2846,
+    "requests_without_exact_candidate": 42,
+    "callbacks_without_exact_candidate": 463,
+    "execution_success": "unknown",
+    "limits": "Signature matching omits player mapping and options; transformed, consumed, duplicate and generated commands require separate review."
+  },
+  "limits": [
+    "Packet family counts use the full stream.",
+    "Candidate targets use the B02 single-parameter unit-target heuristic and ID range below 32000.",
+    "Presence in the exported view does not establish a live entity.",
+    "Lua and other unparsed gameplay messages prevent general wait labels.",
+    "Callback candidates do not establish execution."
+  ]
+}
