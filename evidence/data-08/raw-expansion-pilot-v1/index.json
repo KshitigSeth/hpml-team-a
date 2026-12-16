@@ -1,0 +1,27 @@
+{
+  "format": "data08-raw-corpus-expansion-v1",
+  "match_count": 1,
+  "baseline_release": {
+    "match_count": 20,
+    "sha256": "d2a8a548b6b79c9556f04ec2a97d89de0f718a52954d2537792f9088374d19cb",
+    "index": "evidence/data-05/native-v1/release/index.json"
+  },
+  "novel_validated_matches": 1,
+  "total_validated_matches_including_baseline": 21,
+  "target": 1000,
+  "shortfall": 979,
+  "novel_match_hours": 0.13191666666666665,
+  "novel_player_hours": 0.2638333333333333,
+  "observation_schema": "legacy-audit",
+  "player_policy_approved": false,
+  "failed_matches": [],
+  "matches": [
+    {
+      "replay_id": "0053bf6abeeb63fae1b5df090612a1e6",
+      "split": "train",
+      "sha256": "ca615e8f5e09139e9672e030d421f745c27baad44905d29a7a9d9d2c1da08134",
+      "manifest": "manifests/0053bf6abeeb63fae1b5df090612a1e6.json",
+      "simulation_seconds": 474.9
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "workload": {
+    "replay_id": "0053bf6abeeb63fae1b5df090612a1e6",
+    "split": "train",
+    "duration_s": "475.1",
+    "map_name": "Great Divide V1",
+    "map_file": "great_divide_v1",
+    "engine_version": "2026.07.04",
+    "game_version": "Beyond All Reason test-31479-433a460",
+    "compressed_sha256": "28e3a9bb200f0ec3abdfc67e793358eaff53d935c6b42cd5bd21fefe09b9ccaa",
+    "demo_url": "https://storage.uk.cloud.ovh.net/v1/AUTH_10286efc0d334efd917d476d7183232e/BAR/demos/2026-10-02_06-45-20-903_Great%20Divide%20V1_2026.07.04.sdfz"
+  },
+  "capture_commit": "61548ea58d0b995d67a5c00db72af5f3b860e483",
+  "runtime": {
+    "platform": "Linux-7.0.0-1021-gcp-x86_64-with-glibc2.39",
+    "host_cpu": "Intel(R) Xeon(R) CPU @ 2.80GHz",
+    "host_vcpus": 8,
+    "cpu_quota": "150000 100000",
+    "memory_cap_bytes": 8589934592,
+    "peak_cgroup_bytes": 4774793216,
+    "speed_requested": 20,
+    "workers": 1
+  },
+  "assets": {
+    "engine_executable_sha256": "651d6dca67ad99fde1a593d57eede0dfee167e200558988f154ad2bac1cfce21",
+    "game_package_sha256": "c460c50c83c1af62ffe2ee93f81c0d2d5c8b1b291144e200c1f6cbc9b334d640",
+    "map_sha256": "49c9dc7e3bd3fdb44288d54930820711c563336de67c7b6a6471b03d41dc2395"
+  },
+  "playback": {
+    "compatible": true,
+    "checksum_kinds_matched": [
+      "map",
+      "mod"
+    ],
+    "desync_warnings": 0,
+    "inclusive_frames": [
+      0,
+      14247
+    ],
+    "frame_validation_by_team": {
+      "0.0": {
+        "human_players": [
+          0
+        ],
+        "expected_frames": 14248,
+        "observed_rows": 14248,
+        "unique_frames": 14248,
+        "first_frame": 0.0,
+        "last_frame": 14247.0,
+        "missing_frames": 0,
+        "missing_ranges": [],
+        "duplicate_frames": [],
+        "out_of_order_rows": 0,
+        "extra_ranges": []
+      },
+      "1.0": {
+        "human_players": [
+          1
+        ],
+        "expected_frames": 14248,
+        "observed_rows": 14248,
+        "unique_frames": 14248,
+        "first_frame": 0.0,
+        "last_frame": 14247.0,
+        "missing_frames": 0,
+        "missing_ranges": [],
+        "duplicate_frames": [],
+        "out_of_order_rows": 0,
+        "extra_ranges": []
+      },
+      "2.0": {
+        "human_players": [],
+        "expected_frames": 14248,
+        "observed_rows": 14248,
+        "unique_frames": 14248,
+        "first_frame": 0.0,
+        "last_frame": 14247.0,
+        "missing_frames": 0,
+        "missing_ranges": [],
+        "duplicate_frames": [],
+        "out_of_order_rows": 0,
+        "extra_ranges": []
+      }
+    }
+  },
+  "unit_table": {
+    "passed": true,
+    "engine_units": 587,
+    "predicted_units": 587,
+    "mismatched_ids": 0,
+    "first_mismatches": []
+  },
+  "causal_audit": {
+    "passed": true,
+    "source_commands": 584,
+    "pairs_verified": 584,
+    "groups_verified": 386,
+    "predecessors_verified": 386,
+    "original_packet_order_preserved": true,
+    "player_to_team": {
+      "1": 1,
+      "0": 0
+    },
+    "actual_gameover_frame": 14243.0,
+    "recorded_endpoint_frame": 14247,
+    "state_source_sha256": "f598b65bf8e5e4f6e33b63fe98f18fdc07020d09f2d42cab52d9a4116e49d30c",
+    "outcomes": {
+      "paired": 584
+    }
+  },
+  "wall_seconds": 247.01274117900005,
+  "stage_wall_seconds": {
+    "decode": 0.1,
+    "playback": 237.92,
+    "join": 2.88
+  },
+  "observations": {
+    "schema": "legacy-audit",
+    "player_policy_approved": false
+  },
+  "release": {
+    "index": "evidence/data-08/raw-expansion-pilot-v1/index.json",
+    "index_sha256": "c833d3af4d042eeee9e14950916e464f4221965c45c07abe8b5e72699d25357a",
+    "tested_restore_files": 25,
+    "all_files_byte_verified": true
+  }
+}
