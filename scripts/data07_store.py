@@ -1,0 +1,469 @@
+#!/usr/bin/env python3
+"""DATA-07 storage candidates for the same legacy-audit observations.
+
+One restored native capture is converted into several derived layouts. Every
+reader returns the same per-frame arrays, so the formats can be compared on
+identical records and identical window schedules. The raw 30 Hz capture is
+never modified; everything written here is a versioned derivative.
+
+Layouts
+  native     published delta stream (sequential only, keyframe every 300 frames)
+  jsonl      expanded snapshots, one line per (frame, view), plus a byte-offset index
+  jsonl-zst  the same text in one zstd stream (sequential only)
+  npy        one uncompressed array per column, read through a memory map
+"""
+import argparse
+import collections
+import hashlib
+import json
+import time
+from pathlib import Path
+
+import numpy as np
+
+from state_stream import iter_states
+
+VERSION = 'data07-derived-v1'
+RES_KEYS = ('current', 'excess', 'expense', 'income', 'pull', 'received', 'sent', 'share', 'storage')
+RES_KINDS = ('energy', 'metal')
+N_RES = len(RES_KEYS) * len(RES_KINDS)
+F32 = ('buildProgress', 'capture', 'health', 'maxHealth', 'paralyze')  # then x, y, z
+F32_COLS = F32 + ('x', 'y', 'z')
+I32_COLS = ('id', 'defID', 'teamID')
+U8_COLS = ('los_bits', 'queue_state', 'queue_len')
+LOS_KEYS = ('los', 'radar', 'typed')
+FIELDS = ['buildProgress', 'capture', 'defID', 'health', 'id', 'los', 'maxHealth',
+          'paralyze', 'position', 'queue', 'teamID']
+BIT = {name: 1 << i for i, name in enumerate(FIELDS)}
+QUEUE_ABSENT, QUEUE_EMPTY_OBJECT, QUEUE_LIST = 0, 1, 2
+CHUNK_FRAMES = 128
+FORMATS = ('native', 'jsonl', 'jsonl-zst', 'npy')
+RANDOM_ACCESS = ('jsonl', 'npy')
+
+
+def dumps(value):
+    return json.dumps(value, sort_keys=True, separators=(',', ':'), allow_nan=False)
+
+
+def as_int(value, what):
+    if isinstance(value, bool) or value != int(value) or not -2 ** 31 <= value < 2 ** 31:
+        raise ValueError(f'{what} is not an int32 value: {value!r}')
+    return int(value)
+
+
+class Frame:
+    """Arrays for one (view, frame). Unit rows keep the engine's order."""
+    __slots__ = ('time', 'res', 'f32', 'i32', 'u8', 'mask', 'queues')
+
+    def __init__(self, time_, res, f32, i32, u8, mask, queues=None):
+        self.time, self.res, self.f32, self.i32, self.u8, self.mask, self.queues = time_, res, f32, i32, u8, mask, queues
+
+
+def encode_state(row, with_queues=True):
+    """Snapshot dict -> Frame. An empty unit set arrives as {} and becomes zero rows."""
+    state = row['state']
+    resources = state['resources']
+    res = np.array([resources[kind][key] for kind in RES_KINDS for key in RES_KEYS], dtype=np.float32)
+    units = state['units']
+    if isinstance(units, dict):
+        if units:
+            raise ValueError('Unit object is not empty')
+        units = []
+    elif not units:
+        raise ValueError('Empty unit list; the exporter writes {} for no units')
+    n = len(units)
+    f32 = np.zeros((n, len(F32_COLS)), dtype=np.float32)
+    i32 = np.zeros((n, len(I32_COLS)), dtype=np.int32)
+    u8 = np.zeros((n, len(U8_COLS)), dtype=np.uint8)
+    mask = np.zeros(n, dtype=np.uint16)
+    queues = [] if with_queues else None
+    for j, unit in enumerate(units):
+        bits = 0
+        for name in unit:
+            bits |= BIT[name]
+        mask[j] = bits
+        for k, name in enumerate(F32):
+            if name in unit:
+                f32[j, k] = unit[name]
+        if 'position' in unit:
+            position = unit['position']
+            if len(position) != 3:
+                raise ValueError('Position is not three numbers')
+            f32[j, 5:8] = position
+        for k, name in enumerate(I32_COLS):
+            if name in unit:
+                i32[j, k] = as_int(unit[name], name)
+        if 'los' in unit:
+            los, packed = unit['los'], 0
+            if set(los) - set(LOS_KEYS):
+                raise ValueError('Unknown line-of-sight key')
+            for k, key in enumerate(LOS_KEYS):
+                if key in los:
+                    if not isinstance(los[key], bool):
+                        raise ValueError('Line-of-sight flag is not a boolean')
+                    packed |= 1 << (2 * k)
+                    packed |= int(los[key]) << (2 * k + 1)
+            u8[j, 0] = packed
+        queue_text = ''
+        if 'queue' in unit:
+            queue = unit['queue']
+            if isinstance(queue, dict):
+                if queue:
+                    raise ValueError('Queue object is not empty')
+                u8[j, 1] = QUEUE_EMPTY_OBJECT
+            else:
+                if not queue or len(queue) > 255:
+                    raise ValueError('Unexpected queue list length')
+                u8[j, 1], u8[j, 2] = QUEUE_LIST, len(queue)
+                queue_text = dumps(queue)
+        if with_queues:
+            queues.append(queue_text)
+    return Frame(np.float32(row['timeSeconds']), res, f32, i32, u8, mask, queues)
+
+
+def decode_state(frame_number, view, frame, ally, visibility):
+    """Frame -> the exact snapshot dict produced by state_stream.iter_states."""
+    res = [float(v) for v in frame.res]
+    resources = {kind: {key: res[i * len(RES_KEYS) + k] for k, key in enumerate(RES_KEYS)}
+                 for i, kind in enumerate(RES_KINDS)}
+    units = []
+    for j in range(len(frame.mask)):
+        bits, unit = int(frame.mask[j]), {}
+        for k, name in enumerate(F32):
+            if bits & BIT[name]:
+                unit[name] = float(frame.f32[j, k])
+        if bits & BIT['position']:
+            unit['position'] = [float(v) for v in frame.f32[j, 5:8]]
+        for k, name in enumerate(I32_COLS):
+            if bits & BIT[name]:
+                unit[name] = float(frame.i32[j, k])
+        if bits & BIT['los']:
+            packed = int(frame.u8[j, 0])
+            unit['los'] = {key: bool(packed >> (2 * k + 1) & 1) for k, key in enumerate(LOS_KEYS) if packed >> (2 * k) & 1}
+        if bits & BIT['queue']:
+            unit['queue'] = {} if frame.u8[j, 1] == QUEUE_EMPTY_OBJECT else json.loads(frame.queues[j])
+        units.append(unit)
+    return {'kind': 'state', 'phase': 'GameFrame', 'frame': float(frame_number), 'timeSeconds': float(frame.time),
+            'viewTeam': float(view), 'state': {'teamID': float(view), 'allyTeamID': float(ally), 'resources': resources,
+                                               'units': units if units else {}, 'visibility': visibility}}
+
+
+def sha256(path):
+    digest = hashlib.sha256()
+    with open(path, 'rb') as stream:
+        for block in iter(lambda: stream.read(1 << 20), b''):
+            digest.update(block)
+    return digest.hexdigest()
+
+
+def tree_bytes(path):
+    path = Path(path)
+    return path.stat().st_size if path.is_file() else sum(p.stat().st_size for p in path.rglob('*') if p.is_file())
+
+
+# ---------------------------------------------------------------- conversion
+
+class Columns:
+    """Whole-match columns ordered by (view, frame)."""
+
+    def __init__(self, source):
+        per_view = collections.defaultdict(lambda: collections.defaultdict(list))
+        frames, allies, self.visibility, queue_ids, self.queue_table = [], {}, None, {'': 0}, ['']
+        for row in iter_states(source):
+            view, number = as_int(row['viewTeam'], 'viewTeam'), as_int(row['frame'], 'frame')
+            state = row['state']
+            if state['teamID'] != row['viewTeam'] or row['kind'] != 'state' or row['phase'] != 'GameFrame':
+                raise ValueError('Unexpected snapshot envelope')
+            allies.setdefault(view, as_int(state['allyTeamID'], 'allyTeamID'))
+            if allies[view] != state['allyTeamID']:
+                raise ValueError('Ally team changed during the match')
+            if self.visibility is None:
+                self.visibility = state['visibility']
+            if state['visibility'] != self.visibility:
+                raise ValueError('Visibility label changed during the match')
+            if not frames or frames[-1] != number:
+                frames.append(number)
+            frame = encode_state(row)
+            store = per_view[view]
+            store['time'].append(frame.time)
+            store['res'].append(frame.res)
+            store['n'].append(len(frame.mask))
+            store['f32'].append(frame.f32)
+            store['i32'].append(frame.i32)
+            store['u8'].append(frame.u8)
+            store['mask'].append(frame.mask)
+            refs = np.empty(len(frame.mask), dtype=np.int32)
+            for j, text in enumerate(frame.queues):
+                index = queue_ids.get(text)
+                if index is None:
+                    index = queue_ids[text] = len(self.queue_table)
+                    self.queue_table.append(text)
+                refs[j] = index
+            store['qref'].append(refs)
+        self.views = sorted(per_view)
+        self.allies = [allies[v] for v in self.views]
+        self.first_frame, self.frames = frames[0], len(frames)
+        if frames != list(range(frames[0], frames[0] + len(frames))):
+            raise ValueError('Frames are not consecutive')
+        if any(len(per_view[v]['n']) != self.frames for v in self.views):
+            raise ValueError('A perspective is missing frames')
+        self.time = np.array([per_view[v]['time'] for v in self.views], dtype=np.float32)
+        self.res = np.array([per_view[v]['res'] for v in self.views], dtype=np.float32)
+        self.n_units = np.array([per_view[v]['n'] for v in self.views], dtype=np.int64)
+        self.offsets = np.concatenate([[0], np.cumsum(self.n_units.reshape(-1))]).astype(np.int64)
+        cat = lambda key, width, dtype: (np.concatenate([a for v in self.views for a in per_view[v][key]])
+                                         if self.offsets[-1] else np.zeros((0,) + width, dtype))
+        self.f32 = cat('f32', (len(F32_COLS),), np.float32)
+        self.i32 = cat('i32', (len(I32_COLS),), np.int32)
+        self.u8 = cat('u8', (len(U8_COLS),), np.uint8)
+        self.mask = cat('mask', (), np.uint16)
+        self.qref = cat('qref', (), np.int32)
+
+    def meta(self, layout):
+        return {'version': VERSION, 'layout': layout, 'views': self.views, 'allies': self.allies,
+                'first_frame': self.first_frame, 'frames': self.frames, 'units': int(self.offsets[-1]),
+                'visibility': self.visibility, 'observation_hz': 30,
+                'source_contract': 'legacy-DATA01-audit-subset; not certified DATA-03 policy input',
+                'f32_columns': F32_COLS, 'i32_columns': I32_COLS, 'u8_columns': U8_COLS, 'mask_bits': FIELDS}
+
+
+def write_jsonl(source, out, compress=False):
+    out.mkdir(parents=True)
+    offsets, position = [], 0
+    if compress:
+        import zstandard
+        raw = open(out / 'states.jsonl.zst', 'wb')
+        stream = zstandard.ZstdCompressor(level=3).stream_writer(raw)
+    else:
+        raw = stream = open(out / 'states.jsonl', 'wb')
+    views, first, count = [], None, 0
+    for row in iter_states(source):
+        if first is None:
+            first = int(row['frame'])
+        if int(row['frame']) == first:
+            views.append(int(row['viewTeam']))
+        line = (dumps(row) + '\n').encode()
+        offsets.append(position)
+        position += len(line)
+        stream.write(line)
+        count += 1
+    stream.close()
+    if compress:
+        raw.close()
+    else:
+        np.save(out / 'line_offsets.npy', np.array(offsets + [position], dtype=np.int64))
+    (out / 'meta.json').write_text(dumps({'version': VERSION, 'layout': 'jsonl-zst' if compress else 'jsonl',
+                                           'views': views, 'first_frame': first, 'frames': count // len(views),
+                                           'line_order': 'frame, then view in the listed order'}) + '\n')
+
+
+def write_npy(columns, out):
+    out.mkdir(parents=True)
+    for name in ('time', 'res', 'offsets', 'f32', 'i32', 'u8', 'mask', 'qref'):
+        np.save(out / f'{name}.npy', getattr(columns, name))
+    (out / 'queues.json').write_text(dumps(columns.queue_table) + '\n')
+    (out / 'meta.json').write_text(dumps(columns.meta('npy')) + '\n')
+
+
+def convert(source, out, layout):
+    """Write one layout and return seconds spent, including decoding the source."""
+    started = time.perf_counter()
+    if layout == 'jsonl':
+        write_jsonl(source, out)
+    elif layout == 'jsonl-zst':
+        write_jsonl(source, out, compress=True)
+    else:
+        columns = Columns(source)
+        if layout == 'npy':
+            write_npy(columns, out)
+        else:
+            raise ValueError(f'Unknown layout {layout}')
+    return time.perf_counter() - started
+
+
+# ------------------------------------------------------------------- readers
+
+class Reader:
+    """frames(view, numbers) -> list of Frame; iterate() walks the whole match."""
+    random_access = True
+
+    def close(self):
+        pass
+
+
+class NativeReader(Reader):
+    random_access = False
+
+    def __init__(self, path):
+        self.path = Path(path)
+        self.bytes_read = 0
+
+    def iterate(self, with_queues=False):
+        for row in iter_states(self.path):
+            yield int(row['viewTeam']), int(row['frame']), encode_state(row, with_queues)
+
+    def frames(self, view, numbers):
+        """No index exists, so this decodes from the start of the match."""
+        wanted, found = set(numbers), {}
+        for row in iter_states(self.path):
+            number = int(row['frame'])
+            if number in wanted and int(row['viewTeam']) == view:
+                found[number] = encode_state(row, False)
+                if len(found) == len(wanted):
+                    break
+        return [found[n] for n in numbers]
+
+
+class JsonlZstReader(NativeReader):
+    def _rows(self):
+        import io
+        import zstandard
+        with open(self.path / 'states.jsonl.zst', 'rb') as raw:
+            for line in io.BufferedReader(zstandard.ZstdDecompressor().stream_reader(raw), 1 << 20):
+                yield json.loads(line)
+
+    def iterate(self, with_queues=False):
+        for row in self._rows():
+            yield int(row['viewTeam']), int(row['frame']), encode_state(row, with_queues)
+
+    def frames(self, view, numbers):
+        wanted, found = set(numbers), {}
+        for row in self._rows():
+            number = int(row['frame'])
+            if number in wanted and int(row['viewTeam']) == view:
+                found[number] = encode_state(row, False)
+                if len(found) == len(wanted):
+                    break
+        return [found[n] for n in numbers]
+
+
+class JsonlReader(Reader):
+    def __init__(self, path):
+        path = Path(path)
+        self.meta = json.loads((path / 'meta.json').read_text())
+        self.offsets = np.load(path / 'line_offsets.npy')
+        self.stream = open(path / 'states.jsonl', 'rb')
+        self.view_slot = {v: i for i, v in enumerate(self.meta['views'])}
+        self.bytes_read = 0
+
+    def close(self):
+        self.stream.close()
+
+    def iterate(self, with_queues=False):
+        self.stream.seek(0)
+        for line in self.stream:
+            row = json.loads(line)
+            yield int(row['viewTeam']), int(row['frame']), encode_state(row, with_queues)
+
+    def frames(self, view, numbers):
+        result, slot, width = [], self.view_slot[view], len(self.view_slot)
+        for number in numbers:
+            line = (number - self.meta['first_frame']) * width + slot
+            a, b = self.offsets[line], self.offsets[line + 1]
+            self.stream.seek(a)
+            data = self.stream.read(b - a)
+            self.bytes_read += b - a
+            result.append(encode_state(json.loads(data), False))
+        return result
+
+
+class ColumnReader(Reader):
+    def _setup(self, path):
+        self.path = Path(path)
+        self.meta = json.loads((self.path / 'meta.json').read_text())
+        self.view_slot = {v: i for i, v in enumerate(self.meta['views'])}
+        self.first, self.count = self.meta['first_frame'], self.meta['frames']
+        self.bytes_read = 0
+        self._queues = None
+
+    @property
+    def queue_table(self):
+        if self._queues is None:
+            self._queues = json.loads((self.path / 'queues.json').read_text())
+        return self._queues
+
+    def iterate(self, with_queues=False):
+        for view in self.meta['views']:
+            for start in range(0, self.count, CHUNK_FRAMES):
+                numbers = range(self.first + start, self.first + min(start + CHUNK_FRAMES, self.count))
+                for number, frame in zip(numbers, self.frames(view, numbers, with_queues)):
+                    yield view, number, frame
+
+
+class NpyReader(ColumnReader):
+    def __init__(self, path):
+        self._setup(path)
+        self.a = {name: np.load(self.path / f'{name}.npy', mmap_mode='r')
+                  for name in ('time', 'res', 'offsets', 'f32', 'i32', 'u8', 'mask', 'qref')}
+
+    def frames(self, view, numbers, with_queues=False):
+        a, vi, result = self.a, self.view_slot[view], []
+        for number in numbers:
+            t = number - self.first
+            lo, hi = int(a['offsets'][vi * self.count + t]), int(a['offsets'][vi * self.count + t + 1])
+            self.bytes_read += 4 + 4 * N_RES + 16 + (hi - lo) * 53
+            queues = [self.queue_table[i] for i in a['qref'][lo:hi]] if with_queues else None
+            result.append(Frame(a['time'][vi, t], np.array(a['res'][vi, t]), np.array(a['f32'][lo:hi]),
+                                np.array(a['i32'][lo:hi]), np.array(a['u8'][lo:hi]), np.array(a['mask'][lo:hi]), queues))
+        return result
+
+
+def open_reader(layout, path):
+    return {'native': NativeReader, 'jsonl': JsonlReader, 'jsonl-zst': JsonlZstReader, 'npy': NpyReader}[layout](path)
+
+
+def layout_path(root, replay_id, layout, restored=None):
+    if layout == 'native':
+        return Path(restored) / replay_id / 'data' / 'bar_state_frames.native.bin'
+    return Path(root) / layout / replay_id
+
+
+def verify_lossless(source, layout, path):
+    """Rebuild every snapshot from a derived layout and compare it with the source decoder."""
+    reader = open_reader(layout, path)
+    meta = reader.meta
+    allies = dict(zip(meta['views'], meta['allies']))
+    derived = {}
+    for view, number, frame in reader.iterate(with_queues=True):
+        derived[(number, view)] = frame
+    count = 0
+    for row in iter_states(source):
+        key = (int(row['frame']), int(row['viewTeam']))
+        if decode_state(key[0], key[1], derived.pop(key), allies[key[1]], meta['visibility']) != row:
+            raise ValueError(f'{layout} differs from the source at frame {key[0]}, view {key[1]}')
+        count += 1
+    if derived:
+        raise ValueError(f'{layout} holds snapshots the source does not')
+    reader.close()
+    return count
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument('--restored', type=Path, required=True, help='directory written by restore_data05.py')
+    parser.add_argument('--out', type=Path, required=True)
+    parser.add_argument('--match', action='append', required=True)
+    parser.add_argument('--layout', action='append', choices=FORMATS[1:])
+    parser.add_argument('--verify', action='store_true', help='rebuild and compare every snapshot')
+    parser.add_argument('--check', action='store_true', help='convert nothing; compare existing layouts in --out with the source')
+    args = parser.parse_args()
+    if args.check:
+        for replay_id in args.match:
+            source = layout_path(args.out, replay_id, 'native', args.restored)
+            for layout in args.layout or ['npy']:
+                count = verify_lossless(source, layout, layout_path(args.out, replay_id, layout))
+                print(f'{replay_id} {layout}: {count} snapshots identical to the restored capture', flush=True)
+        return
+    for replay_id in args.match:
+        source = layout_path(args.out, replay_id, 'native', args.restored)
+        for layout in args.layout or FORMATS[1:]:
+            target = layout_path(args.out, replay_id, layout)
+            seconds = convert(source, target, layout)
+            line = f'{replay_id} {layout}: {seconds:.1f}s, {tree_bytes(target)} bytes'
+            if args.verify and layout not in ('jsonl', 'jsonl-zst'):
+                line += f', {verify_lossless(source, layout, target)} snapshots identical'
+            print(line, flush=True)
+
+
+if __name__ == '__main__':
+    main()
