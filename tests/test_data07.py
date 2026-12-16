@@ -1,9 +1,11 @@
-"""DATA-07 storage layouts.
+"""DATA-07 storage layouts and history sampler.
 
 A small synthetic match is written as plain snapshots, converted to every
-derived layout and read back. No replay files and no network are needed.
+derived layout and read back. No replay files and no network are needed. The
+window-count check reads the committed DATA-05 manifest and boundary report.
 """
 import importlib.util
+import json
 from pathlib import Path
 import sys
 import tempfile
@@ -14,6 +16,7 @@ sys.path.insert(0, str(ROOT / 'scripts'))
 
 try:
     import numpy as np
+    import data07_sampler as sampler
     import data07_store as store
 except ImportError as error:  # numpy is required for DATA-07 only
     raise unittest.SkipTest(f'DATA-07 needs numpy: {error}')
@@ -135,6 +138,90 @@ class StorageTest(Fixture):
                                                    store.QUEUE_ABSENT])
         self.assertEqual(frame.u8[:, 2].tolist(), [0, 2, 0, 0])
         self.assertEqual(store.decode_state(25, 0, frame, 0, VISIBILITY), rows[0])
+
+
+class WindowTest(unittest.TestCase):
+    def test_counts_match_the_data05_boundary_report(self):
+        report = json.loads((ROOT / 'evidence/data-05/native-v1/actual-history-boundary-checks.json').read_text())
+        matches = sampler.load_manifest()
+        total = 0
+        for history in sampler.HISTORIES:
+            index = sampler.WindowIndex(matches, history)
+            expected = {c['replay_id']: c['windows_checked'] for c in report['checks'] if c['history'] == history}
+            self.assertEqual({m['replay_id']: n for m, n in zip(index.matches, index.per_match)}, expected)
+            self.assertEqual(len(index), 2 * sum(index.per_match))
+            total += sum(index.per_match)
+        self.assertEqual(total, 174046)
+
+    def test_windows_stay_inside_one_match_view_and_split(self):
+        matches = sampler.load_manifest()
+        for split, count in (('train', 14), ('validation', 3), ('test', 3)):
+            index = sampler.WindowIndex(matches, 128, split=split)
+            self.assertEqual(len(index.matches), count)
+            self.assertTrue(all(m['split'] == split for m in index.matches))
+            frames = np.array([m['frames'] for m in index.matches])[index.match]
+            self.assertTrue((index.last - 127 >= 0).all() and (index.last < frames).all())
+        train = {m['replay_id'] for m in sampler.WindowIndex(matches, 1, split='train').matches}
+        held = {m['replay_id'] for s in ('validation', 'test') for m in sampler.WindowIndex(matches, 1, split=s).matches}
+        self.assertFalse(train & held)
+
+    def test_short_match_and_observation_stride(self):
+        short = [{'replay_id': 's', 'split': 'train', 'frames': 100, 'views': [0, 1]}]
+        self.assertEqual(len(sampler.WindowIndex(short, 128)), 0)
+        index = sampler.WindowIndex(short, 8, observation_stride=5)
+        self.assertEqual(index.frames(0), [0, 5, 10, 15, 20, 25, 30, 35])
+        self.assertEqual(index.key(0), ('s', 0, 35, 8, 5))
+        self.assertTrue((index.last < 100).all())
+        with self.assertRaises(ValueError):
+            sampler.schedule(sampler.WindowIndex(short, 128), 1, 0, 4)
+
+
+class ScheduleTest(unittest.TestCase):
+    def setUp(self):
+        self.matches = [{'replay_id': f'm{i}', 'split': 'train', 'frames': frames, 'views': [0, 1]}
+                        for i, frames in enumerate((900, 3000, 30000))]
+        self.index = sampler.WindowIndex(self.matches, 8)
+
+    def test_same_seed_same_batches_and_restart(self):
+        for strategy in sampler.STRATEGIES:
+            first = sampler.schedule(self.index, 11, 2, 16, strategy, batches=40)
+            again = sampler.schedule(self.index, 11, 2, 16, strategy, batches=40)
+            self.assertTrue((first == again).all())
+            self.assertEqual(sampler.schedule_hash(self.index, first[25:]), sampler.schedule_hash(self.index, again[25:]))
+            self.assertFalse((first == sampler.schedule(self.index, 12, 2, 16, strategy, batches=40)).all())
+            self.assertFalse((first == sampler.schedule(self.index, 11, 3, 16, strategy, batches=40)).all())
+
+    def test_worker_shards_cover_the_schedule_once(self):
+        plan = sampler.schedule(self.index, 5, 0, 8, 'match_phase_balanced', batches=37)
+        for workers in (1, 2, 4):
+            numbers = sorted(n for w in range(workers) for n in sampler.worker_batches(len(plan), w, workers))
+            self.assertEqual(numbers, list(range(37)))
+        with self.assertRaises(ValueError):
+            sampler.worker_batches(37, 4, 4)
+
+    def test_uniform_epoch_uses_each_window_once(self):
+        plan = sampler.schedule(self.index, 3, 0, 32, 'uniform')
+        self.assertEqual(len(np.unique(plan)), plan.size)
+        with self.assertRaises(ValueError):
+            sampler.schedule(self.index, 3, 0, 32, 'uniform', batches=len(self.index))
+
+    def test_balancing_stops_the_long_match_dominating(self):
+        share = {}
+        for strategy in sampler.STRATEGIES:
+            plan = sampler.schedule(self.index, 9, 0, 64, strategy, batches=60)
+            share[strategy] = sampler.schedule_statistics(self.index, plan)
+        self.assertGreater(share['uniform']['top_match_share'], 0.8)
+        for strategy in ('match_balanced', 'match_phase_balanced'):
+            self.assertLess(share[strategy]['top_match_share'], 0.37)
+            self.assertGreater(share[strategy]['effective_matches'], 2.95)
+        plan = sampler.schedule(self.index, 9, 0, 64, 'match_phase_balanced', batches=60)
+        cells = np.bincount(self.index.match[plan.reshape(-1)] * 3 + self.index.phase[plan.reshape(-1)], minlength=9)
+        self.assertLess(cells.max() / cells.min(), 1.25)
+
+    def test_overlap_summary(self):
+        summary = sampler.overlap_summary(sampler.WindowIndex(self.matches[:1], 128))
+        self.assertAlmostEqual(summary['share_of_window_shared_with_next'], 113 / 128)
+        self.assertEqual(sampler.overlap_summary(sampler.WindowIndex(self.matches[:1], 1))['slots_per_distinct_observation'], 1.0)
 
 
 if __name__ == '__main__':
