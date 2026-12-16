@@ -1,0 +1,196 @@
+{
+  "original_manifest_sha256": "694b64953d892d25339b3ca956f2846c99dfb427257250540aa41dfbc61c36dd",
+  "screened_manifest_sha256": "dd92103259eb8b8334f95ee01746459d8879bf6f48928fcff0f6adb7c51fc7a4",
+  "screened_candidates_pending": 972,
+  "release_index_sha256": "f99f9616e722df06092b98bdcb61845fca14ae0539ad84f905343e61a67c457a",
+  "first_version_baseline": {
+    "index_sha256": "d2a8a548b6b79c9556f04ec2a97d89de0f718a52954d2537792f9088374d19cb",
+    "match_count": 20,
+    "match_hours": 6.050740740740741,
+    "player_hours": 12.101481481481482,
+    "matches": [
+      {
+        "replay_id": "7b07b16ac57728dcb1e84dc7991fdcf0",
+        "split": "train",
+        "endpoint_frame": 42994,
+        "player_count": 2
+      },
+      {
+        "replay_id": "326cb16ab00eda55152b7a10a7e5433b",
+        "split": "test",
+        "endpoint_frame": 18026,
+        "player_count": 2
+      },
+      {
+        "replay_id": "e28fb16a778090a7dc7fa6dbe4949483",
+        "split": "train",
+        "endpoint_frame": 79034,
+        "player_count": 2
+      },
+      {
+        "replay_id": "80a2b16a6d0fea5d24617f72bc47ec1e",
+        "split": "validation",
+        "endpoint_frame": 34220,
+        "player_count": 2
+      },
+      {
+        "replay_id": "b2b2b16ae0eaaba8b65de4a93a044d40",
+        "split": "train",
+        "endpoint_frame": 13604,
+        "player_count": 2
+      },
+      {
+        "replay_id": "beb5b16aa654fd087da54b7ebcb973f7",
+        "split": "validation",
+        "endpoint_frame": 20575,
+        "player_count": 2
+      },
+      {
+        "replay_id": "d2b6b16a453a0b1db4c263d5aa0bc683",
+        "split": "train",
+        "endpoint_frame": 21642,
+        "player_count": 2
+      },
+      {
+        "replay_id": "e2b6b16a5a79953532075f269ade4ab5",
+        "split": "train",
+        "endpoint_frame": 55867,
+        "player_count": 2
+      },
+      {
+        "replay_id": "f4e1b16a2896f1b927a228e3fefdefd3",
+        "split": "test",
+        "endpoint_frame": 23269,
+        "player_count": 2
+      },
+      {
+        "replay_id": "0ceab16aac10ae50c5f1d7aebfb2c0ed",
+        "split": "train",
+        "endpoint_frame": 43980,
+        "player_count": 2
+      },
+      {
+        "replay_id": "0826b26a1a437409a7511c93f6d6e253",
+        "split": "train",
+        "endpoint_frame": 14249,
+        "player_count": 2
+      },
+      {
+        "replay_id": "224ab26a99f11ce715416569683c5f32",
+        "split": "train",
+        "endpoint_frame": 30406,
+        "player_count": 2
+      },
+      {
+        "replay_id": "aa70b26a312b96e4167268a7d68f13fb",
+        "split": "train",
+        "endpoint_frame": 37061,
+        "player_count": 2
+      },
+      {
+        "replay_id": "e680b26a14e52b68c49dcb3a3abce6e8",
+        "split": "train",
+        "endpoint_frame": 13909,
+        "player_count": 2
+      },
+      {
+        "replay_id": "4693b26ab0bf32c982b0cb1598f8aaa6",
+        "split": "train",
+        "endpoint_frame": 52394,
+        "player_count": 2
+      },
+      {
+        "replay_id": "cb99b26a95bd6b6b221a22b458cbd856",
+        "split": "validation",
+        "endpoint_frame": 50261,
+        "player_count": 2
+      },
+      {
+        "replay_id": "6fa1b26aec101fb7675bce62c168364c",
+        "split": "train",
+        "endpoint_frame": 30513,
+        "player_count": 2
+      },
+      {
+        "replay_id": "b9acb26a19d2ec97de921635eb02ae8d",
+        "split": "test",
+        "endpoint_frame": 23738,
+        "player_count": 2
+      },
+      {
+        "replay_id": "1abab26ad021944255a890ffee3cfaf8",
+        "split": "train",
+        "endpoint_frame": 25935,
+        "player_count": 2
+      },
+      {
+        "replay_id": "e5d8b26a7a914754152326abb16c2a9c",
+        "split": "train",
+        "endpoint_frame": 21803,
+        "player_count": 2
+      }
+    ]
+  },
+  "new_validated": 8,
+  "total_validated": 28,
+  "target": 1000,
+  "shortfall": 972,
+  "total_match_hours": 8.923407407407408,
+  "total_player_hours": 17.846814814814817,
+  "not_yet_run": 971,
+  "not_yet_run_by_split": {
+    "train": 795,
+    "test": 87,
+    "validation": 89
+  },
+  "all_wave_attempts_with_failure_or_interruption": {
+    "8b30c46a096d3a2b3fd31580ff3f7581": [
+      {
+        "attempt": "attempt-000001",
+        "state": "incompatible",
+        "seconds": 432.9844804250006,
+        "error": "ValueError: engine content checksum/desync audit failed"
+      }
+    ]
+  },
+  "failed": [
+    {
+      "replay_id": "8b30c46a096d3a2b3fd31580ff3f7581",
+      "state": "incompatible",
+      "attempts": [
+        {
+          "attempt": "attempt-000001",
+          "state": "incompatible",
+          "seconds": 432.9844804250006,
+          "error": "ValueError: engine content checksum/desync audit failed"
+        }
+      ],
+      "disposition": "excluded after conflicting game checksums in a recorded client broadcast",
+      "evidence": "../../data-06/gcp-checksum-message-scope.json"
+    }
+  ],
+  "production_wave": {
+    "attempted": 8,
+    "validated": 7,
+    "elapsed_hours": 2.5076819617880557,
+    "workers": 4,
+    "validated_games_per_hour": 2.79142255942567,
+    "validated_player_hours_per_day": 52.461198032543344,
+    "peak_cgroup_bytes": 22740373504,
+    "failure_attempt_seconds": 432.9844804250006,
+    "batch_cpu_hours_per_validated_game": 1.2309647380952382,
+    "playback_stage_wall_seconds_sum": 20329.16,
+    "raw_plus_replay_bytes_for_pilot_and_wave": 4349014437,
+    "unique_archive_part_bytes_for_pilot_and_wave": 470945080
+  },
+  "projection": {
+    "remaining_manifest_replay_hours": 281.33957305555555,
+    "observed_wave_manifest_replay_hours": 2.741027777777778,
+    "wall_hours_from_replay_duration": 257.3889174740669,
+    "vm_compute_usd_from_replay_duration": 99.98838754898571,
+    "raw_bytes_from_mean_per_replay": 528405254095.5,
+    "archive_part_bytes_from_mean_per_replay": 57219827220.0,
+    "scope": "Projections use the four-worker wave and the frozen durations. Wall time includes capture validation and retries. Asset staging, compression, publication, and storage or network costs need separate allowances.",
+    "compute_pricing_source": "https://cloud.google.com/products/compute/pricing/general-purpose?hl=en"
+  }
+}
