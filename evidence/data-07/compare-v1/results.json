@@ -1,0 +1,65 @@
+{
+  "baseline": {
+    "bytes": 165342584,
+    "name": "capture stream",
+    "peak_rss_bytes": 46006272,
+    "repeats": 3,
+    "seconds": 40.05870970903197,
+    "seconds_max": 40.817872042011004,
+    "seconds_min": 39.73235270800069,
+    "snapshots": 241104,
+    "snapshots_per_second": 6018.765999985233,
+    "snapshots_per_second_max": 6068.203455554501,
+    "snapshots_per_second_min": 5906.824337923555,
+    "unit_rows": 6754141,
+    "unit_rows_per_second": 168606.05468970345,
+    "unit_rows_per_second_max": 169990.96553977672,
+    "unit_rows_per_second_min": 165470.18896645153,
+    "wall_seconds": 39.77831554203294
+  },
+  "environment": {
+    "code_commit": "a2394124da21782a4dd9c88eead90120eeec806d",
+    "cpu": "Apple M2 Pro",
+    "logical_cpus": 10,
+    "machine": "arm64",
+    "memory_bytes": 17179869184,
+    "page_cache": "warm; cold-cache reads were not measured because dropping the cache needs root on this host",
+    "platform": "macOS-15.6.1-arm64-arm-64bit-Mach-O",
+    "versions": {
+      "numpy": "2.1.3",
+      "pyarrow": "22.0.0",
+      "python": "3.13.5",
+      "zstandard": "0.23.0"
+    }
+  },
+  "matches": [
+    "b2b2b16ae0eaaba8b65de4a93a044d40",
+    "e680b26a14e52b68c49dcb3a3abce6e8",
+    "0826b26a1a437409a7511c93f6d6e253",
+    "beb5b16aa654fd087da54b7ebcb973f7",
+    "326cb16ab00eda55152b7a10a7e5433b"
+  ],
+  "optimized": {
+    "bytes": 22997765,
+    "name": "zstd chunks",
+    "peak_rss_bytes": 137265152,
+    "repeats": 3,
+    "seconds": 0.5100888340384699,
+    "seconds_max": 0.5110615000012331,
+    "seconds_min": 0.49536133400397375,
+    "snapshots": 241104,
+    "snapshots_per_second": 472670.6093351112,
+    "snapshots_per_second_max": 486723.49545567454,
+    "snapshots_per_second_min": 471771.0099458055,
+    "unit_rows": 6754141,
+    "unit_rows_per_second": 13241107.331297936,
+    "unit_rows_per_second_max": 13634776.34680671,
+    "unit_rows_per_second_min": 13215906.50045778,
+    "wall_seconds": 0.5575980829889886
+  },
+  "size_ratio": 7.189506632492331,
+  "snapshots": 241104,
+  "snapshots_identical_to_capture": 241104,
+  "speedup": 78.53281043593834,
+  "version": "data07-compare-v1"
+}
