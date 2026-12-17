@@ -231,6 +231,22 @@ runtime/data07/openzl-venv/bin/python scripts/data07_openzl_trial.py --derived r
     --work runtime/data07/openzl/default --match <replay_id> [--level 9] [--no-checksums]
 ```
 
+## One baseline run and one optimized run
+
+`scripts/data07_compare.py` is the short version of the benchmark: it reads every snapshot of the five sample matches from the published capture stream (baseline) and from the zstd chunks (optimized), after checking that every snapshot rebuilt from the chunks is identical to the capture. Each read runs three times in a fresh process; the median is reported.
+
+```bash
+python3 scripts/restore_data05.py --release evidence/data-05/native-v1/release --out runtime/data07/restored
+python3 scripts/data07_compare.py --restored runtime/data07/restored --derived runtime/data07/derived --out evidence/data-07/compare-v1
+```
+
+| Run | Snapshots read per second | Size on disk |
+|---|---:|---:|
+| Baseline, capture stream | 6,019 | 165.3 MB |
+| Optimized, zstd chunks | 472,671 | 23.0 MB |
+
+That is 79 times faster and 7.2 times smaller on 241,104 snapshots, all identical to the capture. The full benchmark above measured 82 times on the same machine; the difference is run-to-run variation. Results and the two figures are in `evidence/data-07/compare-v1/` (`results.json`, `read_speed.png`, `size.png`). The whole run takes under three minutes once the matches are restored.
+
 ## What is not done
 
 - **Team B's training loop.** No end-to-end steps per second, time waiting for data, host-to-device transfer or GPU idle time was measured. The loader returns NumPy arrays and has not been connected to the B01 encoder.
