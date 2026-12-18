@@ -157,6 +157,15 @@ The [static dashboard](results/dashboard/README.md) is generated directly from p
 - DATA-07 compares identical data and checks reconstructed snapshots and batch hashes. It measures warm-cache reads and loading on five matches. End-to-end throughput within Team B's training loop and the v1 input transform remain further work. [Storage report](docs/data-07.md)
 
 ## 9. AI use disclosure
+**Did your team use any AI tool in this project?**
+
+- [ ] No, we did not use any AI tool.
+- [x] Yes, as described below.
+
+In accordance with the instructions provided by our mentor, Ali Janati, at the beginning of the project (written via email), our team used AI coding assistants, including OpenAI Codex and Claude Code, to support code debugging, testing, and script refactoring. AI assistance was also used for GitHub repository management, experiment tracking, and organizing results. We verified any generated code through testing, reproducibility checks, and comparisons against the original experimental evidence.
+AI was not used for parts that require critical thinking and evaluation, such as analyzing results, devising optimizations, writing reports or creating presentation materials.
+
+By submitting, the team confirms that the analysis, interpretations, and conclusions are our own and that all AI assistance is disclosed above.
 
 ## 10. License and citation
 
