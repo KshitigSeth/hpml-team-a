@@ -193,3 +193,26 @@ python3 scripts/restore_data05.py --release evidence/data-08/raw-expansion-v1 \
 ```
 
 The package includes a checksum manifest, stable unit lookup, version and asset pins, original order references, and an explicit shortfall relative to the target. It keeps the original twenty as an immutable release and identifies its index. The new capture outputs are raw audit observations. Player-safe V1 requires verifying the regular producer's visibility channels and the loader before use for policy training.
+
+### Final presentation and submission
+
+- **Measured speedup.** Running the same eight replays on one VM took
+  50.2 minutes with one worker and 25.0 minutes with four. That saved
+  about 25.2 minutes per batch, or 50%, and increased validated throughput
+  from 9.55 to 19.19 games per hour. The stable output files matched byte
+  for byte across worker counts. [Benchmark report](../evidence/data-06/gcp-scaling.json)
+- **What changed.** Isolated workers replayed independent matches in
+  parallel, and saved checkpoints avoided repeating completed work after
+  an interruption. The disk-backed SQLite join also reduced peak memory
+  by about 86% in the one-million-state-row stress test while preserving
+  the joined output. Replay playback accounted for 94% of serial batch
+  time. [Join verification](../evidence/data-06/local-join-verification.json)
+  [Restart proof](../evidence/data-06/gcp-restart.json)
+- **Corpus delivered.** The longer second-version wave validated seven of
+  eight replays in about 150 minutes. With the pilot and frozen baseline,
+  the published raw corpus contains 28 validated matches, 8.92 match-hours,
+  and 17.85 player-hours. The shortfall against 1,000 is 972 games.
+  Stronghold was excluded after a conflicting recorded game checksum.
+  The published captures use the `legacy-audit` observation schema.
+  [Final corpus](../evidence/data-08/raw-expansion-wave-001-v1/index.json)
+  [Capacity and failure ledger](../evidence/data-08/raw-expansion-wave-001-v1/capacity-plan.json)
