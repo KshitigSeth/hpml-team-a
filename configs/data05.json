@@ -1,0 +1,29 @@
+{
+  "experiment": "Frozen release and train-only refit",
+  "documentation": [
+    "docs/data-05/README.md",
+    "docs/data-05/unit-keyed-acceptance.md"
+  ],
+  "configuration": {
+    "match_splits": {
+      "train": 14,
+      "validation": 3,
+      "test": 3
+    },
+    "history_lengths": [
+      1,
+      8,
+      32,
+      128
+    ],
+    "decision_stride_frames": 15,
+    "capture_hz": 30
+  },
+  "evidence": [
+    "evidence/data-05/native-v1/validated_manifest.csv",
+    "evidence/data-05/native-v1/stages.csv",
+    "evidence/data-05/native-v1/release/index.json",
+    "evidence/data-05/unit-keyed-v1/acceptance-audit.json",
+    "evidence/data-05/unit-keyed-v1/training-statistics.json"
+  ]
+}

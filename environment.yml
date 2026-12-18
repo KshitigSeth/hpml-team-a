@@ -1,0 +1,14 @@
+# DATA-07 measured Python and package versions (sample-v1 and compare-v1).
+name: hpml-bar
+channels:
+  - conda-forge
+dependencies:
+  - python=3.13.5
+  - numpy=2.1.3
+  - pyarrow=22.0.0
+  - zstandard=0.23.0
+  # Pin chosen for reproducible regeneration of submission figures.
+  - matplotlib=3.10.8
+  # Standalone interpreter selected for the submission regression tests.
+  - lua=5.4.8
+  - pip

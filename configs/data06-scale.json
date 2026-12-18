@@ -1,0 +1,29 @@
+{
+  "experiment": "Replay worker scaling and restart",
+  "documentation": [
+    "docs/data-06.md"
+  ],
+  "configuration": {
+    "workers": [
+      1,
+      2,
+      4
+    ],
+    "repetitions_per_worker": 1,
+    "machine": "GCE n2-standard-8",
+    "available_vcpus": 8,
+    "ram_gib": 32,
+    "cpu_quota_vcpus": 6,
+    "memory_cap_gib": 24,
+    "swap_bytes": 0,
+    "disk_gb": 100,
+    "capture_format": "native-field",
+    "fixed_jobs": "evidence/data-06/benchmark-jobs.csv"
+  },
+  "evidence": [
+    "evidence/data-06/benchmark-jobs.csv",
+    "evidence/data-06/gcp-scaling.json",
+    "evidence/data-06/gcp-scaling-match-timings.json",
+    "evidence/data-06/gcp-restart.json"
+  ]
+}

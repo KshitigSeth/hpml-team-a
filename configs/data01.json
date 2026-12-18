@@ -1,0 +1,19 @@
+{
+  "experiment": "Full replay baseline",
+  "documentation": [
+    "docs/data-01/reproduce.md",
+    "docs/data-01/results.md"
+  ],
+  "configuration": {
+    "manifest": "evidence/data-01/full-a/manifest.json",
+    "observations_hz": 30,
+    "independent_full_repeats": 2
+  },
+  "evidence": [
+    "evidence/data-01/full-a/manifest.json",
+    "evidence/data-01/full-a/metrics.json",
+    "evidence/data-01/full-b/manifest.json",
+    "evidence/data-01/full-b/metrics.json",
+    "evidence/data-01/repeat-comparison.json"
+  ]
+}

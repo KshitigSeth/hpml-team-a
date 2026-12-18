@@ -1,0 +1,28 @@
+{
+  "experiment": "Native field deltas",
+  "documentation": [
+    "docs/capture-native.md"
+  ],
+  "configuration": {
+    "start_frame": 24000,
+    "frames": 300,
+    "repetitions_per_mode": 2,
+    "modes": [
+      "compact",
+      "native",
+      "native-field"
+    ],
+    "cpu_quota_percent": 150,
+    "memory_cap_gib": 8,
+    "swap_bytes": 0,
+    "opening_check_frames": 60,
+    "opening_runs_per_mode": 1
+  },
+  "evidence": [
+    "evidence/capture-native/v2/suite/manifest.json",
+    "evidence/capture-native/v2/suite/runs.json",
+    "evidence/capture-native/v2/suite/results.json",
+    "evidence/capture-native/v2/opening/runs.json",
+    "evidence/capture-native/v2/final-verification.json"
+  ]
+}

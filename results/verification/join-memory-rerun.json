@@ -1,0 +1,63 @@
+{
+  "baseline_commit": "86b930c8af1d2267ae6a316b56f1c770ec8498cf",
+  "python": "3.9.6 (default, Aug  9 2024, 14:24:13) \n[Clang 16.0.0 (clang-1600.0.26.3)]",
+  "platform": "darwin",
+  "candidate_commit": "fdc4c69318977de052935e34c3ee86e1b284ca33",
+  "scope": "Fresh synthetic run; not the recorded 2026 run",
+  "runs": [
+    {
+      "state_rows": 100000,
+      "state_bytes": 8477780,
+      "measurements": {
+        "indexed": {
+          "wall_seconds": 0.366572958,
+          "maximum_rss_bytes": 41107456,
+          "output_sha256": {
+            "state_command_pairs.jsonl": "153e2b2f7a880309d1594ccc30972be41f035ab145b89b6afa5bfab13e97dc6a",
+            "state_action_groups.jsonl": "7d1862809f2c868e0663f42d66f0dd84499ab8595bcbd508a1193317019f7beb",
+            "command_outcomes.jsonl": "c51159a71493016013a12715eb01d89350e55ad0db1bfffffa286f2b2a79ac25",
+            "pairing_summary.json": "585a5182729cb05763b06b5e2e245c054985f7fbe4341c8cd8fb6c78c2c49679"
+          }
+        },
+        "disk_index": {
+          "wall_seconds": 0.5583579590000001,
+          "maximum_rss_bytes": 21381120,
+          "output_sha256": {
+            "state_command_pairs.jsonl": "153e2b2f7a880309d1594ccc30972be41f035ab145b89b6afa5bfab13e97dc6a",
+            "state_action_groups.jsonl": "7d1862809f2c868e0663f42d66f0dd84499ab8595bcbd508a1193317019f7beb",
+            "command_outcomes.jsonl": "c51159a71493016013a12715eb01d89350e55ad0db1bfffffa286f2b2a79ac25",
+            "pairing_summary.json": "585a5182729cb05763b06b5e2e245c054985f7fbe4341c8cd8fb6c78c2c49679"
+          }
+        }
+      },
+      "output_byte_equivalence": true
+    },
+    {
+      "state_rows": 1000000,
+      "state_bytes": 85777780,
+      "measurements": {
+        "indexed": {
+          "wall_seconds": 3.411420542,
+          "maximum_rss_bytes": 256851968,
+          "output_sha256": {
+            "state_command_pairs.jsonl": "6691976a97e7a7c3a93683d9c218f3c00d104151a608f7d31d26fe475748b526",
+            "state_action_groups.jsonl": "6723eec81aaa787897a73acc94bec0715be6df9232662df4aeb477d496a85ca2",
+            "command_outcomes.jsonl": "7d8eee7f4b12084a0def8131719a2f1f174322dede768fcf6af682dc02fa6b8e",
+            "pairing_summary.json": "842779a8cc09ece5618befcb4c455317d336414ea0d88829d5a386a2a84d8e0b"
+          }
+        },
+        "disk_index": {
+          "wall_seconds": 5.022609208,
+          "maximum_rss_bytes": 39927808,
+          "output_sha256": {
+            "state_command_pairs.jsonl": "6691976a97e7a7c3a93683d9c218f3c00d104151a608f7d31d26fe475748b526",
+            "state_action_groups.jsonl": "6723eec81aaa787897a73acc94bec0715be6df9232662df4aeb477d496a85ca2",
+            "command_outcomes.jsonl": "7d8eee7f4b12084a0def8131719a2f1f174322dede768fcf6af682dc02fa6b8e",
+            "pairing_summary.json": "842779a8cc09ece5618befcb4c455317d336414ea0d88829d5a386a2a84d8e0b"
+          }
+        }
+      },
+      "output_byte_equivalence": true
+    }
+  ]
+}

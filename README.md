@@ -1,91 +1,173 @@
-# hpml
+# BAR Data Pipeline at Scale
 
-## What we are trying to learn
+**Columbia University · COMS 6998 High Performance Machine Learning · Fall 2026**
 
-How much history does a real-time BAR policy need, and what does that history cost us in data processing, training and inference?
+Team 22 · Team A (Janati_1) · Instructor: Dr. Kaoutar El Maghraoui · Mentor: Ali Janati Idrissi
 
-We will build an imitation-learning policy from recorded Beyond All Reason matches. A useful result is a reproducible account of where longer history improves decisions, how much compute and memory it needs, and whether the resulting policy can issue useful orders on time. The first learned policy can be small. We need to understand its observations, targets and behavior well enough to trust the comparisons that follow.
+Team A develops the CPU-side data pipeline for learning policies from Beyond All Reason (BAR) human replays. The pipeline reconstructs observations, decodes original player-issued orders, builds causal state/action references, and validates and packages replay captures.
 
-Faynt provides a useful example of the whole research process: constructing a replay dataset, defining the state and action representation, comparing training choices, measuring the complete inference path, and evaluating behavior. Eric Gu's HAL gives us another implementation and a set of focused experiments to read. We will adapt their methods to BAR's changing unit population, partial visibility and event-driven commands.
+## Team information
 
-## How the teams fit together
+| Member | UNI | GitHub | Technical work |
+| --- | --- | --- | --- |
+| Alan Kim | adk2183 | [@adk2183](https://github.com/adk2183) | Unit registries, storage formats, history sampler and training handoff ([representative commit](https://github.com/KshitigSeth/hpml-team-a/commit/8ecd1ae895cc59e73096d215c6b541517dbae074)) |
+| David Tarrab | dt2811 | [@DavidTarrab](https://github.com/DavidTarrab) | Replay capture, field inventory, visibility contract and native capture encoding ([representative commit](https://github.com/KshitigSeth/hpml-team-a/commit/832ae2a76d5dadafe71553a9ea69bd090216028d)) |
+| Young Kim | yk3057 | [@KimYoungMuri](https://github.com/KimYoungMuri) | Command/timing audit, stable unit-keyed statistics and frozen-split acceptance ([representative commit](https://github.com/KshitigSeth/hpml-team-a/commit/00332509d3922b4538e9056ec5ae8833c354a4c5)) |
+| Kshitig Seth | ks4194 | [@KshitigSeth](https://github.com/KshitigSeth) | Bounded-memory joins, replay extraction and restart, VM scaling and corpus expansion ([representative commit](https://github.com/KshitigSeth/hpml-team-a/commit/69b45425ba73a9bcd3854b5ef391c71a4914e6a2)) |
 
-- **Team A, data:** scale the usable corpus, make state extraction comprehensive, and measure quality and alignment. Build the shared loader and document the information each player can see.
-- **Team B, model and training:** choose a representation and action decoder, establish a small baseline, and study context, training cost and quality.
-- **Team C, inference:** measure the full decision path, compare PyTorch execution choices, investigate vLLM, and find a useful operating point for latency and concurrent games.
-- **Team D, evaluation:** connect the policy to the engine, test order semantics, and run repeatable games that show how prediction quality and runtime behavior affect play.
+## Submission links
 
-All four groups have started. Everyone should be able to follow one example from the original replay packet to the order submitted to the engine. Begin with SHARED-01 and a small demonstration from your own part of that path.
+| Item | Link |
+| --- | --- |
+| Submission repository | [KshitigSeth/hpml-team-a](https://github.com/KshitigSeth/hpml-team-a) |
+| Original research repository | [Na00s/hpml, Team A branch](https://github.com/Na00s/hpml/tree/team-a) |
+| Experiment tracking export | [Dashboard](results/dashboard/README.md) · [Interactive HTML](results/dashboard/index.html) · [Run CSV](results/dashboard/runs.csv) |
+| Final presentation | [PDF](deliverables/Team22_HPML_Final_Presentation.pdf) |
 
-## The first version we should build
+This submission repository preserves the original Team A commit history. The [historical project plan and prototype](archive/README.md) provide upstream context for the team's changes.
 
-Start with one validated complete match and a representative 20-match release. Make a one-snapshot model learn a small set of decisions, then establish held-out baseline results. Team C can begin immediately with released action policies in C00, then use random weights for the first BAR architecture while Team D builds the control loop with a scripted policy.
+## 1. Problem statement
 
-Use a compact state encoder, preserve the current-unit mapping for recipient and target heads, and write down the action factorization. Expand to H=1/8/32/128 once the baseline and timing are understood. Keep observation rate, policy decision rate and the allowed response time separate. Two policy decisions per second is an initial experiment. Raw states remain at 30 Hz and command timestamps remain event-driven.
+A real-time strategy replay records player orders and provides the inputs the game engine needs to reconstruct the match. Imitation learning requires structured observations and the corresponding requested actions. BAR adds changing unit populations, partial visibility, memory and variable order timings. The [original prototype](archive/PROTOTYPE_README.md) demonstrated paired extraction on a one-minute sample; Team A extended it to full-match capture, reproducible releases and a scalable storage and sampling pipeline.
 
-Scale the data toward 1,000 validated games and repeat the most informative model comparisons. Profile before choosing an optimization. Bring measured runs, traces and examples to the discussion, including the cases where a change does little or makes the system worse.
+The measured workload is **data preparation for training**, from replay simulation and serialization to state/action joins, storage and history-window loading. The main measured costs are capture computation and serialization, join memory, and storage/loader throughput. The dataset and contracts support downstream model training and inference.
 
-## What we will borrow from Faynt and HAL
+## 2. Model and experimental setup
 
-Use whole-match splits, fixed validation examples, explicit counts of unique data and processed targets, and a record of sampler state. Make model shapes and action-head conditioning visible. Compare learning choices under matched exposure and measured compute budgets. Preserve optimizer and scheduler state when continuing runs.
+- **Game and replay engine:** Beyond All Reason, Recoil `2026.07.04` (Linux x86-64), with the two pinned BAR game versions `test-31368-8379d65` and `test-31479-433a460`. [Version and asset pins](evidence/version-adapt/versions.json)
+- **Frameworks:** Python replay decoding, capture validation and batch processing; Lua capture widgets and native engine packing; SQLite for the bounded join; NumPy, Parquet/Arrow and zstd for the storage comparison. [Environment](environment.yml)
+- **Data:** [BAR's replay archive](https://www.beyondallreason.info/replays). The [frozen native release](evidence/data-05/native-v1/README.md) comprises 20 whole human-duel matches (14 train, 3 validation, 3 test). The [raw expansion](evidence/data-08/raw-expansion-wave-001-v1/index.json) adds eight validated captures, for 28 total. The 20-match release contains legacy audit observations; the eight expansion captures use the same raw audit schema. [Dataset details and limits](docs/data-05/completion.md)
+- **Timing:** raw observations at 30 Hz, original requested orders retained at their recorded frames, strict earlier-observation joins; audited 2/5/30 Hz grids. [Action contract](docs/data-04/action_contract.md)
+- **Hardware:** capture and observation work on the recorded Ryzen 7 7700X host; worker scaling on a GCE N2 VM (8 vCPUs, 32 GiB, 100 GB balanced disk, batch cap 6 vCPUs/24 GiB, no swap); join memory testing on macOS arm64; loader reading on an Apple M2 Pro (10 logical CPUs, 16 GiB). Exact per-study parameters and evidence are in [configs/](configs/README.md).
 
-For inference, measure input preparation, transfers, queueing, model execution, decoding and order submission. Check logits, distributions and decoded actions when changing the implementation. A cached policy may retain information beyond a freshly rebuilt rolling window. Describe the actual computation and evaluate its quality when the context changes.
+## 3. Baselines, profiling and optimizations
 
-The reading list distinguishes HAL's revision cited by Faynt from its later work. Its pinned O48 scaling document is a proposed study marked canceled before launch. Treat it as protocol reading. Results from Melee need their own BAR experiment before they support a claim about this project.
+The measured full replay established reproducibility and identified playback/export as the largest timed stage: 251.58 s versus 0.10 s decoding and 9.53 s joining on the initial full run. [DATA-01 baseline measurements](docs/data-01/results.md)
 
-## Existing policies the inference team can use now
+The experiment reports record the diagnosed cost, optimization, measurements and validation.
 
-Start with Faynt 10M and its public Transformers example, then measure a short recorded-state trace. HAL's public 247M checkpoint offers a larger game-policy comparison and a maintained offline replay benchmark. SmolVLA provides a compact robotics policy with recorded LIBERO inputs. OpenVLA 7B is a larger action-token model listed in the current vLLM supported-model documentation.
+| Comparison | Optimization and measured scope | Detailed evidence |
+| --- | --- | --- |
+| Full JSON → compact JSON | Changed-unit records, shared within-frame queries, buffered writes and references; same 300-frame replay section | [Capture performance](docs/capture-performance.md) |
+| Compact JSON → native field deltas | Native packing and changed-field records; separate repeated 300-frame suite | [Native capture](docs/capture-native.md) |
+| Player observation adapter | Reduce copying while preserving player-scoped output | [Adapter profiling](docs/data-03-adapter-performance.md) |
+| Observation timing | Compare 30, 5 and 2 Hz eligibility, ages and recipient coverage | [Action audit](docs/data-04/audit.md) |
+| Dataset acceptance | Frozen whole-match splits, train-only unit-keyed streaming statistics, history-boundary checks | [Acceptance audit](docs/data-05/unit-keyed-acceptance.md) |
+| Causal join | Disk-backed SQLite index with 4 MiB page cache; identical outputs | [DATA-06 memory and restart](docs/data-06.md) |
+| Replay execution | Isolated, restartable worker slots for independent matched replays | [DATA-06 scaling](docs/data-06.md#fixed-workload-at-1-2-and-4-workers) |
+| Training storage and sampler | Chunked zstd storage, slice reads and seeded whole-match history schedules | [DATA-07 experiments](docs/data-07.md) |
 
-Choose one checkpoint for the first native inference measurement. Add a second architecture when the input path and available GPU are understood. C00 links code, weights and sample-data sources. Keep each policy's original observation and action representation, and report backend comparisons within the same checkpoint and workload. Once Team B has a BAR policy, use the same measurement conventions for it.
+## 4. Results summary
 
-## Where vLLM fits
+| Metric | Baseline | Optimized | Source |
+| --- | ---: | ---: | --- |
+| 300-frame JSON capture window | 77.24 s | 31.34 s | [Matched profiles](evidence/capture-benchmark/v3/results.json) |
+| Raw JSON state bytes | 528.49 MB | 69.28 MB | [Exact archived sizes](evidence/capture-benchmark/v3/measured-summary.json) |
+| Separate native capture window | 32.49 s | 19.50 s | [Matched native profiles](evidence/capture-native/v2/suite/results.json) |
+| Raw native state bytes | 69.28 MB | 4.28 MB | [Exact native sizes](evidence/capture-native/v2/suite/results.json) |
+| Observation adapter replay fixture | 5.24 s | 4.35 s | [Matched adapter trials](evidence/data-03/adapter-performance-v1/measurements.json) |
+| Peak join memory, 1M synthetic rows | 250.89 MiB | 35.66 MiB | [Offline join evidence](evidence/data-06/local-join-verification.json) |
+| Batch wall time, 8 fixed replays | 50.2 min | 25.0 min | [1/2/4 worker reports](evidence/data-06/gcp-scaling.json) |
+| Validated replays per hour | 9.55 | 19.19 | [GCP scaling](evidence/data-06/gcp-scaling.json) |
+| Peak batch memory | 5.76 GiB | 19.02 GiB | [GCP scaling](evidence/data-06/gcp-scaling.json) |
+| Sequential snapshots/s, full DATA-07 storage study | 5,879 | 480,949 | [Full five-match study](evidence/data-07/sample-v1/results.json) |
+| Sequential snapshots/s, short DATA-07 comparison | 6,019 | 472,671 | [Five-match results](evidence/data-07/compare-v1/results.json) |
+| Five-match data size, same short comparison | 165.3 MB | 23.0 MB | [Five-match results](evidence/data-07/compare-v1/results.json) |
 
-Begin with a short compatibility study for the chosen architecture. State features, unit pointers and conditional action heads need an explicit adapter. A registered model or token/embedding path should preserve the selected policy and its action semantics. Compare the smallest working path with eager PyTorch using the same checkpoint and inputs.
+The capture suites use two repetitions per mode. The worker experiment uses single runs at each of 1, 2 and 4 workers, with the same inputs, asset-cache policy and resource caps. The separate DATA-07 short comparison reports three-repetition medians with a warm page cache and reconstruction checks. See the [recorded experiment dashboard](results/dashboard/README.md) for additional configurations, ablations and run-level data.
 
-If that path is sound and the implementation effort fits the course, include vLLM in the cache, graph, batching and concurrency studies. Measure the full decision latency and valid orders arriving within the deadline. Record startup cost, memory, the actual prefix reuse, and any representation changes. A precise explanation of an incompatible operation is also a useful result of the feasibility study.
+![Worker scaling and peak batch memory](results/figures/data06-worker-scaling.png)
 
-## Complete-match extraction evidence
+![Sequential read throughput on five identical matches](results/figures/data07-read-speed.png)
 
-DATA-01 extends the original one-minute proof to the complete pinned Great Divide match. The [full observations, commands and paired records](output/data-01/README.md) are versioned as lossless gzip files in Git and include download, restore and checksum instructions. See the [validation report](docs/data-01/results.md), [reproduction commands](docs/data-01/reproduce.md), [running work log](docs/data-01/work-log.md), and [numeric evidence](evidence/data-01). The original prototype results remain historical evidence; complete-match validation does not establish exhaustive observation coverage or archive-wide compatibility.
+The final corpus includes **28 validated matches**, 20 from the frozen native release and eight new raw captures. The production wave validated 7/8 attempted matches in about 150 minutes; it reached 2.79 validated matches/hour. The replay with conflicting historical content checksums was excluded. We record the 972-match shortfall against the 1,000-match target and the duration-based capacity forecast as a projection. [Expansion quality report](evidence/data-08/raw-expansion-wave-001-v1/quality.json) · [Capacity plan](evidence/data-08/raw-expansion-wave-001-v1/capacity-plan.json)
 
-DATA-02 inventories the active observation fields and measures their coverage on the hash-verified full-match export. See the [field inventory and findings](docs/data-02-field-inventory.md), [machine-readable catalog](schemas/observation_field_inventory.json), and [coverage evidence](evidence/data-02). Presence checks do not establish player visibility; the report identifies omissions and DATA-03 follow-up work.
+## 5. Repository structure
 
-DATA-03 adds a [visibility audit and candidate contract](docs/data-03-visibility-audit.md), player-scoped adapter and controlled engine fixtures. The [latest controlled review](docs/data-03-review-report.md) reports 22 passing scenario checks and matching player/restricted-spectator APIs across 1,111 frames under the documented startup control. Shared schema approval, human/UI review, downstream integration and publication of the full controlled-capture bundle remain outstanding. The twenty legacy-audit captures are not certified player-policy inputs.
+```text
+.
+├── README.md
+├── LICENSE
+├── NOTICE.md
+├── environment.yml
+├── configs/          # per-experiment configuration and evidence index
+├── scripts/          # extraction, profiling, verification and reproduction
+├── src/              # submission result collector and static dashboard template
+├── lua/              # engine capture widgets and audit helpers
+├── schemas/          # versioned observation and action contracts
+├── tests/            # regression and correctness checks
+├── examples/         # small replay-derived and synthetic fixtures
+├── docs/             # original measurement methods, runbooks and findings
+├── evidence/         # historical run records, published archives and checksums
+├── output/           # original versioned archived release files
+├── results/          # submission dashboard and selected figures
+├── deliverables/     # final presentation and submission documents
+├── archive/         # original project and prototype documentation
+└── web/             # historical local capture-progress monitor
+```
 
-DATA-05 provides the [replay census, duplicate checks and frozen whole-match splits](docs/data-05/README.md). All twenty selected matches have now been freshly captured, validated and published in the [native release](evidence/data-05/native-v1/README.md), with 14 training, three validation and three test matches. [Fresh GitHub verification](evidence/data-05/native-v1/remote-verification.json) restored all 440 original files, reproduced train-only statistics and checked 174,046 history windows. Current [Team A issue progress and remaining gates](docs/team-a-progress.md) are recorded separately from historical prototype results.
+## 6. How to reproduce
 
-Capture optimization is documented in the [JSON-delta performance report](docs/capture-performance.md) and [native packing/field-delta report](docs/capture-native.md), including measured replay sections, Team A contract checks, complete lossless benchmark archives, and restore commands. These sections do not count as additional validated full matches.
+### 6.1 Environment
 
-## Working on an issue
+```bash
+git clone https://github.com/KshitigSeth/hpml-team-a.git
+cd hpml-team-a
+conda env create -f environment.yml
+conda activate hpml-bar
+```
 
-Pick one accountable owner and name the teammate reviewing the result. The issue should tell you what question to answer, how to start, which comparisons matter and what evidence to bring back. Large tickets can be split into student-sized subtasks once the first implementation is understood.
+Live replay runs need x86-64 Linux/WSL2, GNU timing/coreutils and systemd with cgroup v2. Many offline audits and extraction utilities use Python's standard library. The environment records the measured DATA-07 dependency versions with pinned plotting and standalone Lua test dependencies. Other experiment environments and their measured settings are retained separately. See [reproduction and environment notes](docs/submission-reproduction.md).
 
-Use Backlog, Ready, In progress, In review and Done. Use Blocked when a named missing input prevents the next step, and record what would unblock it. Keep the four extension studies Parked until the core comparison and resource plan justify them. Team D is part of the main project.
+### 6.2 Quickstart
 
-At the weekly meeting, show one result or inspectable example, explain what it changes in your understanding, and choose the next experiment. Close an issue when its stated question has a documented answer and another student can reproduce the key result. A measured negative or inconclusive result can be useful if its limits are explained.
+Regenerate the recorded-run export and matched result table (no engine or GPU required):
 
-## Experiment records and data
+```bash
+bash scripts/reproduce_submission.sh
+PYTHONPATH=scripts python3 -m unittest discover -s tests -p 'test_data06.py' -v
+PYTHONPATH=scripts python3 -m unittest discover -s tests -p 'test_join.py' -v
+```
 
-Record code commit, data and split versions, architecture, action vocabulary, seed, hardware, precision, batch, context, cadence, schedule and checkpoint. Commit and push specified deliverables to GitHub, using lossless compression and restoration/checksum instructions for large files as described in [AGENTS.md](AGENTS.md). Keep privileged engine audit state separate from player observations. Check that every training input precedes its target.
+Restore and checksum-verify the final eight raw captures:
 
-The repository starts from bar-replay-tools at e8b43083e90ba978c1ae11e62f1183451eb506dd. Its current measured proof covers a short paired extraction, with full replay command decoding documented separately. The DATA-01 report adds measured complete-match validation for one replay; broader corpus validation, model training and evaluation still require their own evidence.
+```bash
+python3 scripts/restore_data05.py \
+  --release evidence/data-08/raw-expansion-wave-001-v1 \
+  --out runtime/submission-expansion-restored
+```
 
-## Scope and schedule
+The [restoration guide](docs/submission-reproduction.md) also covers the original release and smaller example. Cached replay/game assets are prepared from pinned downloads; upstream licenses and attribution are in [NOTICE.md](NOTICE.md).
 
-The main study covers data, a small baseline, context and representation comparisons, training performance, inference performance and closed-loop evaluation. Model-size scaling, demonstration selection, distillation and action chunks are extensions. The default optimizer can be AdamW; Muon is a bounded comparison once the baseline is stable. Choose feasible backends and precisions based on available hardware.
+### 6.3 Baseline and optimized measurements
 
-Kickoff was October 19-25. The dates below schedule the work remaining from October 29 through the final deadline on December 23, 2026. Start dates are planned work windows; the board should record actual progress as the teams report it. Finish the main experiments by December 11, the live comparisons and report draft by December 18, and use the remaining days for reproduction, corrections and the final handoff.
+The [experiment reproduction index](docs/submission-reproduction.md) specifies the commands for the original capture and storage comparisons, offline join stress test, and the staged GCP worker experiment. It distinguishes generating figures from saved measurements and rerunning the workload.
 
-| Check-in | What we should have |
-|---|---|
-| Nov 13 | Validate the first 20-match release, agree schema v1, demonstrate the H=1 baseline, and run the scripted engine loop. Team C brings measurements from a released policy. |
-| Nov 20 | Check the loader, history semantics, checkpoint resume, command decoder and serving parity together. Complete the first vLLM compatibility result. |
-| Dec 4 | Release the measured corpus and finish the main history comparison. Choose one focused representation comparison and retain the runs and raw measurements. |
-| Dec 11 | Finish the main experiment matrix, training profiles, serving capacity and precision comparisons. Admit extensions only when their prerequisites and compute leave room for this deadline. |
-| Dec 18 | Complete matched live evaluation, inspect failures and reproduce the headline results. Bring a complete report draft and traceable figures. |
-| Dec 23 | Submit the final report, code, experiment manifests and instructions for reproducing the main findings. Use the last days for corrections and packaging. |
+## 7. Experiment tracking
 
-Each issue has a planned start, a concrete checkpoint and a due date. Early fixtures and the 20-match release let other teams start before the larger study finishes. Use November 23-27 for consolidation and limited reruns, with the next main review on December 4. The four extension tickets remain Parked until their prerequisites and remaining time justify them.
+The [static dashboard](results/dashboard/README.md) is generated directly from published run records. It contains baseline, optimized, ablation, pilot, production and audit labels, source file paths and configuration details. Download the [CSV](results/dashboard/runs.csv) or [JSON](results/dashboard/runs.json) for further analysis. The original profiles, failed attempts and per-trial details are retained under [evidence/](evidence). The Team A workload uses CPU-side replay/preprocessing metrics, including wall time, peak memory, throughput, output bytes and correctness; downstream model training curves and GPU measurements are part of the training and inference studies.
 
-The [DATA-03 controlled suite](docs/data-03-controlled-suite.md) now includes isolated GCP launch scripts, eleven scenario checkpoints and paired actual-player API comparison. Both live controlled perspectives pass all eleven checkpoints and match across 1111 compared frames, including queues. Schema/consumer approval remains pending.
+## 8. Correctness, trade-offs and limitations
+
+- The capture comparisons require exact canonical decoded observations, complete section frame coverage across perspectives and unchanged order references. [Capture validation](docs/capture-native.md)
+- The observation contract preserves availability and provenance, including radar-only positions and timestamped last-known data. Controlled checks and fixtures are published; regular v1 capture-to-loader integration remains to be validated. [Observation handoff](docs/data-03-team-b-v1-handoff.md)
+- The full action audit joined the 2,802 decoded request records at all three tested rates; missing recipient occurrences increased at lower observation rates. [Timing and recipient audit](evidence/data-04/full-a-summary.json)
+- Whole-match splits remain fixed and train-only moments are fitted on 14 matches. The unit-keyed refit checked 338 keys and 174,046 history windows. [Acceptance](evidence/data-05/unit-keyed-v1/acceptance-audit.json)
+- In the matched worker comparison, all eight replays passed at each worker count. Thirteen stable files per replay matched across runs. The interrupted/restarted experiment reproduced completed outputs. [Scaling](evidence/data-06/gcp-scaling.json) · [Restart proof](evidence/data-06/gcp-restart.json)
+- DATA-07 compares identical data and checks reconstructed snapshots and batch hashes. It measures warm-cache reads and loading on five matches. End-to-end throughput within Team B's training loop and the v1 input transform remain further work. [Storage report](docs/data-07.md)
+
+## 9. AI use disclosure
+
+## 10. License and citation
+
+The original tools and documentation are released under the [MIT License](LICENSE). See [NOTICE.md](NOTICE.md) for upstream source attribution, replay-data provenance and the distinction between the original software license and third-party materials.
+
+```bibtex
+@misc{seth2026bardata,
+  title = {BAR Data Pipeline at Scale},
+  author = {Seth, Kshitig and Kim, Alan and Tarrab, David and Kim, Young},
+  year = {2026},
+  note = {HPML Fall 2026 Final Project, Columbia University, Team A (Janati_1)},
+  url = {https://github.com/KshitigSeth/hpml-team-a}
+}
+```

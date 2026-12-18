@@ -1,0 +1,65 @@
+{
+  "baseline": {
+    "bytes": 165342584,
+    "name": "capture stream",
+    "peak_rss_bytes": 40157184,
+    "repeats": 3,
+    "seconds": 46.87267754180357,
+    "seconds_max": 47.058924291981384,
+    "seconds_min": 46.332945875125006,
+    "snapshots": 241104,
+    "snapshots_per_second": 5143.8068538962925,
+    "snapshots_per_second_max": 5203.726968922188,
+    "snapshots_per_second_min": 5123.449029647347,
+    "unit_rows": 6754141,
+    "unit_rows_per_second": 144095.48065557584,
+    "unit_rows_per_second_max": 145774.0463600897,
+    "unit_rows_per_second_min": 143525.1889332046,
+    "wall_seconds": 46.36972862482071
+  },
+  "environment": {
+    "code_commit": "fdc4c69318977de052935e34c3ee86e1b284ca33",
+    "cpu": "arm",
+    "logical_cpus": 10,
+    "machine": "arm64",
+    "memory_bytes": 17179869184,
+    "page_cache": "warm; cold-cache reads were not measured because dropping the cache needs root on this host",
+    "platform": "macOS-14.8.3-arm64-arm-64bit-Mach-O",
+    "versions": {
+      "numpy": "2.1.3",
+      "pyarrow": "22.0.0",
+      "python": "3.13.5",
+      "zstandard": "0.23.0"
+    }
+  },
+  "matches": [
+    "b2b2b16ae0eaaba8b65de4a93a044d40",
+    "e680b26a14e52b68c49dcb3a3abce6e8",
+    "0826b26a1a437409a7511c93f6d6e253",
+    "beb5b16aa654fd087da54b7ebcb973f7",
+    "326cb16ab00eda55152b7a10a7e5433b"
+  ],
+  "optimized": {
+    "bytes": 22997765,
+    "name": "zstd chunks",
+    "peak_rss_bytes": 107593728,
+    "repeats": 3,
+    "seconds": 0.535972542129457,
+    "seconds_max": 0.5657360830809921,
+    "seconds_min": 0.5342628750950098,
+    "snapshots": 241104,
+    "snapshots_per_second": 449843.9398445239,
+    "snapshots_per_second_max": 451283.4622041137,
+    "snapshots_per_second_min": 426177.5184763723,
+    "unit_rows": 6754141,
+    "unit_rows_per_second": 12601654.8780005,
+    "unit_rows_per_second_max": 12641980.782959864,
+    "unit_rows_per_second_min": 11938678.125703113,
+    "wall_seconds": 0.6245836250018328
+  },
+  "size_ratio": 7.189506632492331,
+  "snapshots": 241104,
+  "snapshots_identical_to_capture": 241104,
+  "speedup": 87.45350527766793,
+  "version": "data07-compare-v1"
+}

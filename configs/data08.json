@@ -1,0 +1,21 @@
+{
+  "experiment": "Second-version pilot and production expansion",
+  "documentation": [
+    "docs/data-06.md"
+  ],
+  "configuration": {
+    "target_matches": 1000,
+    "existing_release_matches": 20,
+    "production_workers": 4,
+    "pilot_jobs": "evidence/data-06/pilot-jobs.csv",
+    "wave_jobs": "evidence/data-08/raw-expansion-wave-001-v1/wave-jobs.csv",
+    "screened_manifest": "evidence/data-06/expansion-jobs-v2.csv"
+  },
+  "evidence": [
+    "evidence/data-06/gcp-pilot.json",
+    "evidence/data-08/raw-expansion-wave-001-v1/capture-report.json",
+    "evidence/data-08/raw-expansion-wave-001-v1/quality.json",
+    "evidence/data-08/raw-expansion-wave-001-v1/capacity-plan.json",
+    "evidence/data-08/raw-expansion-wave-001-v1/index.json"
+  ]
+}

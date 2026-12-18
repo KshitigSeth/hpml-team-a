@@ -20,4 +20,4 @@ Related references:
 - [Existing replay export walkthrough](https://neek-sss.gitlab.io/yarsh-technologies-blog/posts/data_from_running_replay/).
 - [Existing headless setup walkthrough](https://neek-sss.gitlab.io/yarsh-technologies-blog/posts/bar_headless/).
 
-No upstream engine source, game assets, full replay files, or full player metadata are included. The small numeric example is derived from the identified public replay and is supplied to inspect the schema and verify the join. Original tools and documentation are MIT-licensed; this does not relicense external source data or dependencies.
+The original numeric example is derived from the identified public replay and is supplied to inspect the schema and verify the join. The later Team A releases include losslessly archived replay files, observations, commands, diagnostics and derived storage samples. Replay provenance and version/asset pins are recorded in the individual release manifests. Game packages and engine binaries are acquired from the pinned upstream sources for live reproduction. Original tools and documentation are MIT-licensed; this does not relicense external source data or dependencies.

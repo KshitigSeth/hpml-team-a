@@ -1,0 +1,19 @@
+{
+  "experiment": "Field inventory and player-view normalization",
+  "documentation": [
+    "docs/data-02-field-inventory.md",
+    "docs/data-03-observation-schema-v1.md",
+    "docs/data-03-adapter-performance.md"
+  ],
+  "configuration": {
+    "cpu_affinity": "CPU 2",
+    "cpu": "AMD Ryzen 7 7700X",
+    "trials_per_variant": 5,
+    "ordering": "Alternate start order for each trial index. Each trial uses a fresh process. Profiles are from separate runs."
+  },
+  "evidence": [
+    "evidence/data-02/field_coverage.json",
+    "evidence/data-03/adapter-performance-v1/measurements.json",
+    "evidence/data-03/observation-contract-v1/verification.json"
+  ]
+}

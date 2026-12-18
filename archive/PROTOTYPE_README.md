@@ -34,7 +34,7 @@ python3 scripts/parse_bar_demo.py path/to/replay.sdfz --out output/decoded
 
 This writes the original startscript, decoded command packets, expanded command records and a summary. The startscript can contain player or server identifiers; keep generated output local unless you have reviewed it.
 
-State reconstruction also requires the matching engine, game package and map. Follow [the reproducible setup](docs/reproduce.md), then run:
+State reconstruction also requires the matching engine, game package and map. Follow [the reproducible setup](../docs/reproduce.md), then run:
 
 ```bash
 bash scripts/run_replay.sh runtime/engine runtime/data path/to/replay.sdfz
@@ -67,7 +67,7 @@ The decoder covers `COMMAND`, `AICOMMAND`, `AICOMMAND_TRACKED` and `AICOMMANDS`.
 
 The exporter opens its output files in write mode. Preserve a capture before running it again. The joiner currently keeps state rows in memory; streaming storage is a next step for larger runs.
 
-See [the measured results](docs/results.md), [format and timing notes](docs/semantics.md), and [source attribution](NOTICE.md). Game assets, engine binaries and replay files are obtained separately.
+See [the measured results](../docs/results.md), [format and timing notes](../docs/semantics.md), and [source attribution](../NOTICE.md). Game assets, engine binaries and replay files are obtained separately.
 
 ## Next steps
 
@@ -78,4 +78,4 @@ See [the measured results](docs/results.md), [format and timing notes](docs/sema
 
 ## License
 
-The original tools and documentation in this repository are released under [MIT](LICENSE). BAR, Recoil, maps and third-party replay content retain their own rights and licenses; the repository license does not grant rights to those external materials.
+The original tools and documentation in this repository are released under [MIT](../LICENSE). BAR, Recoil, maps and third-party replay content retain their own rights and licenses; the repository license does not grant rights to those external materials.

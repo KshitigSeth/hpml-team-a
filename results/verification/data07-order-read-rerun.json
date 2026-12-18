@@ -1,0 +1,44 @@
+{
+  "matches": [
+    {
+      "replay_id": "0826b26a1a437409a7511c93f6d6e253",
+      "orders": 798,
+      "distinct_snapshots": 397,
+      "unit_rows_delivered": 32246,
+      "states_identical_for_orders": 798,
+      "embedded": {
+        "build_seconds": 1.8560492501128465,
+        "bytes": 834137,
+        "read_seconds": 0.13214100012555718
+      },
+      "chunked": {
+        "build_seconds": 7.067748375236988,
+        "observation_bytes": 2595183,
+        "orders_bytes": 31024,
+        "bytes": 2626207,
+        "read_seconds": 0.029248666018247604,
+        "compressed_bytes_read": 1744269
+      }
+    },
+    {
+      "replay_id": "b2b2b16ae0eaaba8b65de4a93a044d40",
+      "orders": 6938,
+      "distinct_snapshots": 3777,
+      "unit_rows_delivered": 603531,
+      "states_identical_for_orders": 6938,
+      "embedded": {
+        "build_seconds": 6.344970541074872,
+        "bytes": 24825148,
+        "read_seconds": 2.502914374927059
+      },
+      "chunked": {
+        "build_seconds": 11.025397417135537,
+        "observation_bytes": 6286330,
+        "orders_bytes": 250161,
+        "bytes": 6536491,
+        "read_seconds": 0.10219312505796552,
+        "compressed_bytes_read": 4077273
+      }
+    }
+  ]
+}

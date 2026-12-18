@@ -1,0 +1,22 @@
+{
+  "experiment": "Causal timing and recipient coverage",
+  "documentation": [
+    "docs/data-04/action_contract.md",
+    "docs/data-04/audit.md"
+  ],
+  "configuration": {
+    "capture_hz": 30,
+    "input_rates_hz": [
+      30,
+      5,
+      2
+    ],
+    "action_label": "recorded requests",
+    "timing": "strictly earlier observation"
+  },
+  "evidence": [
+    "evidence/data-04/full-a-summary.json",
+    "evidence/data-04/sample-audit.json",
+    "evidence/data-04/lifetime-audit.json"
+  ]
+}

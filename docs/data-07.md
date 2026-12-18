@@ -204,7 +204,7 @@ Both paths give the same state and action for all 7,736 orders. Reading is 4 to 
 Team B's feature encoding and cache (about 27 minutes for 20 matches in their write-up) were not run, and nothing here was measured inside their training loop. Results are in `evidence/data-07/sample-v1/join-trial.json`.
 
 ```bash
-git show origin/team-b/consolidated:scripts/data05_join.py > /tmp/data05_join.py
+cp archive/upstream/data05_join.py /tmp/data05_join.py
 python3 scripts/data07_join_trial.py --restored runtime/data07/restored --teamb-join /tmp/data05_join.py \
     --work runtime/data07/join-trial --match 0826b26a1a437409a7511c93f6d6e253 --match b2b2b16ae0eaaba8b65de4a93a044d40
 ```

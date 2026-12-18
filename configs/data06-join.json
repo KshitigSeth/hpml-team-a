@@ -1,0 +1,19 @@
+{
+  "experiment": "Bounded-memory SQLite join",
+  "documentation": [
+    "docs/data-06.md"
+  ],
+  "configuration": {
+    "baseline_commit": "86b930c8af1d2267ae6a316b56f1c770ec8498cf",
+    "state_rows": [
+      100000,
+      1000000
+    ],
+    "sqlite_page_cache_mib": 4,
+    "row_fixture": "Two perspectives per frame, empty unit list, one command every 1,000 frames"
+  },
+  "evidence": [
+    "evidence/data-06/local-join-verification.json",
+    "evidence/data-06/offline-restart-proof.json"
+  ]
+}

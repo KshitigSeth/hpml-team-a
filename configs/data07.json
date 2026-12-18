@@ -1,0 +1,45 @@
+{
+  "experiment": "Storage, input loader and history sampler",
+  "documentation": [
+    "docs/data-07.md"
+  ],
+  "configuration": {
+    "sample_match_ids": [
+      "b2b2b16ae0eaaba8b65de4a93a044d40",
+      "e680b26a14e52b68c49dcb3a3abce6e8",
+      "0826b26a1a437409a7511c93f6d6e253",
+      "beb5b16aa654fd087da54b7ebcb973f7",
+      "326cb16ab00eda55152b7a10a7e5433b"
+    ],
+    "measured_environment": {
+      "code_commit": "bc83d168cd3764902fbc22e3bc433fc5d9b0baac",
+      "cpu": "Apple M2 Pro",
+      "logical_cpus": 10,
+      "machine": "arm64",
+      "memory_bytes": 17179869184,
+      "page_cache": "warm; cold-cache reads were not measured because dropping the cache needs root on this host",
+      "platform": "macOS-15.6.1-arm64-arm-64bit-Mach-O",
+      "versions": {
+        "numpy": "2.1.3",
+        "pyarrow": "22.0.0",
+        "python": "3.13.5",
+        "zstandard": "0.23.0"
+      }
+    },
+    "capture_hz": 30,
+    "history_lengths": [
+      1,
+      8,
+      32,
+      128
+    ],
+    "decision_stride_frames": 15,
+    "sequential_repeats": 3
+  },
+  "evidence": [
+    "evidence/data-07/sample-v1/results.json",
+    "evidence/data-07/compare-v1/results.json",
+    "evidence/data-07/sample-v1/join-trial.json",
+    "evidence/data-07/sample-v1/openzl-trial.json"
+  ]
+}

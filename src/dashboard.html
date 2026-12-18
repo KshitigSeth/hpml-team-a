@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BAR Team A | Recorded experiments</title>
+<style>
+:root{color-scheme:light;--ink:#142a34;--muted:#496568;--paper:#f5f4ed;--teal:#0a6f62;--line:#c8d8d4}
+*{box-sizing:border-box}body{font-family:system-ui,sans-serif;background:var(--paper);color:var(--ink);margin:0}
+header{background:#10232b;color:#f4f6ee;padding:42px max(5vw,20px)}h1{margin:0;font-size:clamp(27px,4vw,42px)}header p{max-width:840px;line-height:1.5;color:#d5e4dd;margin-bottom:0}
+main{max-width:1320px;padding:24px 5vw 56px;margin:auto}a{color:var(--teal)}.downloads{display:flex;gap:18px;flex-wrap:wrap;font-weight:600;margin-bottom:24px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}.card{padding:18px;background:#fff;border:1px solid var(--line);border-radius:8px}.card h2{font-size:17px;margin:0}.card p{font-size:13px;color:var(--muted);margin:5px 0 17px}.card a{font-size:12px;display:inline-block;margin-top:13px}.bar-row{display:grid;grid-template-columns:78px 1fr 96px;align-items:center;gap:8px;margin:9px 0;font-size:12px}.bar-row strong{text-align:right;font-variant-numeric:tabular-nums}.track{background:#e7eeeb;height:13px}.track i{display:block;height:100%;background:#92b1ae}.track .optimized{background:var(--teal)}.controls{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0;align-items:end}.controls label{display:grid;gap:4px;font-size:13px}.controls input,.controls select{padding:9px;border:1px solid var(--line);border-radius:5px;background:white;max-width:100%}.table{overflow:auto;background:white;border:1px solid var(--line);border-radius:6px}table{border-collapse:collapse;width:100%;font-size:13px;min-width:780px}th,td{padding:10px 11px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}th{background:#e5ebe5;white-space:nowrap}td:first-child{min-width:140px}td:nth-child(2){min-width:150px}td:nth-child(5){min-width:230px}td:last-child{min-width:140px}details{cursor:pointer}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:11px;max-width:600px}.muted{color:var(--muted)}
+</style>
+</head>
+<body>
+<header><h1>BAR data pipeline — experiment records</h1><p>Team A, HPML Fall 2026. Recorded CPU extraction, validation, preprocessing and storage studies. Each comparison is linked to the published measurements; individual runs retain their original source and configuration.</p></header>
+<main>
+<nav class="downloads" aria-label="Exports"><a href="README.md">Study index</a><a href="runs.csv" download>Download CSV</a><a href="runs.json" download>Download JSON</a><a href="../../README.md">Project README</a></nav>
+<h2>Matched before and after results</h2>
+<div class="grid"><!-- comparators --></div>
+<h2>Recorded runs</h2>
+<p class="muted"><!-- count --> exported records. Some are aggregate results or audit outcomes; reused records are labeled.</p>
+<div class="controls">
+<label>Study<select id="study"><option value="">All studies</option></select></label>
+<label>Label<select id="tag"><option value="">All labels</option></select></label>
+<label>Search<input id="search" type="search" placeholder="Run, metric, or setting"></label>
+<span id="shown" aria-live="polite"></span>
+</div>
+<div class="table"><table><thead><tr><th>Study</th><th>Run</th><th>Label</th><th>Scope</th><th>Metrics and settings</th><th>Evidence</th></tr></thead><tbody id="records"></tbody></table></div>
+</main>
+<script type="application/json" id="run-data"><!-- run-data --></script>
+<script>
+const data=JSON.parse(document.getElementById("run-data").textContent);
+const study=document.getElementById("study"),tag=document.getElementById("tag"),search=document.getElementById("search");
+for(const [element,key] of [[study,"study"],[tag,"tag"]]){
+ for(const label of [...new Set(data.map(row=>row[key]))].sort()){const opt=new Option(label,label);element.add(opt)}
+}
+function render(){
+ const term=search.value.trim().toLowerCase();
+ const rows=data.filter(row=>(!study.value||row.study===study.value)&&(!tag.value||row.tag===tag.value)&&(!term||JSON.stringify(row).toLowerCase().includes(term)));
+ const body=document.getElementById("records");body.replaceChildren();
+ for(const row of rows){
+  const tr=document.createElement("tr");
+  for(const v of [row.study,row.run,row.tag,row.scope]){const td=document.createElement("td");td.textContent=v;tr.append(td)}
+  const metrics=document.createElement("td"), details=document.createElement("details"), summary=document.createElement("summary"), pre=document.createElement("pre");
+  const entries=Object.entries(row.metrics);
+  summary.textContent=entries.slice(0,2).map(([key,val])=>key.replaceAll("_"," ")+": "+(typeof val==="number"?val.toLocaleString(undefined,{maximumFractionDigits:3}):val)).join(" · ")||"View settings";
+  pre.textContent=JSON.stringify({metrics:row.metrics,settings:row.settings},null,2);
+  details.append(summary,pre);metrics.append(details);tr.append(metrics);
+  const source=document.createElement("td"),link=document.createElement("a");link.href="../../"+row.source;link.textContent=row.source.split("/").pop();source.append(link,document.createElement("br"));const sel=document.createElement("small");sel.textContent=row.selector;source.append(sel);tr.append(source);body.append(tr)
+ }
+ document.getElementById("shown").textContent=rows.length+" of "+data.length;
+}
+for(const input of [study,tag,search])input.addEventListener("input",render);render();
+</script>
+</body></html>

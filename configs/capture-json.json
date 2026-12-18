@@ -1,0 +1,27 @@
+{
+  "experiment": "JSON unit deltas",
+  "documentation": [
+    "docs/capture-performance.md"
+  ],
+  "configuration": {
+    "start_frame": 24000,
+    "frames": 300,
+    "repetitions_per_mode": 2,
+    "modes": [
+      "legacy",
+      "compact",
+      "control"
+    ],
+    "cpu_quota_percent": 150,
+    "memory_cap_gib": 8,
+    "swap_bytes": 0,
+    "baseline_and_control_reused_from": "evidence/capture-benchmark/v2/runs.json"
+  },
+  "evidence": [
+    "evidence/capture-benchmark/v3/manifest.json",
+    "evidence/capture-benchmark/v3/runs.json",
+    "evidence/capture-benchmark/v3/results.json",
+    "evidence/capture-benchmark/v3/measured-summary.json",
+    "evidence/capture-benchmark/v2/runs.json"
+  ]
+}
