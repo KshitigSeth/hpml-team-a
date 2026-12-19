@@ -22,6 +22,7 @@ Team A develops the CPU-side data pipeline for learning policies from Beyond All
 | Submission repository | [KshitigSeth/hpml-team-a](https://github.com/KshitigSeth/hpml-team-a) |
 | Original research repository | [Na00s/hpml, Team A branch](https://github.com/Na00s/hpml/tree/team-a) |
 | Experiment tracking export | [Dashboard](results/dashboard/README.md) · [Interactive HTML](results/dashboard/index.html) · [Run CSV](results/dashboard/runs.csv) |
+| Final report | [PDF](deliverables/Team22_HPML_Final_Report.pdf) |
 | Final presentation | [PDF](deliverables/Team22_HPML_Final_Presentation.pdf) |
 
 This submission repository preserves the original Team A commit history. The [historical project plan and prototype](archive/README.md) provide upstream context for the team's changes.
