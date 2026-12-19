@@ -55,8 +55,6 @@ The measured workload is **data preparation for training**, from replay simulati
 
 The measured full replay established reproducibility and identified playback/export as the largest timed stage: 251.58 s versus 0.10 s decoding and 9.53 s joining on the initial full run. [DATA-01 baseline measurements](docs/data-01/results.md)
 
-The experiment reports record the diagnosed cost, optimization, measurements and validation.
-
 | Comparison | Optimization and measured scope | Detailed evidence |
 | --- | --- | --- |
 | Full JSON → compact JSON | Changed-unit records, shared within-frame queries, buffered writes and references; same 300-frame replay section | [Capture performance](docs/capture-performance.md) |
@@ -70,22 +68,22 @@ The experiment reports record the diagnosed cost, optimization, measurements and
 
 ## 4. Results summary
 
-| Metric | Baseline | Optimized | Source |
-| --- | ---: | ---: | --- |
-| 300-frame JSON capture window | 77.24 s | 31.34 s | [Matched profiles](evidence/capture-benchmark/v3/results.json) |
-| Raw JSON state bytes | 528.49 MB | 69.28 MB | [Exact archived sizes](evidence/capture-benchmark/v3/measured-summary.json) |
-| Separate native capture window | 32.49 s | 19.50 s | [Matched native profiles](evidence/capture-native/v2/suite/results.json) |
-| Raw native state bytes | 69.28 MB | 4.28 MB | [Exact native sizes](evidence/capture-native/v2/suite/results.json) |
-| Observation adapter replay fixture | 5.24 s | 4.35 s | [Matched adapter trials](evidence/data-03/adapter-performance-v1/measurements.json) |
-| Peak join memory, 1M synthetic rows | 250.89 MiB | 35.66 MiB | [Offline join evidence](evidence/data-06/local-join-verification.json) |
-| Batch wall time, 8 fixed replays | 50.2 min | 25.0 min | [1/2/4 worker reports](evidence/data-06/gcp-scaling.json) |
-| Validated replays per hour | 9.55 | 19.19 | [GCP scaling](evidence/data-06/gcp-scaling.json) |
-| Peak batch memory | 5.76 GiB | 19.02 GiB | [GCP scaling](evidence/data-06/gcp-scaling.json) |
-| Sequential snapshots/s, full DATA-07 storage study | 5,879 | 480,949 | [Full five-match study](evidence/data-07/sample-v1/results.json) |
-| Sequential snapshots/s, short DATA-07 comparison | 6,019 | 472,671 | [Five-match results](evidence/data-07/compare-v1/results.json) |
-| Five-match data size, same short comparison | 165.3 MB | 23.0 MB | [Five-match results](evidence/data-07/compare-v1/results.json) |
+| Metric | Baseline | Optimized | Change | Source |
+| --- | ---: | ---: | ---: | --- |
+| 300-frame JSON capture window | 77.24 s | 31.34 s | 2.46× faster | [Matched profiles](evidence/capture-benchmark/v3/results.json) |
+| Raw JSON state bytes | 528.49 MB | 69.28 MB | 86.9% smaller | [Exact archived sizes](evidence/capture-benchmark/v3/measured-summary.json) |
+| Separate native capture window | 32.49 s | 19.50 s | 40.0% less time | [Matched native profiles](evidence/capture-native/v2/suite/results.json) |
+| Raw native state bytes | 69.28 MB | 4.28 MB | 93.8% smaller | [Exact native sizes](evidence/capture-native/v2/suite/results.json) |
+| Observation adapter replay fixture | 5.24 s | 4.35 s | 17.0% less time | [Matched adapter trials](evidence/data-03/adapter-performance-v1/measurements.json) |
+| Peak join memory, 1M synthetic rows | 250.89 MiB | 35.66 MiB | 85.8% lower | [Offline join evidence](evidence/data-06/local-join-verification.json) |
+| Batch wall time, 8 fixed replays | 50.2 min | 25.0 min | 2.01× faster | [1/2/4 worker reports](evidence/data-06/gcp-scaling.json) |
+| Validated replays per hour | 9.55 | 19.19 | 2.01× higher | [GCP scaling](evidence/data-06/gcp-scaling.json) |
+| Peak batch memory | 5.76 GiB | 19.02 GiB | +13.26 GiB | [GCP scaling](evidence/data-06/gcp-scaling.json) |
+| Sequential snapshots/s, full DATA-07 storage study | 5,879 | 480,949 | 82× higher | [Full five-match study](evidence/data-07/sample-v1/results.json) |
+| Sequential snapshots/s, short DATA-07 comparison | 6,019 | 472,671 | 79× higher | [Five-match results](evidence/data-07/compare-v1/results.json) |
+| Five-match data size, same short comparison | 165.3 MB | 23.0 MB | 7.2× smaller | [Five-match results](evidence/data-07/compare-v1/results.json) |
 
-The capture suites use two repetitions per mode. The worker experiment uses single runs at each of 1, 2 and 4 workers, with the same inputs, asset-cache policy and resource caps. The separate DATA-07 short comparison reports three-repetition medians with a warm page cache and reconstruction checks. See the [recorded experiment dashboard](results/dashboard/README.md) for additional configurations, ablations and run-level data.
+The two 300-frame capture suites are separate matched comparisons, with two repetitions per mode. The worker experiment uses single runs at each of 1, 2 and 4 workers, with the same inputs, asset-cache policy and resource caps. The separate DATA-07 short comparison reports three-repetition medians with a warm page cache and reconstruction checks. See the [recorded experiment dashboard](results/dashboard/README.md) for additional configurations, ablations and run-level data.
 
 ![Worker scaling and peak batch memory](results/figures/data06-worker-scaling.png)
 
@@ -152,7 +150,26 @@ The [restoration guide](docs/submission-reproduction.md) also covers the origina
 
 ### 6.3 Baseline and optimized measurements
 
-The [experiment reproduction index](docs/submission-reproduction.md) specifies the commands for the original capture and storage comparisons, offline join stress test, and the staged GCP worker experiment. It distinguishes generating figures from saved measurements and rerunning the workload.
+Rerun the synthetic memory comparison:
+
+```bash
+python3 scripts/benchmark_join_memory.py --out runtime/submission/join-memory.json
+```
+
+Rerun the five-match storage comparison, which verifies all reconstructed snapshots:
+
+```bash
+for match in b2b2b16ae0eaaba8b65de4a93a044d40 e680b26a14e52b68c49dcb3a3abce6e8 \
+  0826b26a1a437409a7511c93f6d6e253 beb5b16aa654fd087da54b7ebcb973f7 \
+  326cb16ab00eda55152b7a10a7e5433b; do
+  python3 scripts/restore_data05.py --release evidence/data-05/native-v1/release \
+    --match "$match" --out runtime/submission/data07/restored
+done
+python3 scripts/data07_compare.py --restored runtime/submission/data07/restored \
+  --derived runtime/submission/data07/derived --out runtime/submission/data07/compare
+```
+
+For the live capture and parallel extraction experiments, see the [capture benchmarks](docs/submission-reproduction.md#4-capture-and-observation-benchmarks) and [GCP scaling protocol](docs/submission-reproduction.md#5-data-06-join-memory-and-extraction-benchmark).
 
 ## 7. Experiment tracking
 

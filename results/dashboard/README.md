@@ -1,9 +1,9 @@
-# Recorded experiment dashboard
+# Experiment dashboard
 
-Historical export of committed measurements. Each row includes its experiment, label,
-whether it is a recorded run, reused record, published aggregate, or audit, and
-the original evidence path and selector. The collector does not create measurements.
-The benchmark environments and commands are indexed in [configs/](../../configs/README.md).
+The run records cover individual measurements, reused recordings, published
+aggregates, and correctness audits. Each record includes its experiment, label,
+source file, and selector. Experiment configurations and reproduction commands
+are indexed in [configs/](../../configs/README.md).
 
 - [Download or open the interactive HTML export](index.html)
 - [Run records, CSV](runs.csv) · [JSON](runs.json)

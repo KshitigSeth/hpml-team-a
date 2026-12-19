@@ -1,7 +1,6 @@
-# Submission reproduction guide
+# Reproduction guide
 
-Commands run from the repository root. The submission export reads the historical
-measurements and the following commands rerun or verify the underlying experiments.
+Commands run from the repository root. The dashboard reads recorded measurements. The commands below rerun or verify the underlying experiments.
 The original evidence retains code commits, inputs, run configurations and
 measurements. Write new results to `runtime/` or another fresh, ignored output directory.
 
@@ -76,7 +75,7 @@ python3 scripts/restore_data05.py \
 
 The DATA-01 capture, controlled studies and native/JSON benchmark archives contain
 the original measured files. Asset setup and the resource control described in
-the corresponding study are required for matched live measurements. RAW state
+the corresponding study are required for matched live measurements. Raw state
 observations are recorded at 30 Hz; eligibility and sampling are downstream.
 
 ## 5. DATA-06 join memory and extraction benchmark
