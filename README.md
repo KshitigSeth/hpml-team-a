@@ -15,6 +15,16 @@ Team A develops the CPU-side data pipeline for learning policies from Beyond All
 | Young Kim | yk3057 | [@KimYoungMuri](https://github.com/KimYoungMuri) | Command/timing audit, stable unit-keyed statistics and frozen-split acceptance ([representative commit](https://github.com/KshitigSeth/hpml-team-a/commit/00332509d3922b4538e9056ec5ae8833c354a4c5)) |
 | Kshitig Seth | ks4194 | [@KshitigSeth](https://github.com/KshitigSeth) | Bounded-memory joins, replay extraction and restart, VM scaling and corpus expansion ([representative commit](https://github.com/KshitigSeth/hpml-team-a/commit/69b45425ba73a9bcd3854b5ef391c71a4914e6a2)) |
 
+### Contribution statements
+
+**David Tarrab.** David established the full-match replay extraction baseline and profiled the state capture pipeline. He implemented and benchmarked JSON unit-delta and native binary field-delta encodings, optimized the observation adapter, and produced the validated 20-match release. He also conducted controlled visibility experiments and contributed to the frozen observation schema.
+
+**Alan Kim.** Alan developed the replay census, deduplication process, frozen dataset splits, and cross-version unit ID registry. He implemented and benchmarked multiple storage formats, developed the zstd-chunked storage layout and deterministic history sampler, and verified data equivalence across storage representations.
+
+**Young Kim.** Young developed the observation field inventory and streaming profiler, contributed to the restricted-view observation adapter, and conducted controlled visibility audits. He established the action timing contract, evaluated recipient coverage at different observation rates, and implemented and validated the training-only, unit-keyed statistics refit.
+
+**Kshitig Seth.** Kshitig implemented the bounded-memory SQLite join and resumable replay extraction runner. He benchmarked parallel extraction at different worker counts on Google Cloud and verified output equivalence and restart correctness. He also validated second-version compatibility, produced eight additional raw replay captures, and documented corpus quality and capacity estimates.
+
 ## Submission links
 
 | Item | Link |
